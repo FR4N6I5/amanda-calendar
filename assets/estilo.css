@@ -140,3 +140,13 @@ video.vid{width:100%;border-radius:12px;margin:4px 0 12px;background:#000}
 /* ---------- Confeti de corazones ---------- */
 .corazon{position:fixed;z-index:70;pointer-events:none;font-size:18px;animation:sube 1.6s ease-out forwards}
 @keyframes sube{to{transform:translate(var(--dx),-60vh) rotate(var(--r));opacity:0}}
+
+/* ---------- Cartelito de puerta bloqueada ---------- */
+.cartel{position:fixed;left:50%;top:50%;z-index:75;width:min(86vw,320px);text-align:center;padding:22px 20px 20px;border-radius:18px;
+  background:linear-gradient(180deg,#fbf3e7,#f3e2cf);color:#4a0a17;box-shadow:0 24px 60px #000b, 0 0 0 2px #e0bb6c;
+  transform:translate(-50%,-50%) scale(.6) rotate(-4deg);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .25s,visibility .25s}
+.cartel.ver{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1) rotate(-1.5deg)}
+.cartel .chip{font-size:11px}
+.cartel .t{font-family:var(--serif);font-size:24px;line-height:1.2;margin:10px 0 6px}
+.cartel .s{font-size:14px;line-height:1.5;opacity:.85}
+.cartel .cinta{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:70px;height:22px;background:linear-gradient(90deg,var(--oro2),var(--oroclaro),var(--oro2));border-radius:3px;opacity:.9}

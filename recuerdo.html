@@ -46,7 +46,8 @@
   let html = `<div class="portada"><div class="k">🎁 NUESTRO ADVIENTO</div><h1><i>Para</i> ${esc(C.para)}</h1><p>${C.dias.length} días, ${C.dias.length} sorpresas de ${esc(C.de.replace(/^Tu /, "tu "))}</p></div>`;
   C.dias.slice().sort((a,b)=>a.dia-b.dia).forEach((d) => {
     const f = new Date(C.anio, (C.mes||12)-1, d.dia);
-    const libre = previa || new Date() >= f;
+    const abre = new Date(Date.UTC(C.anio, (C.mes||12)-1, d.dia, 6));
+    const libre = previa || new Date() >= abre;
     html += `<div class="dia ${libre ? "" : "bloq"}"><div class="n">${d.dia}</div><div>
       <div class="f">${dias[f.getDay()]}, ${d.dia} de diciembre</div>
       <h3>${libre ? esc(d.titulo) : "🔒 Aún no"}</h3>

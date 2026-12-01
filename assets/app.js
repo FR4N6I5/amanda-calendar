@@ -8,10 +8,12 @@
   // ----- Fecha "de hoy" (se puede simular con ?hoy=2026-12-05) -----
   function hoy() {
     const h = params.get("hoy");
-    if (h) { const [y, m, d] = h.split("-").map(Number); return new Date(y, m - 1, d, 12); }
+    if (h) { const [y, m, d] = h.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d, 18)); } // mediodía CT
     return new Date();
   }
-  function fechaDia(n) { return new Date(C.anio, (C.mes || 12) - 1, n, 0, 0, 0); }
+  // Cada puerta se abre a las 12:00 AM hora del Centro (Houston, CT = UTC-6 en diciembre),
+  // sin importar en qué zona horaria esté el teléfono de ella.
+  function fechaDia(n) { return new Date(Date.UTC(C.anio, (C.mes || 12) - 1, n, 6, 0, 0)); }
   function desbloqueado(n) { return VISTA_PREVIA || hoy() >= fechaDia(n); }
 
   // ----- Recordar puertas abiertas en este teléfono -----
@@ -91,8 +93,7 @@
   function abrir(n, boton) {
     if (!desbloqueado(n)) {
       boton.classList.remove("tiembla"); void boton.offsetWidth; boton.classList.add("tiembla");
-      const faltan = Math.ceil((fechaDia(n) - hoy()) / 864e5);
-      toast(faltan <= 1 ? `🔒 Se abre mañana` : `🔒 Se abre en ${faltan} días`);
+      cartel(n);
       return;
     }
     const d = C.dias.find((x) => x.dia === n) || { dia: n, tipo: "carta", titulo: "Día " + n, texto: "" };
@@ -182,6 +183,37 @@
       document.body.appendChild(c); setTimeout(() => c.remove(), 1900);
     }
   }
+  // ----- Cartelitos para puertas bloqueadas -----
+  const CASI = [
+    ["Ya casi, mi reina 👑", "Esta se abre a medianoche. Aguanta un poquito más."],
+    ["Paciencia, princesa 🤭", "Mañana es mañana… no hoy."],
+    ["¡Te vi! 👀", "Sé que estás curiosa, pero esta es de mañana, amor."],
+    ["Shhh… 🤫", "Esta todavía se está envolviendo. Vuelve a medianoche."]
+  ];
+  const LEJOS = [
+    ["Aún no estamos en ese día, amor 🙈", "Falta{s} {d} días para abrir esta."],
+    ["Ni lo intentes, princesa 😌", "Esta sorpresa todavía está bien guardada. Faltan {d} días."],
+    ["Tramposa 😏", "Te faltan {d} días para esta. Una puertita a la vez."],
+    ["Ey, ey, ey ✋❤️", "Esta todavía no, mi amor. Faltan {d} días."],
+    ["Qué curiosa me saliste 🥰", "Esa es para dentro de {d} días. Te va a gustar, lo prometo."],
+    ["Todavía no, reina 👑", "Faltan {d} días. Mientras, ve a abrir la de hoy si no lo has hecho."]
+  ];
+  let ultimo = -1;
+  function cartel(n) {
+    const faltan = Math.ceil((fechaDia(n) - hoy()) / 864e5);
+    const lista = faltan <= 1 ? CASI : LEJOS;
+    let i; do { i = Math.floor(Math.random() * lista.length); } while (lista.length > 1 && i === ultimo);
+    ultimo = i;
+    const [t, sub] = lista[i];
+    const c = $("#cartel");
+    c.querySelector(".t").textContent = t;
+    c.querySelector(".s").textContent = sub.replace("{d}", faltan).replace("Falta{s}", "Faltan");
+    c.querySelector(".chip").textContent = "🔒 Día " + n;
+    c.classList.remove("ver"); void c.offsetWidth; c.classList.add("ver");
+    clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove("ver"), 3200);
+  }
+  $("#cartel").addEventListener("click", (e) => e.currentTarget.classList.remove("ver"));
+
   let tt;
   function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("ver"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("ver"), 2200); }
 
