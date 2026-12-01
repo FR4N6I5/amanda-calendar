@@ -74,13 +74,13 @@
   const TIPOS = { carta:"✉️ Carta", foto:"📷 Foto", voz:"🎙️ Nota de voz", cancion:"🎵 Canción", video:"🎬 Video", vale:"🎟️ Vale", plan:"⭐ Plan sorpresa" };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
-  for (let n = 1; n <= 24; n++) if (!C.dias.find(d => d.dia === n)) C.dias.push({ dia:n, tipo:"carta", titulo:"", texto:"" });
+  for (let n = 1; n <= 31; n++) if (!C.dias.find(d => d.dia === n)) C.dias.push({ dia:n, tipo:"carta", titulo:"", texto:"" });
   C.dias.sort((a,b) => a.dia - b.dia);
 
   $("#para").value = C.para; $("#de").value = C.de;
   $("#para").oninput = e => { C.para = e.target.value; sub(); };
   $("#de").oninput = e => C.de = e.target.value;
-  function sub(){ const ll = C.dias.filter(lleno).length; $("#sub").textContent = `Para ${C.para} · ${ll}/24 días listos`; }
+  function sub(){ const ll = C.dias.filter(lleno).length; $("#sub").textContent = `Para ${C.para} · ${ll}/${C.dias.length} días listos`; }
   function lleno(d){
     if (!d.titulo) return false;
     if (["foto","voz"].includes(d.tipo)) return !!d.archivo;

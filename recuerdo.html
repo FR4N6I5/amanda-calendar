@@ -43,7 +43,7 @@
   const previa = new URLSearchParams(location.search).get("vista") === "todo";
   const dias = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
   const nombres = { carta:"Carta", foto:"Foto", voz:"Nota de voz", cancion:"Canción", video:"Video", vale:"Vale", plan:"Plan sorpresa" };
-  let html = `<div class="portada"><div class="k">🎁 NUESTRO ADVIENTO</div><h1><i>Para</i> ${esc(C.para)}</h1><p>24 días, 24 sorpresas de ${esc(C.de.replace(/^Tu /, "tu "))}</p></div>`;
+  let html = `<div class="portada"><div class="k">🎁 NUESTRO ADVIENTO</div><h1><i>Para</i> ${esc(C.para)}</h1><p>${C.dias.length} días, ${C.dias.length} sorpresas de ${esc(C.de.replace(/^Tu /, "tu "))}</p></div>`;
   C.dias.slice().sort((a,b)=>a.dia-b.dia).forEach((d) => {
     const f = new Date(C.anio, (C.mes||12)-1, d.dia);
     const libre = previa || new Date() >= f;

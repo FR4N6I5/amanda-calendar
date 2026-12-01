@@ -15,6 +15,7 @@
   function desbloqueado(n) { return VISTA_PREVIA || hoy() >= fechaDia(n); }
 
   // ----- Recordar puertas abiertas en este teléfono -----
+  const TOTAL = C.dias.length || 31;
   const KEY = "adviento-" + C.para + "-" + C.anio;
   let abiertas = [];
   try { abiertas = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
@@ -44,8 +45,8 @@
   const CANDADO = '<svg class="candado" viewBox="0 0 24 24" fill="#fff"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v10a1 1 0 01-1 1H6a1 1 0 01-1-1V11a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
 
   // ----- Mosaico (orden y tamaños como en el video) -----
-  const ORDEN = [1, 7, 15, 24, 22, 10, 13, 4, 9, 20, 18, 2, 11, 3, 5, 16, 23, 8, 14, 6, 12, 17, 19, 21];
-  const TAM = { 1: "c2", 6: "c2", 8: "c2", 11: "c2", 17: "c2", 21: "c2", 3: "r2", 13: "r2", 24: "c2 r2" };
+  const ORDEN = [1, 7, 15, 31, 22, 10, 13, 4, 9, 20, 18, 2, 11, 3, 5, 16, 23, 8, 14, 6, 12, 17, 19, 21, 25, 24, 28, 26, 27, 29, 30];
+  const TAM = { 1: "c2", 6: "c2", 8: "c2", 11: "c2", 17: "c2", 21: "c2", 3: "r2", 13: "r2", 25: "r2", 27: "c2", 31: "c2 r2" };
   const VAR = ["v-rojo", "v-crema", "v-vino", "v-rosa"];
 
   const grid = $("#grid");
@@ -54,14 +55,14 @@
     ORDEN.forEach((n, i) => {
       const d = C.dias.find((x) => x.dia === n) || { dia: n };
       const b = document.createElement("button");
-      const variante = n === 24 ? "v-oro" : VAR[(n * 7 + i) % 4];
+      const variante = n === TOTAL ? "v-oro" : VAR[(n * 7 + i) % 4];
       b.className = `caja ${variante} ${TAM[n] || ""}`;
       const libre = desbloqueado(n);
       const yaAbierta = abiertas.includes(n) && libre;
       if (yaAbierta) b.classList.add("abierta");
       else if (libre) b.classList.add("lista");
-      b.innerHTML = (n === 24 ? '<span class="gran">EL GRAN DÍA</span>' : "") + LAZO + CANDADO +
-        `<span class="icono">${ico(d.tipo, n === 24 ? 34 : 20)}</span><span class="num">${n}</span>`;
+      b.innerHTML = (n === TOTAL ? '<span class="gran">EL GRAN DÍA</span>' : "") + LAZO + CANDADO +
+        `<span class="icono">${ico(d.tipo, n === TOTAL ? 34 : 20)}</span><span class="num">${n}</span>`;
       b.setAttribute("aria-label", "Día " + n + (libre ? "" : " (bloqueado)"));
       b.onclick = () => abrir(n, b);
       grid.appendChild(b);
@@ -73,7 +74,7 @@
   function contador() {
     const ahora = hoy();
     let sig = null;
-    for (let n = 1; n <= 24; n++) if (!desbloqueado(n)) { sig = n; break; }
+    for (let n = 1; n <= TOTAL; n++) if (!desbloqueado(n)) { sig = n; break; }
     const el = $("#cuenta");
     if (VISTA_PREVIA) { el.innerHTML = "<b>Vista previa</b> · todas las puertas abiertas"; return; }
     if (!sig) { el.innerHTML = "Todas las puertas están abiertas ❤️"; return; }
@@ -187,9 +188,9 @@
   // ----- Recuerdo final (PDF) -----
   function pieFinal() {
     const pie = $("#pie");
-    pie.innerHTML = desbloqueado(24)
+    pie.innerHTML = desbloqueado(TOTAL)
       ? `Gracias por abrir cada puertita ❤️<br><a class="btn-oro" href="recuerdo.html${VISTA_PREVIA ? "?vista=todo" : ""}">${ico("carta", 16)} Guardar nuestro recuerdo (PDF)</a>`
-      : `Una puertita nueva cada día hasta Nochebuena.<br>Hecho con ❤️ por ${esc(C.de)}`;
+      : `Una puertita nueva cada día de diciembre.<br>Hecho con ❤️ por ${esc(C.de)}`;
   }
 
   // ----- Sobre -----

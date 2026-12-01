@@ -1,8 +1,8 @@
 # 🎁 Amanda Calendar
 
-Calendario de adviento digital para Amanda: 24 regalitos que se abren solos, uno cada día del 1 al 24 de diciembre (a las 00:00 en la hora de su teléfono).
+Calendario de adviento digital para Amanda: 31 regalitos que se abren solos, uno cada día del 1 al 31 de diciembre (a las 00:00 en la hora de su teléfono).
 
-Cada puerta puede ser una **carta**, una **foto**, una **nota de voz**, una **canción** (Spotify/YouTube o mp3), un **video**, un **vale** o un **plan sorpresa**. El 24 es *el gran día*, y al final se puede guardar todo como **PDF de recuerdo**.
+Cada puerta puede ser una **carta**, una **foto**, una **nota de voz**, una **canción** (Spotify/YouTube o mp3), un **video**, un **vale** o un **plan sorpresa**. El 31 es *el gran día*, y al final se puede guardar todo como **PDF de recuerdo**.
 
 ## Enlaces
 
@@ -29,7 +29,7 @@ También puedes editar `data/dias.js` directamente desde GitHub (icono del lápi
 index.html      → el calendario
 editor.html     → editor para rellenar los días
 recuerdo.html   → recuerdo imprimible / PDF
-data/dias.js    → el contenido de los 24 días
+data/dias.js    → el contenido de los 31 días
 media/          → fotos, notas de voz, videos
 assets/         → estilos y lógica
 ```

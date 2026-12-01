@@ -12,7 +12,7 @@
     "vale"    -> un vale / cupón (ej. "Vale por un masaje")
     "plan"    -> un plan sorpresa
 
-  Cada día se abre solo a las 00:00 del día que le toca (hora del teléfono de ella).
+  Son 31 días (1–31 de diciembre). Cada día se abre solo a las 00:00 del día que le toca (hora del teléfono de ella).
 */
 window.CALENDARIO = {
   para: "Amanda",
@@ -20,7 +20,7 @@ window.CALENDARIO = {
   anio: 2026,
   mes: 12, // diciembre
   dias: [
-    { dia: 1,  tipo: "carta",   titulo: "Empieza la cuenta atrás", texto: "Amanda:\n\nHoy empieza diciembre y quería que cada mañana tuvieras algo mío esperándote. Son 24 puertitas, una por día, hasta Nochebuena.\n\nNo hagas trampa… aunque si la intentas, no vas a poder 😌\n\nTe quiero." },
+    { dia: 1,  tipo: "carta",   titulo: "Empieza la cuenta atrás", texto: "Amanda:\n\nHoy empieza diciembre y quería que cada mañana tuvieras algo mío esperándote. Son 31 puertitas, una por día, hasta el último día del año.\n\nNo hagas trampa… aunque si la intentas, no vas a poder 😌\n\nTe quiero." },
     { dia: 2,  tipo: "foto",    titulo: "Tú y yo", texto: "Una de mis fotos favoritas de nosotros.", archivo: "" },
     { dia: 3,  tipo: "cancion", titulo: "Nuestra canción", texto: "Cada vez que la escucho pienso en ti.", enlace: "" },
     { dia: 4,  tipo: "vale",    titulo: "Vale por un desayuno en la cama", texto: "Canjeable cualquier domingo. Incluye café como te gusta." },
@@ -42,7 +42,14 @@ window.CALENDARIO = {
     { dia: 20, tipo: "foto",    titulo: "Nosotros, versión graciosa", texto: "No podía faltar.", archivo: "" },
     { dia: 21, tipo: "cancion", titulo: "Para bailar en la cocina", texto: "Ponla y ven.", enlace: "" },
     { dia: 22, tipo: "vale",    titulo: "Vale por un día sin celulares", texto: "Solo tú y yo, todo el día." },
-    { dia: 23, tipo: "carta",   titulo: "Mañana es el gran día", texto: "Ya casi. Gracias por abrir cada puertita conmigo.\n\nMañana, la última." },
-    { dia: 24, tipo: "carta",   titulo: "El gran día", texto: "Feliz Nochebuena, Amanda.\n\nEste calendario fue mi forma de decirte, 24 veces, lo mucho que te quiero.\n\nY no se acaba aquí. ❤️" }
+    { dia: 23, tipo: "foto",    titulo: "Nuestra Navidad", texto: "Ya casi es Navidad.", archivo: "" },
+    { dia: 24, tipo: "carta",   titulo: "Feliz Nochebuena", texto: "Feliz Nochebuena, Amanda.\n\nGracias por abrir cada puertita conmigo. Todavía quedan unas cuantas… ❤️" },
+    { dia: 25, tipo: "carta",   titulo: "Feliz Navidad", texto: "Mi regalo favorito de este año eres tú.\n\nFeliz Navidad, mi amor." },
+    { dia: 26, tipo: "vale",    titulo: "Vale por un día de pijama", texto: "Sofá, mantita, comida rica y cero planes." },
+    { dia: 27, tipo: "cancion", titulo: "Una canción para nosotros", texto: "Esta me recuerda a ti.", enlace: "" },
+    { dia: 28, tipo: "foto",    titulo: "Un momento que no quiero olvidar", texto: "", archivo: "" },
+    { dia: 29, tipo: "plan",    titulo: "Cita sorpresa", texto: "Antes de que acabe el año, una cita más. Yo invito." },
+    { dia: 30, tipo: "carta",   titulo: "Lo mejor de este año", texto: "Lo mejor de este año fue…\n\n(escríbelo tú)" },
+    { dia: 31, tipo: "carta",   titulo: "El gran día", texto: "Último día del año y última puertita.\n\n31 días, 31 sorpresas… y todas para decirte lo mismo: te quiero.\n\nFeliz Año Nuevo, Amanda. Que el próximo también sea nuestro. ❤️" }
   ]
 };
