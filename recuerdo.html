@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuestro Adviento — Recuerdo</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -36,7 +39,7 @@
 <body>
 <div class="barra"><a href="index.html">← Volver</a><button onclick="window.print()">Guardar como PDF</button></div>
 <div class="hoja" id="hoja"></div>
-<script src="data/dias.js"></script>
+<script>document.write('<script src="data/dias.js?v='+Date.now()+'"><\/script>')</script>
 <script>
   const C = window.CALENDARIO;
   const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

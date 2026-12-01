@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Tu calendario — Editor</title>
@@ -68,7 +71,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="data/dias.js"></script>
+<script>document.write('<script src="data/dias.js?v='+Date.now()+'"><\/script>')</script>
 <script>
   const C = JSON.parse(JSON.stringify(window.CALENDARIO));
   const TIPOS = { carta:"✉️ Carta", foto:"📷 Foto", voz:"🎙️ Nota de voz", cancion:"🎵 Canción", video:"🎬 Video", vale:"🎟️ Vale", plan:"⭐ Plan sorpresa" };
