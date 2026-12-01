@@ -8,7 +8,7 @@ Cada puerta puede ser una **carta**, una **foto**, una **nota de voz**, una **ca
 
 | Para qué | Enlace |
 |---|---|
-| El calendario (el que le mandas a ella) | `https://<usuario>.github.io/amanda-calendar/` |
+| El calendario (el que le mandas a ella) | `https://fr4n6i5.github.io/amanda-calendar/` |
 | Vista previa con todas las puertas abiertas (solo para ti) | `…/amanda-calendar/?vista=todo` |
 | Simular un día concreto | `…/amanda-calendar/?hoy=2026-12-10` |
 | Editor para rellenar los días | `…/amanda-calendar/editor.html` |
