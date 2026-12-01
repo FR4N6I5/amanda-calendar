@@ -84,7 +84,7 @@
     const h = Math.floor(ms / 36e5), m = Math.floor((ms % 36e5) / 6e4);
     el.innerHTML = sig === 1 && ms > 864e5
       ? `La primera puerta se abre el <b>1 de diciembre</b>`
-      : `Siguiente puerta (<b>día ${sig}</b>) en <b>${h}h ${m}m</b>`;
+      : `Siguiente carta en <b>${h}h ${m}m</b>`;
   }
   setInterval(() => { contador(); }, 30000);
 
