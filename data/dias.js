@@ -20,7 +20,7 @@ window.CALENDARIO = {
   anio: 2026,
   mes: 12, // diciembre
   dias: [
-    { dia: 1,  tipo: "carta",   titulo: "Empieza la cuenta atrás", texto: "Amanda:\n\nHoy empieza diciembre y quería que cada mañana tuvieras algo mío esperándote. Son 31 puertitas, una por día, hasta el último día del año.\n\nNo hagas trampa… aunque si la intentas, no vas a poder 😌\n\nTe quiero." },
+    { dia: 1,  tipo: "carta",   titulo: "Buenos días, princesa", texto: "¡Buenos días, princesa!\n\nComo ya sabes, hoy empieza diciembre, uno de mis meses favoritos y que siempre ha estado cargado de momentos hermosos.\n\nEs el mes que trae la Navidad, que trae las fiestas de Año Nuevo, pero hay algo que lo hace aún más especial: en este mes cumplimos un año de habernos reencontrado.\n\nCada día durante este año me he ido a dormir con el corazón lleno de amor gracias a ti. Eres todo lo que necesito en mis diciembres y en todos los que vengan, y quiero dejártelo claro cada día durante todo el mes.\n\nEspero que disfrutes de tu nuevo calendario y te guste mucho. Vas a tener un pequeño recordatorio de lo mucho que te amo, princesa.\n\nQue tengas un buen día. Me despido por aquí, hasta mañana…" },
     { dia: 2,  tipo: "foto",    titulo: "Tú y yo", texto: "Una de mis fotos favoritas de nosotros.", archivo: "" },
     { dia: 3,  tipo: "cancion", titulo: "Nuestra canción", texto: "Cada vez que la escucho pienso en ti.", enlace: "" },
     { dia: 4,  tipo: "vale",    titulo: "Vale por un desayuno en la cama", texto: "Canjeable cualquier domingo. Incluye café como te gusta." },
