@@ -16,7 +16,7 @@
 */
 window.CALENDARIO = {
   para: "Amanda",
-  de: "Tu novio",
+  de: "Francis",
   anio: 2026,
   mes: 12, // diciembre
   dias: [
