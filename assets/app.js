@@ -222,7 +222,7 @@
     const pie = $("#pie");
     pie.innerHTML = desbloqueado(TOTAL)
       ? `Gracias por abrir cada puertita ❤️<br><a class="btn-oro" href="recuerdo.html${VISTA_PREVIA ? "?vista=todo" : ""}">${ico("carta", 16)} Guardar nuestro recuerdo (PDF)</a>`
-      : `Una puertita nueva cada día de diciembre.<br>Hecho con ❤️ por ${esc(C.de)}`;
+      : `<div class="dedica">¡Con todo el amor del mundo para mi princesa!</div><div class="dedica-sub">Que cada día tengas al despertar un recuerdo de lo mucho que te amo ❤️</div>`;
   }
 
   // ----- Sobre -----

@@ -89,6 +89,8 @@ h1 i{font-weight:400;font-size:28px;margin-right:6px;opacity:.9}
 
 .pie{margin-top:22px;text-align:center;font-size:12px;opacity:.7;line-height:1.7}
 .pie a{color:var(--oro)}
+.pie .dedica{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--oroclaro);opacity:1;line-height:1.4}
+.pie .dedica-sub{margin-top:6px;font-size:14px;opacity:.85;line-height:1.5}
 .btn-oro{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 22px;border-radius:999px;border:none;cursor:pointer;
   background:linear-gradient(180deg,#f6dfa4,#d6a955);color:#4a0a17;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 18px #0006}
 
@@ -114,8 +116,11 @@ h1 i{font-weight:400;font-size:28px;margin-right:6px;opacity:.9}
 .polaroid .pie-foto{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:var(--serif);font-style:italic;color:#3a0a12;font-size:18px}
 .vacio{aspect-ratio:1;display:grid;place-items:center;text-align:center;background:linear-gradient(160deg,#3a1b4a,#c56a5a);color:#fff;font-size:13px;padding:20px}
 /* carta */
-.carta{background:#fbf3e7;color:#3a0a12;border-radius:6px;padding:22px 20px;font-family:var(--serif);font-size:17px;line-height:1.6;white-space:pre-line;
-  box-shadow:0 10px 26px #0007;background-image:repeating-linear-gradient(transparent 0 27px,#e7d6c2 27px 28px)}
+.carta{--l:30px;background-color:#fbf3e7;color:#3a0a12;border-radius:6px;padding:var(--l) 20px var(--l);font-family:var(--serif);
+  font-size:17px;line-height:var(--l);white-space:pre-line;box-shadow:0 10px 26px #0007;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--l) - 1px),#e2cfb8 calc(var(--l) - 1px) var(--l));
+  background-position:0 calc(var(--l) * -0.2);background-origin:padding-box}
+.carta p{margin:0}
 /* vale */
 .vale{border:2px dashed var(--oro);border-radius:14px;padding:22px 18px;text-align:center;background:linear-gradient(160deg,#3b0a15,#22050b);position:relative}
 .vale .t{font-family:var(--serif);font-size:24px;color:var(--oroclaro);line-height:1.25}
