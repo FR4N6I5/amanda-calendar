@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro Adviento — Recuerdo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#2a050c;color:#3a0a12;padding:24px 14px}
+  .barra{max-width:640px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center}
+  .barra a{color:#e0bb6c;font-size:14px}
+  .barra button{padding:11px 20px;border:none;border-radius:999px;font-weight:700;background:linear-gradient(180deg,#f6dfa4,#d6a955);color:#4a0a17;cursor:pointer}
+  .hoja{max-width:640px;margin:0 auto;background:#fbf3e7;border-radius:12px;overflow:hidden}
+  .portada{background:linear-gradient(160deg,#c3142f,#7a0d20);color:#fbf3e7;text-align:center;padding:60px 24px}
+  .portada .k{font-size:11px;letter-spacing:.3em;font-weight:700;color:#f6dfa4}
+  .portada h1{font-family:Fraunces,serif;font-weight:500;font-size:46px;margin:8px 0}
+  .portada h1 i{font-size:30px;font-weight:400}
+  .portada p{font-size:14px;opacity:.85}
+  .dia{padding:26px 30px;border-bottom:1px solid #ead9c4;page-break-inside:avoid;break-inside:avoid;display:grid;grid-template-columns:60px 1fr;gap:16px}
+  .dia .n{font-family:Fraunces,serif;font-size:44px;color:#c3142f;line-height:1}
+  .dia .f{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#9b6b3a;margin-bottom:4px}
+  .dia h3{font-family:Fraunces,serif;font-weight:600;font-size:21px;margin-bottom:6px}
+  .dia p{white-space:pre-line;line-height:1.55;font-size:14px}
+  .dia img{max-width:260px;width:100%;border:8px solid #fff;border-bottom-width:28px;box-shadow:0 4px 12px #0002;margin-top:10px;transform:rotate(-1.5deg)}
+  .dia .tipo{display:inline-block;margin-top:8px;font-size:11px;padding:3px 10px;border-radius:999px;background:#f0cdd6;color:#7a0d20}
+  .bloq{opacity:.4}
+  @media print{
+    body{background:#fff;padding:0}
+    .barra{display:none}
+    .hoja{border-radius:0;max-width:none}
+    .portada{-webkit-print-color-adjust:exact;print-color-adjust:exact;page-break-after:always;min-height:95vh;display:flex;flex-direction:column;justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="barra"><a href="index.html">← Volver</a><button onclick="window.print()">Guardar como PDF</button></div>
+<div class="hoja" id="hoja"></div>
+<script src="data/dias.js"></script>
+<script>
+  const C = window.CALENDARIO;
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const previa = new URLSearchParams(location.search).get("vista") === "todo";
+  const dias = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const nombres = { carta:"Carta", foto:"Foto", voz:"Nota de voz", cancion:"Canción", video:"Video", vale:"Vale", plan:"Plan sorpresa" };
+  let html = `<div class="portada"><div class="k">🎁 NUESTRO ADVIENTO</div><h1><i>Para</i> ${esc(C.para)}</h1><p>24 días, 24 sorpresas de ${esc(C.de.replace(/^Tu /, "tu "))}</p></div>`;
+  C.dias.slice().sort((a,b)=>a.dia-b.dia).forEach((d) => {
+    const f = new Date(C.anio, (C.mes||12)-1, d.dia);
+    const libre = previa || new Date() >= f;
+    html += `<div class="dia ${libre ? "" : "bloq"}"><div class="n">${d.dia}</div><div>
+      <div class="f">${dias[f.getDay()]}, ${d.dia} de diciembre</div>
+      <h3>${libre ? esc(d.titulo) : "🔒 Aún no"}</h3>
+      ${libre && d.texto ? `<p>${esc(d.texto)}</p>` : ""}
+      ${libre && d.tipo === "foto" && d.archivo ? `<img src="${esc(d.archivo)}" alt="">` : ""}
+      ${libre ? `<span class="tipo">${nombres[d.tipo] || "Sorpresa"}</span>` : ""}
+    </div></div>`;
+  });
+  document.getElementById("hoja").innerHTML = html;
+</script>
+</body>
+</html>

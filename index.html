@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a0a17">
+<title>Para Amanda ❤️ Calendario de Adviento</title>
+<meta property="og:title" content="Para Amanda ❤️">
+<meta property="og:description" content="Ábrelo cada mañana.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<div class="estrellas"></div>
+
+<!-- Sobre de entrada -->
+<section id="sobre">
+  <div class="sobre" id="sobreBtn" role="button" aria-label="Abrir sobre">
+    <div class="cuerpo"></div>
+    <div class="solapa"></div>
+    <div class="sello"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f6dfa4"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3.3C14 6.2 15.5 5 17.5 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></div>
+    <div class="nombre" id="sobreNombre">Amanda</div>
+  </div>
+  <div class="sobre-texto">
+    <div class="para"><i>Para</i><span id="sobrePara">Amanda</span></div>
+    <div class="de" id="sobreDe">De parte de tu novio</div>
+  </div>
+  <div class="toca">Toca para abrir</div>
+</section>
+
+<main>
+  <header>
+    <div class="kicker">Calendario de Adviento</div>
+    <h1><i>Para</i><span id="titPara">Amanda</span></h1>
+    <div class="cuenta" id="cuenta"></div>
+  </header>
+  <div class="grid" id="grid"></div>
+  <div class="pie" id="pie"></div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="tarjeta" id="tarjeta"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data/dias.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
