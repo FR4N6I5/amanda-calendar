@@ -148,7 +148,10 @@
       case "plan":
         return `<div class="vale"><div style="color:var(--oro);margin-bottom:8px">${ico("plan", 30)}</div><div class="s" style="font-size:16px">${esc(d.texto)}</div></div>`;
       default:
-        return `<div class="carta">${esc(d.texto)}</div>`;
+        return `<div class="carta">${esc(d.texto)}</div>` +
+          (d.imagen ? (d.enlace ? `<a class="foto-final" href="${esc(d.enlace)}" target="_blank" rel="noopener">` : `<div class="foto-final">`) +
+            `<img src="${esc(d.imagen)}" alt="">` + (d.enlace ? `</a>` : `</div>`) : "") +
+          (d.enlace ? embed(d.enlace) : "");
     }
   }
   function activarReproductores() {
