@@ -150,8 +150,7 @@
       default:
         return `<div class="carta">${esc(d.texto)}</div>` +
           (d.imagen ? (d.enlace ? `<a class="foto-final" href="${esc(d.enlace)}" target="_blank" rel="noopener">` : `<div class="foto-final">`) +
-            `<img src="${esc(d.imagen)}" alt="">` + (d.enlace ? `</a>` : `</div>`) : "") +
-          (d.enlace ? embed(d.enlace) : "");
+            `<img src="${esc(d.imagen)}" alt="">` + (d.enlace ? `</a>` : `</div>`) : "");
     }
   }
   function activarReproductores() {
