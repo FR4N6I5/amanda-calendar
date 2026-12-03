@@ -39,7 +39,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.05;marg
 #escena{position:absolute;left:0;right:0;bottom:0;touch-action:none}
 #tablero{position:absolute;border-radius:6px;background:var(--marfil);
   box-shadow:inset 0 0 0 1px #d9c4a880, 0 1px 0 #fff;transition:box-shadow 1.2s}
-#tablero .fantasma{position:absolute;inset:0;background-size:100% 100%;opacity:.13;border-radius:6px;filter:grayscale(.4)}
+#tablero .fantasma{display:none}
 #tablero .final{position:absolute;inset:0;background-size:100% 100%;border-radius:6px;opacity:0;transition:opacity 1.2s ease}
 #tablero.completo{box-shadow:0 0 0 6px #fff, 0 0 0 7px var(--beige2), 0 18px 40px #8a6e6240, 0 0 60px 6px #ecc4c4aa}
 #tablero.completo .final{opacity:1}
@@ -59,9 +59,33 @@ canvas.pieza.destello{animation:destello .7s ease-out}
 @keyframes chispa{0%{transform:translate(0,0) scale(.2);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(90deg);opacity:0}}
 
 /* ---------- mensaje final ---------- */
-#mensaje{position:absolute;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;font-size:24px;color:var(--tinta);
-  opacity:0;transform:translateY(8px);transition:opacity .9s ease, transform .9s ease;pointer-events:none;padding:0 20px}
-#mensaje.ver{opacity:1;transform:none}
+#mensaje{position:absolute;left:0;right:0;text-align:center;font-family:var(--serif);font-style:italic;color:var(--tinta);pointer-events:none;padding:0 20px}
+#mensaje .l1{font-size:30px;font-weight:600;line-height:1.15}
+#mensaje .l2{font-size:22px;line-height:1.3;margin-top:6px}
+#mensaje .ch{opacity:0;display:inline-block;transform:translateY(6px);transition:opacity .45s ease, transform .45s ease;white-space:pre}
+#mensaje .ch.on{opacity:1;transform:none}
+
+/* pingüino */
+#pinguino{position:absolute;left:0;top:0;width:78px;height:90px;z-index:33;display:none;pointer-events:none}
+#pinguino .cuerpo-p{width:100%;height:100%;transform-origin:50% 100%;animation:camina .32s ease-in-out infinite alternate}
+#pinguino.quieto .cuerpo-p{animation:none}
+#pinguino.corre .cuerpo-p{animation-duration:.12s}
+#pinguino.salta .cuerpo-p{animation:salto .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes camina{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-3px)}}
+@keyframes salto{40%{transform:translateY(-16px) scaleY(1.06)}80%{transform:translateY(0) scale(1.06,.94)}}
+#pinguino .aleta{transform-origin:66px 46px;transition:transform .2s}
+#pinguino.saluda .aleta{animation:saluda .25s ease-in-out 4 alternate}
+@keyframes saluda{from{transform:rotate(0)}to{transform:rotate(-55deg)}}
+.polvo{position:absolute;pointer-events:none;z-index:32;font-size:16px;animation:polvo .7s ease-out forwards}
+@keyframes polvo{to{transform:translate(var(--dx),-14px) scale(1.6);opacity:0}}
+
+/* regalo */
+#regalo{position:absolute;width:64px;height:64px;z-index:31;display:none;cursor:pointer}
+#regalo svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px #5a3e3633)}
+#regalo.esperando svg{animation:invita 2.4s ease-in-out infinite}
+#regalo .pista{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-family:var(--mano);font-size:21px;color:var(--rosa);opacity:0;transition:opacity .6s}
+#regalo.esperando .pista{opacity:1}
+#tapa{transform-box:fill-box;transform-origin:50% 100%}
 
 /* ---------- sobre ---------- */
 .sobre{position:absolute;width:150px;height:98px;cursor:pointer;z-index:30;perspective:600px}
@@ -150,10 +174,39 @@ canvas.pieza.destello{animation:destello .7s ease-out}
   </div>
   <div id="tablero"><div class="fantasma"></div><div class="final"></div><div class="brillo"></div></div>
   <div id="mensaje"></div>
-  <div class="sobre" id="sobreLlega" role="button" aria-label="Abrir la carta">
-    <div class="cuerpo"></div><div class="papelito"></div><div class="solapa"></div>
-    <div class="lacre"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3.3C14 6.2 15.5 5 17.5 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></div>
-    <div class="etiqueta" id="etiqueta"></div>
+  <div id="regalo" role="button" aria-label="Abrir el regalo">
+    <svg viewBox="0 0 64 64">
+      <rect x="8" y="27" width="48" height="33" rx="4" fill="#e23b4b"/>
+      <rect x="8" y="27" width="48" height="6" fill="#c52a3a" opacity=".55"/>
+      <rect x="28" y="27" width="8" height="33" fill="#f6c443"/>
+      <g id="tapa">
+        <rect x="5" y="17" width="54" height="12" rx="3" fill="#ef4f5e"/>
+        <rect x="28" y="17" width="8" height="12" fill="#f6c443"/>
+        <ellipse cx="24" cy="12" rx="9" ry="5.5" fill="#f6c443" transform="rotate(-25 24 12)"/>
+        <ellipse cx="40" cy="12" rx="9" ry="5.5" fill="#f6c443" transform="rotate(25 40 12)"/>
+        <ellipse cx="24" cy="12" rx="4" ry="2" fill="#e0a92b" transform="rotate(-25 24 12)"/>
+        <ellipse cx="40" cy="12" rx="4" ry="2" fill="#e0a92b" transform="rotate(25 40 12)"/>
+        <circle cx="32" cy="15" r="4" fill="#e9b43a"/>
+      </g>
+    </svg>
+    <div class="pista" id="pista"></div>
+  </div>
+  <div id="pinguino">
+    <svg class="cuerpo-p" viewBox="0 0 80 92">
+      <ellipse cx="29" cy="88" rx="10" ry="4" fill="#f59f1b"/><ellipse cx="51" cy="88" rx="10" ry="4" fill="#f59f1b"/>
+      <ellipse cx="13" cy="56" rx="7" ry="16" fill="#25344f" transform="rotate(22 13 56)"/>
+      <g class="aleta"><ellipse cx="67" cy="56" rx="7" ry="16" fill="#25344f" transform="rotate(-22 67 56)"/></g>
+      <ellipse cx="40" cy="53" rx="29" ry="35" fill="#25344f"/>
+      <ellipse cx="40" cy="61" rx="20" ry="25" fill="#fffaf3"/>
+      <circle cx="32" cy="38" r="11" fill="#fffaf3"/><circle cx="48" cy="38" r="11" fill="#fffaf3"/>
+      <circle cx="33" cy="36" r="5" fill="#1b2336"/><circle cx="47" cy="36" r="5" fill="#1b2336"/>
+      <circle cx="34.8" cy="34.2" r="1.9" fill="#fff"/><circle cx="48.8" cy="34.2" r="1.9" fill="#fff"/>
+      <ellipse cx="26" cy="45" rx="4.2" ry="2.6" fill="#f4a3b0" opacity=".85"/><ellipse cx="54" cy="45" rx="4.2" ry="2.6" fill="#f4a3b0" opacity=".85"/>
+      <path d="M34 43 Q40 40 46 43 Q40 53 34 43Z" fill="#f59f1b"/><path d="M37 45.5 Q40 48.5 43 45.5 Q40 50 37 45.5Z" fill="#e2566a"/>
+      <path d="M18 21 Q31 -6 61 3 L60 20 Z" fill="#e23b4b"/>
+      <rect x="15" y="16" width="50" height="9" rx="4.5" fill="#fff"/>
+      <circle cx="63" cy="4" r="5.5" fill="#fff"/>
+    </svg>
   </div>
 </div>
 
@@ -181,17 +234,30 @@ canvas.pieza.destello{animation:destello .7s ease-out}
 const TEXTOS = {
   kicker: "Día 3",
   titulo: "Nuestro rompecabezas",
-  completado: "Encontraste todas las piezas ❤️",
-  etiquetaSobre: "Una pequeña sorpresa para ti ❤️",
+  completado1: "Good job! 🫶🏻",
+  completado2: "Aquí tienes un pequeño regalo 🎁",
+  pistaRegalo: "tócalo ✨",
   estuche: "tu carta",
   botonGuardar: "Guardar la carta",
   carta:
-`My love,
+`¡Sabía que ibas a conseguirlo!
 
-Every little piece of this picture reminds me of how lucky I am to have you. Just like this puzzle, all the little moments we've shared come together to create something beautiful.
+Buen trabajo, princesa hermosa…
 
-I love you. ❤️`,
-  firma: "— Francis",
+Había dos cosas sobre el puzzle que me recordaban a ti todo el tiempo…
+
+Cada pieza es un recuerdo de la suerte que tengo de tenerte en mi vida.
+
+Y la otra esss… lo bien que nos vemos juntos.
+
+¡Qué pareja tan guapa hacemos! ❤️
+
+¿Qué te parece si seguimos siendo una por el resto de nuestras vidas?
+
+¿Te parece una buena idea?
+
+¡Muero por saberrr!`,
+  firma: "Francis ❤️",
   bloqueadoTitulo: "Aún no, amor",
   bloqueadoTexto: "Esta sorpresa se abre el 3 de diciembre. Un poquito más de paciencia, princesa ❤️"
 };
@@ -206,7 +272,10 @@ const previa = q.get("vista") === "todo";
 
 /* ---------- textos ---------- */
 $("#kicker").textContent = TEXTOS.kicker; $("#titulo").textContent = TEXTOS.titulo;
-$("#mensaje").textContent = TEXTOS.completado; $("#etiqueta").textContent = TEXTOS.etiquetaSobre;
+$("#pista").textContent = TEXTOS.pistaRegalo;
+{ const seg = (s) => (window.Intl && Intl.Segmenter) ? [...new Intl.Segmenter("es", { granularity: "grapheme" }).segment(s)].map((x) => x.segment) : Array.from(s);
+  const linea = (cls, s) => `<div class="${cls}">${seg(s).map((ch) => `<span class="ch">${ch.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("")}</div>`;
+  $("#mensaje").innerHTML = linea("l1", TEXTOS.completado1) + linea("l2", TEXTOS.completado2); }
 $("#estucheTxt").textContent = TEXTOS.estuche; $("#guardarTxt").textContent = TEXTOS.botonGuardar;
 $("#cartaTexto").textContent = TEXTOS.carta; $("#cartaFirma").textContent = TEXTOS.firma;
 
@@ -252,14 +321,15 @@ function iniciar() {
     const huecoArriba = 76;                          // sitio para el estuche
     let bw = Math.min(W * 0.92, 560, (Ht - huecoArriba) * 0.58 * RATIO);
     bw = Math.floor(bw / COLUMNAS) * COLUMNAS;
-    const pw = bw / COLUMNAS;
+    const pw = bw / COLUMNAS, ph = pw / RATIO * (COLUMNAS / FILAS) * (FILAS / COLUMNAS) * RATIO / RATIO; // ancho de pieza
     const bh = Math.round(bw / RATIO), phh = bh / FILAS;
     const bx = Math.round((W - bw) / 2), by = huecoArriba;
     L = { W, H: Ht, bw, bh, bx, by, pw, ph: phh, S: Math.min(pw, phh), m: Math.ceil(Math.min(pw, phh) * 0.34), dpr: Math.min(window.devicePixelRatio || 1, 3) };
     Object.assign(tablero.style, { left: bx + "px", top: by + "px", width: bw + "px", height: bh + "px" });
     const est = $("#estuche"); est.style.left = (W - 118) / 2 + "px"; est.style.top = (by - 66) + "px";
     $("#mensaje").style.top = (by + bh + 22) + "px";
-    const s = $("#sobreLlega"); s.style.left = (W - 150) / 2 + "px"; s.style.top = Math.min(by + bh + 74, Ht - 140) + "px";
+    L.suelo = Math.min(by + bh + 22 + $("#mensaje").offsetHeight + 120, Ht - 34);
+    const rg = $("#regalo"); if (rg.parentNode === escena && !rg.dataset.vuela) { rg.style.left = (W - 64) / 2 + "px"; rg.style.top = (L.suelo - 64) + "px"; }
   }
 
   /* ---------- dibujar cada pieza con forma de rompecabezas ---------- */
@@ -420,13 +490,53 @@ function iniciar() {
     tablero.classList.add("completo"); chispas(34);
     $("#progreso").classList.add("fuera");
     setTimeout(() => piezas.forEach((p) => { if (p.el) { p.el.style.transition = "opacity .6s"; p.el.style.opacity = 0; setTimeout(() => { p.el && p.el.remove(); p.el = null; }, 650); } }), 1100);
-    setTimeout(() => $("#mensaje").classList.add("ver"), 900);
+    setTimeout(async () => { await escribir(); await espera(450); await pinguino(); }, 1200);
     setTimeout(() => $("#estuche").classList.add("ver"), 1700);
-    setTimeout(llegaSobre, 2300);
   }
-  function llegaSobre() {
-    const s = $("#sobreLlega"); s.classList.add("ver");
-    setTimeout(() => s.classList.add("esperando"), 1300);
+  async function escribir() {
+    medir();
+    const chs = [...document.querySelectorAll("#mensaje .ch")];
+    for (const ch of chs) { ch.classList.add("on"); await espera(ch.textContent === " " ? 40 : 85); }
+    await espera(500);
+  }
+  function polvo(x, y, dir) {
+    const p = document.createElement("div"); p.className = "polvo"; p.textContent = "💨";
+    p.style.left = x + "px"; p.style.top = y + "px"; p.style.setProperty("--dx", dir * 18 + "px");
+    if (dir > 0) p.style.transform = "scaleX(-1)";
+    escena.appendChild(p); setTimeout(() => p.remove(), 750);
+  }
+  async function pinguino() {
+    medir();
+    const pg = $("#pinguino"), rg = $("#regalo"), W = L.W, top = L.suelo - 90;
+    const meta = W / 2 - 78 - 6;                       // se para a la izquierda del regalo
+    pg.style.top = top + "px"; pg.style.display = "block"; pg.className = "";
+    // lleva el regalo en brazos
+    rg.style.display = "block"; rg.classList.remove("esperando"); rg.dataset.vuela = "1";
+    Object.assign(rg.style, { width: "44px", height: "44px", left: "50px", top: "40px" });
+    pg.appendChild(rg);
+    await anim(pg, [{ transform: "translateX(-110px)" }, { transform: `translateX(${meta}px)` }], { duration: 2300, easing: "linear" });
+    pg.classList.add("quieto"); await espera(250);
+    pg.classList.remove("quieto"); pg.classList.add("salta"); tono(988, 0, .09, .06, "triangle"); await espera(470);
+    pg.classList.remove("salta"); pg.classList.add("quieto");
+    // suelta el regalo
+    const desde = rg.getBoundingClientRect(), er = escena.getBoundingClientRect();
+    escena.appendChild(rg);
+    Object.assign(rg.style, { width: "64px", height: "64px", left: (W - 64) / 2 + "px", top: (L.suelo - 64) + "px" });
+    await anim(rg, [
+      { transform: `translate(${desde.left - er.left - (W - 64) / 2}px,${desde.top - er.top - (L.suelo - 64)}px) scale(.69)`, transformOrigin: "0 0" },
+      { transform: "translate(0,-10px) scale(1.05)", transformOrigin: "50% 100%", offset: .7 },
+      { transform: "translate(0,0) scale(1.08,.92)", transformOrigin: "50% 100%", offset: .85 },
+      { transform: "none", transformOrigin: "50% 100%" }], { duration: 520, easing: "cubic-bezier(.4,0,.6,1)" });
+    tono(523, 0, .12, .05); delete rg.dataset.vuela;
+    // saluda y sale corriendo
+    pg.classList.add("saluda"); await espera(1100); pg.classList.remove("saluda", "quieto");
+    pg.classList.add("corre");
+    const cur = meta;
+    for (let k = 0; k < 5; k++) setTimeout(() => polvo(cur + 40 - k * 45, L.suelo - 20, 1), k * 110);
+    await anim(pg, [{ transform: `translateX(${cur}px) scaleX(1)` }, { transform: `translateX(${cur}px) scaleX(-1)`, offset: .08 }, { transform: `translateX(-140px) scaleX(-1)` }],
+      { duration: 900, easing: "cubic-bezier(.5,0,.9,.6)" });
+    pg.style.display = "none";
+    rg.classList.add("esperando");
   }
 
   /* ---------- abrir / guardar la carta ---------- */
@@ -454,13 +564,21 @@ function iniciar() {
     const esc0 = r.width / 150;
     grande.classList.remove("abierto"); grande.getAnimations().forEach((a) => a.cancel());
     Object.assign(grande.style, { display: "block", left: c.x + "px", top: c.y + "px" });
-    if (desde.id === "sobreLlega") desde.style.visibility = "hidden";
+    grande.style.visibility = "hidden";
+    if (desde.id === "regalo") {
+      tono(784, 0, .15, .06); tono(1175, .08, .2, .05);
+      desde.classList.remove("esperando");
+      await anim(desde.querySelector("#tapa"), [{ transform: "none" }, { transform: "translate(-6px,-34px) rotate(-28deg)", opacity: 1, offset: .6 }, { transform: "translate(-10px,-50px) rotate(-40deg)", opacity: 0 }], { duration: 520 });
+      chispasEn(desde.getBoundingClientRect());
+    }
     else { $("#estuche").classList.remove("lleno"); }
     velo.classList.add("ver"); corazones(true);
+    grande.style.visibility = "visible";
     await anim(grande, [
       { transform: `translate(${r.left - c.x}px,${r.top - c.y}px) scale(${esc0})`, transformOrigin: "0 0" },
       { transform: "translate(0,0) scale(1.5) rotate(-2deg)", transformOrigin: "50% 50%", offset: .7 },
       { transform: "translate(0,0) scale(1.45)", transformOrigin: "50% 50%" }], { duration: 750 });
+    if (desde.id === "regalo") desde.style.visibility = "hidden";
     grande.classList.add("abierto");
     await espera(650);
     carta.style.display = "block";
@@ -499,12 +617,21 @@ function iniciar() {
     grande.style.display = "none"; grande.getAnimations().forEach((a) => a.cancel());
     est.classList.add("lleno"); est.classList.remove("rebota"); void est.offsetWidth; est.classList.add("rebota");
     tono(880, 0, .12, .07, "triangle");
-    $("#sobreLlega").classList.remove("ver", "esperando"); $("#sobreLlega").style.display = "none";
+    $("#regalo").style.display = "none";
     estado.guardada = true; guardar();
     ocupado = false;
   }
 
-  $("#sobreLlega").addEventListener("click", (e) => abrirCarta(e.currentTarget));
+  $("#regalo").addEventListener("click", (e) => { const rg = $("#regalo"); if (!rg.dataset.vuela && rg.parentNode === escena) abrirCarta(rg); });
+  function chispasEn(r) {
+    const er = escena.getBoundingClientRect();
+    for (let k = 0; k < 14; k++) {
+      const s = document.createElement("div"); s.className = "chispa"; s.textContent = k % 2 ? "✦" : "♥"; s.style.zIndex = 70;
+      s.style.left = (r.left - er.left + r.width / 2) + "px"; s.style.top = (r.top - er.top + r.height / 3) + "px";
+      s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px"); s.style.setProperty("--dy", (-40 - Math.random() * 70) + "px");
+      escena.appendChild(s); setTimeout(() => s.remove(), 1600);
+    }
+  }
   $("#estuche").addEventListener("click", (e) => { if ($("#estuche").classList.contains("lleno")) abrirCarta(e.currentTarget.querySelector(".mini")); });
   $("#guardar").addEventListener("click", guardarCarta);
 
@@ -512,10 +639,11 @@ function iniciar() {
   const arrancar = () => {
     colocarTodas("nuevo");
     if (estado.completo) {
-      tablero.classList.add("completo"); $("#progreso").classList.add("fuera"); $("#mensaje").classList.add("ver");
+      tablero.classList.add("completo"); $("#progreso").classList.add("fuera");
+      document.querySelectorAll("#mensaje .ch").forEach((c) => c.classList.add("on")); medir();
       $("#estuche").classList.add("ver");
       if (estado.guardada) $("#estuche").classList.add("lleno");
-      else { $("#sobreLlega").classList.add("ver", "esperando"); $("#sobreLlega").style.animation = "none"; }
+      else { const rg = $("#regalo"); rg.style.display = "block"; rg.classList.add("esperando"); }
     }
   };
   if (img.complete) arrancar(); else img.onload = arrancar;
