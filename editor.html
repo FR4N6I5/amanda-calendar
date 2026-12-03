@@ -74,7 +74,7 @@
 <script>document.write('<script src="data/dias.js?v='+Date.now()+'"><\/script>')</script>
 <script>
   const C = JSON.parse(JSON.stringify(window.CALENDARIO));
-  const TIPOS = { carta:"✉️ Carta", foto:"📷 Foto", voz:"🎙️ Nota de voz", cancion:"🎵 Canción", video:"🎬 Video", vale:"🎟️ Vale", plan:"⭐ Plan sorpresa" };
+  const TIPOS = { carta:"✉️ Carta", foto:"📷 Foto", voz:"🎙️ Nota de voz", cancion:"🎵 Canción", video:"🎬 Video", vale:"🎟️ Vale", plan:"⭐ Plan sorpresa", experiencia:"🧩 Experiencia (página)" };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
   for (let n = 1; n <= 31; n++) if (!C.dias.find(d => d.dia === n)) C.dias.push({ dia:n, tipo:"carta", titulo:"", texto:"" });

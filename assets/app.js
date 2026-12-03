@@ -40,6 +40,7 @@
     cancion: '<path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="17.5" cy="16" r="2.8"/>',
     video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
     vale: '<path d="M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/>',
+    experiencia: '<path d="M10 3a2 2 0 014 0v2h4a1 1 0 011 1v4h-1.5a2 2 0 000 4H19v4a1 1 0 01-1 1h-4v-1.5a2 2 0 00-4 0V20H6a1 1 0 01-1-1v-4h1.5a2 2 0 000-4H5V6a1 1 0 011-1h4z"/>',
     plan: '<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.2l7.1-.6z"/>'
   };
   const ico = (t, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor">${P[t] || P.corazon}</svg>`;
@@ -145,6 +146,9 @@
         return (d.archivo ? `<video class="vid" src="${esc(d.archivo)}" controls playsinline></video>` : embed(d.enlace) || `<p class="aviso">Falta subir el video 🎬</p>`) + txt;
       case "vale":
         return `<div class="vale"><div class="t">${esc(d.titulo)}</div>${d.texto ? `<div class="s">${esc(d.texto)}</div>` : ""}<div class="sello2">Válido para ${esc(C.para)} · sin caducidad</div></div>`;
+      case "experiencia":
+        return `<div class="vale"><div style="color:var(--oro);margin-bottom:10px">${ico("experiencia", 34)}</div><div class="s" style="font-size:16px;white-space:pre-line">${esc(d.texto)}</div>
+          <a class="btn-oro" href="${esc(d.archivo)}${VISTA_PREVIA ? "?vista=todo" : ""}">${esc(d.boton || "Abrir")}</a></div>`;
       case "plan":
         return `<div class="vale"><div style="color:var(--oro);margin-bottom:8px">${ico("plan", 30)}</div><div class="s" style="font-size:16px">${esc(d.texto)}</div></div>`;
       default:
