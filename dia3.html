@@ -65,7 +65,7 @@ canvas.pieza.destello{animation:destello .7s ease-out}
 #mensaje .ch{opacity:0;display:inline-block;transform:translateY(6px);transition:opacity .45s ease, transform .45s ease;white-space:pre}
 #mensaje .ch.on{opacity:1;transform:none}
 
-/* pingüino */
+/* capibara (antes pingüino) */
 #pinguino{position:absolute;left:0;top:0;width:78px;height:90px;z-index:33;display:none;pointer-events:none}
 #pinguino .cuerpo-p{width:100%;height:100%;transform-origin:50% 100%;animation:camina .32s ease-in-out infinite alternate}
 #pinguino.quieto .cuerpo-p{animation:none}
@@ -73,7 +73,7 @@ canvas.pieza.destello{animation:destello .7s ease-out}
 #pinguino.salta .cuerpo-p{animation:salto .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes camina{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-3px)}}
 @keyframes salto{40%{transform:translateY(-16px) scaleY(1.06)}80%{transform:translateY(0) scale(1.06,.94)}}
-#pinguino .aleta{transform-origin:66px 46px;transition:transform .2s}
+#pinguino .aleta{transform-origin:62px 54px;transition:transform .2s}
 #pinguino.saluda .aleta{animation:saluda .25s ease-in-out 4 alternate}
 @keyframes saluda{from{transform:rotate(0)}to{transform:rotate(-55deg)}}
 .polvo{position:absolute;pointer-events:none;z-index:32;font-size:16px;animation:polvo .7s ease-out forwards}
@@ -193,19 +193,28 @@ canvas.pieza.destello{animation:destello .7s ease-out}
   </div>
   <div id="pinguino">
     <svg class="cuerpo-p" viewBox="0 0 80 92">
-      <ellipse cx="29" cy="88" rx="10" ry="4" fill="#f59f1b"/><ellipse cx="51" cy="88" rx="10" ry="4" fill="#f59f1b"/>
-      <ellipse cx="13" cy="56" rx="7" ry="16" fill="#25344f" transform="rotate(22 13 56)"/>
-      <g class="aleta"><ellipse cx="67" cy="56" rx="7" ry="16" fill="#25344f" transform="rotate(-22 67 56)"/></g>
-      <ellipse cx="40" cy="53" rx="29" ry="35" fill="#25344f"/>
-      <ellipse cx="40" cy="61" rx="20" ry="25" fill="#fffaf3"/>
-      <circle cx="32" cy="38" r="11" fill="#fffaf3"/><circle cx="48" cy="38" r="11" fill="#fffaf3"/>
-      <circle cx="33" cy="36" r="5" fill="#1b2336"/><circle cx="47" cy="36" r="5" fill="#1b2336"/>
-      <circle cx="34.8" cy="34.2" r="1.9" fill="#fff"/><circle cx="48.8" cy="34.2" r="1.9" fill="#fff"/>
-      <ellipse cx="26" cy="45" rx="4.2" ry="2.6" fill="#f4a3b0" opacity=".85"/><ellipse cx="54" cy="45" rx="4.2" ry="2.6" fill="#f4a3b0" opacity=".85"/>
-      <path d="M34 43 Q40 40 46 43 Q40 53 34 43Z" fill="#f59f1b"/><path d="M37 45.5 Q40 48.5 43 45.5 Q40 50 37 45.5Z" fill="#e2566a"/>
-      <path d="M18 21 Q31 -6 61 3 L60 20 Z" fill="#e23b4b"/>
-      <rect x="15" y="16" width="50" height="9" rx="4.5" fill="#fff"/>
-      <circle cx="63" cy="4" r="5.5" fill="#fff"/>
+      <!-- capibara con lacito rosa y florecita -->
+      <ellipse cx="30" cy="88" rx="8.5" ry="4" fill="#8a6248"/><ellipse cx="50" cy="88" rx="8.5" ry="4" fill="#8a6248"/>
+      <ellipse cx="40" cy="63" rx="25" ry="27" fill="#c9a47e"/>
+      <ellipse cx="40" cy="68" rx="16" ry="19" fill="#dcc2a3"/>
+      <path d="M13 74 Q9 62 8 48" stroke="#7fa36a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M10 62 Q4 58 5 54 Q10 56 10 62Z" fill="#8fb57a"/>
+      <circle cx="8" cy="46" r="6.5" fill="#fbe6c9"/><circle cx="5" cy="44" r="3" fill="#f8d9b5"/><circle cx="11" cy="44.5" r="3" fill="#f8d9b5"/>
+      <path d="M2.5 42 Q8 35 13.5 42 Q8 40 2.5 42Z" fill="#e990ab"/>
+      <ellipse cx="16" cy="68" rx="5.5" ry="11" fill="#b8916c" transform="rotate(18 16 68)"/>
+      <g class="aleta"><ellipse cx="64" cy="62" rx="5.5" ry="11" fill="#b8916c" transform="rotate(-18 64 62)"/></g>
+      <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
+      <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+      <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
+      <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
+      <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+      <path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+      <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+      <ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/>
+      <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
+      <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
+      <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
     </svg>
   </div>
 </div>
