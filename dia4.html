@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fbf6ef">
 <title>Día 4 · Para Amanda ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--crema:#fbf6ef;--marfil:#f4ece1;--beige:#e8d9c5;--beige2:#d9c4a8;--rubor:#f3c9d4;--rubor2:#e992ad;--rosa:#d9708f;--tinta:#5a3e36;--tinta2:#8a6e62;
   --serif:"Cormorant Garamond",Georgia,serif;--mano:"Caveat","Bradley Hand",cursive;--redonda:"Nunito",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif}
@@ -67,6 +67,38 @@ h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.05;marg
 #capi.entrega #sobreCapi{animation:entrega .7s cubic-bezier(.3,1.4,.5,1) forwards}
 @keyframes entrega{to{transform:translate(-8px,-40px) scale(1.4) rotate(-8deg)}}
 
+#capi.cerca{transform:scale(1.16)}#capi{transition:transform .8s cubic-bezier(.3,1.2,.4,1)}
+#sobreCapi{opacity:0}
+#capi.consobre #sobreCapi{opacity:1;animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
+#capi.patitas .patas{animation:patas .4s ease-in-out 6 alternate}
+.patas{transform-box:fill-box;transform-origin:50% 90%}
+@keyframes patas{to{transform:translateY(-8px) rotate(-10deg)}}
+.lagrima{position:fixed;z-index:30;pointer-events:none;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8fc8ec;animation:cae .9s ease-in forwards}
+@keyframes cae{to{transform:translateY(60px);opacity:0}}
+#capi.sevaTriste{animation:none}
+/* regalo y sobre en el suelo */
+#regalo{position:absolute;width:74px;height:74px;cursor:pointer;display:none;z-index:6}
+#regalo svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px #5a3e3633)}
+#regalo.ver{display:block;animation:cae2 .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes cae2{0%{transform:translateY(-120px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+#regalo.mueve svg{animation:wiggle 2.4s ease-in-out infinite}
+@keyframes wiggle{0%,72%,100%{transform:none}78%{transform:rotate(-6deg) translateY(-4px)}86%{transform:rotate(5deg)}92%{transform:rotate(-2deg)}}
+#tapa{transform-box:fill-box;transform-origin:50% 100%}
+#sobreSuelo{position:absolute;width:64px;height:46px;display:none;cursor:pointer;z-index:6}
+#sobreSuelo.ver{display:block;animation:cae2 .5s ease-out}
+#sobreSuelo svg{width:100%;height:100%;filter:drop-shadow(0 5px 8px #5a3e3633)}
+#sobreSuelo.mueve svg{animation:wiggle 2.6s ease-in-out infinite}
+#reiniciar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);font-size:12px;color:var(--tinta2);background:none;border:none;text-decoration:underline;display:none;z-index:7;padding:6px}
+/* carta estilo día 1 */
+#tarjeta{position:fixed;z-index:64;left:50%;top:50%;width:min(92vw,380px);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;display:none;
+  transform:translate(-50%,-50%);border-radius:18px;padding:24px 20px 20px;background:linear-gradient(180deg,#2b070e,#1a0408);border:1px solid #e0bb6c40;box-shadow:0 30px 60px #000a;color:#f6ebe0}
+#tarjeta .chip{display:inline-block;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#f6dfa4,#d6a955);color:#4a0a17;font:700 12px var(--sans)}
+#tarjeta h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:26px;margin:12px 0 14px;line-height:1.2}
+#tarjeta .x{position:absolute;right:12px;top:8px;background:none;border:none;color:#f6ebe0;font-size:28px;opacity:.6;cursor:pointer}
+.papel{--l:30px;background-color:#fbf3e7;color:#3a0a12;border-radius:6px;padding:var(--l) 20px var(--l);font-family:"Fraunces",Georgia,serif;font-size:17px;line-height:var(--l);
+  white-space:pre-line;box-shadow:0 10px 26px #0007;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--l) - 1px),#e2cfb8 calc(var(--l) - 1px) var(--l));
+  background-position:0 calc(var(--l) * -0.2);-webkit-user-select:text;user-select:text}
 .corazon{position:fixed;z-index:30;pointer-events:none;color:var(--rubor2);animation:sube 1.8s ease-out forwards}
 @keyframes sube{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-180px) scale(1.2) rotate(var(--r))}}
 
@@ -105,14 +137,14 @@ h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.05;marg
         <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
         <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
         <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
-        <ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
         <!-- sobrecito rosa -->
         <g id="sobreCapi">
           <rect x="44" y="64" width="30" height="21" rx="3" fill="#f6bfd0" transform="rotate(-10 59 74)"/>
           <path d="M45.5 66.5 L59 76 L72.5 62" stroke="#e992ad" stroke-width="1.4" fill="none" transform="rotate(-10 59 74)"/>
           <circle cx="59" cy="75" r="3" fill="#d9708f"/>
         </g>
-        <ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/>
+        <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
         <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
         <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
         <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
@@ -158,7 +190,15 @@ h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.05;marg
 </div>
 
 <div id="velo"></div>
-<div id="carta" role="dialog"><div class="hoja"><div class="texto" id="cartaTexto"></div><div class="firma" id="cartaFirma"></div><button id="cerrar">Cerrar ❤️</button></div></div>
+<div id="tarjeta" role="dialog"><button class="x" id="cerrar" aria-label="Cerrar">×</button><span class="chip">4 de diciembre</span><h2 id="cartaTitulo"></h2><div class="papel" id="cartaTexto"></div></div>
+<div id="regalo" role="button" aria-label="Regalo"><svg viewBox="0 0 64 64">
+  <rect x="8" y="27" width="48" height="33" rx="4" fill="#e23b4b"/><rect x="8" y="27" width="48" height="6" fill="#c52a3a" opacity=".55"/><rect x="28" y="27" width="8" height="33" fill="#f6c443"/>
+  <g id="tapa"><rect x="5" y="17" width="54" height="12" rx="3" fill="#ef4f5e"/><rect x="28" y="17" width="8" height="12" fill="#f6c443"/>
+  <ellipse cx="24" cy="12" rx="9" ry="5.5" fill="#f6c443" transform="rotate(-25 24 12)"/><ellipse cx="40" cy="12" rx="9" ry="5.5" fill="#f6c443" transform="rotate(25 40 12)"/>
+  <ellipse cx="24" cy="12" rx="4" ry="2" fill="#e0a92b" transform="rotate(-25 24 12)"/><ellipse cx="40" cy="12" rx="4" ry="2" fill="#e0a92b" transform="rotate(25 40 12)"/><circle cx="32" cy="15" r="4" fill="#e9b43a"/></g>
+</svg></div>
+<div id="sobreSuelo" role="button" aria-label="Leer la carta"><svg viewBox="0 0 64 46"><rect x="2" y="2" width="60" height="42" rx="5" fill="#f6bfd0"/><path d="M4 5 L32 26 L60 5" stroke="#e992ad" stroke-width="2.4" fill="none"/><circle cx="32" cy="25" r="5.5" fill="#d9708f"/><path d="M32 28.5s-3-1.9-3.8-3.7c-.6-1.3.2-2.7 1.6-2.7.8 0 1.4.5 2.2 1.3.8-.8 1.4-1.3 2.2-1.3 1.4 0 2.2 1.4 1.6 2.7-.8 1.8-3.8 3.7-3.8 3.7z" fill="#fff"/></svg></div>
+<button id="reiniciar">↺ volver a llamar a Capi</button>
 <div id="bloqueo"><div><div style="font-size:40px">🙈</div><h2>Aún no, amor</h2><p>Esta sorpresa se abre el 4 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al calendario</a></div></div>
 
 <script>
@@ -174,20 +214,84 @@ h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.05;marg
 const TITULO = "Una entrevista muy importante";
 const NOMBRE = "Capi";
 const GUION = [
-  { t: "¡Hola, Amanda! 👋", cara: "feliz", anim: "salta" },
-  { t: "(Aquí va el diálogo que te mande Francis.)", cara: "normal" },
-  { t: "¿Lista para empezar?", cara: "picara", opciones: [{ txt: "¡Sí! 💕", ir: "si" }, { txt: "No", escapa: true }] },
-  { id: "si", t: "¡Bien! Entonces… tengo algo para ti 💌", cara: "sonrojada", anim: "corazones", fin: true }
+  { t: "¡Holaaaaa! 👋", cara: "feliz", anim: "salta" },
+  { t: "Disculpa, señorita... ¿Es usted la novia de Francis?", cara: "picara", opciones: [
+      { txt: "Sí, lamentablemente. 😂", ir: "triste", cara: "triste", anim: "tiembla" },
+      { txt: "¡Siiii! Muy orgullosa de serlo. ❤️", ir: "si", cara: "sorpresa", anim: "corazones" },
+      { txt: "Nope", escapa: true }] },
+
+  // rama triste
+  { id: "triste", t: "Oh... 🥺", cara: "triste" },
+  { t: "Bueno... entonces te dejo esto aquí... y me voy...", cara: "triste", accion: "veteLlorando" },
+
+  // rama feliz
+  { id: "si", t: "¡OOOOH! ¡Entonces encontré a la persona correcta! ¡Llevo buscándote por todas partes!", cara: "sorpresa", anim: "salta" },
+  { t: "Tengo una misión MUY importante, pero necesito tu ayuda. ¿Puedo hacerte unas preguntitas?", cara: "picara", opciones: [
+      { txt: "¡Sí, claro!", ir: "e2", cara: "feliz", anim: "salta" },
+      { txt: "Ahora no", escapa: true }] },
+
+  // Escena 2 – La investigación
+  { id: "e2", t: "Primera pregunta... ¿Eres feliz con tu novio?", cara: "normal", opciones: [
+      { txt: "¡Obviamente! ❤️", ir: "e2b", cara: "feliz", anim: "corazones" },
+      { txt: "La mayoría del tiempo 😂", ir: "e2b", cara: "picara", anim: "tiembla" }] },
+  { id: "e2b", t: "Interesante... Interesante... Me aseguraré de incluir eso en mi informe. 📝" },
+  { t: "¡Siguiente pregunta! ¿Qué es lo que más te gusta de él?", cara: "feliz", anim: "salta", opciones: [
+      { txt: "Sus besitos.", ir: "e2c", cara: "sonrojada", anim: "corazones" },
+      { txt: "La manera en que me trata.", ir: "e2c", cara: "feliz", anim: "corazones" },
+      { txt: "Sus brazos.", ir: "e2c", cara: "sonrojada", anim: "baila" },
+      { txt: "Que es muy sexy", ir: "e2c", cara: "sonrojada", anim: "tiembla" },
+      { txt: "Literalmente TODO.", ir: "e2c", cara: "feliz", anim: "gira" }] },
+  { id: "e2c", t: "¡AAAAAWWWW! ¡Le va a ENCANTAR escuchar eso! ¡Déjame anotarlo! ✍️" },
+
+  // Escena 3 – La pregunta complicada
+  { t: "Bueno, ahora una pregunta muy seria...", cara: "normal" },
+  { t: "Si tuvieras que elegir entre un millón de dólares o pasar un día entero con Francis, ¿qué elegirías?", cara: "picara", opciones: [
+      { txt: "Un millón de dólares. (Perdón 😂)", escapa: true },
+      { txt: "Un día entero con mi noviecito. ❤️", ir: "e3b", cara: "sonrojada", anim: "corazones" },
+      { txt: "¿Puedo quedarme con las dos cosas?", ir: "e3b", cara: "sorpresa", anim: "tiembla" }] },
+  { id: "e3b", t: "¡ESPERA! ¿¡QUÉ!? ¡No estaba preparada para esa respuesta!", anim: "gira" },
+
+  // Escena 4 – La pregunta romántica
+  { t: "Bueno... Una última pregunta. Y esta sí que es importante.", cara: "sonrojada", accion: "acerca" },
+  { t: "¿Sabes cuánto te quiere alguien?", cara: "sonrojada", opciones: [
+      { txt: "¿Un poquito?", ir: "e4b", cara: "sorpresa", anim: "tiembla" },
+      { txt: "¿Muchísimo?", ir: "e4b", cara: "feliz", anim: "salta" },
+      { txt: "¿Más de lo que las palabras pueden explicar? ❤️", ir: "e4b", cara: "sonrojada", anim: "corazones" }] },
+  { id: "e4b", t: "Pues... No creo que sepas CUÁNTO.", cara: "picara" },
+  { t: "¡Y para eso estoy aquí!", cara: "feliz", anim: "salta", accion: "aleja" },
+
+  // Escena 5 – La sorpresa
+  { t: "¡¡¡MISIÓN CUMPLIDA!!! 🎀", cara: "feliz", anim: "baila", accion: "sobre" },
+  { t: "Francis me pidió que te recordara algo...", cara: "normal" },
+  { t: "Eres su persona favorita, su sonrisa favorita y una de las cosas más bonitas que le han pasado en la vida.", cara: "sonrojada", anim: "corazones" },
+  { t: "¡Y adivina qué! ¡Te traje un mensajito especial!", cara: "feliz", anim: "salta", accion: "regalo",
+    opciones: [{ txt: "Abrir mi sorpresa 🎁", accion: "abrirRegalo" }] },
+
+  // Despedida (después de cerrar la carta)
+  { id: "adios", t: "¡Espero que te haya gustado mucho!", cara: "feliz", anim: "salta" },
+  { t: "¡Déjale saber a Francis qué te pareció! 💌", cara: "picara" },
+  { t: "Voy a dejártela por aquí para que puedas regresar a leerla cuando quieras. Cuídate mucho.", cara: "sonrojada", accion: "dejaCarta" },
+  { t: "¡Hasta mañana, guapa! 👋", cara: "feliz", anim: "baila", accion: "termina" }
 ];
-const CARTA = `(Aquí va la carta sorpresa)`;
-const FIRMA = "Francis ❤️";
+const CARTA_TITULO = "Para ti 💌";
+const CARTA = `Princesa,
+
+Espero que nunca olvides lo especial que eres para mí. Me encanta hacerte sonreír, sorprenderte y encontrar pequeñas maneras de recordarte cuánto te quiero, ¡como esta, jaja!
+
+No puedo esperar a tener una vida contigo que esté llena de sorpresas y de tus reacciones.
+
+Te amo muchísimo, mi amor. ❤️
+
+Forever yours,
+
+Francis`;
 const ABRE = Date.UTC(2026, 11, 4, 6, 0, 0);   // 4 dic, 12:00 AM hora del Centro (7:00 AM Madrid)
 
 const $ = (s) => document.querySelector(s);
 const previa = new URLSearchParams(location.search).get("vista") === "todo";
 if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
 $("#titulo").textContent = TITULO; $("#nombre").textContent = NOMBRE;
-$("#cartaTexto").textContent = CARTA; $("#cartaFirma").textContent = FIRMA;
+$("#cartaTexto").textContent = CARTA; $("#cartaTitulo").textContent = CARTA_TITULO;
 
 const capi = $("#capi"), globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue"), opc = $("#opciones");
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -217,8 +321,14 @@ function animar(a) {
 }
 const seg = (s) => (window.Intl && Intl.Segmenter) ? [...new Intl.Segmenter("es", { granularity: "grapheme" }).segment(s)].map((x) => x.segment) : Array.from(s);
 
+let override = null;
 async function decir(linea) {
-  capi.dataset.cara = linea.cara || "normal"; animar(linea.anim);
+  const o = override; override = null;
+  capi.dataset.cara = (o && o.cara) || linea.cara || "normal"; animar((o && o.anim) || linea.anim);
+  if (linea.accion === "acerca") capi.classList.add("cerca");
+  if (linea.accion === "aleja") capi.classList.remove("cerca");
+  if (linea.accion === "sobre") { capi.classList.add("consobre", "patitas"); setTimeout(() => capi.classList.remove("patitas"), 2500); }
+  if (linea.accion === "regalo") mostrarRegalo();
   opc.innerHTML = ""; sigue.classList.remove("ver");
   globo.classList.remove("ver"); void globo.offsetWidth; globo.classList.add("ver");
   texto.innerHTML = seg(linea.t).map((c) => `<span class="ch">${c.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("");
@@ -232,7 +342,9 @@ async function decir(linea) {
   }
   escribiendo = false;
   if (linea.opciones) mostrarOpciones(linea.opciones);
-  else if (linea.fin) { await espera(500); final(); }
+  else if (linea.accion === "veteLlorando") { await espera(900); veteLlorando(); }
+  else if (linea.accion === "dejaCarta") { dejarCarta(); esperandoToque = true; sigue.classList.add("ver"); }
+  else if (linea.accion === "termina") { terminar(); }
   else { esperandoToque = true; sigue.classList.add("ver"); }
 }
 function mostrarOpciones(lista) {
@@ -255,7 +367,8 @@ function mostrarOpciones(lista) {
     b.addEventListener("click", (e) => {
       e.stopPropagation(); bip(880, .08, .05);
       document.querySelectorAll("#opciones button.escapa").forEach((x) => x.remove());
-      ir(o.ir);
+      if (o.accion === "abrirRegalo") { opc.innerHTML = ""; abrirRegalo(); return; }
+      override = o; ir(o.ir);
     });
   });
 }
@@ -265,30 +378,86 @@ function ir(id) {
   decir(GUION[i]);
 }
 document.addEventListener("click", (e) => {
-  if (bloqueado || e.target.closest("#opciones,#carta,a")) return;
+  if (bloqueado || e.target.closest("#opciones,#tarjeta,#regalo,#sobreSuelo,#reiniciar,a")) return;
   if (escribiendo) { saltar = true; return; }
   if (!esperandoToque) return;
   esperandoToque = false; bip(740, .05, .03);
   ir(GUION[i].ir);
 });
 
-async function final() {
-  bloqueado = true; sigue.classList.remove("ver"); opc.innerHTML = "";
-  capi.dataset.cara = "feliz"; capi.classList.add("entrega"); corazones(14);
-  await espera(900);
+const escena = $("#escena");
+function posSuelo(el, w, h, dx) {
+  const r = capi.getBoundingClientRect();
+  el.style.position = "fixed"; el.style.left = (r.left + r.width / 2 + dx - w / 2) + "px"; el.style.top = (r.bottom - h - 4) + "px";
+}
+function mostrarRegalo() {
+  const g = $("#regalo"); posSuelo(g, 74, 74, Math.min(112, window.innerWidth / 2 - 45));
+  g.classList.add("ver"); setTimeout(() => g.classList.add("mueve"), 700); bip(520, .1, .04);
+}
+let cartaVista = false;
+async function abrirRegalo() {
+  const g = $("#regalo"); g.classList.remove("mueve");
+  bip(784, .15, .06); bip(1175, .2, .05);
+  await $("#tapa").animate([{ transform: "none" }, { transform: "translate(-6px,-34px) rotate(-28deg)", opacity: 1, offset: .6 }, { transform: "translate(-10px,-50px) rotate(-40deg)", opacity: 0 }], { duration: 520, fill: "forwards" }).finished;
+  corazones(12); await espera(300);
+  g.style.display = "none"; globo.classList.remove("ver");
+  abrirCarta();
+}
+function abrirCarta() {
+  bloqueado = true; esperandoToque = false;
   $("#velo").classList.add("ver");
-  const c = $("#carta"); c.style.display = "block";
+  const c = $("#tarjeta"); c.style.display = "block"; c.scrollTop = 0;
   c.animate([{ transform: "translate(-50%,-30%) scale(.3,.1)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1,.34)", opacity: 1, offset: .55 }, { transform: "translate(-50%,-50%) scale(1,1)" }],
     { duration: 900, easing: "cubic-bezier(.25,.8,.3,1)", fill: "forwards" });
-  try { localStorage.setItem("amanda-dia4-visto", "1"); } catch (e) {}
 }
-$("#cerrar").addEventListener("click", () => {
-  $("#carta").style.display = "none"; $("#velo").classList.remove("ver");
-  capi.classList.remove("entrega"); capi.dataset.cara = "feliz"; animar("baila");
-  globo.classList.add("ver"); texto.textContent = "Cuando quieras volver a leerla, tócame 💌"; bloqueado = false; esperandoToque = false;
-  capi.onclick = (e) => { e.stopPropagation(); final(); };
+$("#cerrar").addEventListener("click", (e) => {
+  e.stopPropagation();
+  $("#tarjeta").style.display = "none"; $("#velo").classList.remove("ver");
+  bloqueado = false;
+  if (!cartaVista && !estado.final) { cartaVista = true; i = GUION.findIndex((l) => l.id === "adios"); decir(GUION[i]); }
 });
+function dejarCarta() {
+  capi.classList.remove("consobre");
+  const s = $("#sobreSuelo"); posSuelo(s, 64, 46, Math.min(108, window.innerWidth / 2 - 40)); s.classList.add("ver"); setTimeout(() => s.classList.add("mueve"), 600);
+}
+$("#sobreSuelo").addEventListener("click", (e) => { e.stopPropagation(); if (!bloqueado) abrirCarta(); });
+let estado = {};
+try { estado = JSON.parse(localStorage.getItem("amanda-dia4") || "{}"); } catch (e) {}
+const guardarEstado = () => { try { localStorage.setItem("amanda-dia4", JSON.stringify(estado)); } catch (e) {} };
+function terminar() {
+  estado.final = true; guardarEstado(); corazones(8);
+  $("#reiniciar").style.display = "block";
+}
+async function veteLlorando() {
+  bloqueado = true; sigue.classList.remove("ver");
+  capi.classList.add("consobre"); await espera(500);
+  dejarCarta();
+  globo.classList.remove("ver");
+  const r0 = capi.getBoundingClientRect();
+  const lloro = setInterval(() => {
+    const r = capi.getBoundingClientRect();
+    for (const dx of [.33, .67]) { const l = document.createElement("div"); l.className = "lagrima"; l.style.left = r.left + r.width * dx + "px"; l.style.top = r.top + r.height * .3 + "px"; document.body.appendChild(l); setTimeout(() => l.remove(), 950); }
+  }, 260);
+  capi.classList.add("baila");
+  await capi.animate([{ transform: "none" }, { transform: "translateX(0) scaleX(-1)", offset: .1 }, { transform: `translateX(${window.innerWidth}px) scaleX(-1)` }], { duration: 3200, easing: "ease-in", fill: "forwards" }).finished;
+  clearInterval(lloro);
+  estado.triste = true; guardarEstado();
+  bloqueado = false;
+  $("#reiniciar").style.display = "block";
+}
+$("#reiniciar").addEventListener("click", (e) => { e.stopPropagation(); try { localStorage.removeItem("amanda-dia4"); } catch (x) {} location.reload(); });
 
+// si ya terminó antes: Capi la saluda y la carta está en el suelo
+if (estado.final) {
+  setTimeout(() => {
+    capi.dataset.cara = "feliz"; animar("salta");
+    globo.classList.add("ver"); texto.textContent = "¡Hola otra vez, guapa! Tu carta sigue aquí 💌";
+    dejarCarta(); cartaVista = true; $("#reiniciar").style.display = "block";
+  }, 500);
+} else if (estado.triste) {
+  capi.style.display = "none";
+  setTimeout(() => { dejarCarta(); $("#sobreSuelo").style.left = (window.innerWidth / 2 - 32) + "px"; $("#reiniciar").style.display = "block"; }, 300);
+} else
 setTimeout(() => decir(GUION[0]), 600);
 })();
 </script>
