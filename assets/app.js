@@ -53,6 +53,7 @@
   const VAR = ["v-rojo", "v-crema", "v-vino", "v-rosa"];
 
   const grid = $("#grid");
+  function diaDeHoy() { let d = 0; for (let n = 1; n <= TOTAL; n++) if (hoy() >= fechaDia(n)) d = n; return d; }
   function pintar() {
     grid.innerHTML = "";
     ORDEN.forEach((n, i) => {
@@ -63,7 +64,8 @@
       const libre = desbloqueado(n);
       const yaAbierta = abiertas.includes(n) && libre;
       if (yaAbierta) b.classList.add("abierta");
-      else if (libre) b.classList.add("lista");
+      else if (libre && n === diaDeHoy()) b.classList.add("lista");   // solo brilla la puerta de hoy
+      else if (libre) b.classList.add("pasada");
       b.innerHTML = (n === TOTAL ? '<span class="gran">EL GRAN DÍA</span>' : "") + LAZO + CANDADO +
         `<span class="icono">${ico(d.tipo, n === TOTAL ? 34 : 20)}</span><span class="num">${n}</span>`;
       b.setAttribute("aria-label", "Día " + n + (libre ? "" : " (bloqueado)"));
