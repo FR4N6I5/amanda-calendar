@@ -669,7 +669,7 @@ function sembrar(c) {
   const xs = c.poly.map((p) => p[0]), ys = c.poly.map((p) => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   let sem = 7; const azar = () => ((sem = (sem * 9301 + 49297) % 233280) / 233280);
-  const dx = TAM * .95, dy = TAM * .95 * AR * .5, out = [];
+  const esp = c.flor === "peonia" ? .62 : .95, dx = TAM * esp, dy = TAM * esp * AR * .5, out = [];
   const dentro = (x, y) => [[0, 0], [-dx * .55, 0], [dx * .55, 0], [0, -dy * .5], [0, dy * .35]].every(([a, b]) => enPoligono([x + a, y + b], c.poly));
   let fila = 0;
   for (let y = y0 + dy * .6; y < y1; y += dy, fila++) for (let x = x0 + (fila % 2 ? dx / 2 : 0); x < x1; x += dx) {
