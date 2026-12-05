@@ -263,7 +263,15 @@ header > *{pointer-events:auto}
 .planta.fiesta svg{animation:fiesta .9s ease-in-out 2}
 @keyframes fiesta{50%{transform:scale(1.08,.94)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-@media (min-width:700px){#zonaGlobo{top:calc(env(safe-area-inset-top) + 96px)}}
+@media (min-width:900px){
+  #zonaGlobo{top:calc(env(safe-area-inset-top) + 118px);width:520px}
+  #globo{font-size:18px}
+  #jardin{width:min(62vw,680px);height:46vh;bottom:calc(var(--tray) + 70px)}
+  #alma{width:120px;height:136px}#capi{width:120px!important;height:136px!important}
+  .item{width:92px}.item svg{width:48px;height:48px}
+  :root{--tray:calc(env(safe-area-inset-bottom) + 120px)}
+  .cartel{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -514,7 +522,7 @@ function svgOrquideas() {
 function svgPeonias() {
   let g = "";
   [[18, 0], [50, 1], [82, 0]].forEach(([x, big]) => {
-    const s = big ? 1.15 : 1;
+    const s = big ? .95 : .85;
     g += `<g class="peonia">
       ${[-1, 1].map((d) => `<path class="hoja" d="M${x} 100c${d * 16}-6 ${d * 22}-18 ${d * 18}-30-${d * 6} 10-${d * 14} 18-${d * 18} 30z" fill="#4f8f3f"/>`).join("")}
       <path class="hoja" d="M${x} 100c-4-12-2-24 4-32 2 12 0 22-4 32z" fill="#5fa24b"/>
@@ -563,9 +571,9 @@ const FLORES = [
       { t: "riego", min: 40, max: 65, cap: "Riego moderado", txt: "Riego moderado: deja la regadera sobre el parterre y suéltala cuando el agua esté en la zona verde.", e: 2 },
       { t: "sol", ok: "directo", cap: "Sol", txt: "¡A los tulipanes les encanta el sol! Arrastra el sol a la luz que necesitan.", e: 3 }
     ] },
-  { id: "orquidea", nombre: "Orquídeas", emoji: "🪷", hora: "10:00 AM", icono: "🕙", cielo: "#fff1c433", cama: "filtrada", svg: svgOrquideas,
+  { id: "orquidea", nombre: "Orquídeas", emoji: "🌺", hora: "10:00 AM", icono: "🕙", cielo: "#fff1c433", cama: "filtrada", svg: svgOrquideas,
     intro: "Ya son las 10:00 AM.\nAhora toca algo delicado: ¡las orquídeas! ¿Cuál es su sobre y dónde van?",
-    fin: "¡Qué orquídeas tan elegantes! 🪷 Igualitas que tú.",
+    fin: "¡Qué orquídeas tan elegantes! 🌺 Igualitas que tú.",
     pasos: [
       { t: "elige", items: ["macetaSin", "macetaCon"], ok: "macetaCon", cap: "Drenaje", txt: "Las orquídeas necesitan buen drenaje. Elige la maceta correcta y ponla en su parterre.",
         mal: "Uy, sin agujeritos el agua se queda abajo y las raíces se ahogan 🥺. Prueba con la otra.", e: 0 },
@@ -935,7 +943,7 @@ async function finalJardin(animado) {
   $("#sobreFinal").classList.add("ver"); $("#otraVez").style.display = "block";
   cara("feliz"); globo.classList.add("ver");
   await decir(animado ? "Francis te dejó algo más… 💌 ¡Ábrelo!" : "¡Hola otra vez, Amanda! 🌷 Tu jardín sigue en flor. Tu carta está aquí 💌", { c: "feliz" });
-  if (animado) setTimeout(abrirCarta, 1200);
+  if (animado) setTimeout(abrirCarta, 3800);
 }
 function lluviaPetalos(n) {
   const cols = ["#f7a1b6", "#ef5d84", "#fffdf6", "#c8102e", "#f3dcf2", "#f29db6"];
@@ -976,7 +984,7 @@ async function inicio() {
     const r1 = await elegir(["¡Claro que me acuerdo! 🥹", "¿Cómo olvidarlo? 💕"]);
     await decir(r1 === 0 ? "¡Yo también! Francis no para de hablar de ese día 😄" : "¡Imposible! Fue un día precioso ☀️", { c: "feliz", esperar: true });
     await decir("Pero mira… 🥺 ¡al jardín le faltan sus cinco flores principales! Se quedó casi sin color.", { c: "triste", esperar: true });
-    await decir("Por suerte, Francis te dejó cinco sobres de semillas:\n🌷 tulipanes · 🪷 orquídeas · 🌸 peonías\n🤍 rosas blancas · 🌹 rosas rojas", { c: "feliz", esperar: true });
+    await decir("Por suerte, Francis te dejó cinco sobres de semillas:\n🌷 tulipanes · 🌺 orquídeas · 🌸 peonías\n🤍 rosas blancas · 🌹 rosas rojas", { c: "feliz", esperar: true });
     await decir("Cada flor necesita cuidados distintos: su luz, su agua y su horario. ¡Y yo seré tu ayudante de jardinería! 🎀", { c: "normal" });
     const r2 = await elegir(["¡Manos a la obra! 🌱", "¿Y si me equivoco? 🙈"]);
     if (r2 === 1) await decir("¡Para eso estoy yo! Si algo no va bien, te aviso y lo intentamos otra vez 💕", { c: "feliz", esperar: true });
