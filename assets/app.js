@@ -50,22 +50,23 @@
   //  CASTILLO: salas, puertas y regalos
   // =========================================================
   const SALAS = [
-    { id: "rosas", nombre: "El Ala de las Rosas", puertas: [
+    { id: "rosas", nombre: "El Ala Izquierda", puertas: [
       { n: 18, x: 148, y: 470, w: 104, h: 230, grande: "rosas", cinta: "NUESTRO DÍA" },
-      { n: 13, x: 60, y: 290, w: 34, h: 55 }, { n: 1, x: 40, y: 400, w: 40, h: 65 }, { n: 21, x: 20, y: 515, w: 46, h: 75 }, { n: 6, x: 2, y: 640, w: 52, h: 84 },
+      { n: 13, x: 60, y: 290, w: 34, h: 55 }, { n: 1, x: 40, y: 400, w: 40, h: 65 }, { n: 21, x: 20, y: 515, w: 46, h: 75 },
       { n: 4, x: 306, y: 290, w: 34, h: 55 }, { n: 28, x: 320, y: 400, w: 40, h: 65 }, { n: 17, x: 334, y: 515, w: 46, h: 75 }
     ] },
     { id: "salon", nombre: "El Gran Salón", puertas: [
       { n: 31, x: 156, y: 118, w: 88, h: 128, grande: "gran", cinta: "EL GRAN DÍA" },
       { n: 12, x: 12, y: 180, w: 34, h: 66 }, { n: 27, x: 54, y: 180, w: 34, h: 66 }, { n: 7, x: 96, y: 180, w: 34, h: 66 },
       { n: 20, x: 266, y: 180, w: 34, h: 66 }, { n: 9, x: 308, y: 180, w: 34, h: 66 }, { n: 29, x: 350, y: 180, w: 34, h: 66 },
-      { n: 5, x: 66, y: 300, w: 40, h: 65 }, { n: 22, x: 44, y: 410, w: 46, h: 75 }, { n: 14, x: 22, y: 525, w: 52, h: 84 }, { n: 26, x: 4, y: 640, w: 58, h: 94 },
-      { n: 16, x: 294, y: 300, w: 40, h: 65 }, { n: 10, x: 310, y: 410, w: 46, h: 75 }, { n: 30, x: 326, y: 525, w: 52, h: 84 }, { n: 8, x: 338, y: 640, w: 58, h: 94 }
+      // piso de abajo: 5 puertas por lado siguiendo la escalera
+      { n: 5, x: 72, y: 298, w: 34, h: 54 }, { n: 6, x: 58, y: 374, w: 38, h: 62 }, { n: 22, x: 41, y: 458, w: 44, h: 70 }, { n: 14, x: 25, y: 550, w: 48, h: 78 }, { n: 26, x: 6, y: 650, w: 54, h: 88 },
+      { n: 16, x: 294, y: 298, w: 34, h: 54 }, { n: 10, x: 304, y: 374, w: 38, h: 62 }, { n: 11, x: 315, y: 458, w: 44, h: 70 }, { n: 30, x: 327, y: 550, w: 48, h: 78 }, { n: 8, x: 340, y: 650, w: 54, h: 88 }
     ] },
-    { id: "navidad", nombre: "El Ala de la Navidad", puertas: [
+    { id: "navidad", nombre: "El Ala Derecha", puertas: [
       { n: 24, x: 148, y: 470, w: 104, h: 230, grande: "navidad", cinta: "NOCHEBUENA" },
-      { n: 2, x: 60, y: 290, w: 34, h: 55 }, { n: 11, x: 40, y: 400, w: 40, h: 65 }, { n: 25, x: 20, y: 515, w: 46, h: 75 },
-      { n: 19, x: 306, y: 290, w: 34, h: 55 }, { n: 3, x: 320, y: 400, w: 40, h: 65 }, { n: 15, x: 334, y: 515, w: 46, h: 75 }, { n: 23, x: 346, y: 640, w: 52, h: 84 }
+      { n: 2, x: 60, y: 290, w: 34, h: 55 }, { n: 25, x: 40, y: 400, w: 40, h: 65 }, { n: 23, x: 20, y: 515, w: 46, h: 75 },
+      { n: 19, x: 306, y: 290, w: 34, h: 55 }, { n: 3, x: 320, y: 400, w: 40, h: 65 }, { n: 15, x: 334, y: 515, w: 46, h: 75 }
     ] }
   ];
   const salaDe = (n) => SALAS.findIndex((s) => s.puertas.some((p) => p.n === n));
@@ -156,7 +157,7 @@
     pista.innerHTML = SALAS.map((sala, i) => {
       let fl = "";
       const flecha = (lado, destino, texto) => `<button class="flecha ${lado}${!VISTA_PREVIA && destino === salaHoy && hoyN && !abiertas.includes(hoyN) ? " hoyAqui" : ""}" data-ir="${destino}">${lado === "izq" ? `<span class="ar">‹</span>${texto}` : `${texto}<span class="ar">›</span>`}</button>`;
-      if (sala.id === "salon") fl = flecha("izq", 0, "Ala de las Rosas") + flecha("der", 2, "Ala de la Navidad");
+      if (sala.id === "salon") fl = flecha("izq", 0, "Ala Izquierda") + flecha("der", 2, "Ala Derecha");
       if (sala.id === "rosas") fl = flecha("der", 1, "Gran Salón");
       if (sala.id === "navidad") fl = flecha("izq", 1, "Gran Salón");
       return `<section class="sala" data-sala="${sala.id}">
