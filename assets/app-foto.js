@@ -155,10 +155,12 @@
   })();
 
   // un día con experiencia deja su regalo bajo el árbol solo cuando ella lo terminó
+  function diaPasado(n) { return hoy() >= fechaDia(n + 1); }
   function regaloListo(n) {
     const d = C.dias.find((x) => x.dia === n);
     if (!d || !d.carta || !d.carta.requiere) return true;
-    try { return !!JSON.parse(localStorage.getItem(d.carta.requiere) || "{}").final; } catch (e) { return false; }
+    if (diaPasado(n)) return true;            // si el día ya pasó, la carta ya está bajo el árbol
+    try { const e = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); return !!(e[d.carta.campo || "final"] || e.triste); } catch (e) { return false; }
   }
   function htmlRegalos(nuevo) {
     const lista = abiertas.filter((n) => desbloqueado(n) && regaloListo(n)).sort((a, b) => a - b);
