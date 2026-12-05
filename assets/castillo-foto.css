@@ -122,9 +122,9 @@ main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);m
 #sobre.foto-entrada .ventana-sala{position:absolute;inset:0}
 #sobre.foto-entrada .pf .placaF{display:none}
 #sobre.foto-entrada .pf .contorno{position:absolute;inset:-.2cqw;border-radius:var(--arco);pointer-events:none;box-shadow:0 0 0 .12cqw #fff3c488, 0 0 1.4cqw .4cqw #ffd77a88;animation:placa 2.4s ease-in-out infinite}
-#sobre.foto-entrada .alma-foto{position:absolute;left:73.5%;top:76%;width:7.5cqw;z-index:5}
+#sobre.foto-entrada .alma-foto{position:absolute;left:72.5%;top:70%;width:10cqw;z-index:5}
 #sobre.foto-entrada .alma-foto .alma-svg{width:100%;height:auto;aspect-ratio:90/110;filter:drop-shadow(0 .5cqw .6cqw #0009)}
-#sobre.foto-entrada .alma-foto .globito{left:calc(100% - 1cqw);bottom:70%;max-width:15cqw;font-size:clamp(12px,1.05cqw,16px)}
+#sobre.foto-entrada .alma-foto .globito{left:calc(100% - 1.4cqw);bottom:68%;max-width:17cqw;padding:.8cqw 1.1cqw;font-size:clamp(13px,1.25cqw,19px)}
 .letreroF{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 2.2vh);transform:translateX(-50%);z-index:6;text-align:center;padding:1.2vh 2.4vw 1.4vh;border-radius:14px;
   background:linear-gradient(180deg,#2a0710d9,#16040ad9);border:1px solid #e0bb6c88;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 34px #000a;white-space:nowrap;pointer-events:none;
   animation:aparece 1s .2s both}
