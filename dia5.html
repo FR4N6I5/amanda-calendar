@@ -207,6 +207,7 @@ body.final #titulo{display:none}
   white-space:pre-line;box-shadow:0 10px 26px #0007;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--l) - 1px),#e2cfb8 calc(var(--l) - 1px) var(--l));
   background-position:0 calc(var(--l) * -0.2);-webkit-user-select:text;user-select:text}
 
+.fotoCarta{display:block;width:100%;margin-top:16px;border-radius:6px;border:6px solid #fbf3e7;box-shadow:0 10px 26px #0007}
 #bloqueo{position:fixed;inset:0;z-index:100;display:none;place-items:center;text-align:center;padding:30px;background:var(--crema)}
 #bloqueo h2{font-family:var(--serif);font-weight:500;font-size:32px;margin:10px 0}
 #bloqueo p{color:#8a6e62;font-size:15px;line-height:1.6}
@@ -366,7 +367,7 @@ body.final #titulo{display:none}
 <button id="otraVez">↺ volver a plantar</button>
 
 <div id="velo"></div>
-<div id="tarjeta" role="dialog"><button class="x" id="cerrar" aria-label="Cerrar">×</button><span class="chip">5 de diciembre</span><h2 id="cartaTitulo"></h2><div class="papel" id="cartaTexto"></div></div>
+<div id="tarjeta" role="dialog"><button class="x" id="cerrar" aria-label="Cerrar">×</button><span class="chip">5 de diciembre</span><h2 id="cartaTitulo"></h2><div class="papel" id="cartaTexto"></div><img class="fotoCarta" src="assets/dia5-foto.jpg" alt="Nosotros en Madeira" loading="lazy"></div>
 <div id="bloqueo"><div><div style="font-size:40px">🌱</div><h2>Aún no, amor</h2><p>Este jardín se abre el 5 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
 
 <script>
@@ -375,19 +376,29 @@ body.final #titulo{display:none}
    ✏️ TEXTOS — la carta final de Francis
    ============================================================ */
 const CARTA_TITULO = "Para ti 🌷";
-const CARTA = `Mi Amanda,
+const CARTA = `¡Hola, princesa!
 
-¿Te acuerdas del Jardín Botánico de Madeira? Aquel 10 de septiembre, entre tantos colores, lo más bonito que había allí eras tú.
+¿Te acuerdas de ese último día en Madeira?
 
-Hoy quise regalarte un jardín entero: tulipanes, orquídeas y peonías… aunque ninguna flor se compara contigo.
+Entre tantos colores y tantas flores, tú eras la más bella.
 
-Igual que este jardín, lo nuestro se cuida un poquito cada día: con paciencia, con cariño y con mucha luz. Y yo quiero cuidarlo contigo toda la vida.
+Hoy quise construirte un jardín. No es nada comparado con el que vamos a tener algún día en nuestra casa, en nuestro hogar.
 
-Gracias por hacer que todo florezca a tu alrededor.
+Pero es algo para que vayas entendiendo cómo funcionan las flores.
 
-Te amo muchísimo. ❤️
+Y es que, aunque no lo creas, tú y ellas tienen mucho en común.
 
-Forever yours,
+Ambas necesitan mucho cariño, cuidado y luz.
+
+Solo de esta forma puedes verlas florecer.
+
+Y créeme, que he estado ahí…
+
+Una vez florecen, no hay nada en el mundo más hermoso que ellas. No hay nada como tú.
+
+Gracias por ser la flor más hermosa de mi jardín.
+
+Te amo muchísimo.
 
 Francis`;
 const ABRE = Date.UTC(2026, 11, 5, 6, 0, 0);   // 5 dic, 12:00 AM hora del Centro (7:00 AM Madrid)
