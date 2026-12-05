@@ -180,8 +180,10 @@ header > *{pointer-events:auto}
 @keyframes sube{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-200px) scale(1.2)}}
 #finalTxt{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);z-index:22;text-align:center;color:#fff;opacity:0;pointer-events:none;transition:opacity 1.4s;text-shadow:0 3px 20px #000b}
 #finalTxt.ver{opacity:1}
+body.final #zonaGlobo{top:calc(env(safe-area-inset-top) + 118px)}
+body.final #titulo{display:none}
 #finalTxt small{display:block;font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#f6dfa4;margin-bottom:6px}
-#finalTxt b{font:500 38px/1.05 var(--serif);font-style:italic}
+#finalTxt b{font:500 40px/1.05 var(--serif);font-style:italic}
 #postal{position:fixed;z-index:23;left:50%;top:56%;width:min(62vw,250px);background:#fff;padding:9px 9px 34px;border-radius:3px;box-shadow:0 20px 40px #0008;transform:translate(-50%,-50%) rotate(-5deg) scale(.4);opacity:0;transition:transform 1.2s cubic-bezier(.3,1.4,.4,1),opacity .8s;pointer-events:none}
 #postal.ver{opacity:1;transform:translate(-50%,-50%) rotate(-5deg)}
 #postal img{width:100%;display:block}
@@ -252,7 +254,15 @@ header > *{pointer-events:auto}
 @keyframes abreRosa{0%{transform:scale(0) rotate(-200deg);opacity:0}100%{transform:none;opacity:1}}
 .planta[data-e="3"] .rosaR .flor{animation:abreRosaR 2s cubic-bezier(.3,1.3,.5,1) forwards}
 @keyframes abreRosaR{0%{transform:scale(0) rotate(160deg);opacity:0}70%{transform:scale(1.18);opacity:1}100%{transform:none;opacity:1}}
-.planta.fiesta svg{animation:fiesta .9s ease-in-out 2}
+.planta.fiesta svg,.planta.fiesta .mata{animation:fiesta .9s ease-in-out 2}
+.planta .marca{display:none}
+.planta.real > svg{display:none}
+.mata{position:absolute;transform:translate(-50%,-94%);transform-origin:50% 100%;pointer-events:none}
+.mata img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transform:scale(.55);transform-origin:50% 100%;
+  filter:drop-shadow(0 .5vw .45vw #0007) saturate(1.05);transition:opacity .9s ease var(--d),transform 1.5s cubic-bezier(.3,1.35,.5,1) var(--d)}
+.planta[data-e="1"] .mata .s1,.planta[data-e="2"] .mata .s2,.planta[data-e="3"] .mata .s3,.planta[data-e="0"] > .maceta.ya ~ .mata .s1{opacity:1;transform:none}
+.planta[data-e="3"] .mata .s3{animation:abreReal 1.8s cubic-bezier(.3,1.4,.5,1) var(--d) both}
+@keyframes abreReal{0%{transform:scale(.7,.5);opacity:0;filter:drop-shadow(0 .5vw .45vw #0007) brightness(1.6)}60%{transform:scale(1.06,1.08);opacity:1}100%{transform:none;opacity:1}}
 @keyframes fiesta{50%{transform:scale(1.08,.94)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media (min-width:900px){
@@ -350,7 +360,7 @@ header > *{pointer-events:auto}
 <div id="progreso"><i id="progI"></i></div>
 <div id="bandeja"></div>
 
-<div id="finalTxt"><small>Para mi Amanda</small><b>Todo florece<br>contigo 🌷</b></div>
+<div id="finalTxt"><b>Nuestro jardín 🌷</b></div>
 <div id="postal"><img src="assets/jardin-madeira-2.jpg" alt=""><p>Madeira · 10 sep 🌺</p></div>
 <button id="sobreFinal" aria-label="Leer la carta"><svg viewBox="0 0 64 46"><rect x="2" y="2" width="60" height="42" rx="4" fill="#fbf3e7" stroke="#d9c3a3"/><path d="M3 4 L32 26 L61 4" stroke="#cdb391" stroke-width="2" fill="none"/><circle cx="32" cy="25" r="6" fill="#8e0d22"/><path d="M32 28.5s-3-1.9-3.8-3.7c-.6-1.3.2-2.7 1.6-2.7.8 0 1.4.5 2.2 1.3.8-.8 1.4-1.3 2.2-1.3 1.4 0 2.2 1.4 1.6 2.7-.8 1.8-3.8 3.7-3.8 3.7z" fill="#f6dfa4"/></svg><span>Tu carta</span></button>
 <button id="otraVez">↺ volver a plantar</button>
@@ -550,9 +560,9 @@ function svgRosas(blanca) {
 /* ---------- las cinco flores ---------- */
 // Parterres medidos sobre la foto (en % del ancho y alto de la imagen)
 const CAMAS = [
-  { id: "sol", flor: "tulipan", poly: [[0, 73.5], [31.9, 56], [47.4, 70.8], [19.6, 99.6], [0, 99.6]], c: [24, 76], w: 25, cartel: [24, 87, "☀️ Mucho sol"], hoyos: [[15, 80], [25, 73], [34, 77]] },
-  { id: "filtrada", flor: "orquidea", poly: [[41.6, 48.3], [67, 32.6], [81, 36.6], [57.7, 60.8]], c: [61, 47], w: 22, cartel: [58, 63, "🌿 Luz filtrada"], hoyos: [[56, 49], [62, 45], [68, 42]] },
-  { id: "amplio", flor: "peonia", poly: [[71.8, 29.2], [82.8, 20], [97.5, 21.8], [84.8, 33.5]], c: [84, 27], w: 16, cartel: [88, 37, "↔ Espacio amplio"], hoyos: [[80, 27], [85, 25], [90, 25]] }
+  { id: "sol", flor: "tulipan", poly: [[0, 73.5], [31.9, 56], [47.4, 70.8], [19.6, 99.6], [0, 99.6]], c: [24, 76], w: 25, cartel: [24, 87, "☀️ Mucho sol"], hoyos: [[15, 80], [25, 73], [34, 77]], matas: [[19, 67, 14], [30, 63, 13], [38, 71, 15], [13, 83, 17], [28, 81, 17]] },
+  { id: "filtrada", flor: "orquidea", poly: [[41.6, 48.3], [67, 32.6], [81, 36.6], [57.7, 60.8]], c: [61, 47], w: 22, cartel: [58, 63, "🌿 Luz filtrada"], hoyos: [[56, 49], [62, 45], [68, 42]], matas: [[62, 41, 10], [70, 39, 9.5], [52, 49, 11], [64, 49, 11]] },
+  { id: "amplio", flor: "peonia", poly: [[71.8, 29.2], [82.8, 20], [97.5, 21.8], [84.8, 33.5]], c: [84, 27], w: 16, cartel: [88, 37, "↔ Espacio amplio"], hoyos: [[80, 27], [85, 25], [90, 25]], matas: [[80, 26, 8], [87, 23.5, 7.5], [92, 25, 7.5], [85, 30.5, 9]] }
 ];
 const FLORES = [
   { id: "tulipan", nombre: "Tulipanes", emoji: "🌷", hora: "8:00 AM", icono: "🕗", cielo: "#ffd59a55", cama: "sol", svg: svgTulipanes,
@@ -605,10 +615,53 @@ CAMAS.forEach((c) => {
   // la planta: de pie, con la base en el centro del parterre (alto en % de la foto)
   const hp = c.w * .8 * AR;
   Object.assign(z.style, { left: c.c[0] - c.w / 2 + "%", width: c.w + "%", top: c.c[1] + hp * .1 - hp + "%", height: hp + "%" });
-  z.innerHTML = `<div class="planta" data-e="0"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet">${f.svg()}</svg></div>`;
+  z.innerHTML = `<div class="planta" data-e="0"><i class="maceta marca"></i><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet">${f.svg()}</svg></div>`;
+  z._caja = { l: c.c[0] - c.w / 2, t: c.c[1] + hp * .1 - hp, w: c.w, h: hp };
   fondo.appendChild(z); camaEl[c.id] = z; plantaEl[f.id] = z.querySelector(".planta");
   const t = document.createElement("div"); t.className = "cartel"; t.style.left = c.cartel[0] + "%"; t.style.top = c.cartel[1] + "%"; t.textContent = c.cartel[2]; fondo.appendChild(t);
 });
+/* ---------- flores reales (Higgsfield): hojas con 3 etapas sobre fondo azul, recortadas aquí ---------- */
+const HOJAS = { tulipan: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_083847_01b1ce98-7233-4032-8521-97a342b94993.png",
+  orquidea: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_084001_bf75dec0-fd1e-4a37-b793-42ababf6bf2c.png",
+  peonia: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_084057_37699076-0a8e-4401-89fa-3288ee24e4d4.png" };
+async function recortarHoja(url, corte = 0) {
+  const im = new Image(); im.crossOrigin = "anonymous"; im.src = url; await im.decode();
+  const W = 1200, H = Math.round(im.naturalHeight * W / im.naturalWidth);
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H), px = d.data;
+  let top = H, bot = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    const r = px[i], g = px[i + 1], b = px[i + 2], m = Math.max(r, g), az = b - m;
+    if ((b > 110 && az > 70) || i / 4 / W < corte * H) px[i + 3] = 0;
+    else if (b > 80 && az > 30) { px[i + 3] = Math.max(0, 255 - (az - 30) * 6); px[i + 2] = m + 8; }
+    else if (az > 8) px[i + 2] = m + 6;                     // quita el reflejo azul
+    if (px[i + 3] > 60) { const y = (i / 4 / W) | 0; if (y < top) top = y; if (y > bot) bot = y; }
+  }
+  x.putImageData(d, 0, 0);
+  top = Math.max(0, top - 6); bot = Math.min(H - 1, bot + 3);
+  const cw = Math.round(W / 3), ch = bot - top, out = [];
+  for (let k = 0; k < 3; k++) {
+    const e = document.createElement("canvas"); e.width = cw; e.height = ch;
+    e.getContext("2d").drawImage(c, k * cw, top, cw, ch, 0, 0, cw, ch);
+    out.push(e.toDataURL("image/webp", .88));
+  }
+  return { urls: out, ar: ch / cw };
+}
+async function ponerFloresReales() {
+  for (const c of CAMAS) {
+    try {
+      const f = FLORES.find((x) => x.id === c.flor), hoja = await recortarHoja(HOJAS[f.id], f.id === "peonia" ? .23 : 0);
+      const z = camaEl[c.id], b = z._caja, pl = plantaEl[f.id];
+      const matas = [...c.matas].sort((a, b2) => a[1] - b2[1]);
+      pl.insertAdjacentHTML("beforeend", matas.map(([mx, my, mw], i) =>
+        `<div class="mata" style="left:${(mx - b.l) / b.w * 100}%;top:${(my - b.t) / b.h * 100}%;width:${mw / b.w * 100}%;aspect-ratio:${1 / hoja.ar};--d:${i * .14}s">` +
+        hoja.urls.map((u, k) => `<img class="s${k + 1}" src="${u}" alt="">`).join("") + "</div>").join(""));
+      pl.classList.add("real");
+    } catch (e) { /* si falla, se quedan las flores dibujadas */ }
+  }
+}
+ponerFloresReales();
 /* ---------- la cámara: encuadre de la foto ---------- */
 let foco = null, abierto = false;
 function encuadre() {
@@ -945,7 +998,7 @@ async function finalJardin(animado) {
   alma.style.transition = "transform 2s, opacity 2s, left 2s"; alma.style.setProperty("--ax", (innerWidth / 2 - 48) + "px");
   $("#titulo").style.opacity = 0; $("#bruma").style.opacity = .35;
   if (animado) await espera(4300); else await espera(300);
-  $("#finalTxt").classList.add("ver"); corazones(16, innerWidth / 2, innerHeight * .45); if (animado) lluviaPetalos(40);
+  document.body.classList.add("final"); $("#finalTxt").classList.add("ver"); corazones(16, innerWidth / 2, innerHeight * .45); if (animado) lluviaPetalos(40);
   await espera(animado ? 1800 : 400);
   $("#postal").classList.add("ver");
   await espera(animado ? 1600 : 300);
