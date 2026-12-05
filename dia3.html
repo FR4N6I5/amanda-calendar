@@ -309,6 +309,10 @@ function iniciar() {
   /* ---------- estado guardado ---------- */
   let estado = { puestas: [], completo: false, guardada: false };
   try { const g = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (g) estado = Object.assign(estado, g); } catch (e) {}
+  /* Pasado el día 3 (o si ya lo terminó con otra versión), el rompecabezas se muestra siempre completo, con la carta guardada */
+  const yaPaso = !previa && Date.now() >= ABRE + 24 * 3600 * 1000;
+  let antes = false; try { antes = Object.keys(localStorage).some((k) => k.startsWith("amanda-dia3-rompecabezas") && k !== CLAVE && JSON.parse(localStorage.getItem(k) || "{}").completo); } catch (e) {}
+  if ((yaPaso || antes) && !estado.completo) { estado.completo = true; estado.guardada = true; }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
 
   const escena = $("#escena"), tablero = $("#tablero");
