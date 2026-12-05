@@ -13,7 +13,7 @@ main.castillo-main header h1{font-size:clamp(18px,2.1vw,30px);margin:0;line-heig
 main.castillo-main header h1 i{font-size:.72em}
 main.castillo-main header .cuenta{margin-top:2px;font-size:clamp(11px,.9vw,13px)}
 main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);min-height:0}
-#pie{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 1.4vh + clamp(64px,7.4vw,96px));transform:translateX(-50%);z-index:20;margin:0!important;pointer-events:none;width:max-content;max-width:60vw;text-shadow:0 2px 8px #000}
+#pie{position:fixed;left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom) + 2.4vh);transform:translateX(-50%);z-index:20;margin:0!important;pointer-events:none;width:max-content;max-width:60vw;text-shadow:0 2px 8px #000}
 #pie .dedica{font-size:clamp(14px,1.3vw,20px)}
 #pie .dedica-sub{font-size:clamp(11px,.85vw,13px);opacity:.9}
 #pie a{pointer-events:auto}
