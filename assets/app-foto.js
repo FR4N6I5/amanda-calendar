@@ -154,8 +154,14 @@
     } catch (e) { SPRITES = null; }
   })();
 
+  // un día con experiencia deja su regalo bajo el árbol solo cuando ella lo terminó
+  function regaloListo(n) {
+    const d = C.dias.find((x) => x.dia === n);
+    if (!d || !d.carta || !d.carta.requiere) return true;
+    try { return !!JSON.parse(localStorage.getItem(d.carta.requiere) || "{}").final; } catch (e) { return false; }
+  }
   function htmlRegalos(nuevo) {
-    const lista = abiertas.filter((n) => desbloqueado(n)).sort((a, b) => a - b);
+    const lista = abiertas.filter((n) => desbloqueado(n) && regaloListo(n)).sort((a, b) => a - b);
     return `<div class="regalosF">${lista.map((n, i) => {
       const s = HUECOS[i % HUECOS.length], sp = SPRITES && SPRITES[(n * 5 + 3) % SPRITES.length];
       const w = s.t * 1.45, h = sp ? w * sp.ar : w;
@@ -263,7 +269,9 @@
       cartel(n); return;
     }
     ocupado = true;
-    const d = C.dias.find((x) => x.dia === n) || { dia: n, tipo: "carta", titulo: "Día " + n, texto: "" };
+    let d = C.dias.find((x) => x.dia === n) || { dia: n, tipo: "carta", titulo: "Día " + n, texto: "" };
+    // desde el regalo bajo el árbol: la carta del día (aunque el día sea una experiencia)
+    if (!puerta && d.carta && regaloListo(n)) d = Object.assign({ dia: n, tipo: "carta" }, d.carta);
     const nuevo = !abiertas.includes(n);
     marcar(n);
     luzT.style.transition = "none";

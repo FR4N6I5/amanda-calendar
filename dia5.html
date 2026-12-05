@@ -208,6 +208,14 @@ body.final #titulo{display:none}
   background-position:0 calc(var(--l) * -0.2);-webkit-user-select:text;user-select:text}
 
 .fotoCarta{display:block;width:100%;margin-top:16px;border-radius:6px;border:6px solid #fbf3e7;box-shadow:0 10px 26px #0007}
+#regDiaria{position:absolute;z-index:9;left:44%;top:70%;width:64px;height:64px;margin:-32px 0 0 -32px;border:none;border-radius:50%;background:#fffdf6e6;
+  box-shadow:0 6px 16px #0007,0 0 0 3px #e0bb6c;display:none;align-items:center;justify-content:center;cursor:grab;touch-action:none;animation:llama 1.8s ease-in-out infinite}
+#regDiaria.ver{display:flex}
+#regDiaria svg{width:44px;height:44px;pointer-events:none}
+#regDiaria.usando{opacity:.25;animation:none}
+.estadoRiego{position:absolute;transform:translate(-50%,-50%);font:800 10.5px var(--redonda);color:#fff;border-radius:8px;padding:2px 7px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 8px #0005}
+.estadoRiego.ok{background:#2f6f9be6;border:1px solid #bfe3ff}
+.estadoRiego.no{background:#9b5a2fe6;border:1px solid #ffd9a8}
 #bloqueo{position:fixed;inset:0;z-index:100;display:none;place-items:center;text-align:center;padding:30px;background:var(--crema)}
 #bloqueo h2{font-family:var(--serif);font-weight:500;font-size:32px;margin:10px 0}
 #bloqueo p{color:#8a6e62;font-size:15px;line-height:1.6}
@@ -365,6 +373,7 @@ body.final #titulo{display:none}
 <div id="finalTxt"><b>Nuestro jardín 🌷</b></div>
 <div id="postal"><img src="assets/jardin-madeira-2.jpg" alt=""><p>Madeira · 10 sep 🌺</p></div>
 <button id="sobreFinal" aria-label="Leer la carta"><svg viewBox="0 0 64 46"><rect x="2" y="2" width="60" height="42" rx="4" fill="#fbf3e7" stroke="#d9c3a3"/><path d="M3 4 L32 26 L61 4" stroke="#cdb391" stroke-width="2" fill="none"/><circle cx="32" cy="25" r="6" fill="#8e0d22"/><path d="M32 28.5s-3-1.9-3.8-3.7c-.6-1.3.2-2.7 1.6-2.7.8 0 1.4.5 2.2 1.3.8-.8 1.4-1.3 2.2-1.3 1.4 0 2.2 1.4 1.6 2.7-.8 1.8-3.8 3.7-3.8 3.7z" fill="#f6dfa4"/></svg><span>Tu carta</span></button>
+<button id="regDiaria" aria-label="Regadera para regar el jardín"></button>
 <button id="otraVez">↺ volver a plantar</button>
 
 <div id="velo"></div>
@@ -1006,8 +1015,9 @@ async function jugarFlor() {
 function todoFlorecido() { FLORES.forEach((f) => { etapa(f.id, 3); plantaEl[f.id].querySelectorAll(".maceta").forEach((m) => m.classList.add("ya")); });  }
 
 async function finalJardin(animado) {
+  if (animado) { estado.riego = {}; FLORES.forEach((f) => (estado.riego[f.id] = hoyMadrid())); }   // hoy ya las regó al plantarlas
   estado.final = true; guardar(); colorJardin();
-  ponerHora(FLORES[2], false);
+  iniciarRiego();
   ficha.classList.remove("ver"); ponerBandeja([]); bandeja.style.opacity = 0;
   const cam = document.getElementById("camara");
   if (animado) {
@@ -1023,7 +1033,10 @@ async function finalJardin(animado) {
     todoFlorecido(); cam.style.setProperty("--sat", 1.25); abierto = true; encuadre(); bandeja.style.display = "none";
     $("#sobreFinal").classList.add("ver"); $("#otraVez").style.display = "block";
     lluviaPetalos(18); cara("feliz"); animar("salta");
-    await decir("¡Hola otra vez, Amanda! 🌷 Tu jardín sigue en flor.\nTu carta está aquí abajo 💌", { c: "feliz" });
+    const pend = FLORES.filter((f) => (estado.riego || {})[f.id] !== hoyMadrid());
+    await decir(pend.length
+      ? "¡Hola otra vez, Amanda! 🌷 Tu jardín sigue en flor.\nHoy toca regar: arrastra la regadera a cada parterre 💧\nTu carta está aquí abajo 💌"
+      : "¡Hola otra vez, Amanda! 🌷 Tu jardín sigue en flor.\nTu carta está aquí abajo 💌\nRecuerda venir mañana a regar tus flores 💧", { c: "feliz" });
     return;
   }
   globo.classList.remove("ver");
@@ -1039,7 +1052,7 @@ async function finalJardin(animado) {
   $("#sobreFinal").classList.add("ver"); $("#otraVez").style.display = "block";
   cara("feliz"); globo.classList.add("ver");
   await decir(animado ? "Francis te dejó algo más… 💌 ¡Ábrelo!" : "¡Hola otra vez, Amanda! 🌷 Tu jardín sigue en flor. Tu carta está aquí 💌", { c: "feliz" });
-  if (animado) setTimeout(abrirCarta, 3800);
+  if (animado) { explicarRiego = true; setTimeout(abrirCarta, 3800); }
 }
 function lluviaPetalos(n) {
   const cols = ["#f7a1b6", "#ef5d84", "#fffdf6", "#c8102e", "#f3dcf2", "#f29db6"];
@@ -1056,11 +1069,91 @@ function abrirCarta() {
   c.animate([{ transform: "translate(-50%,-30%) scale(.3,.1)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1,.34)", opacity: 1, offset: .55 }, { transform: "translate(-50%,-50%) scale(1,1)" }],
     { duration: 900, easing: "cubic-bezier(.25,.8,.3,1)", fill: "forwards" });
 }
-const cerrarCarta = () => { $("#tarjeta").style.display = "none"; $("#velo").classList.remove("ver"); };
+let explicarRiego = false;
+const cerrarCarta = () => {
+  $("#tarjeta").style.display = "none"; $("#velo").classList.remove("ver");
+  if (explicarRiego) {
+    explicarRiego = false; document.body.classList.remove("final"); $("#finalTxt").classList.remove("ver"); $("#postal").classList.remove("ver");
+    cara("feliz"); animar("salta");
+    decir("Ahora este jardín es tuyo 🌷 y como las flores, necesita cariño todos los días.\nCada día tienes que regarlas: arrastra la regadera a cada parterre con la misma agua que les diste al plantarlas 💧\nHoy ya las regaste… ¡recuerda venir mañana a regar tus flores!", { c: "feliz" });
+  }
+};
 $("#cerrar").addEventListener("click", (e) => { e.stopPropagation(); cerrarCarta(); });
 $("#velo").addEventListener("click", cerrarCarta);
 $("#sobreFinal").addEventListener("click", (e) => { e.stopPropagation(); abrirCarta(); });
 $("#otraVez").addEventListener("click", (e) => { e.stopPropagation(); try { localStorage.removeItem(CLAVE); } catch (x) {} location.reload(); });
+
+/* ---------- riego diario (después de terminar) ---------- */
+const hoyMadrid = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
+let relojMadrid = null;
+function horaEspaña() {
+  const pon = () => { $("#hora").textContent = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Madrid", hour: "numeric", minute: "2-digit" }).format(new Date()); };
+  $("#reloj").firstChild.textContent = "🇪🇸 "; $("#cielo").style.background = "#ffd59a33"; pon();
+  clearInterval(relojMadrid); relojMadrid = setInterval(pon, 20000);
+}
+const regDiaria = $("#regDiaria");
+regDiaria.innerHTML = ICO.regadera; fondo.appendChild(regDiaria);
+function rangoRiego(fid) { const p = FLORES.find((f) => f.id === fid).pasos.find((x) => x.t === "riego"); return [p.min, p.max]; }
+function pintarRiego() {
+  estado.riego = estado.riego || {};
+  fondo.querySelectorAll(".estadoRiego").forEach((e) => e.remove());
+  CAMAS.forEach((c) => {
+    const ok = estado.riego[c.flor] === hoyMadrid();
+    const e = document.createElement("div"); e.className = "estadoRiego " + (ok ? "ok" : "no");
+    e.style.left = c.cartel[0] + "%"; e.style.top = c.cartel[1] + 4.2 + "%"; e.textContent = ok ? "💧 Regadas hoy" : "🥀 Necesitan agua";
+    fondo.appendChild(e);
+  });
+}
+function iniciarRiego() {
+  horaEspaña(); regDiaria.classList.add("ver"); pintarRiego();
+}
+let rArr = null;
+regDiaria.addEventListener("pointerdown", (e) => {
+  e.preventDefault(); e.stopPropagation();
+  const g = document.createElement("div"); g.className = "fantasma"; g.innerHTML = ICO.regadera; g.style.left = e.clientX + "px"; g.style.top = e.clientY - 30 + "px";
+  document.body.appendChild(g); regDiaria.classList.add("usando");
+  rArr = { g, x: e.clientX, y: e.clientY, cama: null, nivel: 0, t: 0 };
+  try { regDiaria.setPointerCapture(e.pointerId); } catch (x) {}
+  const bucle = (t) => {
+    if (!rArr) return;
+    const dt = rArr.t ? (t - rArr.t) / 1000 : 0; rArr.t = t;
+    if (rArr.cama) {
+      const [mn, mx] = rangoRiego(CAMAS.find((c) => c.id === rArr.cama).flor);
+      rArr.nivel = Math.min(100, rArr.nivel + dt * 24); $("#medAgua").style.height = `calc(${rArr.nivel}% * .94)`;
+      $("#medTxt").textContent = rArr.nivel > mx ? "¡mucha!" : rArr.nivel >= mn ? "¡ahí!" : "agua";
+      chorro(rArr.x, rArr.y - 30);
+    }
+    requestAnimationFrame(bucle);
+  };
+  requestAnimationFrame(bucle);
+});
+regDiaria.addEventListener("pointermove", (e) => {
+  if (!rArr) return;
+  rArr.x = e.clientX; rArr.y = e.clientY; rArr.g.style.left = e.clientX + "px"; rArr.g.style.top = e.clientY - 30 + "px";
+  const c = camaEn(e.clientX, e.clientY - 30);
+  Object.values(polyEl).forEach((p) => p.classList.remove("sobre"));
+  if (c) polyEl[c].classList.add("sobre");
+  if (c !== rArr.cama) {
+    rArr.cama = c; rArr.nivel = 0; rArr.g.classList.toggle("vierte", !!c);
+    if (c) { const [mn, mx] = rangoRiego(CAMAS.find((x) => x.id === c).flor); mostrarMedidor(mn, mx); } else $("#medidor").classList.remove("ver");
+  }
+});
+function finRiego() {
+  if (!rArr) return;
+  const a = rArr; rArr = null; a.g.remove(); regDiaria.classList.remove("usando");
+  Object.values(polyEl).forEach((p) => p.classList.remove("sobre")); $("#medidor").classList.remove("ver");
+  if (!a.cama || a.nivel === 0) return;
+  const fl = FLORES.find((f) => f.id === CAMAS.find((c) => c.id === a.cama).flor), [mn, mx] = rangoRiego(fl.id);
+  globo.classList.add("ver");
+  if (a.nivel < mn) { decir(`Un poquito más de agua para las ${fl.nombre.toLowerCase()} 💧 Inténtalo otra vez.`, { c: "feliz" }); return; }
+  if (a.nivel > mx) { errorCama(a.cama, `¡Uy, demasiada agua para las ${fl.nombre.toLowerCase()}! 🌊 Inténtalo otra vez, con la misma cantidad que cuando las plantaste.`); return; }
+  estado.riego = estado.riego || {}; estado.riego[fl.id] = hoyMadrid(); guardar(); pintarRiego();
+  campanita(); cara("feliz"); animar("salta"); const r = camaEl[a.cama].getBoundingClientRect(); corazones(8, r.left + r.width / 2, r.top + r.height * .6);
+  const faltan = FLORES.filter((f) => estado.riego[f.id] !== hoyMadrid());
+  decir(faltan.length ? `¡${fl.nombre} regadas! ${fl.emoji} Faltan: ${faltan.map((f) => f.nombre.toLowerCase()).join(" y ")}.` : "¡Todo el jardín regado por hoy! 🌷💧\nRecuerda venir mañana a regar tus flores.", { c: "feliz" });
+}
+regDiaria.addEventListener("pointerup", finRiego);
+regDiaria.addEventListener("pointercancel", finRiego);
 
 /* ---------- arranque ---------- */
 async function inicio() {
