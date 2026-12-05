@@ -632,8 +632,8 @@ CAMAS.forEach((c) => {
   const t = document.createElement("div"); t.className = "cartel"; t.style.left = c.cartel[0] + "%"; t.style.top = c.cartel[1] + "%"; t.textContent = c.cartel[2]; fondo.appendChild(t);
 });
 /* ---------- flores reales (Higgsfield): hojas con 3 etapas sobre fondo azul, recortadas aquí ---------- */
-const HOJAS = { tulipan: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_083847_01b1ce98-7233-4032-8521-97a342b94993.png",
-  orquidea: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_085157_b2b2dac8-4725-4c59-be21-c2228eb52af0.png",
+const HOJAS = { tulipan: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_090817_fe886e58-f6de-426b-b110-62224b3d2e5c.png",
+  orquidea: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_090925_bc2c3fb3-1cc0-4173-bb05-a760cadf2946.png",
   peonia: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_084057_37699076-0a8e-4401-89fa-3288ee24e4d4.png" };
 async function recortarHoja(url, corte = 0) {
   const im = new Image(); im.crossOrigin = "anonymous"; im.src = url; await im.decode();
@@ -678,15 +678,18 @@ function sembrar(c) {
   }
   return out;
 }
+// peonías en flor: coral, rosa y mezcla (se reparten entre las matas)
+const PEONIAS_FLOR = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_091036_36c2eafb-fb96-4815-b210-53c08b302997.png";
 async function ponerFloresReales() {
   for (const c of CAMAS) {
     try {
       const f = FLORES.find((x) => x.id === c.flor), hoja = await recortarHoja(HOJAS[f.id], f.id === "peonia" ? .23 : 0);
       const z = camaEl[c.id], b = z._caja, pl = plantaEl[f.id];
+      let flor3 = null; if (f.id === "peonia") { try { flor3 = await recortarHoja(PEONIAS_FLOR, .285); } catch (e) {} }
       const matas = sembrar(c).sort((a, b2) => a[1] - b2[1]);
       pl.insertAdjacentHTML("beforeend", matas.map(([mx, my, mw], i) =>
         `<div class="mata" style="left:${(mx - b.l) / b.w * 100}%;top:${(my - b.t) / b.h * 100}%;width:${mw / b.w * 100}%;aspect-ratio:${1 / hoja.ar};--d:${(i * .045).toFixed(2)}s">` +
-        hoja.urls.map((u, k) => `<img class="s${k + 1}" src="${u}" alt="">`).join("") + "</div>").join(""));
+        hoja.urls.map((u, k) => `<img class="s${k + 1}" src="${k === 2 && flor3 ? flor3.urls[i % 3] : u}" alt="">`).join("") + "</div>").join(""));
       pl.classList.add("real");
     } catch (e) { /* si falla, se quedan las flores dibujadas */ }
   }
