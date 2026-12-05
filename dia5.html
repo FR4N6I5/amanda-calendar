@@ -198,7 +198,7 @@ body.final #titulo{display:none}
 /* carta (igual que el día 1) */
 #velo{position:fixed;inset:0;z-index:60;background:#1a040a8c;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:.45s}
 #velo.ver{opacity:1;visibility:visible}
-#tarjeta{position:fixed;z-index:64;left:50%;top:50%;width:min(92vw,380px);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;display:none;touch-action:pan-y;
+#tarjeta{position:fixed;z-index:64;left:50%;top:50%;width:min(92vw,760px);max-height:84vh;overflow:auto;-webkit-overflow-scrolling:touch;display:none;touch-action:pan-y;
   transform:translate(-50%,-50%);border-radius:18px;padding:24px 20px 20px;background:linear-gradient(180deg,#2b070e,#1a0408);border:1px solid #e0bb6c40;box-shadow:0 30px 60px #000a;color:#f6ebe0}
 #tarjeta .chip{display:inline-block;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#f6dfa4,#d6a955);color:#4a0a17;font:700 12px var(--sans)}
 #tarjeta h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:26px;margin:12px 0 14px;line-height:1.2}
@@ -274,6 +274,7 @@ body.final #titulo{display:none}
   :root{--tray:calc(env(safe-area-inset-bottom) + 120px)}
   .cartel{font-size:12px}
 }
+@media (min-width:600px){.papel{padding-left:34px;padding-right:34px;font-size:18px}}
 </style>
 </head>
 <body>

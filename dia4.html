@@ -91,7 +91,7 @@ h1{color:#4a0a17;font-family:var(--serif);font-weight:500;font-size:28px;line-he
 #sobreSuelo.mueve svg{animation:wiggle 2.6s ease-in-out infinite}
 #reiniciar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);font-size:12px;color:var(--tinta2);background:none;border:none;text-decoration:underline;display:none;z-index:7;padding:6px}
 /* carta estilo día 1 */
-#tarjeta{position:fixed;z-index:64;left:50%;top:50%;width:min(92vw,380px);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;display:none;
+#tarjeta{position:fixed;z-index:64;left:50%;top:50%;width:min(92vw,760px);max-height:84vh;overflow:auto;-webkit-overflow-scrolling:touch;display:none;
   transform:translate(-50%,-50%);border-radius:18px;padding:24px 20px 20px;background:linear-gradient(180deg,#2b070e,#1a0408);border:1px solid #e0bb6c40;box-shadow:0 30px 60px #000a;color:#f6ebe0}
 #tarjeta .chip{display:inline-block;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#f6dfa4,#d6a955);color:#4a0a17;font:700 12px var(--sans)}
 #tarjeta h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:26px;margin:12px 0 14px;line-height:1.2}
@@ -133,6 +133,7 @@ body.revisita .volver{color:#f6dfa4!important;background:#16040acc;border:1px so
 .volver{display:inline-flex!important;align-items:center;gap:7px}
 .volver .mini{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10, 0 0 0 1.5px #e0bb6c;position:relative;flex:none}
 .volver .mini::after{content:"";position:absolute;right:3px;top:10px;width:2.5px;height:2.5px;border-radius:50%;background:#e0bb6c}
+@media (min-width:600px){.papel{padding-left:34px;padding-right:34px;font-size:18px}}
 </style>
 </head>
 <body>

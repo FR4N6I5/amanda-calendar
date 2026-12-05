@@ -184,7 +184,7 @@ canvas.pieza.destello{animation:destello .7s ease-out}
 #sala3 .volver{position:fixed;z-index:3;color:#f6dfa4;background:#16040acc;border:1px solid #e0bb6c55;border-radius:999px;padding:7px 14px 7px 10px}
 #velo3{position:fixed;inset:0;z-index:60;background:#1a040a8c;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:.45s}
 #velo3.ver{opacity:1;visibility:visible}
-#tarjeta3{position:fixed;z-index:64;left:50%;top:50%;width:min(92vw,380px);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;display:none;
+#tarjeta3{position:fixed;z-index:64;left:50%;top:50%;width:min(92vw,760px);max-height:84vh;overflow:auto;-webkit-overflow-scrolling:touch;display:none;
   transform:translate(-50%,-50%);border-radius:18px;padding:24px 20px 20px;background:linear-gradient(180deg,#2b070e,#1a0408);border:1px solid #e0bb6c40;box-shadow:0 30px 60px #000a;color:#f6ebe0;text-align:left}
 #tarjeta3 .chip{display:inline-block;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#f6dfa4,#d6a955);color:#4a0a17;font:700 12px var(--sans,system-ui)}
 #tarjeta3 h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:26px;margin:12px 0 14px;line-height:1.2}
@@ -192,6 +192,7 @@ canvas.pieza.destello{animation:destello .7s ease-out}
 #tarjeta3 .papel{--l:30px;background-color:#fbf3e7;color:#3a0a12;border-radius:6px;padding:var(--l) 20px var(--l);font-family:"Fraunces",Georgia,serif;font-size:17px;line-height:var(--l);
   white-space:pre-line;box-shadow:0 10px 26px #0007;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--l) - 1px),#e2cfb8 calc(var(--l) - 1px) var(--l));
   background-position:0 calc(var(--l) * -0.2);-webkit-user-select:text;user-select:text}
+@media (min-width:600px){.papel{padding-left:34px;padding-right:34px;font-size:18px}}
 </style>
 </head>
 <body>
