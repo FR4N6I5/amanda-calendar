@@ -198,7 +198,7 @@ h1{color:#4a0a17;font-family:var(--serif);font-weight:500;font-size:28px;line-he
   <ellipse cx="24" cy="12" rx="4" ry="2" fill="#e0a92b" transform="rotate(-25 24 12)"/><ellipse cx="40" cy="12" rx="4" ry="2" fill="#e0a92b" transform="rotate(25 40 12)"/><circle cx="32" cy="15" r="4" fill="#e9b43a"/></g>
 </svg></div>
 <div id="sobreSuelo" role="button" aria-label="Leer la carta"><svg viewBox="0 0 64 46"><rect x="2" y="2" width="60" height="42" rx="5" fill="#f6bfd0"/><path d="M4 5 L32 26 L60 5" stroke="#e992ad" stroke-width="2.4" fill="none"/><circle cx="32" cy="25" r="5.5" fill="#d9708f"/><path d="M32 28.5s-3-1.9-3.8-3.7c-.6-1.3.2-2.7 1.6-2.7.8 0 1.4.5 2.2 1.3.8-.8 1.4-1.3 2.2-1.3 1.4 0 2.2 1.4 1.6 2.7-.8 1.8-3.8 3.7-3.8 3.7z" fill="#fff"/></svg></div>
-<button id="reiniciar">↺ volver a llamar a Capi</button>
+<button id="reiniciar">↺ volver a llamar a Alma</button>
 <div id="bloqueo"><div><div style="font-size:40px">🙈</div><h2>Aún no, amor</h2><p>Esta sorpresa se abre el 4 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al calendario</a></div></div>
 
 <script>
@@ -212,7 +212,7 @@ h1{color:#4a0a17;font-family:var(--serif);font-weight:500;font-size:28px;line-he
    ir: salta a otra línea por su id.  fin: true termina y abre la carta.
    ============================================================ */
 const TITULO = "Una entrevista muy importante";
-const NOMBRE = "Capi";
+const NOMBRE = "Alma";
 const GUION = [
   { t: "¡Holaaaaa! 👋", cara: "feliz", anim: "salta" },
   { t: "Disculpa, señorita... ¿Es usted la novia de Francis?", cara: "picara", opciones: [
@@ -228,7 +228,7 @@ const GUION = [
   { id: "si", t: "¡OOOOH! ¡Entonces encontré a la persona correcta! ¡Llevo buscándote por todas partes!", cara: "sorpresa", anim: "salta" },
   { t: "Tengo una misión MUY importante, pero necesito tu ayuda. ¿Puedo hacerte unas preguntitas?", cara: "picara", opciones: [
       { txt: "¡Sí, claro!", ir: "e2", cara: "feliz", anim: "salta" },
-      { txt: "¡Sí, Capi, cuando quieras!", ir: "e2", cara: "sonrojada", anim: "corazones" }] },
+      { txt: "¡Sí, Alma, cuando quieras!", ir: "e2", cara: "sonrojada", anim: "corazones" }] },
 
   // Escena 2 – La investigación
   { id: "e2", t: "Primera pregunta... ¿Eres feliz con tu novio?", cara: "normal", opciones: [
@@ -446,7 +446,7 @@ async function veteLlorando() {
 }
 $("#reiniciar").addEventListener("click", (e) => { e.stopPropagation(); try { localStorage.removeItem("amanda-dia4"); } catch (x) {} location.reload(); });
 
-// si ya terminó antes: Capi la saluda y la carta está en el suelo
+// si ya terminó antes: Alma la saluda y la carta está en el suelo
 if (estado.final) {
   setTimeout(() => {
     capi.dataset.cara = "feliz"; animar("salta");
