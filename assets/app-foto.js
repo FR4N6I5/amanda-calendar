@@ -68,7 +68,7 @@
     ] },
     { id: "salon", nombre: "El Gran Salón", foto: FOTO.salon, puertas: [
       D(31, 686, 818, 201, 404, "d", { grande: true, cinta: "EL GRAN DÍA" }),
-      D(12, 169, 220, 22, 205, "luz"), D(25, 264, 301, 103, 250, "luz"), D(29, 1279, 1331, 22, 198, "luz"), D(3, 1209, 1240, 103, 242, "luz"),
+      D(12, 169, 220, 22, 205, "luz", { pd: true }), D(25, 264, 301, 103, 250, "luz"), D(29, 1279, 1331, 22, 198, "luz", { pd: true }), D(3, 1209, 1240, 103, 242, "luz"),
       D(27, 387, 480, 186, 356, "d"), D(7, 521, 614, 186, 356, "d"), D(20, 889, 982, 186, 356, "d"), D(9, 1023, 1116, 186, 356, "d"),
       D(26, 39, 129, 428, 774, "luz"), D(14, 184, 242, 454, 722, "luz"), D(6, 281, 320, 472, 712, "luz"), D(5, 382, 469, 485, 677, "u"),
       D(16, 1035, 1121, 485, 677, "u"), D(11, 1183, 1222, 472, 712, "luz"), D(30, 1261, 1318, 454, 722, "luz"), D(8, 1377, 1465, 428, 774, "luz")
@@ -89,7 +89,7 @@
   }
   function htmlPuerta(p, src) {
     const libre = desbloqueado(p.n), esHoy = libre && p.n === diaDeHoy() && !VISTA_PREVIA, vista = abiertas.includes(p.n) && libre;
-    const cls = ["pf", p.lado ? "lado-" + p.lado : "", libre ? "libre" : "cerrada", esHoy ? "hoy" : "", vista ? "vista" : "", p.grande ? "grande" : "", "m-" + p.modo].join(" ");
+    const cls = ["pf", p.lado ? "lado-" + p.lado : "", p.pd ? "pd" : "", libre ? "libre" : "cerrada", esHoy ? "hoy" : "", vista ? "vista" : "", p.grande ? "grande" : "", "m-" + p.modo].join(" ");
     const r = p.arcoR.toFixed(1);
     const estilo = `left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%;--arco:50% 50% 0 0 / ${r}% ${r}% 0 0;--arcoI:100% 0 0 0 / ${r}% 0 0 0;--arcoD:0 100% 0 0 / 0 ${r}% 0 0`;
     let hojas = "";

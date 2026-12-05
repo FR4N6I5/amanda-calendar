@@ -161,3 +161,4 @@ main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);m
 .pf.libre.lado-d.ajar .hojaF.d{transform:rotateY(58deg)}
 .pf.lado-i.entrando .hojaF.i{transform:rotateY(-105deg)!important}
 .pf.lado-d.entrando .hojaF.d{transform:rotateY(105deg)!important}
+.pf.pd .placaF{bottom:auto;top:16%}
