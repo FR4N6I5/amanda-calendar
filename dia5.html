@@ -911,6 +911,7 @@ function todoFlorecido() { FLORES.forEach((f) => { etapa(f.id, 3); plantaEl[f.id
 
 async function finalJardin(animado) {
   estado.final = true; guardar(); colorJardin();
+  ponerHora(FLORES[4], false);
   ficha.classList.remove("ver"); ponerBandeja([]); bandeja.style.opacity = 0;
   const cam = document.getElementById("camara");
   if (animado) {
