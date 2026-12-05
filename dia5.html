@@ -22,11 +22,13 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#1d2a1
 body{font-family:var(--sans);color:var(--tinta);touch-action:none}
 
 /* ---------- cámara + foto del jardín ---------- */
-#camara{position:fixed;inset:0;overflow:hidden;--z:1.42;--sat:.22;--ox:50%;--oy:64%}
-#fondo{position:absolute;inset:-2%;transform:scale(var(--z));transform-origin:var(--ox) var(--oy);transition:transform 4.5s cubic-bezier(.45,0,.2,1)}
-#fondo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(var(--sat)) brightness(.97);transition:filter 2.4s ease}
+#camara{position:fixed;inset:0;overflow:hidden;--sat:.35}
+#borroso{position:absolute;inset:-40px;background:url("https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_081933_e11cb2c3-df2d-4c0e-b832-3c94c100d47a.png") center/cover;filter:blur(22px) saturate(var(--sat)) brightness(.7);transition:filter 2.4s}
+#fondo{position:absolute;transition:left 1.5s cubic-bezier(.45,0,.2,1),top 1.5s cubic-bezier(.45,0,.2,1),width 1.5s cubic-bezier(.45,0,.2,1),height 1.5s cubic-bezier(.45,0,.2,1);box-shadow:0 0 60px #0008}
+#fondo.lento{transition-duration:4.5s}
+#fondo > img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:saturate(var(--sat)) brightness(.98);transition:filter 2.4s ease}
 #cielo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;transition:background 2.5s ease;background:#ffd89a40}
-#bruma{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0000 38%,#16220f55 62%,#101a0bcc 100%);transition:opacity 2s}
+#bruma{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0000 70%,#101a0b99 100%);transition:opacity 2s}
 .chispa{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6c9;box-shadow:0 0 8px 2px #ffe9a1;opacity:0;animation:brilla 4s ease-in-out infinite;pointer-events:none}
 @keyframes brilla{50%{opacity:.9;transform:translateY(-14px)}}
 
@@ -69,7 +71,7 @@ header > *{pointer-events:auto}
 #ficha span.ahora{background:#fffdf8;color:#4b2f2a;border-color:#fff;box-shadow:0 0 0 2px #e992ad}
 #ficha .flor{background:#4a0a17cc;border-color:#e0bb6c77;color:#f6dfa4}
 
-#alma{position:fixed;z-index:11;bottom:calc(var(--tray) - 4px);left:0;width:80px;height:90px;transform:translateX(var(--ax,12px));transition:transform 1.4s cubic-bezier(.45,.05,.3,1);pointer-events:none}
+#alma{position:fixed;z-index:11;bottom:calc(var(--tray) - 4px);left:0;width:96px;height:108px;transform:translateX(var(--ax,calc(50vw - 48px)));transition:transform 1.4s cubic-bezier(.45,.05,.3,1);pointer-events:none}
 #alma.camina #capi{animation:pasito .35s ease-in-out infinite alternate}
 @keyframes pasito{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-5px)}}
 #alma.mira #capi{transform:scaleX(-1)}
@@ -107,32 +109,22 @@ header > *{pointer-events:auto}
 .lagrima{position:fixed;z-index:30;pointer-events:none;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8fc8ec;animation:cae .9s ease-in forwards}
 @keyframes cae{to{transform:translateY(60px);opacity:0}}
 
-#capi{width:80px!important;height:90px!important}
+#capi{width:96px!important;height:108px!important}
 #capi svg{filter:drop-shadow(0 6px 6px #0006)}
 
-/* ---------- el parterre (tablero 3D) ---------- */
-#jardin{position:fixed;left:50%;bottom:calc(var(--tray) + 58px);width:min(96vw,470px);height:clamp(200px,calc(100dvh - 500px),350px);transform:translateX(-50%);z-index:8;perspective:900px;perspective-origin:50% -20%;transition:opacity 1.6s,transform 1.6s}
-#tablero{position:absolute;inset:0;transform:rotateX(40deg);transform-origin:50% 100%;transform-style:preserve-3d;border-radius:14px;
-  background:#b8664b;background-image:linear-gradient(90deg,#0000 0 49%,#a3553d30 50%,#0000 51%),linear-gradient(#0000 0 49%,#a3553d40 50%,#0000 51%);background-size:18px 9px;
-  box-shadow:0 0 0 4px #d39a7d,0 30px 50px #0008}
-.cama{position:absolute;border-radius:8px;transform-style:preserve-3d;background:#6a4a33;
-  background-image:radial-gradient(#4f3423 1.4px,transparent 1.6px),radial-gradient(#7d5a40 1.2px,transparent 1.4px);background-size:11px 9px,14px 12px;background-position:0 0,5px 4px;
-  box-shadow:inset 0 0 0 3px #8c4a33,inset 0 0 0 6px #5c8a3a,inset 0 4px 14px #0007;transition:box-shadow .3s,background-color 1s}
-.cama.lista{background-color:#5c3e2a}
-.cama.activa{box-shadow:inset 0 0 0 3px #8c4a33,inset 0 0 0 6px #9fd27a,0 0 0 3px #fff7,0 0 26px 6px #fff3c4aa}
-.cama.sobre{box-shadow:inset 0 0 0 3px #8c4a33,inset 0 0 0 6px #fff,0 0 0 4px #ffe58f,0 0 30px 8px #ffe58fcc}
-.cama.error{animation:nope .45s}
-@keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.cartel{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font:800 9.5px var(--redonda);color:#fff;background:#3e5a27e6;border:1px solid #c9e7a4aa;border-radius:6px;padding:2px 6px;white-space:nowrap;letter-spacing:.02em}
-.cama .sombra{position:absolute;inset:0;border-radius:8px;pointer-events:none;background:repeating-linear-gradient(45deg,#0000 0 7px,#2c4a1a55 7px 9px),repeating-linear-gradient(-45deg,#0000 0 7px,#2c4a1a55 7px 9px)}
-.cama .arco{position:absolute;right:6%;top:-2px;width:26%;height:28%;border:3px solid #fffef7;border-bottom:none;border-radius:40px 40px 0 0;opacity:.9}
-.cama .cajaCompost{position:absolute;right:5%;top:8%;width:20%;height:26%;background:#6b4b2b;border:2px solid #3e2a17;border-radius:3px;box-shadow:inset 0 -6px 0 #3d2a19}
-.cama .surco{position:absolute;inset:14% 10%;border-radius:6px;background:repeating-linear-gradient(90deg,#0000 0 10px,#3b271955 10px 13px);opacity:0;transition:opacity .4s}
-.cama[data-tierra] .surco{opacity:calc(var(--t,0))}
-/* plantas de pie (contrarrestan la inclinación) */
-.planta{position:absolute;left:0;right:0;bottom:22%;height:150%;transform-origin:50% 100%;transform:rotateX(-40deg);pointer-events:none}
-.planta svg{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible}
-.hoyo{position:absolute;width:24px;height:16px;margin:-8px 0 0 -12px;border-radius:50%;border:2px dashed #fff;background:#0003;animation:late 1.2s ease-in-out infinite;cursor:pointer}
+/* ---------- parterres sobre la foto ---------- */
+#marcas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#marcas polygon{fill:#0000;stroke:#fff0;stroke-width:.35;transition:fill .3s,stroke .3s;vector-effect:non-scaling-stroke}
+#marcas polygon.activa{stroke:#fff;stroke-width:3;fill:#fff3c41a;animation:marcaLate 1.6s ease-in-out infinite}
+#marcas polygon.sobre{stroke:#ffe58f;stroke-width:4;fill:#ffe58f33;animation:none}
+#marcas polygon.error{stroke:#ff6b6b;stroke-width:4;fill:#ff6b6b22;animation:none}
+@keyframes marcaLate{50%{stroke-opacity:.35;fill:#fff3c40a}}
+#marcas .sombraF{fill:url(#moteado);stroke:none;opacity:.4}
+.cartel{position:absolute;transform:translate(-50%,-50%);font:800 11px var(--redonda);color:#fff;background:#2f4a1fe6;border:1px solid #c9e7a4aa;border-radius:8px;padding:3px 8px;white-space:nowrap;letter-spacing:.02em;box-shadow:0 4px 10px #0005;pointer-events:none}
+.zona{position:absolute;pointer-events:none}
+.planta{position:absolute;left:0;right:0;bottom:0;height:100%;transform-origin:50% 100%;pointer-events:none}
+.planta svg{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 5px #0006)}
+.hoyo{position:absolute;pointer-events:auto;width:30px;height:20px;margin:-10px 0 0 -15px;border-radius:50%;border:2px dashed #fff;background:#0003;animation:late 1.2s ease-in-out infinite;cursor:pointer}
 .hoyo.ok{animation:none;border:none;background:radial-gradient(#c79a5b 0 40%,#6a4a33 45%)}
 @keyframes late{50%{transform:scale(1.25)}}
 .anillo{position:absolute;width:46px;height:20px;margin:-10px 0 0 -23px;border-radius:50%;border:2.5px solid #9fe6ff;box-shadow:0 0 12px #9fe6ff;animation:late 1.1s ease-in-out infinite;pointer-events:none}
@@ -166,7 +158,7 @@ header > *{pointer-events:auto}
 #bandeja{position:fixed;left:0;right:0;bottom:0;height:var(--tray);z-index:16;padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:9px;justify-content:center;align-items:stretch;
   background:linear-gradient(#20301600,#1a2611e6 30%,#141e0ef2);overflow-x:auto;scrollbar-width:none}
 #bandeja::-webkit-scrollbar{display:none}
-.item{flex:none;width:min(76px,calc((100vw - 58px) / 5));border:none;border-radius:16px;background:#fffdf6;box-shadow:0 5px 0 #d8c7a6,0 10px 18px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;
+.item{flex:none;width:min(80px,calc((100vw - 58px) / 4));border:none;border-radius:16px;background:#fffdf6;box-shadow:0 5px 0 #d8c7a6,0 10px 18px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;
   font:800 10.5px/1.15 var(--redonda);color:#5a3e36;cursor:grab;touch-action:none;animation:entraItem .45s cubic-bezier(.3,1.5,.5,1) both;position:relative}
 .item svg{width:40px;height:40px;overflow:visible;pointer-events:none}
 .item span{pointer-events:none;text-align:center}
@@ -266,7 +258,6 @@ header > *{pointer-events:auto}
 @media (min-width:900px){
   #zonaGlobo{top:calc(env(safe-area-inset-top) + 118px);width:520px}
   #globo{font-size:18px}
-  #jardin{width:min(62vw,680px);height:46vh;bottom:calc(var(--tray) + 70px)}
   #alma{width:120px;height:136px}#capi{width:120px!important;height:136px!important}
   .item{width:92px}.item svg{width:48px;height:48px}
   :root{--tray:calc(env(safe-area-inset-bottom) + 120px)}
@@ -276,9 +267,13 @@ header > *{pointer-events:auto}
 </head>
 <body>
 <div id="camara">
-  <div id="fondo"><img src="assets/jardin-madeira.jpg" alt="Jardim Botânico da Madeira" fetchpriority="high"></div>
-  <div id="cielo"></div><div id="bruma"></div>
+  <div id="borroso"></div>
+  <div id="fondo"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_081933_e11cb2c3-df2d-4c0e-b832-3c94c100d47a.png" alt="Jardín botánico" fetchpriority="high">
+    <svg id="marcas" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><pattern id="moteado" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#1d2e12"/><circle cx="2.4" cy="2.2" r=".5" fill="#1d2e12"/></pattern></defs></svg>
+    <div id="cielo"></div>
+  </div>
 </div>
+<div id="bruma"></div>
 
 <header>
   <a class="volver" href="index.html"><span class="mini"></span>Volver al castillo</a>
@@ -292,7 +287,6 @@ header > *{pointer-events:auto}
   <div id="ficha"></div>
 </div>
 
-<div id="jardin"><div id="tablero"></div></div>
 <div id="alma"><div id="capi" data-cara="normal">
     <svg viewBox="-10 -6 100 112">
       <g class="resp">
@@ -375,7 +369,7 @@ const CARTA = `Mi Amanda,
 
 ¿Te acuerdas del Jardín Botánico de Madeira? Aquel 10 de septiembre, entre tantos colores, lo más bonito que había allí eras tú.
 
-Hoy quise regalarte un jardín entero: tulipanes, orquídeas, peonías y rosas… aunque ninguna flor se compara contigo.
+Hoy quise regalarte un jardín entero: tulipanes, orquídeas y peonías… aunque ninguna flor se compara contigo.
 
 Igual que este jardín, lo nuestro se cuida un poquito cada día: con paciencia, con cariño y con mucha luz. Y yo quiero cuidarlo contigo toda la vida.
 
@@ -387,7 +381,7 @@ Forever yours,
 
 Francis`;
 const ABRE = Date.UTC(2026, 11, 5, 6, 0, 0);   // 5 dic, 12:00 AM hora del Centro (7:00 AM Madrid)
-const CLAVE = "amanda-dia5";
+const CLAVE = "amanda-dia5-v2";
 
 const $ = (s) => document.querySelector(s);
 const q = new URLSearchParams(location.search);
@@ -415,7 +409,7 @@ const error = () => { tono(220, .18, .04, "triangle"); tono(180, .22, .03, "tria
 function animar(a) { capi.classList.remove(a); void capi.offsetWidth; capi.classList.add(a); setTimeout(() => capi.classList.remove(a), 1600); }
 function cara(c) { capi.dataset.cara = c; }
 let tokenHabla = 0;
-async function decir(t, { c = "normal", esperar = false, a } = {}) {
+async function decir(t, { c = "feliz", esperar = false, a } = {}) {
   const yo = ++tokenHabla;
   cara(c); if (a) animar(a);
   globo.classList.add("ver"); sigue.classList.remove("ver");
@@ -445,7 +439,7 @@ function elegir(lista) {
 }
 async function caminarA(el) {
   const r = el.getBoundingClientRect();
-  const x = Math.max(4, Math.min(innerWidth - 84, r.left + r.width / 2 - 40));
+  const x = Math.max(4, Math.min(innerWidth - 100, r.left + r.width / 2 - 48));
   const antes = parseFloat(getComputedStyle(alma).getPropertyValue("--ax")) || 12;
   alma.classList.toggle("mira", x < antes);
   alma.classList.add("camina"); alma.style.setProperty("--ax", x + "px");
@@ -554,12 +548,11 @@ function svgRosas(blanca) {
 }
 
 /* ---------- las cinco flores ---------- */
+// Parterres medidos sobre la foto (en % del ancho y alto de la imagen)
 const CAMAS = [
-  { id: "sol", flor: "tulipan", x: 4, y: 5, w: 30, h: 40, cartel: "☀️ Mucho sol" },
-  { id: "filtrada", flor: "orquidea", x: 37, y: 5, w: 26, h: 40, cartel: "🌿 Luz filtrada" },
-  { id: "arco", flor: "rosaB", x: 66, y: 5, w: 30, h: 40, cartel: "🤍 Arco blanco" },
-  { id: "amplio", flor: "peonia", x: 4, y: 53, w: 55, h: 42, cartel: "↔ Espacio amplio" },
-  { id: "compost", flor: "rosaR", x: 62, y: 53, w: 34, h: 42, cartel: "♻ Junto al compost" }
+  { id: "sol", flor: "tulipan", poly: [[0, 73.5], [31.9, 56], [47.4, 70.8], [19.6, 99.6], [0, 99.6]], c: [24, 76], w: 30, cartel: [22, 93, "☀️ Mucho sol"], hoyos: [[15, 80], [25, 73], [34, 77]] },
+  { id: "filtrada", flor: "orquidea", poly: [[41.6, 48.3], [67, 32.6], [81, 36.6], [57.7, 60.8]], c: [61, 47], w: 22, cartel: [58, 63, "🌿 Luz filtrada"], hoyos: [[56, 49], [62, 45], [68, 42]] },
+  { id: "amplio", flor: "peonia", poly: [[71.8, 29.2], [82.8, 20], [97.5, 21.8], [84.8, 33.5]], c: [84, 27], w: 16, cartel: [88, 37, "↔ Espacio amplio"], hoyos: [[80, 27], [85, 25], [90, 25]] }
 ];
 const FLORES = [
   { id: "tulipan", nombre: "Tulipanes", emoji: "🌷", hora: "8:00 AM", icono: "🕗", cielo: "#ffd59a55", cama: "sol", svg: svgTulipanes,
@@ -571,8 +564,8 @@ const FLORES = [
       { t: "riego", min: 40, max: 65, cap: "Riego moderado", txt: "Riego moderado: deja la regadera sobre el parterre y suéltala cuando el agua esté en la zona verde.", e: 2 },
       { t: "sol", ok: "directo", cap: "Sol", txt: "¡A los tulipanes les encanta el sol! Arrastra el sol a la luz que necesitan.", e: 3 }
     ] },
-  { id: "orquidea", nombre: "Orquídeas", emoji: "🌺", hora: "10:00 AM", icono: "🕙", cielo: "#fff1c433", cama: "filtrada", svg: svgOrquideas,
-    intro: "Ya son las 10:00 AM.\nAhora toca algo delicado: ¡las orquídeas! ¿Cuál es su sobre y dónde van?",
+  { id: "orquidea", nombre: "Orquídeas", emoji: "🌺", hora: "11:00 AM", icono: "🕚", cielo: "#fff1c433", cama: "filtrada", svg: svgOrquideas,
+    intro: "Ya son las 11:00 AM.\nAhora toca algo delicado: ¡las orquídeas! ¿Cuál es su sobre y dónde van?",
     fin: "¡Qué orquídeas tan elegantes! 🌺 Igualitas que tú.",
     pasos: [
       { t: "elige", items: ["macetaSin", "macetaCon"], ok: "macetaCon", cap: "Drenaje", txt: "Las orquídeas necesitan buen drenaje. Elige la maceta correcta y ponla en su parterre.",
@@ -582,32 +575,14 @@ const FLORES = [
       { t: "sol", ok: "filtrada", cap: "Luz indirecta", txt: "Su luz ideal… ¡ojo, que el sol directo les quema las hojas! Arrastra el sol a la zona correcta.", e: 2 },
       { t: "riego", min: 12, max: 32, cap: "Poquita agua", txt: "Muy poquita agua: las orquídeas odian el exceso. Suelta la regadera en la zona verde.", e: 3 }
     ] },
-  { id: "peonia", nombre: "Peonías", emoji: "🌸", hora: "11:00 AM", icono: "🕚", cielo: "#ffffff22", cama: "amplio", svg: svgPeonias,
-    intro: "11:00 AM. ¡Las peonías! Son grandotas y necesitan su espacio. ¿Dónde crees que van?",
+  { id: "peonia", nombre: "Peonías", emoji: "🌸", hora: "4:00 PM", icono: "🕓", cielo: "#ffb36a44", cama: "amplio", svg: svgPeonias,
+    intro: "Pasaron las horas… 4:00 PM, la hora dorada ✨\nY la última: ¡las peonías! Son grandotas y necesitan su espacio. ¿Dónde crees que van?",
     fin: "¡PEONÍAS! 🌸 Esponjosas y enormes… ¡como los abrazos de Francis!",
     pasos: [
       { t: "frota", item: "rastrillo", cap: "Espacio", txt: "Prepara bien TODO el parterre con el rastrillo: las peonías necesitan mucho espacio.", meta: 1500 },
       { t: "gira", item: "raiz", cap: "Raíz", txt: "Coloca la raíz con los ojitos rojos hacia ARRIBA.\nToca la raíz para girarla y luego arrástrala al parterre.", e: 1 },
       { t: "arrastra", item: "tierra", veces: 2, cap: "Cubrir poco", txt: "Cúbrela solo un poquito (unos 5 cm): dos puñaditos de tierra, ¡no más!", e: 1 },
       { t: "riego", min: 72, max: 94, cap: "Riego profundo", txt: "¡Riego profundo! Deja que el agua llegue hasta la zona verde de arriba.", e: 3, antes: 2 }
-    ] },
-  { id: "rosaB", nombre: "Rosas blancas", emoji: "🤍", hora: "4:00 PM", icono: "🕓", cielo: "#ffc98a44", cama: "arco", svg: () => svgRosas(true),
-    intro: "Pasaron las horas… son las 4:00 PM 🌤️\nAhora, las rosas blancas. Su parterre está junto a algo blanco…",
-    fin: "Rosas blancas 🤍 Puras y bonitas, como lo que sienten el uno por el otro.",
-    pasos: [
-      { t: "toques", modo: "cavar", n: 3, cap: "Preparar", txt: "Prepara la tierra: toca el parterre 3 veces para cavar el hoyo.", e: 0 },
-      { t: "arrastra", item: "rosalB", cap: "Plantar", txt: "Planta el rosal blanco: arrástralo al hoyo.", e: 1 },
-      { t: "raiz", cap: "Agua a la raíz", txt: "Riega JUNTO A LAS RAÍCES: suelta la regadera en el circulito de la base, no sobre las hojas.", e: 2 },
-      { t: "gotas", n: 5, cap: "Hojas secas", txt: "Unas gotitas salpicaron las hojas… Sécalas tocándolas para que no salgan hongos.", e: 3 }
-    ] },
-  { id: "rosaR", nombre: "Rosas rojas", emoji: "🌹", hora: "5:00 PM", icono: "🕔", cielo: "#ff9f6a55", cama: "compost", svg: () => svgRosas(false),
-    intro: "5:00 PM, la hora dorada ✨\nY la última… ¡las rosas rojas! Las más importantes. 🌹",
-    fin: "Rosas rojas 🌹 …porque te ama muchísimo.",
-    pasos: [
-      { t: "frota", item: "rastrillo", cap: "Preparar", txt: "Prepara la tierra con el rastrillo.", meta: 800 },
-      { t: "arrastra", item: "rosalR", cap: "Plantar", txt: "Planta el rosal rojo en su sitio.", e: 1 },
-      { t: "arrastra", item: "compost", veces: 2, cap: "Compost", txt: "Añade compost alrededor (2 puñados) para que crezcan fuertes y con mucho color.", e: 2 },
-      { t: "raiz", cap: "Agua a la raíz", txt: "Y para terminar: riega junto a las raíces, en el circulito.", e: 3 }
     ] }
 ];
 
@@ -617,21 +592,50 @@ try { estado = Object.assign(estado, JSON.parse(localStorage.getItem(CLAVE) || "
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
 const yaPaso = !previa && Date.now() >= ABRE + 24 * 3600 * 1000;
 
-/* ---------- construir el parterre ---------- */
-const tablero = $("#tablero");
-const camaEl = {}, plantaEl = {};
+/* ---------- parterres sobre la foto ---------- */
+const fondo = $("#fondo"), marcas = $("#marcas");
+const camaEl = {}, plantaEl = {}, polyEl = {};
+const AR = 2752 / 1536;
 CAMAS.forEach((c) => {
-  const d = document.createElement("div"); d.className = "cama"; d.dataset.cama = c.id;
-  Object.assign(d.style, { left: c.x + "%", top: c.y + "%", width: c.w + "%", height: c.h + "%" });
   const f = FLORES.find((x) => x.id === c.flor);
-  d.innerHTML = (c.id === "filtrada" ? '<div class="sombra"></div>' : "") + (c.id === "arco" ? '<div class="arco"></div>' : "") + (c.id === "compost" ? '<div class="cajaCompost"></div>' : "") +
-    `<div class="surco"></div><div class="planta" data-e="0"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet">${f.svg()}</svg></div><div class="cartel">${c.cartel}</div>`;
-  tablero.appendChild(d); camaEl[c.id] = d; plantaEl[f.id] = d.querySelector(".planta");
+  const pts = c.poly.map((p) => p.join(",")).join(" ");
+  if (c.id === "filtrada") marcas.insertAdjacentHTML("beforeend", `<polygon class="sombraF" points="${pts}"/>`);
+  marcas.insertAdjacentHTML("beforeend", `<polygon data-cama="${c.id}" points="${pts}"/>`);
+  polyEl[c.id] = marcas.querySelector(`polygon[data-cama="${c.id}"]`);
+  const z = document.createElement("div"); z.className = "zona"; z.dataset.cama = c.id;
+  // la planta: de pie, con la base en el centro del parterre (alto en % de la foto)
+  const hp = c.w * .8 * AR;
+  Object.assign(z.style, { left: c.c[0] - c.w / 2 + "%", width: c.w + "%", top: c.c[1] + hp * .1 - hp + "%", height: hp + "%" });
+  z.innerHTML = `<div class="planta" data-e="0"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet">${f.svg()}</svg></div>`;
+  fondo.appendChild(z); camaEl[c.id] = z; plantaEl[f.id] = z.querySelector(".planta");
+  const t = document.createElement("div"); t.className = "cartel"; t.style.left = c.cartel[0] + "%"; t.style.top = c.cartel[1] + "%"; t.textContent = c.cartel[2]; fondo.appendChild(t);
 });
+/* ---------- la cámara: encuadre de la foto ---------- */
+let foco = null, abierto = false;
+function encuadre() {
+  const vw = innerWidth, vh = innerHeight, tray = $("#bandeja").offsetHeight || 104;
+  let w, h, x, y;
+  if (abierto) {                                   // vista completa del jardín
+    if (vw / vh < 1) { w = vw; h = w / AR; x = 0; y = (vh - h) / 2 + vh * .08; }
+    else { w = Math.max(vw, vh * AR); h = w / AR; x = (vw - w) / 2; y = (vh - h) / 2; }
+  } else if (vw / vh < 1) {                        // teléfono en vertical: la foto va abajo y la cámara viaja de parterre en parterre
+    h = Math.min(vh * .58, (vh - tray) * .72); w = h * AR;
+    y = vh - tray - h + 8;
+    const cx = foco ? foco[0] / 100 * w : w * .5;
+    x = Math.min(0, Math.max(vw - w, vw / 2 - cx));
+  } else {                                         // escritorio: cubre toda la pantalla, con un poco de zoom hacia el parterre activo
+    w = Math.max(vw, vh * AR) * 1.12; h = w / AR;
+    const cx = foco ? foco[0] / 100 * w : w * .5, cy = foco ? foco[1] / 100 * h : h * .6;
+    x = Math.min(0, Math.max(vw - w, vw / 2 - cx)); y = Math.min(0, Math.max(vh - h, vh * .6 - cy));
+  }
+  Object.assign(fondo.style, { width: w + "px", height: h + "px", left: x + "px", top: y + "px" });
+}
+addEventListener("resize", () => { fondo.style.transition = "none"; encuadre(); setTimeout(() => (fondo.style.transition = ""), 50); });
+async function mirarA(id) { const c = CAMAS.find((x) => x.id === id); foco = c.c; encuadre(); await espera(1500); }
 function etapa(fid, e) { plantaEl[fid].dataset.e = e; }
 function colorJardin() {
-  const hechas = estado.final ? 5 : estado.f;
-  document.getElementById("camara").style.setProperty("--sat", (.22 + hechas * .17).toFixed(2));
+  const hechas = estado.final ? 3 : estado.f;
+  document.getElementById("camara").style.setProperty("--sat", (.35 + hechas * .27).toFixed(2));
 }
 // chispitas mágicas
 for (let i = 0; i < 16; i++) { const s = document.createElement("div"); s.className = "chispa"; s.style.left = Math.random() * 100 + "%"; s.style.top = 30 + Math.random() * 50 + "%"; s.style.animationDelay = Math.random() * 4 + "s"; $("#fondo").appendChild(s); }
@@ -667,7 +671,12 @@ function ponerBandeja(items, pista) {
 let manejador = null;      // función del paso actual: { soltar(item, x, y), mover?(item,x,y,dt), tocar?(item) }
 let arrastre = null;
 function enRect(el, x, y, pad = 0) { const r = el.getBoundingClientRect(); return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad; }
-function camaEn(x, y) { for (const id in camaEl) if (enRect(camaEl[id], x, y, 6)) return id; return null; }
+function enPoligono(pt, poly) { let d = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) d = !d; } return d; }
+function camaEn(x, y) {
+  const r = fondo.getBoundingClientRect(); const pt = [(x - r.left) / r.width * 100, (y - r.top) / r.height * 100];
+  for (const c of CAMAS) if (enPoligono(pt, c.poly)) return c.id;
+  let mejor = null, dm = 6; for (const c of CAMAS) { const d = Math.hypot(pt[0] - c.c[0], (pt[1] - c.c[1]) / AR); if (d < dm) { dm = d; mejor = c.id; } } return mejor;
+}
 bandeja.addEventListener("pointerdown", (e) => {
   const b = e.target.closest(".item"); if (!b || !manejador) return;
   e.preventDefault();
@@ -686,15 +695,15 @@ bandeja.addEventListener("pointermove", (e) => {
   if (!a.movido && Math.hypot(a.x - a.x0, a.y - a.y0) > 8) { a.movido = true; a.g.style.opacity = 1; tono(520, .05, .02); }
   if (!a.movido) return;
   a.g.style.left = a.x + "px"; a.g.style.top = a.y - 30 + "px";
-  Object.values(camaEl).forEach((c) => c.classList.remove("sobre"));
-  const c = camaEn(a.x, a.y - 30); if (c) camaEl[c].classList.add("sobre");
+  Object.values(polyEl).forEach((c) => c.classList.remove("sobre"));
+  const c = camaEn(a.x, a.y - 30); if (c) polyEl[c].classList.add("sobre");
   document.querySelectorAll("#zonasSol div").forEach((z) => z.classList.toggle("sobre", enRect(z, a.x, a.y - 30)));
   manejador.mover && manejador.mover(a.id, a.x, a.y - 30, Math.hypot(dx, dy));
 });
 function finArrastre(e, cancelado) {
   if (!arrastre) return;
   const a = arrastre; arrastre = null;
-  Object.values(camaEl).forEach((c) => c.classList.remove("sobre"));
+  Object.values(polyEl).forEach((c) => c.classList.remove("sobre"));
   document.querySelectorAll("#zonasSol div").forEach((z) => z.classList.remove("sobre"));
   if (!a.movido) { a.g.remove(); if (manejador && manejador.tocar) manejador.tocar(a.id, a.b); return; }
   const r = a.b.getBoundingClientRect();
@@ -716,7 +725,7 @@ function mostrarMedidor(min, max) {
 function chorro(x, y) {
   for (let i = 0; i < 2; i++) { const d = document.createElement("div"); d.className = "chorro"; d.style.left = x + 26 + Math.random() * 10 + "px"; d.style.top = y - 8 + "px"; d.style.setProperty("--dx", (Math.random() * 16 - 4) + "px"); document.body.appendChild(d); setTimeout(() => d.remove(), 600); }
 }
-function errorCama(id, msg) { const c = camaEl[id]; if (c) { c.classList.remove("error"); void c.offsetWidth; c.classList.add("error"); } error(); cara("sorpresa"); animar("tiembla"); if (msg) decir(msg, { c: "sorpresa" }); }
+function errorCama(id, msg) { const c = polyEl[id]; if (c) { c.classList.add("error"); setTimeout(() => c.classList.remove("error"), 700); } error(); cara("sorpresa"); animar("tiembla"); if (msg) decir(msg, { c: "sorpresa" }); }
 const PISTA_CAMA = {
   tulipan: "Los tulipanes quieren MUCHO sol ☀️", orquidea: "Las orquídeas prefieren luz suave, filtrada 🌿", peonia: "Las peonías necesitan muuucho espacio ↔",
   rosaB: "Las rosas blancas van junto al arco blanco 🤍", rosaR: "Las rosas rojas van junto al compost ♻"
@@ -725,21 +734,21 @@ const PISTA_CAMA = {
 /* ---------- un paso ---------- */
 function ejecutarPaso(fl, paso, cama) {
   return new Promise((listo) => {
-    const camaD = camaEl[cama];
-    camaD.classList.add("activa");
+    const camaD = camaEl[cama], camaP = polyEl[cama], camaC = CAMAS.find((x) => x.id === cama);
+    camaP.classList.add("activa");
     const terminar = () => {
-      manejador = null; camaD.classList.remove("activa");
+      manejador = null; camaP.classList.remove("activa");
       $("#medidor").classList.remove("ver"); $("#progreso").classList.remove("ver"); $("#zonasSol").classList.remove("ver");
-      camaD.querySelectorAll(".hoyo,.anillo").forEach((h) => h.remove());
+      fondo.querySelectorAll(".hoyo,.anillo").forEach((h) => h.remove());
       campanita(); cara("feliz"); animar("salta"); listo();
     };
     decir(paso.txt);
     if (paso.t === "toques") {
       ponerBandeja([]);
       const n = paso.n; let hechos = 0;
-      const pos = paso.modo === "cavar" ? [[50, 55]] : [[22, 55], [50, 45], [78, 55]];
+      const pos = paso.modo === "cavar" ? [camaC.c] : camaC.hoyos;
       pos.forEach(([x, y]) => {
-        const h = document.createElement("div"); h.className = "hoyo"; h.style.left = x + "%"; h.style.top = y + "%"; camaD.appendChild(h);
+        const h = document.createElement("div"); h.className = "hoyo"; h.style.left = x + "%"; h.style.top = y + "%"; fondo.appendChild(h);
         h.addEventListener("pointerdown", (e) => {
           e.stopPropagation();
           if (paso.modo === "cavar") {
@@ -763,9 +772,9 @@ function ejecutarPaso(fl, paso, cama) {
           acum += d; pi.style.width = Math.min(100, acum / paso.meta * 100) + "%";
           camaD.dataset.tierra = 1; camaD.style.setProperty("--t", Math.min(1, acum / paso.meta));
           if ((sonido += d) > 60) { sonido = 0; tono(180 + Math.random() * 80, .06, .02, "triangle"); }
-          if (acum >= paso.meta) { if (arrastre) { arrastre.g.remove(); arrastre = null; } if (paso.e != null) etapa(fl.id, paso.e); camaD.classList.add("lista"); terminar(); }
+          if (acum >= paso.meta) { if (arrastre) { arrastre.g.remove(); arrastre = null; } if (paso.e != null) etapa(fl.id, paso.e);  terminar(); }
         },
-        soltar: (id, x, y) => { if (camaEn(x, y) !== cama) decir("Pásala por encima del parterre, de un lado a otro 🙌", { c: "normal" }); return false; }
+        soltar: (id, x, y) => { if (camaEn(x, y) !== cama) decir("Pásala por encima del parterre, de un lado a otro 🙌", { c: "feliz" }); return false; }
       };
     } else if (paso.t === "riego") {
       ponerBandeja(["regadera"], "regadera");
@@ -790,7 +799,7 @@ function ejecutarPaso(fl, paso, cama) {
           regando = false; cancelAnimationFrame(raf);
           if (nivel === 0) return false;
           if (nivel >= paso.min && nivel <= paso.max) { if (paso.antes != null) etapa(fl.id, paso.antes); setTimeout(() => { etapa(fl.id, paso.e); terminar(); }, paso.antes != null ? 900 : 100); return false; }
-          if (nivel < paso.min) { decir("Un poquito más de agua… vuelve a ponerla encima 💧", { c: "normal" }); return false; }
+          if (nivel < paso.min) { decir("Un poquito más de agua… vuelve a ponerla encima 💧", { c: "feliz" }); return false; }
           errorCama(cama, fl.id === "orquidea" ? "¡Demasiada agua! 😱 Las orquídeas se ahogan. Dejemos que escurra y probamos otra vez." : "¡Uy, demasiada agua! 🌊 Dejemos que escurra y lo intentamos de nuevo.");
           nivel = 0; agua.style.height = "0"; $("#medTxt").textContent = "agua"; return false;
         }
@@ -831,7 +840,7 @@ function ejecutarPaso(fl, paso, cama) {
       };
     } else if (paso.t === "raiz") {
       ponerBandeja(["regadera"], "regadera");
-      const an = document.createElement("div"); an.className = "anillo"; an.style.left = "50%"; an.style.top = "70%"; camaD.appendChild(an);
+      const an = document.createElement("div"); an.className = "anillo"; an.style.left = camaC.c[0] + "%"; an.style.top = camaC.c[1] + "%"; fondo.appendChild(an);
       manejador = {
         soltar: (id, x, y, g) => {
           if (camaEn(x, y) !== cama && !enRect(an, x, y, 30)) return false;
@@ -872,7 +881,7 @@ function pasoSobre(fl) {
         if (fid !== fl.id) { errorCama(c, `Ese sobre es de ${NOMBRE_ITEM[id].toLowerCase()} 😊 Ahora tocan las ${fl.nombre.toLowerCase()}.`); return false; }
         if (c !== fl.cama) { errorCama(c, `Casi… ${PISTA_CAMA[fl.id]}`); return false; }
         manejador = null; campanita(); cara("feliz"); animar("salta");
-        camaEl[c].classList.add("activa"); listo(); return true;
+        listo(); return true;
       }
     };
   });
@@ -883,9 +892,10 @@ async function jugarFlor() {
   const fl = FLORES[estado.f];
   ponerHora(fl, estado.p === -1);
   pintarFicha();
+  await mirarA(fl.cama);
   await caminarA(camaEl[fl.cama]);
   if (estado.p === -1) {
-    await decir(fl.intro, { c: "normal" });
+    await decir(fl.intro, { c: "feliz" });
     await pasoSobre(fl);
     estado.p = 0; guardar(); pintarFicha();
     await decir(`¡Perfecto! Ese es su parterre 💚`, { c: "feliz" }); await espera(900);
@@ -903,19 +913,19 @@ async function jugarFlor() {
   estado.f++; estado.p = -1; guardar(); colorJardin();
   ponerBandeja([]);
   await decir(fl.fin, { c: "feliz", esperar: true });
-  if (estado.f < FLORES.length) { await decir("⏳ Pasan las horas en el jardín…", { c: "normal" }); await espera(1100); return jugarFlor(); }
+  if (estado.f < FLORES.length) { await decir("⏳ Pasan las horas en el jardín…", { c: "feliz" }); await espera(1100); return jugarFlor(); }
   return finalJardin(true);
 }
 
-function todoFlorecido() { FLORES.forEach((f) => { etapa(f.id, 3); plantaEl[f.id].querySelectorAll(".maceta").forEach((m) => m.classList.add("ya")); }); Object.values(camaEl).forEach((c) => c.classList.add("lista")); }
+function todoFlorecido() { FLORES.forEach((f) => { etapa(f.id, 3); plantaEl[f.id].querySelectorAll(".maceta").forEach((m) => m.classList.add("ya")); });  }
 
 async function finalJardin(animado) {
   estado.final = true; guardar(); colorJardin();
-  ponerHora(FLORES[4], false);
+  ponerHora(FLORES[2], false);
   ficha.classList.remove("ver"); ponerBandeja([]); bandeja.style.opacity = 0;
   const cam = document.getElementById("camara");
   if (animado) {
-    await decir("¡LO HICISTE! 🥹🌷 Los cinco parterres están en flor…\n¡Mira cómo despierta todo el jardín!", { c: "feliz", a: "salta" });
+    await decir("¡LO HICISTE! 🥹🌷 Los tres parterres están en flor…\n¡Mira cómo despierta todo el jardín!", { c: "feliz", a: "salta" });
     // floración de todo el jardín
     Object.values(plantaEl).forEach((p, i) => setTimeout(() => { p.classList.add("fiesta"); const r = p.getBoundingClientRect(); corazones(6, r.left + r.width / 2, r.top + 20); }, i * 260));
     lluviaPetalos(70);
@@ -924,7 +934,7 @@ async function finalJardin(animado) {
     await espera(2600);
   } else {
     // al volver: el jardín sigue en flor
-    todoFlorecido(); cam.style.setProperty("--sat", 1.25); cam.style.setProperty("--z", 1.2); bandeja.style.display = "none";
+    todoFlorecido(); cam.style.setProperty("--sat", 1.25); abierto = true; encuadre(); bandeja.style.display = "none";
     $("#sobreFinal").classList.add("ver"); $("#otraVez").style.display = "block";
     lluviaPetalos(18); cara("feliz"); animar("salta");
     await decir("¡Hola otra vez, Amanda! 🌷 Tu jardín sigue en flor.\nTu carta está aquí abajo 💌", { c: "feliz" });
@@ -932,10 +942,9 @@ async function finalJardin(animado) {
   }
   globo.classList.remove("ver");
   // la cámara se aleja y se ve todo el jardín
-  $("#jardin").style.opacity = 0; $("#jardin").style.transform = "translateX(-50%) scale(.7) translateY(60px)";
-  alma.style.transition = "transform 2s, opacity 2s, left 2s"; alma.style.setProperty("--ax", (innerWidth / 2 - 46) + "px");
+  fondo.classList.add("lento"); abierto = true; encuadre(); setTimeout(() => fondo.classList.remove("lento"), 4600);
+  alma.style.transition = "transform 2s, opacity 2s, left 2s"; alma.style.setProperty("--ax", (innerWidth / 2 - 48) + "px");
   $("#titulo").style.opacity = 0; $("#bruma").style.opacity = .35;
-  cam.style.setProperty("--z", 1);
   if (animado) await espera(4300); else await espera(300);
   $("#finalTxt").classList.add("ver"); corazones(16, innerWidth / 2, innerHeight * .45); if (animado) lluviaPetalos(40);
   await espera(animado ? 1800 : 400);
@@ -969,9 +978,10 @@ $("#otraVez").addEventListener("click", (e) => { e.stopPropagation(); try { loca
 
 /* ---------- arranque ---------- */
 async function inicio() {
+  foco = null; encuadre(); cara("feliz");
   // restaurar lo ya hecho
   FLORES.forEach((f, i) => {
-    if (i < estado.f) { etapa(f.id, 3); camaEl[f.cama].classList.add("lista"); plantaEl[f.id].querySelectorAll(".maceta").forEach((m) => m.classList.add("ya")); }
+    if (i < estado.f) { etapa(f.id, 3); plantaEl[f.id].querySelectorAll(".maceta").forEach((m) => m.classList.add("ya")); }
     else if (i === estado.f && estado.p > 0) {
       let e = 0; f.pasos.slice(0, estado.p).forEach((p) => { if (p.e != null) e = p.e; });
       etapa(f.id, e); if (f.id === "orquidea") plantaEl[f.id].querySelectorAll(".maceta").forEach((m) => m.classList.add("ya"));
@@ -984,9 +994,9 @@ async function inicio() {
     await decir("¡Hola, Amanda! 🌺 Bienvenida al Jardín Botánico…\n¿Te acuerdas? Madeira, 10 de septiembre.", { c: "feliz", a: "salta" });
     const r1 = await elegir(["¡Claro que me acuerdo! 🥹", "¿Cómo olvidarlo? 💕"]);
     await decir(r1 === 0 ? "¡Yo también! Francis no para de hablar de ese día 😄" : "¡Imposible! Fue un día precioso ☀️", { c: "feliz", esperar: true });
-    await decir("Pero mira… 🥺 ¡al jardín le faltan sus cinco flores principales! Se quedó casi sin color.", { c: "triste", esperar: true });
-    await decir("Por suerte, Francis te dejó cinco sobres de semillas:\n🌷 tulipanes · 🌺 orquídeas · 🌸 peonías\n🤍 rosas blancas · 🌹 rosas rojas", { c: "feliz", esperar: true });
-    await decir("Cada flor necesita cuidados distintos: su luz, su agua y su horario. ¡Y yo seré tu ayudante de jardinería! 🎀", { c: "normal" });
+    await decir("Pero mira… 🥺 ¡a estos tres parterres les faltan sus flores! Se quedó casi sin color.", { c: "sorpresa", esperar: true });
+    await decir("Por suerte, Francis te dejó tres sobres de semillas:\n🌷 tulipanes · 🌺 orquídeas · 🌸 peonías", { c: "feliz", esperar: true });
+    await decir("Cada flor necesita cuidados distintos: su luz, su agua y su horario. ¡Y yo seré tu ayudante de jardinería! 🎀", { c: "feliz" });
     const r2 = await elegir(["¡Manos a la obra! 🌱", "¿Y si me equivoco? 🙈"]);
     if (r2 === 1) await decir("¡Para eso estoy yo! Si algo no va bien, te aviso y lo intentamos otra vez 💕", { c: "feliz", esperar: true });
     await decir("Arrastra cada cosa desde la bandeja de abajo hasta el parterre que brilla ✨ ¡Empezamos!", { c: "feliz", esperar: true });
