@@ -52,9 +52,9 @@
   // ---------- FOTOS de cada sala (generadas con IA) ----------
   const HF = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/";
   const FOTO = {
-    salon: HF + "hf_20261205_065924_5565c447-6d69-428f-a002-bf33f565e3f7.png",
+    salon: HF + "hf_20261205_072017_ea4a265f-12e2-4f09-b10e-e63022875681.png",
     rosas: HF + "hf_20261205_062453_0857fe48-db73-44bc-ab44-124cc5ff83c4.png",
-    navidad: HF + "hf_20261205_062840_9dad69e0-e706-4a06-bd70-5ca7fd014e07.png"
+    navidad: HF + "hf_20261205_072256_89b1e7ca-fc6b-4762-bab0-3b445b97d807.png"
   };
   // Puertas medidas sobre la foto (en una vista de 1502 x 838):  [día, x0, x1, y0, y1, modo]
   //  modo: "u" = una hoja que gira · "d" = doble hoja · "luz" = algo delante (vela, árbol…): se abre con luz
@@ -63,20 +63,20 @@
   const SALAS = [
     { id: "rosas", nombre: "El Ala Izquierda", foto: FOTO.rosas, puertas: [
       D(18, 697, 818, 325, 545, "d", { grande: true, cinta: "NUESTRO DÍA" }),
-      D(1, 245, 337, 162, 735, "u"), D(13, 425, 468, 258, 628, "u"), D(21, 506, 530, 305, 580, "u"),
-      D(4, 1188, 1283, 162, 735, "u"), D(28, 1053, 1094, 258, 628, "u"), D(17, 985, 1008, 305, 580, "u")
+      D(1, 245, 337, 162, 735, "d", { lado: "i" }), D(13, 425, 468, 258, 628, "d", { lado: "i" }), D(21, 506, 530, 305, 580, "d", { lado: "i" }),
+      D(4, 1188, 1283, 162, 735, "d", { lado: "d" }), D(28, 1053, 1094, 258, 628, "d", { lado: "d" }), D(17, 985, 1008, 305, 580, "d", { lado: "d" })
     ] },
     { id: "salon", nombre: "El Gran Salón", foto: FOTO.salon, puertas: [
-      D(31, 685, 817, 201, 413, "luz", { grande: true, cinta: "EL GRAN DÍA" }),
-      D(12, 172, 216, 95, 201, "luz"), D(27, 398, 475, 231, 356, "u"), D(7, 529, 605, 231, 356, "u"),
-      D(20, 897, 974, 231, 356, "u"), D(9, 1028, 1104, 231, 356, "u"), D(29, 1286, 1330, 95, 201, "luz"),
-      D(26, 39, 126, 426, 774, "luz"), D(14, 186, 239, 454, 722, "luz"), D(6, 281, 317, 472, 710, "luz"), D(5, 383, 467, 485, 677, "u"),
-      D(16, 1036, 1120, 485, 677, "u"), D(11, 1185, 1221, 472, 710, "luz"), D(30, 1263, 1316, 454, 722, "luz"), D(8, 1377, 1463, 426, 774, "luz")
+      D(31, 686, 818, 201, 404, "d", { grande: true, cinta: "EL GRAN DÍA" }),
+      D(12, 169, 220, 22, 205, "luz"), D(25, 264, 301, 103, 250, "luz"), D(29, 1279, 1331, 22, 198, "luz"), D(3, 1209, 1240, 103, 242, "luz"),
+      D(27, 387, 480, 186, 356, "d"), D(7, 521, 614, 186, 356, "d"), D(20, 889, 982, 186, 356, "d"), D(9, 1023, 1116, 186, 356, "d"),
+      D(26, 39, 129, 428, 774, "luz"), D(14, 184, 242, 454, 722, "luz"), D(6, 281, 320, 472, 712, "luz"), D(5, 382, 469, 485, 677, "u"),
+      D(16, 1035, 1121, 485, 677, "u"), D(11, 1183, 1222, 472, 712, "luz"), D(30, 1261, 1318, 454, 722, "luz"), D(8, 1377, 1465, 428, 774, "luz")
     ] },
     { id: "navidad", nombre: "El Ala Derecha", foto: FOTO.navidad, puertas: [
-      D(24, 702, 800, 357, 550, "d", { grande: true, cinta: "NOCHEBUENA" }),
-      D(2, 180, 282, 236, 780, "u"), D(25, 418, 458, 330, 648, "u"), D(23, 520, 544, 375, 525, "luz"), D(22, 577, 590, 390, 500, "luz"),
-      D(19, 1220, 1322, 236, 780, "u"), D(3, 1045, 1085, 330, 648, "u"), D(15, 958, 982, 375, 525, "luz"), D(10, 912, 925, 390, 500, "luz")
+      D(24, 705, 802, 356, 550, "d", { grande: true, cinta: "NOCHEBUENA" }),
+      D(2, 181, 284, 235, 779, "d", { lado: "i" }), D(22, 418, 457, 330, 648, "d", { lado: "i" }), D(23, 523, 543, 373, 596, "d", { lado: "i" }),
+      D(19, 1220, 1324, 235, 779, "d", { lado: "d" }), D(10, 1045, 1083, 330, 648, "d", { lado: "d" }), D(15, 959, 980, 373, 596, "d", { lado: "d" })
     ] }
   ];
   const salaDe = (n) => SALAS.findIndex((s) => s.puertas.some((p) => p.n === n));
@@ -89,7 +89,7 @@
   }
   function htmlPuerta(p, src) {
     const libre = desbloqueado(p.n), esHoy = libre && p.n === diaDeHoy() && !VISTA_PREVIA, vista = abiertas.includes(p.n) && libre;
-    const cls = ["pf", libre ? "libre" : "cerrada", esHoy ? "hoy" : "", vista ? "vista" : "", p.grande ? "grande" : "", "m-" + p.modo].join(" ");
+    const cls = ["pf", p.lado ? "lado-" + p.lado : "", libre ? "libre" : "cerrada", esHoy ? "hoy" : "", vista ? "vista" : "", p.grande ? "grande" : "", "m-" + p.modo].join(" ");
     const r = p.arcoR.toFixed(1);
     const estilo = `left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%;--arco:50% 50% 0 0 / ${r}% ${r}% 0 0;--arcoI:100% 0 0 0 / ${r}% 0 0 0;--arcoD:0 100% 0 0 / 0 ${r}% 0 0`;
     let hojas = "";

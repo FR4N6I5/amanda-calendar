@@ -149,3 +149,15 @@ main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);m
 .regalosF .regalo-a.foto img{position:relative;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 .15cqw .25cqw #0007) brightness(.92) sepia(.08)}
 .regalosF .regalo-a.foto .sombra{position:absolute;left:4%;right:4%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(closest-side,#2a0a06aa,#2a0a0600);transform:translateY(40%)}
 @media (hover:hover){.regalosF .regalo-a.foto:hover img{filter:drop-shadow(0 0 .6cqw #ffd77a) brightness(1.05)}}
+
+/* puertas de los pasillos: solo se abre la hoja del lado de la pared, hacia afuera */
+.pf.lado-i .hojaF.d,.pf.lado-d .hojaF.i{transform:none!important}
+.pf.lado-i .hojaF.d::after,.pf.lado-d .hojaF.i::after{opacity:0!important}
+@media (hover:hover){
+  .pf.libre.lado-i:hover .hojaF.i{transform:rotateY(-58deg)}
+  .pf.libre.lado-d:hover .hojaF.d{transform:rotateY(58deg)}
+}
+.pf.libre.lado-i.ajar .hojaF.i{transform:rotateY(-58deg)}
+.pf.libre.lado-d.ajar .hojaF.d{transform:rotateY(58deg)}
+.pf.lado-i.entrando .hojaF.i{transform:rotateY(-105deg)!important}
+.pf.lado-d.entrando .hojaF.d{transform:rotateY(105deg)!important}
