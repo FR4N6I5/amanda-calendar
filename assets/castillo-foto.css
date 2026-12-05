@@ -168,5 +168,5 @@ main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);m
   -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 0 9%,#0000 11% 89%,#000 91%),linear-gradient(#000 0 27%,#0000 31%);mask-composite:intersect}
 /* cartas más anchas (rectangulares) */
 #mundo .m-contenido{max-width:min(92vw,760px)}
-.letreroF{z-index:60;transition:opacity .6s}.letreroF.oculto{opacity:0;visibility:hidden;animation:none}
+.letreroF{z-index:51;transition:opacity .6s}.letreroF.oculto{opacity:0;visibility:hidden;animation:none}
 .letreroF{left:0!important;right:0;margin:0 auto;width:max-content;transform:none}
