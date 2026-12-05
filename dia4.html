@@ -112,6 +112,12 @@ h1{color:#4a0a17;font-family:var(--serif);font-weight:500;font-size:28px;line-he
 #carta .firma{font-family:var(--mano);font-size:27px;color:var(--rosa);text-align:right;margin-top:14px}
 #cerrar{display:block;margin:18px auto 2px;padding:11px 20px;border-radius:999px;border:1px solid var(--beige2);background:#fff;color:var(--tinta);font:600 13px var(--sans);cursor:pointer}
 
+
+/* revisita: la sala de las cartas del castillo, Alma entrega la carta */
+body.revisita{background:#1a040a}
+body.revisita::before{opacity:1;background:radial-gradient(70% 60% at 50% 45%,#1a040a40,#1a040acc 85%),linear-gradient(#0000 55%,#120307aa),url("https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_065117_fe9135d5-9722-4d09-8acb-a55772769fbe.png") center 60%/cover no-repeat;background-size:cover}
+body.revisita #velo{background:#1a040a8c}
+body.revisita #reiniciar{color:#f6dfa4}
 #bloqueo{position:fixed;inset:0;z-index:100;display:none;place-items:center;text-align:center;padding:30px;background:var(--crema)}
 #bloqueo h2{font-family:var(--serif);font-weight:500;font-size:32px;margin:10px 0}
 #bloqueo p{color:var(--tinta2);font-size:15px;line-height:1.6}
@@ -455,13 +461,18 @@ async function veteLlorando() {
 $("#reiniciar").addEventListener("click", (e) => { e.stopPropagation(); try { localStorage.removeItem("amanda-dia4"); } catch (x) {} location.reload(); });
 
 // si ya terminó antes: Alma la saluda y la carta está en el suelo
-if (estado.final) {
-  setTimeout(() => {
-    capi.dataset.cara = "feliz"; animar("salta");
-    globo.classList.add("ver"); texto.textContent = "¡Hola otra vez, guapa! Tu carta sigue aquí 💌";
-    dejarCarta(); cartaVista = true; $("#reiniciar").style.display = "block";
+const yaPaso = !previa && Date.now() >= ABRE + 24 * 3600 * 1000;
+if (estado.final || estado.triste || yaPaso) {
+  // al volver: la parte final — Alma entrega la carta en la sala de las cartas
+  document.body.classList.add("revisita"); cartaVista = true;
+  setTimeout(async () => {
+    capi.dataset.cara = "feliz"; animar("salta"); capi.classList.add("consobre");
+    globo.classList.add("ver"); texto.textContent = "¡Hola otra vez, princesa! Aquí tienes tu carta 💌";
+    await espera(1800);
+    capi.classList.remove("consobre"); dejarCarta(); corazones(10); abrirCarta();
+    $("#reiniciar").style.display = "block";
   }, 500);
-} else if (estado.triste) {
+} else if (false) {
   capi.style.display = "none";
   setTimeout(() => { dejarCarta(); $("#sobreSuelo").style.left = (window.innerWidth / 2 - 32) + "px"; $("#reiniciar").style.display = "block"; }, 300);
 } else
