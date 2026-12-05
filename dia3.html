@@ -165,6 +165,33 @@ canvas.pieza.destello{animation:destello .7s ease-out}
 .volver{display:inline-flex!important;align-items:center;gap:7px}
 .volver .mini{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10, 0 0 0 1.5px #e0bb6c;position:relative;flex:none}
 .volver .mini::after{content:"";position:absolute;right:3px;top:10px;width:2.5px;height:2.5px;border-radius:50%;background:#e0bb6c}
+
+/* ---------- sala del día 3 (al volver): el rompecabezas como cuadro y la carta sobre la mesa ---------- */
+#sala3{position:fixed;inset:0;z-index:40;background:#1a040a;overflow:hidden;animation:fundeSala 1s ease-out}
+@keyframes fundeSala{from{opacity:0}to{opacity:1}}
+#sala3 .esc{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 1.7914));height:calc(max(100vw,calc(100vh * 1.7914)) / 1.7914);transform:translate(-50%,-50%)}
+#sala3 .esc>img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#sala3 .cuadro{position:absolute;left:39.4%;top:11.8%;width:21.3%;height:29.7%;overflow:hidden;box-shadow:inset 0 0 1.2vw #0006}
+#sala3 .cuadro img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95) sepia(.06)}
+#sala3 .cuadro::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff2 0 18%,#fff0 40%),radial-gradient(90% 90% at 50% 40%,#0000 60%,#2a0a0644);pointer-events:none}
+#sala3 .sobre3{position:absolute;left:50.6%;top:63.2%;width:6.4%;aspect-ratio:64/46;transform:translate(-50%,-50%) rotate(-8deg);border:none;background:none;padding:0;cursor:pointer;
+  filter:drop-shadow(0 .4vw .5vw #3a0a0866);animation:flota 2.6s ease-in-out infinite}
+#sala3 .sobre3 svg{width:100%;height:100%;display:block}
+@keyframes flota{50%{transform:translate(-50%,-62%) rotate(-5deg)}}
+#sala3 .pista{position:absolute;left:50.6%;top:54%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:#16040acc;border:1px solid #e0bb6c66;color:#f6dfa4;
+  font:500 12px var(--sans,system-ui);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;pointer-events:none;animation:latido3 1.8s ease-in-out infinite}
+@keyframes latido3{50%{opacity:.55}}
+#sala3 .volver{position:fixed;z-index:3;color:#f6dfa4;text-shadow:0 1px 6px #000a}
+#velo3{position:fixed;inset:0;z-index:60;background:#1a040a8c;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:.45s}
+#velo3.ver{opacity:1;visibility:visible}
+#tarjeta3{position:fixed;z-index:64;left:50%;top:50%;width:min(92vw,380px);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;display:none;
+  transform:translate(-50%,-50%);border-radius:18px;padding:24px 20px 20px;background:linear-gradient(180deg,#2b070e,#1a0408);border:1px solid #e0bb6c40;box-shadow:0 30px 60px #000a;color:#f6ebe0;text-align:left}
+#tarjeta3 .chip{display:inline-block;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#f6dfa4,#d6a955);color:#4a0a17;font:700 12px var(--sans,system-ui)}
+#tarjeta3 h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:26px;margin:12px 0 14px;line-height:1.2}
+#tarjeta3 .x{position:absolute;right:12px;top:8px;background:none;border:none;color:#f6ebe0;font-size:28px;opacity:.6;cursor:pointer}
+#tarjeta3 .papel{--l:30px;background-color:#fbf3e7;color:#3a0a12;border-radius:6px;padding:var(--l) 20px var(--l);font-family:"Fraunces",Georgia,serif;font-size:17px;line-height:var(--l);
+  white-space:pre-line;box-shadow:0 10px 26px #0007;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--l) - 1px),#e2cfb8 calc(var(--l) - 1px) var(--l));
+  background-position:0 calc(var(--l) * -0.2);-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -305,6 +332,30 @@ if (!previa && Date.now() < ABRE) {
   iniciar();
 }
 
+
+/* ---------- al volver (pasado el día 3): la sala con el cuadro y la carta ---------- */
+const SALA3 = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_074346_c529aaa3-5ef2-44d2-8379-052aa5f44aef.png";
+function mostrarSala3() {
+  const sobreSVG = '<svg viewBox="0 0 64 46"><rect x="2" y="2" width="60" height="42" rx="4" fill="#fbf3e7" stroke="#d9c3a3" stroke-width="1"/><path d="M3 4 L32 26 L61 4" stroke="#cdb391" stroke-width="2" fill="none"/><circle cx="32" cy="25" r="6" fill="#8e0d22"/><path d="M32 28.5s-3-1.9-3.8-3.7c-.6-1.3.2-2.7 1.6-2.7.8 0 1.4.5 2.2 1.3.8-.8 1.4-1.3 2.2-1.3 1.4 0 2.2 1.4 1.6 2.7-.8 1.8-3.8 3.7-3.8 3.7z" fill="#f6dfa4"/></svg>';
+  const sala = document.createElement("div"); sala.id = "sala3";
+  sala.innerHTML = `<div class="esc"><img src="${SALA3}" alt=""><div class="cuadro"><img src="${FOTO}" alt="Nuestro rompecabezas"></div>
+    <div class="pista">tu carta 💌</div><button class="sobre3" aria-label="Leer la carta">${sobreSVG}</button></div>
+    <a class="volver" href="index.html"><span class="mini"></span>Volver al castillo</a>
+    <div id="velo3"></div>
+    <div id="tarjeta3" role="dialog"><button class="x" aria-label="Cerrar">×</button><span class="chip">3 de diciembre</span><h2>Para ti 💌</h2><div class="papel"></div></div>`;
+  document.body.appendChild(sala);
+  sala.querySelector(".papel").textContent = TEXTOS.carta + "\n\n" + TEXTOS.firma;
+  const t = sala.querySelector("#tarjeta3"), v = sala.querySelector("#velo3");
+  const abrir = () => {
+    v.classList.add("ver"); t.style.display = "block"; t.scrollTop = 0;
+    t.animate([{ transform: "translate(-50%,-30%) scale(.3,.1)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1,.34)", opacity: 1, offset: .55 }, { transform: "translate(-50%,-50%) scale(1,1)" }],
+      { duration: 900, easing: "cubic-bezier(.25,.8,.3,1)", fill: "forwards" });
+  };
+  const cerrar = () => { t.style.display = "none"; v.classList.remove("ver"); };
+  sala.querySelector(".sobre3").addEventListener("click", abrir);
+  t.querySelector(".x").addEventListener("click", cerrar); v.addEventListener("click", cerrar);
+}
+
 function iniciar() {
   /* ---------- estado guardado ---------- */
   let estado = { puestas: [], completo: false, guardada: false };
@@ -312,7 +363,7 @@ function iniciar() {
   /* Pasado el día 3 (o si ya lo terminó con otra versión), el rompecabezas se muestra siempre completo, con la carta guardada */
   const yaPaso = !previa && Date.now() >= ABRE + 24 * 3600 * 1000;
   let antes = false; try { antes = Object.keys(localStorage).some((k) => k.startsWith("amanda-dia3-rompecabezas") && k !== CLAVE && JSON.parse(localStorage.getItem(k) || "{}").completo); } catch (e) {}
-  if ((yaPaso || antes) && !estado.completo) { estado.completo = true; estado.guardada = true; }
+  if (yaPaso || antes) { mostrarSala3(); return; }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
 
   const escena = $("#escena"), tablero = $("#tablero");
