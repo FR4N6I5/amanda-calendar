@@ -654,11 +654,11 @@ async function recortarHoja(url, corte = 0) {
 }
 // reparte muchas plantitas dentro del parterre (rejilla al tresbolillo con un poco de azar)
 function sembrar(c) {
-  const TAM = { tulipan: 5.6, orquidea: 4.6, peonia: 3.4 }[c.flor];
+  const TAM = { tulipan: 5.4, orquidea: 4.4, peonia: 3.4 }[c.flor];
   const xs = c.poly.map((p) => p[0]), ys = c.poly.map((p) => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   let sem = 7; const azar = () => ((sem = (sem * 9301 + 49297) % 233280) / 233280);
-  const dx = TAM * .5, dy = TAM * .5 * AR * .55, out = [];
+  const dx = TAM * .95, dy = TAM * .95 * AR * .5, out = [];
   const dentro = (x, y) => [[0, 0], [-dx * .55, 0], [dx * .55, 0], [0, -dy * .5], [0, dy * .35]].every(([a, b]) => enPoligono([x + a, y + b], c.poly));
   let fila = 0;
   for (let y = y0 + dy * .6; y < y1; y += dy, fila++) for (let x = x0 + (fila % 2 ? dx / 2 : 0); x < x1; x += dx) {
