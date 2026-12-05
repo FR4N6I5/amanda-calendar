@@ -178,11 +178,11 @@ header > *{pointer-events:auto}
 @keyframes caePetalo{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 .corazon{position:fixed;z-index:26;pointer-events:none;font-size:20px;animation:sube 2.2s ease-out forwards}
 @keyframes sube{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-200px) scale(1.2)}}
-#finalTxt{position:fixed;left:0;right:0;top:30%;z-index:22;text-align:center;color:#fff;opacity:0;pointer-events:none;transition:opacity 1.4s;text-shadow:0 3px 20px #000b}
+#finalTxt{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);z-index:22;text-align:center;color:#fff;opacity:0;pointer-events:none;transition:opacity 1.4s;text-shadow:0 3px 20px #000b}
 #finalTxt.ver{opacity:1}
 #finalTxt small{display:block;font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#f6dfa4;margin-bottom:6px}
 #finalTxt b{font:500 38px/1.05 var(--serif);font-style:italic}
-#postal{position:fixed;z-index:23;left:50%;top:48%;width:min(62vw,250px);background:#fff;padding:9px 9px 34px;border-radius:3px;box-shadow:0 20px 40px #0008;transform:translate(-50%,-50%) rotate(-5deg) scale(.4);opacity:0;transition:transform 1.2s cubic-bezier(.3,1.4,.4,1),opacity .8s;pointer-events:none}
+#postal{position:fixed;z-index:23;left:50%;top:56%;width:min(62vw,250px);background:#fff;padding:9px 9px 34px;border-radius:3px;box-shadow:0 20px 40px #0008;transform:translate(-50%,-50%) rotate(-5deg) scale(.4);opacity:0;transition:transform 1.2s cubic-bezier(.3,1.4,.4,1),opacity .8s;pointer-events:none}
 #postal.ver{opacity:1;transform:translate(-50%,-50%) rotate(-5deg)}
 #postal img{width:100%;display:block}
 #postal p{position:absolute;bottom:7px;left:0;right:0;text-align:center;font:700 20px var(--mano);color:#5a3e36}
@@ -615,7 +615,7 @@ function encuadre() {
   const vw = innerWidth, vh = innerHeight, tray = $("#bandeja").offsetHeight || 104;
   let w, h, x, y;
   if (abierto) {                                   // vista completa del jardín
-    if (vw / vh < 1) { w = vw; h = w / AR; x = 0; y = (vh - h) / 2 + vh * .08; }
+    if (vw / vh < 1) { h = vh * .5; w = h * AR; x = (vw - w) / 2 - w * .06; y = vh * .3; }
     else { w = Math.max(vw, vh * AR); h = w / AR; x = (vw - w) / 2; y = (vh - h) / 2; }
   } else if (vw / vh < 1) {                        // teléfono en vertical: la foto va abajo y la cámara viaja de parterre en parterre
     h = Math.min(vh * .58, (vh - tray) * .72); w = h * AR;
