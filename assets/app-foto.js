@@ -66,7 +66,7 @@
       D(1, 245, 337, 162, 735, "d", { lado: "i" }), D(13, 425, 468, 258, 628, "d", { lado: "i" }), D(21, 506, 530, 305, 580, "d", { lado: "i" }),
       D(4, 1188, 1283, 162, 735, "d", { lado: "d" }), D(28, 1053, 1094, 258, 628, "d", { lado: "d" }), D(17, 985, 1008, 305, 580, "d", { lado: "d" })
     ] },
-    { id: "salon", nombre: "El Gran Salón", foto: FOTO.salon, puertas: [
+    { id: "salon", nombre: "El Gran Salón", foto: FOTO.salon, parche: HF + "hf_20261205_074049_9edf47e1-b282-4c8e-ad30-42f29e9cb805.png", puertas: [
       D(31, 686, 818, 201, 404, "d", { grande: true, cinta: "EL GRAN DÍA" }),
       D(12, 169, 220, 22, 205, "luz", { pd: true }), D(25, 264, 301, 103, 250, "luz"), D(29, 1279, 1331, 22, 198, "luz", { pd: true }), D(3, 1209, 1240, 103, 242, "luz"),
       D(27, 387, 480, 186, 356, "d"), D(7, 521, 614, 186, 356, "d"), D(20, 889, 982, 186, 356, "d"), D(9, 1023, 1116, 186, 356, "d"),
@@ -174,7 +174,7 @@
   const nav = document.createElement("div"); nav.id = "navSalas"; castillo.appendChild(nav);
   function construir(nuevo) {
     pista.innerHTML = SALAS.map((sala) => `<section class="sala" data-sala="${sala.id}"><div class="ventana-sala"><div class="escenario">
-        <img class="fondo" src="${sala.foto}" alt="" decoding="async" ${sala.id === "salon" ? 'fetchpriority="high"' : ""}>
+        <img class="fondo" src="${sala.foto}" alt="" decoding="async" ${sala.id === "salon" ? 'fetchpriority="high"' : ""}>${sala.parche ? `<img class="fondo parcheF" src="${sala.parche}" alt="" decoding="async">` : ""}
         ${sala.puertas.map((p) => htmlPuerta(p, sala.foto)).join("")}
         ${htmlTapas(sala)}
         ${sala.id === "salon" ? htmlRegalos(nuevo) : ""}

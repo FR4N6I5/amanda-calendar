@@ -162,3 +162,7 @@ main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);m
 .pf.lado-i.entrando .hojaF.i{transform:rotateY(-105deg)!important}
 .pf.lado-d.entrando .hojaF.d{transform:rotateY(105deg)!important}
 .pf.pd .placaF{bottom:auto;top:16%}
+/* parche del salón: tapa las puertas de las esquinas de la galería con la pared de otra versión de la foto */
+.parcheF{pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,#000 0 9%,#0000 11% 89%,#000 91%),linear-gradient(#000 0 27%,#0000 31%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 0 9%,#0000 11% 89%,#000 91%),linear-gradient(#000 0 27%,#0000 31%);mask-composite:intersect}
