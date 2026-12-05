@@ -28,8 +28,7 @@
 
   // ----- Textos -----
   document.title = "Para " + C.para + " ❤️ Calendario de Adviento";
-  ["#sobrePara", "#titPara", "#sobreNombre"].forEach((s) => ($(s).textContent = C.para));
-  $("#sobreDe").textContent = "De parte de " + C.de.replace(/^tu /i, "tu ");
+  $("#titPara").textContent = C.para;
 
   // ----- Iconos -----
   const P = {
@@ -234,14 +233,30 @@
   }
 
   // ----- Sobre -----
+  // ----- Entrada: Alma y la puerta, con un saludo distinto cada día -----
+  const SALUDOS = [
+    "¿Lista para el día de hoy? 💕", "¡Hola, guapa! Bienvenida 🌸", "¡Hola, preciosa! ¿Lista para entrar?",
+    "¡Te estaba esperando! ✨", "¡Buenos días, princesa! 👑", "Pasa, pasa… ¡hoy hay sorpresa! 🎁",
+    "¿Adivina quién te extrañó? 🥺", "¡Holi, Amanda! ¿Entramos? 🚪", "¡Qué bonita vienes hoy! 😍",
+    "Shhh… detrás de la puerta hay algo para ti 🤫", "¡Hola, mi reina! Bienvenida otra vez 💖", "¿Preparada? ¡Abre la puerta! ✨",
+    "¡Llegó mi visita favorita! 🥰", "Hoy toca otra sorpresita… ¿lista? 🎀", "¡Bienvenida a tu lugar bonito! 🏡",
+    "¡Hola, guapísima! Te guardé algo 💌", "¿Sabías que Francis te quiere muchísimo? Pasa y verás 💕", "¡Buenos días, preciosa! ☀️",
+    "Toc, toc… ¡es para ti! 🚪", "¡Ya falta poquito para Navidad! 🎄", "¡Hola, princesa! ¿Me das un abrazo? 🤗",
+    "¡Qué alegría verte! Entra 💖", "Mañana es Nochebuena… ¡pero hoy también hay algo! ✨", "¡Feliz Nochebuena, Amanda! 🎄",
+    "¡FELIZ NAVIDAD, preciosa! 🎅", "¡Hola de nuevo, guapa! 🌟", "¿Lista para otra sorpresa? 🎁",
+    "¡Bienvenida, mi Amanda! 💕", "Ya casi termina el año… ¡entra! ✨", "¡Mañana es el gran día! 🥂", "¡Hoy es EL GRAN DÍA! ¡Entra! 🎆"
+  ];
+  const diaCT = (() => { const h = hoy(); const ct = new Date(h.getTime() - 6 * 36e5); return ct.getUTCMonth() === 11 ? ct.getUTCDate() : 1; })();
+  $("#saludo").textContent = SALUDOS[(diaCT - 1) % SALUDOS.length];
   const sobre = $("#sobre");
   let yaVisto = false;
   try { yaVisto = sessionStorage.getItem(KEY + "-sobre"); } catch (e) {}
   if (yaVisto) sobre.classList.add("fuera");
   sobre.addEventListener("click", () => {
-    $("#sobreBtn").classList.add("abierto");
+    if (sobre.classList.contains("abriendo")) return;
+    sobre.classList.add("abriendo");
     try { sessionStorage.setItem(KEY + "-sobre", "1"); } catch (e) {}
-    setTimeout(() => sobre.classList.add("fuera"), 900);
+    setTimeout(() => sobre.classList.add("fuera"), 1700);
   });
 
   pintar();
