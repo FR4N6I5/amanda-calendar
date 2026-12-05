@@ -115,7 +115,7 @@ header > *{pointer-events:auto}
 /* ---------- parterres sobre la foto ---------- */
 #marcas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #marcas polygon{fill:#0000;stroke:#fff0;stroke-width:.35;transition:fill .3s,stroke .3s;vector-effect:non-scaling-stroke}
-#marcas polygon.activa{stroke:#fff;stroke-width:3;fill:#fff3c41a;animation:marcaLate 1.6s ease-in-out infinite}
+#marcas polygon.activa{stroke:#fffbe0;stroke-width:4;fill:#fff3c41a;animation:marcaLate 1.6s ease-in-out infinite}
 #marcas polygon.sobre{stroke:#ffe58f;stroke-width:4;fill:#ffe58f33;animation:none}
 #marcas polygon.error{stroke:#ff6b6b;stroke-width:4;fill:#ff6b6b22;animation:none}
 @keyframes marcaLate{50%{stroke-opacity:.35;fill:#fff3c40a}}
@@ -439,7 +439,7 @@ function elegir(lista) {
 }
 async function caminarA(el) {
   const r = el.getBoundingClientRect();
-  const x = Math.max(4, Math.min(innerWidth - 100, r.left + r.width / 2 - 48));
+  let x = r.left + r.width / 2 - 48 - 110; if (x < 4) x = r.left + r.width / 2 + 62; x = Math.max(4, Math.min(innerWidth - 100, x));
   const antes = parseFloat(getComputedStyle(alma).getPropertyValue("--ax")) || 12;
   alma.classList.toggle("mira", x < antes);
   alma.classList.add("camina"); alma.style.setProperty("--ax", x + "px");
@@ -550,7 +550,7 @@ function svgRosas(blanca) {
 /* ---------- las cinco flores ---------- */
 // Parterres medidos sobre la foto (en % del ancho y alto de la imagen)
 const CAMAS = [
-  { id: "sol", flor: "tulipan", poly: [[0, 73.5], [31.9, 56], [47.4, 70.8], [19.6, 99.6], [0, 99.6]], c: [24, 76], w: 30, cartel: [24, 87, "☀️ Mucho sol"], hoyos: [[15, 80], [25, 73], [34, 77]] },
+  { id: "sol", flor: "tulipan", poly: [[0, 73.5], [31.9, 56], [47.4, 70.8], [19.6, 99.6], [0, 99.6]], c: [24, 76], w: 25, cartel: [24, 87, "☀️ Mucho sol"], hoyos: [[15, 80], [25, 73], [34, 77]] },
   { id: "filtrada", flor: "orquidea", poly: [[41.6, 48.3], [67, 32.6], [81, 36.6], [57.7, 60.8]], c: [61, 47], w: 22, cartel: [58, 63, "🌿 Luz filtrada"], hoyos: [[56, 49], [62, 45], [68, 42]] },
   { id: "amplio", flor: "peonia", poly: [[71.8, 29.2], [82.8, 20], [97.5, 21.8], [84.8, 33.5]], c: [84, 27], w: 16, cartel: [88, 37, "↔ Espacio amplio"], hoyos: [[80, 27], [85, 25], [90, 25]] }
 ];
@@ -877,7 +877,7 @@ function pasoSobre(fl) {
       soltar: (id, x, y) => {
         const c = camaEn(x, y); if (!c) return false;
         const fid = id.slice(2);
-        if (fid !== fl.id) { errorCama(c, `Ese sobre es de ${NOMBRE_ITEM[id].toLowerCase()} 😊 Ahora tocan las ${fl.nombre.toLowerCase()}.`); return false; }
+        if (fid !== fl.id) { errorCama(c, `Ese sobre es de ${NOMBRE_ITEM[id].toLowerCase()} 😊 Ahora toca: ${fl.emoji} ${fl.nombre}.`); return false; }
         if (c !== fl.cama) { errorCama(c, `Casi… ${PISTA_CAMA[fl.id]}`); return false; }
         manejador = null; campanita(); cara("feliz"); animar("salta");
         listo(); return true;
