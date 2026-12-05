@@ -123,7 +123,7 @@
   function htmlRegalos(nuevo) {
     const lista = abiertas.filter((n) => desbloqueado(n)).sort((a, b) => a - b);
     return `<div class="regalosF">${lista.map((n, i) => {
-      const s = HUECOS[i % HUECOS.length];
+      const s0 = HUECOS[i % HUECOS.length], s = Object.assign({}, s0, { t: s0.t * 1.35 });
       return `<button class="regalo-a${n === nuevo ? " nuevo" : ""}" data-regalo="${n}" aria-label="Regalo del día ${n}"
         style="left:calc(${s.x / 15.02}% - ${s.t / 2}cqw);top:calc(${s.y / 8.383}% - ${s.t}cqw);width:${s.t}cqw;transform:rotate(${s.r}deg);z-index:${Math.round(s.y)}">${svgRegalo(n)}<span class="etq">Día ${n}</span></button>`;
     }).join("")}</div>`;
