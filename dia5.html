@@ -615,7 +615,7 @@ function encuadre() {
   const vw = innerWidth, vh = innerHeight, tray = $("#bandeja").offsetHeight || 104;
   let w, h, x, y;
   if (abierto) {                                   // vista completa del jardín
-    if (vw / vh < 1) { h = vh * .5; w = h * AR; x = (vw - w) / 2 - w * .06; y = vh * .3; }
+    if (vw / vh < 1) { w = vw * 1.08; h = w / AR; x = -vw * .04; y = vh * .36; }
     else { w = Math.max(vw, vh * AR); h = w / AR; x = (vw - w) / 2; y = (vh - h) / 2; }
   } else if (vw / vh < 1) {                        // teléfono en vertical: la foto va abajo y la cámara viaja de parterre en parterre
     h = Math.min(vh * .58, (vh - tray) * .72); w = h * AR;
