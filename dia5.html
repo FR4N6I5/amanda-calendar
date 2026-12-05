@@ -550,7 +550,7 @@ function svgRosas(blanca) {
 /* ---------- las cinco flores ---------- */
 // Parterres medidos sobre la foto (en % del ancho y alto de la imagen)
 const CAMAS = [
-  { id: "sol", flor: "tulipan", poly: [[0, 73.5], [31.9, 56], [47.4, 70.8], [19.6, 99.6], [0, 99.6]], c: [24, 76], w: 30, cartel: [22, 93, "☀️ Mucho sol"], hoyos: [[15, 80], [25, 73], [34, 77]] },
+  { id: "sol", flor: "tulipan", poly: [[0, 73.5], [31.9, 56], [47.4, 70.8], [19.6, 99.6], [0, 99.6]], c: [24, 76], w: 30, cartel: [24, 87, "☀️ Mucho sol"], hoyos: [[15, 80], [25, 73], [34, 77]] },
   { id: "filtrada", flor: "orquidea", poly: [[41.6, 48.3], [67, 32.6], [81, 36.6], [57.7, 60.8]], c: [61, 47], w: 22, cartel: [58, 63, "🌿 Luz filtrada"], hoyos: [[56, 49], [62, 45], [68, 42]] },
   { id: "amplio", flor: "peonia", poly: [[71.8, 29.2], [82.8, 20], [97.5, 21.8], [84.8, 33.5]], c: [84, 27], w: 16, cartel: [88, 37, "↔ Espacio amplio"], hoyos: [[80, 27], [85, 25], [90, 25]] }
 ];
@@ -599,7 +599,6 @@ const AR = 2752 / 1536;
 CAMAS.forEach((c) => {
   const f = FLORES.find((x) => x.id === c.flor);
   const pts = c.poly.map((p) => p.join(",")).join(" ");
-  if (c.id === "filtrada") marcas.insertAdjacentHTML("beforeend", `<polygon class="sombraF" points="${pts}"/>`);
   marcas.insertAdjacentHTML("beforeend", `<polygon data-cama="${c.id}" points="${pts}"/>`);
   polyEl[c.id] = marcas.querySelector(`polygon[data-cama="${c.id}"]`);
   const z = document.createElement("div"); z.className = "zona"; z.dataset.cama = c.id;
@@ -624,7 +623,7 @@ function encuadre() {
     const cx = foco ? foco[0] / 100 * w : w * .5;
     x = Math.min(0, Math.max(vw - w, vw / 2 - cx));
   } else {                                         // escritorio: cubre toda la pantalla, con un poco de zoom hacia el parterre activo
-    w = Math.max(vw, vh * AR) * 1.12; h = w / AR;
+    w = Math.max(vw, vh * AR) * (foco ? 1.04 : 1); h = w / AR;
     const cx = foco ? foco[0] / 100 * w : w * .5, cy = foco ? foco[1] / 100 * h : h * .6;
     x = Math.min(0, Math.max(vw - w, vw / 2 - cx)); y = Math.min(0, Math.max(vh - h, vh * .6 - cy));
   }
