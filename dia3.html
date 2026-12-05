@@ -334,11 +334,11 @@ if (!previa && Date.now() < ABRE) {
 
 
 /* ---------- al volver (pasado el día 3): la sala con el cuadro y la carta ---------- */
-const SALA3 = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_074346_c529aaa3-5ef2-44d2-8379-052aa5f44aef.png";
+var SALA3 = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_074346_c529aaa3-5ef2-44d2-8379-052aa5f44aef.png";
 function mostrarSala3() {
   const sobreSVG = '<svg viewBox="0 0 64 46"><rect x="2" y="2" width="60" height="42" rx="4" fill="#fbf3e7" stroke="#d9c3a3" stroke-width="1"/><path d="M3 4 L32 26 L61 4" stroke="#cdb391" stroke-width="2" fill="none"/><circle cx="32" cy="25" r="6" fill="#8e0d22"/><path d="M32 28.5s-3-1.9-3.8-3.7c-.6-1.3.2-2.7 1.6-2.7.8 0 1.4.5 2.2 1.3.8-.8 1.4-1.3 2.2-1.3 1.4 0 2.2 1.4 1.6 2.7-.8 1.8-3.8 3.7-3.8 3.7z" fill="#f6dfa4"/></svg>';
   const sala = document.createElement("div"); sala.id = "sala3";
-  sala.innerHTML = `<div class="esc"><img src="${SALA3}" alt=""><div class="cuadro"><img src="${FOTO}" alt="Nuestro rompecabezas"></div>
+  sala.innerHTML = `<div class="esc"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_074346_c529aaa3-5ef2-44d2-8379-052aa5f44aef.png" alt=""><div class="cuadro"><img src="${FOTO}" alt="Nuestro rompecabezas"></div>
     <div class="pista">tu carta 💌</div><button class="sobre3" aria-label="Leer la carta">${sobreSVG}</button></div>
     <a class="volver" href="index.html"><span class="mini"></span>Volver al castillo</a>
     <div id="velo3"></div>
