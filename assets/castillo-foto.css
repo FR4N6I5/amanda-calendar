@@ -116,3 +116,27 @@ main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);m
 @media (max-aspect-ratio:13/10){#navSalas .flechaF{bottom:calc(env(safe-area-inset-bottom) + 9vh);padding:9px 14px;font-size:14px}}
 
 #pie .dedica,#pie .dedica-sub{display:none}
+
+/* ---------- entrada fotográfica ---------- */
+#sobre.foto-entrada{display:block;background:#0b1024;padding:0;transition:opacity .01s, visibility .01s}
+#sobre.foto-entrada .ventana-sala{position:absolute;inset:0}
+#sobre.foto-entrada .pf .placaF{display:none}
+#sobre.foto-entrada .pf .contorno{position:absolute;inset:-.2cqw;border-radius:var(--arco);pointer-events:none;box-shadow:0 0 0 .12cqw #fff3c488, 0 0 1.4cqw .4cqw #ffd77a88;animation:placa 2.4s ease-in-out infinite}
+#sobre.foto-entrada .alma-foto{position:absolute;left:73.5%;top:76%;width:7.5cqw;z-index:5}
+#sobre.foto-entrada .alma-foto .alma-svg{width:100%;height:auto;aspect-ratio:90/110;filter:drop-shadow(0 .5cqw .6cqw #0009)}
+#sobre.foto-entrada .alma-foto .globito{left:calc(100% - 1cqw);bottom:70%;max-width:15cqw;font-size:clamp(12px,1.05cqw,16px)}
+.letreroF{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 2.2vh);transform:translateX(-50%);z-index:6;text-align:center;padding:1.2vh 2.4vw 1.4vh;border-radius:14px;
+  background:linear-gradient(180deg,#2a0710d9,#16040ad9);border:1px solid #e0bb6c88;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 12px 34px #000a;white-space:nowrap;pointer-events:none;
+  animation:aparece 1s .2s both}
+.letreroF span{display:block;font:400 clamp(13px,1.15vw,18px) var(--fina,Georgia);font-style:italic;color:#f6ebe0;letter-spacing:.03em}
+.letreroF b{display:block;font:500 clamp(20px,2vw,32px) var(--fina,Georgia);color:#f6dfa4;letter-spacing:.01em}
+.tocaF{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 2.5vh);transform:translateX(-50%);z-index:6;padding:9px 18px;border-radius:999px;background:#16040acc;border:1px solid #e0bb6c66;
+  color:#f6dfa4;font:500 12px var(--apple,system-ui);letter-spacing:.24em;text-transform:uppercase;animation:latido 1.8s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+@media (max-aspect-ratio:13/10){#sobre.foto-entrada .alma-foto{width:9cqw}}
+
+/* ---------- sala de las cartas (detrás de cada puerta) ---------- */
+#mundo .m-fondo .pared{background:url("https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_065117_fe9135d5-9722-4d09-8acb-a55772769fbe.png") center 60%/cover no-repeat;animation:respiraFondo 18s ease-in-out infinite alternate}
+#mundo .m-fondo .pared::after{opacity:1;background:radial-gradient(70% 60% at 50% 45%,#1a040a55,#1a040acc 85%),linear-gradient(#0000 55%,#12030799)}
+#mundo .m-fondo .ventanal,#mundo .m-fondo .vela,#mundo .m-fondo .suelo{display:none}
+#mundo .m-fondo .bokeh{opacity:.28}
+@keyframes respiraFondo{to{transform:scale(1.06)}}

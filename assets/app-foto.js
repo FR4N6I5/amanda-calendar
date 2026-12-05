@@ -465,15 +465,43 @@
   ];
   const diaCT = (() => { const h = hoy(); const ct = new Date(h.getTime() - 6 * 36e5); return ct.getUTCMonth() === 11 ? ct.getUTCDate() : 1; })();
   $("#saludo").textContent = SALUDOS[(diaCT - 1) % SALUDOS.length];
+  // ----- Entrada fotográfica: la puerta del palacio con Alma -----
+  const FOTO_ENTRADA = HF + "hf_20261205_065050_2604a69a-b457-4847-9f12-e163531789f1.png";
   const sobre = $("#sobre");
+  const almaSVG = sobre.querySelector(".alma-svg").outerHTML, saludo = $("#saludo").textContent;
+  const PE = { x: 625 / 14.56, y: 206 / 8.126, w: 212 / 14.56, h: 446 / 8.126 };
+  const rE = ((212 / 2) / 446 * 100).toFixed(1);
+  sobre.classList.add("foto-entrada");
+  sobre.innerHTML = `<div class="ventana-sala ent"><div class="escenario" id="escEntrada">
+      <img class="fondo" src="${FOTO_ENTRADA}" alt="" fetchpriority="high">
+      <button class="pf grande m-d libre" id="puertaEntrada" aria-label="Abrir la puerta" style="left:${PE.x}%;top:${PE.y}%;width:${PE.w}%;height:${PE.h}%;--arco:50% 50% 0 0 / ${rE}% ${rE}% 0 0;--arcoI:100% 0 0 0 / ${rE}% 0 0 0;--arcoD:0 100% 0 0 / 0 ${rE}% 0 0">
+        <span class="luz"></span><span class="hojaF i">${recorte(FOTO_ENTRADA, PE, "i")}</span><span class="hojaF d">${recorte(FOTO_ENTRADA, PE, "d")}</span>
+        <span class="contorno"></span></button>
+      <div class="alma-foto">${almaSVG}<div class="globito" id="saludo"></div></div>
+      <span class="viñeta"></span>
+    </div></div>
+    <div class="letreroF"><span>Un lugar bonito</span><b>para mi Amanda</b></div>
+    <div class="tocaF">Toca la puerta para entrar</div>`;
+  $("#saludo").textContent = saludo;
   let yaVisto = false;
   try { yaVisto = sessionStorage.getItem(KEY + "-sobre"); } catch (e) {}
   if (yaVisto) sobre.classList.add("fuera");
-  sobre.addEventListener("click", () => {
+  requestAnimationFrame(() => { const v = sobre.querySelector(".ventana-sala"), e = $("#escEntrada"); v.scrollLeft = Math.max(0, e.offsetWidth * 0.55 - v.clientWidth / 2); });
+  sobre.addEventListener("click", async () => {
     if (sobre.classList.contains("abriendo")) return;
     sobre.classList.add("abriendo");
     try { sessionStorage.setItem(KEY + "-sobre", "1"); } catch (e) {}
-    setTimeout(() => sobre.classList.add("fuera"), 1700);
+    const puerta = $("#puertaEntrada"), esc = $("#escEntrada");
+    puerta.classList.add("entrando");
+    await espera(550);
+    const r = puerta.getBoundingClientRect(), er = esc.getBoundingClientRect();
+    esc.style.transformOrigin = `${(r.left + r.width / 2 - er.left) / er.width * 100}% ${(r.top + r.height * .55 - er.top) / er.height * 100}%`;
+    puntoLuz(puerta);
+    anim(luzT, [{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 1500, easing: "ease-in" });
+    await anim(esc, [{ transform: "scale(1)" }, { transform: "scale(6)" }], { duration: 1500, easing: "cubic-bezier(.55,0,.8,.35)" });
+    sobre.classList.add("fuera");
+    await anim(luzT, [{ opacity: 1 }, { opacity: 0 }], { duration: 1100, easing: "ease-out" });
+    luzT.getAnimations().forEach((x) => x.cancel());
   });
 
   construir();
