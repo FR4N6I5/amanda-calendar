@@ -52,7 +52,7 @@
   // ---------- FOTOS de cada sala (generadas con IA) ----------
   const HF = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/";
   const FOTO = {
-    salon: HF + "hf_20261205_064759_f3ec6425-30ad-4af3-851d-5bd51820d41c.png",
+    salon: HF + "hf_20261205_065924_5565c447-6d69-428f-a002-bf33f565e3f7.png",
     rosas: HF + "hf_20261205_062453_0857fe48-db73-44bc-ab44-124cc5ff83c4.png",
     navidad: HF + "hf_20261205_062840_9dad69e0-e706-4a06-bd70-5ca7fd014e07.png"
   };
@@ -67,13 +67,12 @@
       D(4, 1188, 1283, 162, 735, "u"), D(28, 1053, 1094, 258, 628, "u"), D(17, 985, 1008, 305, 580, "u")
     ] },
     { id: "salon", nombre: "El Gran Salón", foto: FOTO.salon, puertas: [
-      D(31, 685, 817, 201, 413, "d", { grande: true, cinta: "EL GRAN DÍA" }),
+      D(31, 685, 817, 201, 413, "luz", { grande: true, cinta: "EL GRAN DÍA" }),
       D(12, 172, 216, 95, 201, "luz"), D(27, 398, 475, 231, 356, "u"), D(7, 529, 605, 231, 356, "u"),
       D(20, 897, 974, 231, 356, "u"), D(9, 1028, 1104, 231, 356, "u"), D(29, 1286, 1330, 95, 201, "luz"),
       D(26, 39, 126, 426, 774, "luz"), D(14, 186, 239, 454, 722, "luz"), D(6, 281, 317, 472, 710, "luz"), D(5, 383, 467, 485, 677, "u"),
       D(16, 1036, 1120, 485, 677, "u"), D(11, 1185, 1221, 472, 710, "luz"), D(30, 1263, 1316, 454, 722, "luz"), D(8, 1377, 1463, 426, 774, "luz")
-    ],
-      tapas: [{ poly: [[750, 221], [734, 248], [722, 270], [712, 301], [699, 340], [685, 380], [673, 417], [830, 417], [817, 380], [803, 340], [790, 301], [780, 270], [768, 248]] }] },
+    ] },
     { id: "navidad", nombre: "El Ala Derecha", foto: FOTO.navidad, puertas: [
       D(24, 702, 800, 357, 550, "d", { grande: true, cinta: "NOCHEBUENA" }),
       D(2, 180, 282, 236, 780, "u"), D(25, 418, 458, 330, 648, "u"), D(23, 520, 544, 375, 525, "luz"), D(22, 577, 590, 390, 500, "luz"),
@@ -113,21 +112,59 @@
 
   // regalos bajo el árbol: uno por cada puerta que ya abrió
   // regalos colocados como en el dibujo de Francis: borde de la falda y suelo de delante
-  const HUECOS = [{ x: 600.2, y: 764.5, t: 1.68, r: -8 }, { x: 555.9, y: 783.0, t: 2.31, r: -5 }, { x: 614.2, y: 796.9, t: 2.51, r: -2 }, { x: 658.5, y: 808.4, t: 2.72, r: 1 }, { x: 735.5, y: 801.5, t: 2.93, r: 4 }, { x: 793.7, y: 801.5, t: 2.51, r: 7 }, { x: 860.0, y: 799.2, t: 2.93, r: -7 }, { x: 914.0, y: 790.0, t: 2.10, r: -4 }, { x: 583.9, y: 817.7, t: 1.47, r: -1 }, { x: 937.4, y: 821.4, t: 2.51, r: 2 }, { x: 718.2, y: 824.6, t: 1.47, r: 5 }, { x: 604.2, y: 743.3, t: 1.37, r: 8 }, { x: 621.7, y: 741.6, t: 1.37, r: -6 }, { x: 650.6, y: 740.2, t: 1.37, r: -3 }, { x: 688.2, y: 739.2, t: 1.37, r: 0 }, { x: 731.5, y: 738.7, t: 1.37, r: 3 }, { x: 776.7, y: 738.7, t: 1.37, r: 6 }, { x: 820.0, y: 739.2, t: 1.37, r: -8 }, { x: 857.6, y: 740.2, t: 1.37, r: -5 }, { x: 886.5, y: 741.6, t: 1.37, r: -2 }, { x: 904.0, y: 743.3, t: 1.37, r: 1 }, { x: 536.4, y: 817.0, t: 1.65, r: 4 }, { x: 980.0, y: 815.0, t: 1.65, r: 7 }, { x: 495.2, y: 794.3, t: 1.37, r: -7 }, { x: 1016.1, y: 794.3, t: 1.37, r: -4 }, { x: 629.3, y: 825.3, t: 1.51, r: -1 }, { x: 887.2, y: 825.3, t: 1.51, r: 2 }, { x: 453.9, y: 817.0, t: 1.24, r: 5 }, { x: 1062.5, y: 817.0, t: 1.24, r: 8 }, { x: 722.1, y: 830.4, t: 1.37, r: -6 }, { x: 804.6, y: 831.5, t: 1.37, r: -3 }];
+  const HUECOS = [{ x: 763.4, y: 792.3, t: 2.2 }, { x: 701.5, y: 792.3, t: 2.2 }, { x: 825.3, y: 792.3, t: 2.2 }, { x: 732.4, y: 815.0, t: 2.5 }, { x: 794.3, y: 815.0, t: 2.5 }, { x: 670.5, y: 769.6, t: 2.0 }, { x: 835.6, y: 769.6, t: 2.0 }, { x: 639.6, y: 794.3, t: 2.2 }, { x: 887.2, y: 794.3, t: 2.2 }, { x: 670.5, y: 817.0, t: 2.5 }, { x: 856.2, y: 817.0, t: 2.5 }, { x: 784.0, y: 833.5, t: 2.7 }, { x: 680.9, y: 833.5, t: 2.7 }, { x: 577.7, y: 796.4, t: 2.2 }, { x: 949.1, y: 796.4, t: 2.2 }, { x: 608.6, y: 819.1, t: 2.4 }, { x: 918.1, y: 819.1, t: 2.4 }, { x: 608.6, y: 773.7, t: 2.0 }, { x: 897.5, y: 773.7, t: 2.0 }, { x: 887.2, y: 833.5, t: 2.7 }, { x: 577.7, y: 831.5, t: 2.6 }, { x: 515.8, y: 799.5, t: 2.1 }, { x: 1000.6, y: 799.5, t: 2.1 }, { x: 546.7, y: 820.1, t: 2.4 }, { x: 980.0, y: 820.1, t: 2.4 }, { x: 484.8, y: 817.0, t: 2.3 }, { x: 1031.6, y: 817.0, t: 2.3 }, { x: 433.3, y: 821.1, t: 2.3 }, { x: 1072.9, y: 821.1, t: 2.3 }, { x: 392.0, y: 827.3, t: 2.4 }, { x: 1119.3, y: 827.3, t: 2.4 }];
   const PAPELES = [["#c3142f", "#f6c443"], ["#fbf3e2", "#c3142f"], ["#f2b8c8", "#d4a650"], ["#2f6a45", "#f6c443"], ["#d4a650", "#8e0d22"], ["#8e0d22", "#f6dfa4"], ["#ffffff", "#2f6a45"]];
   function svgRegalo(n) {
     const [c, l] = PAPELES[n % PAPELES.length];
     return `<svg viewBox="0 0 40 40"><rect x="3" y="15" width="34" height="23" rx="2.5" fill="${c}"/><rect x="2" y="10" width="36" height="7" rx="2" fill="${c}" style="filter:brightness(1.08)"/>
       <rect x="17" y="10" width="6" height="28" fill="${l}"/><path d="M20 10 Q11 1 10 7 Q11 11 20 10 Q29 1 30 7 Q29 11 20 10Z" fill="${l}"/><rect x="3" y="17" width="34" height="2" fill="#0002"/></svg>`;
   }
+  // ----- Regalos fotográficos: se recortan de una foto con fondo verde -----
+  const FOTO_REGALOS = HF + "hf_20261205_065714_13852727-61b0-418f-ba5c-72c77b7f6641.png";
+  let SPRITES = null;
+  const spritesListos = (async () => {
+    try {
+      const im = new Image(); im.crossOrigin = "anonymous"; im.src = FOTO_REGALOS; await im.decode();
+      const W = 1376, H = Math.round(im.naturalHeight * W / im.naturalWidth);
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
+      const d = x.getImageData(0, 0, W, H), px = d.data;
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i], g = px[i + 1], b = px[i + 2], m = Math.max(r, b);
+        const verde = g - m;                                   // cuánto "verde de fondo" tiene
+        if (g > 150 && verde > 90) px[i + 3] = 0;
+        else if (g > 110 && verde > 45) { px[i + 3] = Math.max(0, 255 - (verde - 45) * 5); px[i + 1] = m + 10; }  // borde suave
+        else if (verde > 20 && g > 120) px[i + 1] = m + 12;                                                  // quita el reflejo verde
+      }
+      x.putImageData(d, 0, 0);
+      // separa las 8 cajas: 4 columnas x 2 filas, ajustando cada una a su contenido
+      const out = [];
+      for (let fila = 0; fila < 2; fila++) for (let col = 0; col < 4; col++) {
+        const cx0 = Math.round(col * W / 4), cy0 = Math.round(fila * H / 2), cw = Math.round(W / 4), ch = Math.round(H / 2);
+        let minX = cw, minY = ch, maxX = 0, maxY = 0;
+        for (let y = 0; y < ch; y += 2) for (let xx = 0; xx < cw; xx += 2) {
+          if (px[((cy0 + y) * W + cx0 + xx) * 4 + 3] > 40) { if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+        }
+        if (maxX <= minX) continue;
+        const w = maxX - minX + 4, h = maxY - minY + 4, k = document.createElement("canvas"); k.width = w; k.height = h;
+        k.getContext("2d").drawImage(c, cx0 + minX - 2, cy0 + minY - 2, w, h, 0, 0, w, h);
+        out.push({ url: k.toDataURL("image/webp", .9), ar: h / w });
+      }
+      SPRITES = out;
+    } catch (e) { SPRITES = null; }
+  })();
+
   function htmlRegalos(nuevo) {
     const lista = abiertas.filter((n) => desbloqueado(n)).sort((a, b) => a - b);
     return `<div class="regalosF">${lista.map((n, i) => {
-      const s0 = HUECOS[i % HUECOS.length], s = Object.assign({}, s0, { t: s0.t * 1.35 });
-      return `<button class="regalo-a${n === nuevo ? " nuevo" : ""}" data-regalo="${n}" aria-label="Regalo del día ${n}"
-        style="left:calc(${s.x / 15.02}% - ${s.t / 2}cqw);top:calc(${s.y / 8.383}% - ${s.t}cqw);width:${s.t}cqw;transform:rotate(${s.r}deg);z-index:${Math.round(s.y)}">${svgRegalo(n)}<span class="etq">Día ${n}</span></button>`;
+      const s = HUECOS[i % HUECOS.length], sp = SPRITES && SPRITES[(n * 5 + 3) % SPRITES.length];
+      const w = s.t * 1.45, h = sp ? w * sp.ar : w;
+      return `<button class="regalo-a foto${n === nuevo ? " nuevo" : ""}" data-regalo="${n}" aria-label="Regalo del día ${n}"
+        style="left:calc(${s.x / 15.02}% - ${w / 2}cqw);top:calc(${s.y / 8.383}% - ${h * .92}cqw);width:${w}cqw;height:${h}cqw;z-index:${Math.round(s.y)}">
+        <span class="sombra"></span>${sp ? `<img src="${sp.url}" alt="">` : svgRegalo(n)}<span class="etq">Día ${n}</span></button>`;
     }).join("")}</div>`;
   }
+  spritesListos.then(() => { const r = document.querySelector(".regalosF"); if (r && SPRITES) r.outerHTML = htmlRegalos(null); });
 
   let salaActual = 1;
   try { const g = sessionStorage.getItem(KEY + "-sala"); if (g !== null) salaActual = +g; } catch (e) {}

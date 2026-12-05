@@ -68,7 +68,10 @@ main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);m
 .placaF .cinta{display:block;font:700 .55cqw var(--apple,system-ui);letter-spacing:.2em;opacity:.8;margin-top:-.05cqw}
 .pf.cerrada .placaF{background:linear-gradient(180deg,#efe2c8,#bfa77f);color:#5a2a1a;opacity:.92}
 .pf.cerrada .placaF::before{content:"🔒 ";font-size:.75em}
-.pf.vista .placaF::after{content:" ♥";color:#c3142f}
+/* puertas ya completadas: se quedan un poquito abiertas, con luz saliendo */
+.pf.vista:not(.hoy) .hojaF.u,.pf.vista:not(.hoy) .hojaF.i{transform:rotateY(-11deg)}
+.pf.vista:not(.hoy) .hojaF.d{transform:rotateY(11deg)}
+.pf.vista:not(.hoy) .rendija{width:7%;opacity:.85}
 
 /* la puerta de HOY brilla muchísimo */
 .pf.hoy{z-index:5}
@@ -140,3 +143,9 @@ main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);m
 #mundo .m-fondo .ventanal,#mundo .m-fondo .vela,#mundo .m-fondo .suelo{display:none}
 #mundo .m-fondo .bokeh{opacity:.28}
 @keyframes respiraFondo{to{transform:scale(1.06)}}
+
+/* regalos fotográficos */
+.regalosF .regalo-a.foto{transform:none}
+.regalosF .regalo-a.foto img{position:relative;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 .15cqw .25cqw #0007) brightness(.92) sepia(.08)}
+.regalosF .regalo-a.foto .sombra{position:absolute;left:4%;right:4%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(closest-side,#2a0a06aa,#2a0a0600);transform:translateY(40%)}
+@media (hover:hover){.regalosF .regalo-a.foto:hover img{filter:drop-shadow(0 0 .6cqw #ffd77a) brightness(1.05)}}
