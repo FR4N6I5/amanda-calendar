@@ -520,9 +520,12 @@
     <div class="letreroF"><span>Un lugar bonito</span><b>para mi Amanda</b></div>
     <div class="tocaF">Toca la puerta para entrar</div>`;
   $("#saludo").textContent = saludo;
+  // el letrero va fuera de la escena para quedar siempre centrado en la pantalla
+  const letrero = sobre.querySelector(".letreroF"); document.body.appendChild(letrero);
+  new MutationObserver(() => letrero.classList.toggle("oculto", sobre.classList.contains("fuera") || sobre.classList.contains("abriendo"))).observe(sobre, { attributes: true, attributeFilter: ["class"] });
   let yaVisto = false;
   try { yaVisto = sessionStorage.getItem(KEY + "-sobre"); } catch (e) {}
-  if (yaVisto) sobre.classList.add("fuera");
+  if (yaVisto) { sobre.classList.add("fuera"); letrero.classList.add("oculto"); }
   requestAnimationFrame(() => { const v = sobre.querySelector(".ventana-sala"), e = $("#escEntrada"); v.scrollLeft = Math.max(0, e.offsetWidth * 0.55 - v.clientWidth / 2); });
   sobre.addEventListener("click", async () => {
     if (sobre.classList.contains("abriendo")) return;
