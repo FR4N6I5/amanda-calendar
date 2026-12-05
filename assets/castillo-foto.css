@@ -84,7 +84,7 @@ main.castillo-main header .lugar{margin-top:1px;font-size:clamp(12px,1vw,15px);m
 
 /* regalos bajo el árbol */
 .regalosF{position:absolute;inset:0;pointer-events:none;z-index:4}
-.regalosF .regalo-a{position:absolute;width:2.3cqw;aspect-ratio:1}
+.regalosF .regalo-a{position:absolute;width:3.4cqw;aspect-ratio:1}
 .regalosF .regalo-a .etq{font-size:.8cqw}
 
 /* flechas y etiquetas (también tapan la marca de agua de la foto) */

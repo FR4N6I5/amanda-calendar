@@ -114,7 +114,7 @@
   // regalos bajo el árbol: uno por cada puerta que ya abrió
   const HUECOS = (() => {
     const h = [];
-    [[684, 9, 640, 860], [700, 10, 620, 880], [718, 11, 600, 900]].forEach(([y, k, x0, x1]) => {
+    [[690, 7, 630, 870], [712, 8, 600, 900], [736, 9, 570, 930]].forEach(([y, k, x0, x1]) => {
       for (let i = 0; i < k; i++) h.push({ x: x0 + (x1 - x0) * (i / (k - 1)), y });
     });
     return h.sort((a, b) => (Math.abs(a.x - 751) + (a.y - 684) * 1.4) - (Math.abs(b.x - 751) + (b.y - 684) * 1.4));
@@ -130,7 +130,7 @@
     return `<div class="regalosF">${lista.map((n, i) => {
       const s = HUECOS[i % HUECOS.length];
       return `<button class="regalo-a${n === nuevo ? " nuevo" : ""}" data-regalo="${n}" aria-label="Regalo del día ${n}"
-        style="left:calc(${s.x / 15.02}% - 1.15cqw);top:calc(${s.y / 8.383}% - 2.3cqw);z-index:${Math.round(s.y)}">${svgRegalo(n)}<span class="etq">Día ${n}</span></button>`;
+        style="left:calc(${s.x / 15.02}% - 1.7cqw);top:calc(${s.y / 8.383}% - 3.4cqw);z-index:${Math.round(s.y)}">${svgRegalo(n)}<span class="etq">Día ${n}</span></button>`;
     }).join("")}</div>`;
   }
 
