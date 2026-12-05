@@ -46,33 +46,146 @@
   const LAZO = '<svg class="lazo" viewBox="0 0 40 22"><path d="M20 11C14 1 3 2 4 9s10 4 16 2zM20 11c6-10 17-9 16-2s-10 4-16 2z" fill="#f2d48f" stroke="#b8893a" stroke-width="1"/><circle cx="20" cy="11" r="3.2" fill="#d6a955"/></svg>';
   const CANDADO = '<svg class="candado" viewBox="0 0 24 24" fill="#fff"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v10a1 1 0 01-1 1H6a1 1 0 01-1-1V11a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
 
-  // ----- Mosaico (orden y tamaños como en el video) -----
-  const ORDEN = [1, 7, 15, 31, 22, 10, 13, 4, 9, 20, 18, 2, 11, 3, 5, 16, 23, 8, 14, 6, 12, 17, 19, 21, 25, 24, 28, 26, 27, 29, 30];
-  const TAM = { 1: "c2", 6: "c2", 8: "c2", 11: "c2", 17: "c2", 21: "c2", 3: "r2", 13: "r2", 25: "r2", 27: "c2", 31: "c2 r2" };
-  const VAR = ["v-rojo", "v-crema", "v-vino", "v-rosa"];
-
-  const grid = $("#grid");
+  // =========================================================
+  //  CASTILLO: salas, puertas y regalos
+  // =========================================================
+  const SALAS = [
+    { id: "rosas", nombre: "El Ala de las Rosas", puertas: [
+      { n: 18, x: 148, y: 470, w: 104, h: 230, grande: "rosas", cinta: "NUESTRO DÍA" },
+      { n: 13, x: 60, y: 290, w: 34, h: 55 }, { n: 1, x: 40, y: 400, w: 40, h: 65 }, { n: 21, x: 20, y: 515, w: 46, h: 75 }, { n: 6, x: 2, y: 640, w: 52, h: 84 },
+      { n: 4, x: 306, y: 290, w: 34, h: 55 }, { n: 28, x: 320, y: 400, w: 40, h: 65 }, { n: 17, x: 334, y: 515, w: 46, h: 75 }
+    ] },
+    { id: "salon", nombre: "El Gran Salón", puertas: [
+      { n: 31, x: 156, y: 118, w: 88, h: 128, grande: "gran", cinta: "EL GRAN DÍA" },
+      { n: 12, x: 12, y: 180, w: 34, h: 66 }, { n: 27, x: 54, y: 180, w: 34, h: 66 }, { n: 7, x: 96, y: 180, w: 34, h: 66 },
+      { n: 20, x: 266, y: 180, w: 34, h: 66 }, { n: 9, x: 308, y: 180, w: 34, h: 66 }, { n: 29, x: 350, y: 180, w: 34, h: 66 },
+      { n: 5, x: 66, y: 300, w: 40, h: 65 }, { n: 22, x: 44, y: 410, w: 46, h: 75 }, { n: 14, x: 22, y: 525, w: 52, h: 84 }, { n: 26, x: 4, y: 640, w: 58, h: 94 },
+      { n: 16, x: 294, y: 300, w: 40, h: 65 }, { n: 10, x: 310, y: 410, w: 46, h: 75 }, { n: 30, x: 326, y: 525, w: 52, h: 84 }, { n: 8, x: 338, y: 640, w: 58, h: 94 }
+    ] },
+    { id: "navidad", nombre: "El Ala de la Navidad", puertas: [
+      { n: 24, x: 148, y: 470, w: 104, h: 230, grande: "navidad", cinta: "NOCHEBUENA" },
+      { n: 2, x: 60, y: 290, w: 34, h: 55 }, { n: 11, x: 40, y: 400, w: 40, h: 65 }, { n: 25, x: 20, y: 515, w: 46, h: 75 },
+      { n: 19, x: 306, y: 290, w: 34, h: 55 }, { n: 3, x: 320, y: 400, w: 40, h: 65 }, { n: 15, x: 334, y: 515, w: 46, h: 75 }, { n: 23, x: 346, y: 640, w: 52, h: 84 }
+    ] }
+  ];
+  const salaDe = (n) => SALAS.findIndex((s) => s.puertas.some((p) => p.n === n));
   function diaDeHoy() { let d = 0; for (let n = 1; n <= TOTAL; n++) if (hoy() >= fechaDia(n)) d = n; return d; }
-  function pintar() {
-    grid.innerHTML = "";
-    ORDEN.forEach((n, i) => {
-      const d = C.dias.find((x) => x.dia === n) || { dia: n };
-      const b = document.createElement("button");
-      const variante = n === TOTAL ? "v-oro" : VAR[(n * 7 + i) % 4];
-      b.className = `caja ${variante} ${TAM[n] || ""}`;
-      const libre = desbloqueado(n);
-      const yaAbierta = abiertas.includes(n) && libre;
-      if (yaAbierta) b.classList.add("abierta");
-      else if (libre && n === diaDeHoy()) b.classList.add("lista");   // solo brilla la puerta de hoy
-      else if (libre) b.classList.add("pasada");
-      b.innerHTML = (n === TOTAL ? '<span class="gran">EL GRAN DÍA</span>' : "") + LAZO + CANDADO +
-        `<span class="icono">${ico(d.tipo, n === TOTAL ? 34 : 20)}</span><span class="num">${n}</span>`;
-      b.setAttribute("aria-label", "Día " + n + (libre ? "" : " (bloqueado)"));
-      b.onclick = () => abrir(n, b);
-      grid.appendChild(b);
+
+  // arco de adornos alrededor de una puerta grande (rosas, nieve, luces)
+  function arco(cuantos, fn) {
+    let h = "";
+    for (let i = 0; i < cuantos; i++) {
+      const t = i / (cuantos - 1);
+      let x, y;
+      if (t < .25) { x = 4; y = 96 - (t / .25) * 64; }
+      else if (t > .75) { x = 96; y = 32 + ((t - .75) / .25) * 64; }
+      else { const a = Math.PI * (1 - (t - .25) / .5); x = 50 + 46 * Math.cos(a); y = 32 - 28 * Math.sin(a); }
+      h += fn(x, y, i);
+    }
+    return h;
+  }
+  function decoracion(tipo) {
+    if (tipo === "rosas") {
+      const col = ["#e2566a", "#f2a3b3", "#c3142f", "#f7c6d3"];
+      return `<span class="deco-rosas">${arco(30, (x, y, i) =>
+        `<i style="position:absolute;left:${x}%;top:${y}%;width:${i % 2 ? 2.2 : 3}cqw;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#fff6 0 18%,${col[i % 4]} 20%);box-shadow:0 1px 2px #0006"></i>` +
+        (i % 3 === 0 ? `<i style="position:absolute;left:${x + (x < 50 ? -2 : 2)}%;top:${y + 2}%;width:2.2cqw;height:1.2cqw;border-radius:50% 0;background:#4d7a45;transform:translate(-50%,-50%) rotate(${x < 50 ? -30 : 30}deg)"></i>` : "")
+      )}</span>`;
+    }
+    if (tipo === "navidad") {
+      const col = ["#ffe9a8", "#ff8f9e", "#9fe0ff", "#b5f5b0"];
+      return `<span class="deco-navidad">${arco(26, (x, y, i) =>
+        `<i class="titila" style="position:absolute;left:${x}%;top:${y}%;width:1.4cqw;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:${col[i % 4]};box-shadow:0 0 6px 2px ${col[i % 4]};animation-delay:-${(i % 5) * .35}s"></i>`
+      )}
+        <i style="position:absolute;left:50%;top:9%;width:20cqw;aspect-ratio:2.4;border-radius:50%;transform:translateX(-50%);background:radial-gradient(60% 70% at 50% 30%,#fff,#eef3f7);box-shadow:0 2px 4px #0004"></i>
+        <svg viewBox="0 0 60 60" style="position:absolute;left:50%;top:30%;width:15cqw;transform:translateX(-50%);filter:drop-shadow(0 3px 4px #0007)"><circle cx="30" cy="30" r="20" fill="none" stroke="#2f5a34" stroke-width="10"/><circle cx="30" cy="30" r="20" fill="none" stroke="#4f8a55" stroke-width="4" stroke-dasharray="3 5"/>
+          <circle cx="16" cy="22" r="2.6" fill="#d8283f"/><circle cx="44" cy="20" r="2.6" fill="#d8283f"/><circle cx="12" cy="38" r="2.6" fill="#e0bb6c"/><circle cx="47" cy="40" r="2.6" fill="#d8283f"/>
+          <path d="M30 48 L21 59 M30 48 L39 59" stroke="#c3142f" stroke-width="4" stroke-linecap="round"/><path d="M30 48 Q19 39 20 50 Q23 54 30 48 Q41 39 40 50 Q37 54 30 48Z" fill="#c3142f"/></svg></span>`;
+    }
+    return "";
+  }
+  const CANDADO2 = '<svg class="candado" viewBox="0 0 24 24" fill="#f6dfa4"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v10a1 1 0 01-1 1H6a1 1 0 01-1-1V11a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
+  function htmlPuerta(p) {
+    const libre = desbloqueado(p.n), esHoy = libre && p.n === diaDeHoy() && !VISTA_PREVIA, vista = abiertas.includes(p.n) && libre;
+    const cls = ["pc", libre ? "libre" : "cerrada", esHoy ? "hoy" : "", vista ? "vista" : "", p.grande ? "grande " + p.grande : ""].join(" ");
+    const hojas = p.grande
+      ? `<span class="hojaI"><span class="hierro" style="top:30%"></span><span class="hierro" style="top:72%"></span><span class="aro"></span></span>
+         <span class="hojaD"><span class="hierro" style="top:30%"></span><span class="hierro" style="top:72%"></span><span class="aro"></span></span>`
+      : "";
+    const chispas = esHoy ? [[-30, 10], [118, 22], [-24, 70], [122, 78], [50, -40]].map(([x, y], i) => `<span class="chispa" style="left:${x}%;top:${y}%;animation-delay:${i * .4}s">✦</span>`).join("") : "";
+    return `<button class="${cls}" data-n="${p.n}" style="--x:${p.x};--y:${p.y};--w:${p.w};--h:${p.h}" aria-label="Día ${p.n}${libre ? "" : " (cerrada)"}">
+      <span class="marco"></span><span class="hueco"></span>
+      <span class="hoja"><i class="a"></i><i class="b"></i><b></b></span>${hojas}
+      ${p.grande ? decoracion(p.grande) : ""}
+      ${p.cinta ? `<span class="cintaTxt">${p.cinta}</span>` : ""}
+      <span class="umbral"></span><span class="placa">${p.n}</span>${CANDADO2}
+      ${esHoy ? `<span class="luzSuelo"></span>${chispas}<span class="hoyTxt">HOY</span>` : ""}
+    </button>`;
+  }
+
+  // regalos bajo el árbol: uno por cada puerta que ya abrió
+  const HUECOS = (() => {
+    const h = [];
+    [[746, 9, 128, 272, 20], [762, 10, 112, 288, 23], [780, 12, 96, 304, 26]].forEach(([y, k, x0, x1, t]) => {
+      for (let i = 0; i < k; i++) h.push({ x: x0 + (x1 - x0) * (i / (k - 1)), y, t });
     });
+    // se van llenando desde el centro hacia afuera, intercalando filas
+    return h.sort((a, b) => (Math.abs(a.x - 200) + (a.y - 746) * 1.2) - (Math.abs(b.x - 200) + (b.y - 746) * 1.2));
+  })();
+  const PAPELES = [["#c3142f", "#f6c443"], ["#fbf3e2", "#c3142f"], ["#f2b8c8", "#d4a650"], ["#2f6a45", "#f6c443"], ["#d4a650", "#8e0d22"], ["#8e0d22", "#f6dfa4"], ["#ffffff", "#2f6a45"]];
+  function svgRegalo(n) {
+    const [c, l] = PAPELES[n % PAPELES.length];
+    return `<svg viewBox="0 0 40 40"><rect x="3" y="15" width="34" height="23" rx="2.5" fill="${c}"/><rect x="2" y="10" width="36" height="7" rx="2" fill="${c}" style="filter:brightness(1.08)"/>
+      <rect x="17" y="10" width="6" height="28" fill="${l}"/><path d="M20 10 Q11 1 10 7 Q11 11 20 10 Q29 1 30 7 Q29 11 20 10Z" fill="${l}"/><rect x="3" y="17" width="34" height="2" fill="#0002"/></svg>`;
+  }
+  function htmlRegalos(nuevo) {
+    const lista = abiertas.filter((n) => desbloqueado(n)).sort((a, b) => a - b);
+    return `<div class="regalos">${lista.map((n, i) => {
+      const s = HUECOS[i % HUECOS.length];
+      return `<button class="regalo-a${n === nuevo ? " nuevo" : ""}" data-regalo="${n}" aria-label="Regalo del día ${n}"
+        style="left:${(s.x - s.t / 2) / 4}%;top:${(s.y - s.t) / 8.6}%;width:${s.t / 4}%;aspect-ratio:1;z-index:${Math.round(s.y)}">${svgRegalo(n)}<span class="etq">Día ${n}</span></button>`;
+    }).join("")}</div>
+    <div class="contador-regalos">${lista.length ? `🎁 ${lista.length}` : ""}</div>`;
+  }
+
+  let salaActual = 1;
+  try { const g = sessionStorage.getItem(KEY + "-sala"); if (g !== null) salaActual = +g; } catch (e) {}
+  const pista = $("#pista");
+  function construir(nuevo) {
+    const hoyN = diaDeHoy(), salaHoy = hoyN ? salaDe(hoyN) : -1;
+    pista.innerHTML = SALAS.map((sala, i) => {
+      let fl = "";
+      const flecha = (lado, destino, texto) => `<button class="flecha ${lado}${!VISTA_PREVIA && destino === salaHoy && hoyN && !abiertas.includes(hoyN) ? " hoyAqui" : ""}" data-ir="${destino}">${lado === "izq" ? `<span class="ar">‹</span>${texto}` : `${texto}<span class="ar">›</span>`}</button>`;
+      if (sala.id === "salon") fl = flecha("izq", 0, "Ala de las Rosas") + flecha("der", 2, "Ala de la Navidad");
+      if (sala.id === "rosas") fl = flecha("der", 1, "Gran Salón");
+      if (sala.id === "navidad") fl = flecha("izq", 1, "Gran Salón");
+      return `<section class="sala" data-sala="${sala.id}">
+        ${sala.id === "salon" ? ESCENAS.salon() : ESCENAS.ala(sala.id)}
+        ${sala.puertas.map(htmlPuerta).join("")}
+        ${sala.id === "salon" ? htmlRegalos(nuevo) : ""}
+        ${fl}</section>`;
+    }).join("");
+    irSala(salaActual, true);
     contador();
   }
+  function irSala(i, sinAnim) {
+    salaActual = i;
+    if (sinAnim) { pista.style.transition = "none"; requestAnimationFrame(() => (pista.style.transition = "")); }
+    pista.style.transform = `translateX(${-i * 100}%)`;
+    const l = $("#lugar"); l.style.opacity = 0; setTimeout(() => { l.textContent = SALAS[i].nombre; l.style.opacity = 1; }, sinAnim ? 0 : 350);
+    try { sessionStorage.setItem(KEY + "-sala", i); } catch (e) {}
+  }
+  pista.addEventListener("click", (e) => {
+    const f = e.target.closest(".flecha");
+    if (f) { irSala(+f.dataset.ir); const c = $("#castillo"); if (c.getBoundingClientRect().top < 0) window.scrollTo({ top: window.scrollY + c.getBoundingClientRect().top - 12, behavior: "smooth" }); return; }
+    const g = e.target.closest(".regalo-a");
+    if (g) { entrar(+g.dataset.regalo, null); return; }
+    const p = e.target.closest(".pc");
+    if (p) entrar(+p.dataset.n, p);
+  });
+  // con el dedo encima: se entreabre
+  pista.addEventListener("pointerdown", (e) => { const p = e.target.closest(".pc.libre"); if (p && e.pointerType !== "mouse") p.classList.add("ajar"); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => pista.addEventListener(ev, () => setTimeout(() => document.querySelectorAll(".pc.ajar").forEach((p) => p.classList.remove("ajar")), 350), true));
 
   // ----- Contador para la siguiente puerta -----
   function contador() {
@@ -90,32 +203,135 @@
   }
   setInterval(() => { contador(); }, 30000);
 
-  // ----- Abrir una puerta -----
+  // =========================================================
+  //  ENTRAR POR UNA PUERTA → otro mundo
+  // =========================================================
   const meses = ["", "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-  function abrir(n, boton) {
+  const luzT = $("#luzT"), mundo = $("#mundo"), salida = $("#salida");
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  let ocupado = false, actual = null;
+  const anim = (el, kf, op) => el.animate(kf, Object.assign({ fill: "forwards" }, op)).finished;
+  function puntoLuz(el) {
+    const r = el.getBoundingClientRect();
+    luzT.style.setProperty("--lx", ((r.left + r.width / 2) / innerWidth * 100) + "%");
+    luzT.style.setProperty("--ly", ((r.top + r.height * .55) / innerHeight * 100) + "%");
+  }
+  function zoomEn(puerta) {
+    const sala = puerta.closest(".sala"), r = puerta.getBoundingClientRect(), sr = sala.getBoundingClientRect();
+    sala.style.transformOrigin = `${(r.left + r.width / 2 - sr.left) / sr.width * 100}% ${(r.top + r.height * .55 - sr.top) / sr.height * 100}%`;
+    return sala;
+  }
+  async function entrar(n, puerta) {
+    if (ocupado) return;
     if (!desbloqueado(n)) {
-      boton.classList.remove("tiembla"); void boton.offsetWidth; boton.classList.add("tiembla");
-      cartel(n);
+      if (puerta) { puerta.classList.remove("tiembla"); void puerta.offsetWidth; puerta.classList.add("tiembla"); }
+      cartel(n); return;
+    }
+    ocupado = true;
+    const d = C.dias.find((x) => x.dia === n) || { dia: n, tipo: "carta", titulo: "Día " + n, texto: "" };
+    const nuevo = !abiertas.includes(n);
+    marcar(n);
+    luzT.style.transition = "none";
+    if (puerta) {
+      // Paso 1: la puerta se abre y sale luz
+      puerta.classList.remove("ajar", "hoy"); puerta.classList.add("entrando");
+      puntoLuz(puerta);
+      await espera(500);
+      // la cámara se acerca y nos metemos en la luz
+      const sala = zoomEn(puerta);
+      anim(luzT, [{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], { duration: 1400, easing: "ease-in" });
+      await anim(sala, [{ transform: "scale(1)" }, { transform: "scale(7)" }], { duration: 1400, easing: "cubic-bezier(.55,0,.8,.35)" });
+      actual = { n, sala, puerta, nuevo };
+    } else {
+      luzT.style.setProperty("--lx", "50%"); luzT.style.setProperty("--ly", "70%");
+      await anim(luzT, [{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: "ease-in" });
+      actual = { n, sala: null, puerta: null, nuevo };
+    }
+    // Paso 2: otro mundo
+    if (d.tipo === "experiencia" && d.archivo) {
+      try { sessionStorage.setItem(KEY + "-volver", String(n)); sessionStorage.setItem(KEY + "-sala", String(salaActual)); } catch (e) {}
+      location.href = d.archivo + (VISTA_PREVIA ? "?vista=todo" : "");
       return;
     }
-    const d = C.dias.find((x) => x.dia === n) || { dia: n, tipo: "carta", titulo: "Día " + n, texto: "" };
-    $("#tarjeta").innerHTML = `<button class="cerrar" aria-label="Cerrar">×</button>
-      <span class="chip">${n} de ${meses[C.mes || 12]}</span>
-      <h2>${esc(d.titulo)}</h2>${contenido(d)}`;
-    $("#tarjeta .cerrar").onclick = cerrar;
-    $("#modal").classList.add("ver");
+    abrirMundo(d);
+    await anim(luzT, [{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: "ease-out" });
+    setTimeout(() => salida.classList.add("ver"), 2200);
+    ocupado = false;
+  }
+
+  const TEMAS = {
+    carta: ["#6b1426", "#3d0b16", "#1a0408", "#8e0d2266", "#ffd98a"],
+    foto: ["#5a3a2e", "#2e1c16", "#140b08", "#c9a14f55", "#ffe2b0"],
+    voz: ["#3a1d4a", "#21102c", "#0f0716", "#b07ad655", "#f2c6ff"],
+    cancion: ["#3a1d4a", "#21102c", "#0f0716", "#b07ad655", "#f2c6ff"],
+    video: ["#1d2e4a", "#111c2e", "#070c16", "#7aa6d655", "#cfe6ff"],
+    vale: ["#7a5a1e", "#3d2c0c", "#1a1205", "#e0bb6c55", "#ffe7a3"],
+    plan: ["#1f4a35", "#12291d", "#07140d", "#e0bb6c55", "#fff1b8"]
+  };
+  function abrirMundo(d) {
+    const t = TEMAS[d.tipo] || TEMAS.carta;
+    let nieve = "", bokeh = "";
+    for (let i = 0; i < 26; i++) nieve += `<span class="nieve" style="left:${Math.random() * 100}%;top:${-Math.random() * 20}%;width:${2 + Math.random() * 3}px;height:${2 + Math.random() * 3}px;animation-duration:${6 + Math.random() * 8}s;animation-delay:-${Math.random() * 10}s;opacity:${.4 + Math.random() * .5}"></span>`;
+    for (let i = 0; i < 12; i++) { const s = 40 + Math.random() * 110; bokeh += `<span class="bokeh" style="--b:${t[4]};left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${4 + Math.random() * 5}s;animation-delay:-${Math.random() * 5}s"></span>`; }
+    mundo.style.cssText = `--m1:${t[0]};--m2:${t[1]};--m3:${t[2]};--m4:${t[3]}`;
+    mundo.innerHTML = `<div class="m-fondo"><div class="pared"></div><div class="ventanal">${nieve}</div>${bokeh}<div class="suelo"></div>
+        <span class="vela" style="left:8%"></span><span class="vela" style="left:15%;height:30px"></span><span class="vela" style="right:9%"></span><span class="vela" style="right:16%;height:34px"></span></div>
+      <div class="m-contenido">
+        <div class="m-dia">DÍA ${d.dia} · ${d.dia} DE ${meses[C.mes || 12].toUpperCase()}</div>
+        <h2>${esc(d.titulo)}</h2>
+        <div class="m-objeto">${contenido(d)}</div>
+      </div>`;
+    mundo.classList.add("ver"); mundo.scrollTop = 0;
+    document.documentElement.classList.add("bloqueo-scroll");
     activarReproductores();
-    if (!abiertas.includes(n)) corazones(boton);
-    marcar(n);
-    boton.classList.remove("lista"); boton.classList.add("abierta");
+  }
+  async function salir() {
+    if (ocupado || !actual) return;
+    ocupado = true;
+    salida.classList.remove("ver");
+    mundo.querySelectorAll("audio,video").forEach((a) => a.pause());
+    await anim(luzT, [{ opacity: 0 }, { opacity: 1 }], { duration: 550, easing: "ease-in" });
+    mundo.classList.remove("ver"); mundo.innerHTML = "";
+    document.documentElement.classList.remove("bloqueo-scroll");
+    await volverAlCastillo(actual);
+  }
+  async function volverAlCastillo(a) {
+    // reconstruye el castillo (para el regalo nuevo) y se aleja de la puerta mientras se cierra
+    construir(a.nuevo ? a.n : null);
     pieFinal();
+    const puerta = document.querySelector(`.pc[data-n="${a.n}"]`);
+    if (puerta && salaDe(a.n) === salaActual) {
+      puerta.classList.add("entrando");
+      const sala = zoomEn(puerta);
+      sala.animate([{ transform: "scale(7)" }, { transform: "scale(7)" }], { duration: 1, fill: "forwards" });
+      puntoLuz(puerta);
+      anim(luzT, [{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: "ease-out" });
+      setTimeout(() => puerta.classList.remove("entrando"), 500);
+      await anim(sala, [{ transform: "scale(7)" }, { transform: "scale(1)" }], { duration: 1300, easing: "cubic-bezier(.2,.65,.3,1)" });
+      sala.getAnimations().forEach((x) => x.cancel());
+    } else {
+      await anim(luzT, [{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: "ease-out" });
+    }
+    luzT.getAnimations().forEach((x) => x.cancel());
+    actual = null; ocupado = false;
   }
-  function cerrar() {
-    $("#modal").classList.remove("ver");
-    document.querySelectorAll("#tarjeta audio, #tarjeta video").forEach((a) => a.pause());
-    setTimeout(() => ($("#tarjeta").innerHTML = ""), 300);
+  salida.addEventListener("click", salir);
+
+  // al volver de una página especial (día 3, día 4…), salir por su puerta
+  function retorno() {
+    let n = null;
+    try { n = sessionStorage.getItem(KEY + "-volver"); sessionStorage.removeItem(KEY + "-volver"); } catch (e) {}
+    if (!n) return;
+    n = +n; const i = salaDe(n); if (i >= 0 && i !== salaActual) { irSala(i, true); }
+    luzT.style.opacity = 1; ocupado = true;
+    requestAnimationFrame(() => requestAnimationFrame(async () => {
+      const puerta = document.querySelector(`.pc[data-n="${n}"]`);
+      if (puerta) puerta.scrollIntoView({ block: "center" });
+      luzT.style.opacity = "";
+      luzT.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, fill: "forwards" });
+      await volverAlCastillo({ n, nuevo: false });
+    }));
   }
-  $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") cerrar(); });
 
   function embed(url) {
     if (!url) return "";
@@ -159,7 +375,7 @@
     }
   }
   function activarReproductores() {
-    document.querySelectorAll("#tarjeta .reproductor").forEach((r) => {
+    document.querySelectorAll("#mundo .reproductor").forEach((r) => {
       const a = r.querySelector("audio"), b = r.querySelector("button"), t = r.querySelector(".tiempo");
       const barras = r.querySelectorAll(".ondas span"); const vin = $("#vinilo");
       const fmt = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
@@ -259,6 +475,7 @@
     setTimeout(() => sobre.classList.add("fuera"), 1700);
   });
 
-  pintar();
+  construir();
   pieFinal();
+  retorno();
 })();

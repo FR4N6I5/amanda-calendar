@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<script>document.write('<link rel="stylesheet" href="assets/estilo.css?v='+Date.now()+'">')</script>
+<script>document.write('<link rel="stylesheet" href="assets/estilo.css?v='+Date.now()+'"><link rel="stylesheet" href="assets/castillo.css?v='+Date.now()+'">')</script>
 </head>
 <body>
 <div class="estrellas"></div>
@@ -61,25 +61,27 @@
   </div>
 </section>
 
-<main>
+<main class="castillo-main">
   <header>
-    <div class="kicker">Calendario de Adviento</div>
+    <div class="kicker">Castillo de Adviento</div>
     <h1><i>Para</i><span id="titPara">Amanda</span></h1>
     <div class="cuenta" id="cuenta"></div>
+    <div class="lugar" id="lugar"></div>
   </header>
-  <div class="grid" id="grid"></div>
+  <div id="castillo"><div class="pista" id="pista"></div></div>
   <div class="pie" id="pie"></div>
 </main>
 
-<div class="modal" id="modal">
-  <div class="tarjeta" id="tarjeta"></div>
-</div>
+<div id="mundo" role="dialog" aria-modal="true"></div>
+<button id="salida" aria-label="Volver al castillo"><span class="mini"></span>Volver al castillo</button>
+<div id="luzT"></div>
 <div class="toast" id="toast"></div>
 <div class="cartel" id="cartel" role="status"><div class="cinta"></div><span class="chip"></span><div class="t"></div><div class="s"></div></div>
 
 <script>
   // Siempre carga la versión más nueva (sin caché)
   document.write('<script src="data/dias.js?v='+Date.now()+'"><\/script>');
+  document.write('<script src="assets/escenas.js?v='+Date.now()+'"><\/script>');
   document.write('<script src="assets/app.js?v='+Date.now()+'"><\/script>');
 </script>
 </body>

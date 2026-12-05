@@ -118,11 +118,19 @@ h1{color:#4a0a17;font-family:var(--serif);font-weight:500;font-size:28px;line-he
 #bloqueo a{display:inline-block;margin-top:18px;color:var(--rosa);font-weight:600}
 @media (max-height:640px){#capi{width:160px;height:186px}#globo{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* --- castillo: llegada con luz y puertita de salida --- */
+#llegada{position:fixed;inset:0;z-index:200;pointer-events:none;background:radial-gradient(circle at 50% 60%,#fffdf4,#fff2c9 30%,#ffd98a 60%,#e3a64f);animation:llegada 1.2s ease-out forwards}
+@keyframes llegada{from{opacity:1}to{opacity:0;visibility:hidden}}
+.volver{display:inline-flex!important;align-items:center;gap:7px}
+.volver .mini{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10, 0 0 0 1.5px #e0bb6c;position:relative;flex:none}
+.volver .mini::after{content:"";position:absolute;right:3px;top:10px;width:2.5px;height:2.5px;border-radius:50%;background:#e0bb6c}
 </style>
 </head>
 <body>
+<div id="llegada"></div>
 <header>
-  <a class="volver" href="index.html">← Calendario</a>
+  <a class="volver" href="index.html"><span class="mini"></span>Volver al castillo</a>
   <div class="kicker">Día 4</div>
   <h1 id="titulo"></h1>
 </header>
