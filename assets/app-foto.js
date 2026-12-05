@@ -112,13 +112,8 @@
   }
 
   // regalos bajo el árbol: uno por cada puerta que ya abrió
-  const HUECOS = (() => {
-    const h = [];
-    [[772, 7, 660, 846], [790, 8, 619, 887], [811, 9, 588, 918]].forEach(([y, k, x0, x1]) => {
-      for (let i = 0; i < k; i++) h.push({ x: x0 + (x1 - x0) * (i / (k - 1)), y });
-    });
-    return h.sort((a, b) => (Math.abs(a.x - 754) + (a.y - 772) * 1.4) - (Math.abs(b.x - 754) + (b.y - 772) * 1.4));
-  })();
+  // regalos colocados como en el dibujo de Francis: borde de la falda y suelo de delante
+  const HUECOS = [{ x: 600.2, y: 764.5, t: 1.68, r: -8 }, { x: 555.9, y: 783.0, t: 2.31, r: -5 }, { x: 614.2, y: 796.9, t: 2.51, r: -2 }, { x: 658.5, y: 808.4, t: 2.72, r: 1 }, { x: 735.5, y: 801.5, t: 2.93, r: 4 }, { x: 793.7, y: 801.5, t: 2.51, r: 7 }, { x: 860.0, y: 799.2, t: 2.93, r: -7 }, { x: 914.0, y: 790.0, t: 2.10, r: -4 }, { x: 583.9, y: 817.7, t: 1.47, r: -1 }, { x: 937.4, y: 821.4, t: 2.51, r: 2 }, { x: 718.2, y: 824.6, t: 1.47, r: 5 }, { x: 604.2, y: 743.3, t: 1.37, r: 8 }, { x: 621.7, y: 741.6, t: 1.37, r: -6 }, { x: 650.6, y: 740.2, t: 1.37, r: -3 }, { x: 688.2, y: 739.2, t: 1.37, r: 0 }, { x: 731.5, y: 738.7, t: 1.37, r: 3 }, { x: 776.7, y: 738.7, t: 1.37, r: 6 }, { x: 820.0, y: 739.2, t: 1.37, r: -8 }, { x: 857.6, y: 740.2, t: 1.37, r: -5 }, { x: 886.5, y: 741.6, t: 1.37, r: -2 }, { x: 904.0, y: 743.3, t: 1.37, r: 1 }, { x: 536.4, y: 817.0, t: 1.65, r: 4 }, { x: 980.0, y: 815.0, t: 1.65, r: 7 }, { x: 495.2, y: 794.3, t: 1.37, r: -7 }, { x: 1016.1, y: 794.3, t: 1.37, r: -4 }, { x: 629.3, y: 825.3, t: 1.51, r: -1 }, { x: 887.2, y: 825.3, t: 1.51, r: 2 }, { x: 453.9, y: 817.0, t: 1.24, r: 5 }, { x: 1062.5, y: 817.0, t: 1.24, r: 8 }, { x: 722.1, y: 830.4, t: 1.37, r: -6 }, { x: 804.6, y: 831.5, t: 1.37, r: -3 }];
   const PAPELES = [["#c3142f", "#f6c443"], ["#fbf3e2", "#c3142f"], ["#f2b8c8", "#d4a650"], ["#2f6a45", "#f6c443"], ["#d4a650", "#8e0d22"], ["#8e0d22", "#f6dfa4"], ["#ffffff", "#2f6a45"]];
   function svgRegalo(n) {
     const [c, l] = PAPELES[n % PAPELES.length];
@@ -130,7 +125,7 @@
     return `<div class="regalosF">${lista.map((n, i) => {
       const s = HUECOS[i % HUECOS.length];
       return `<button class="regalo-a${n === nuevo ? " nuevo" : ""}" data-regalo="${n}" aria-label="Regalo del día ${n}"
-        style="left:calc(${s.x / 15.02}% - 1.7cqw);top:calc(${s.y / 8.383}% - 3.4cqw);z-index:${Math.round(s.y)}">${svgRegalo(n)}<span class="etq">Día ${n}</span></button>`;
+        style="left:calc(${s.x / 15.02}% - ${s.t / 2}cqw);top:calc(${s.y / 8.383}% - ${s.t}cqw);width:${s.t}cqw;transform:rotate(${s.r}deg);z-index:${Math.round(s.y)}">${svgRegalo(n)}<span class="etq">Día ${n}</span></button>`;
     }).join("")}</div>`;
   }
 
