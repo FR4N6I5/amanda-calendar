@@ -157,6 +157,7 @@ header > *{pointer-events:auto}
   <div id="escena">
     <img id="cerrado" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261206_045204_2240f683-8acc-419e-b2ab-761822fa058f.png" alt="Teatro" fetchpriority="high">
     <img id="abierto" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261206_045603_480c98f6-4295-4d59-85ed-111b95a8950b.png" alt="">
+    <div id="sala"></div>
     <div class="luzCalida"></div>
     <div class="foco f-escena" style="left:38%"></div><div class="foco f-escena" style="left:62%"></div><div class="foco f-solo" style="left:50%"></div>
     <div id="letrero"><b>Esta noche hay una sorpresa para ti ✨</b></div>
@@ -280,7 +281,6 @@ header > *{pointer-events:auto}
         </g>
       </svg>
     </div>
-    <div id="sala"></div>
   </div>
 </div>
 <header><a class="volver" href="index.html"><span class="mini"></span>Volver al castillo</a><button id="otraVez">↺ ver el concierto otra vez</button></header>
@@ -341,7 +341,7 @@ async function decir(t, { quien = "Alma", c = "feliz", esperar = true } = {}) {
   if (quien === "Alma") cara(c);
   globo.classList.add("ver"); sigue.classList.remove("ver"); texto.textContent = "";
   for (let i = 0; i < t.length; i++) { if (yo !== tok) return; texto.textContent += t[i]; if (i % 3 === 0) tono(quien === "Alma" ? 600 + Math.random() * 120 : 330 + Math.random() * 60, .03, .012); await espera(18); }
-  if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = (e) => { if (e.target.closest("button,a")) return; document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); }
+  if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = (e) => { if (e.target.closest && e.target.closest("button,a")) return; document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); }
 }
 const callar = () => globo.classList.remove("ver");
 function boton(id) { return new Promise((r) => { const b = $(id); b.classList.add("ver"); b.onclick = (e) => { e.stopPropagation(); b.classList.remove("ver"); tono(880, .1, .03); r(); }; }); }
