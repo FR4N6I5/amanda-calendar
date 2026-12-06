@@ -438,11 +438,13 @@ async function funcion() {
 
   // 6. Después de la celebración
   await decir("¡Espero que te haya gustado nuestra pequeña actuación! 🥹");
-  await decir("Nuestro invitado estaba un poquito nervioso porque quería que todo saliera perfecto para ti.");
+  await decir("Nuestro invitado estaba un poco nervioso porque le dijeron que tenía que salir todo perfecto para ti…");
   await decir("Pero tengo que admitir algo…", { c: "picara" });
   await decir("¡Creo que alguien por aquí está muy enamorado de ti! 😏", { c: "picara" });
   guit.classList.add("sonrojado"); corazones(6); await espera(1200);
-  await decir("Ya ella es de Francis… ¡vámonos, anda! 😂", { c: "feliz" });
+  await decir("Bueno… te dejamos para que le cuentes a tu novio qué te pareció el día 6. 🥰", { c: "feliz" });
+  await decir("Si quieres regresar en otro momento, aquí vamos a estar.");
+  await decir("¡Cuídate, guapa! 💕", { c: "feliz" });
   callar();
   alma.style.transform = guit.style.transform = "translate(-50%,-100%)";
   mover(guit, P.fuera[0], P.fuera[1], 3000); await mover(alma, P.fuera[0] + 4, P.fuera[1], 3000);
