@@ -45,7 +45,7 @@ body.oscuro #letrero{opacity:0}
 .pj{position:absolute;transform:translate(-50%,-100%);transition:left 2.2s cubic-bezier(.45,.05,.3,1),top 2.2s cubic-bezier(.45,.05,.3,1),opacity 1s;pointer-events:none}
 .pj.camina{animation:pasito .32s ease-in-out infinite alternate}
 @keyframes pasito{from{rotate:-4deg}to{rotate:4deg;translate:0 -4px}}
-#almaPj{left:50%;top:90%;width:7%}
+#almaPj{left:50%;top:79%;width:7%}
 #almaPj #capi{width:100%!important;height:auto!important;aspect-ratio:100/112}
 #almaPj.espejo #capi{scale:-1 1}
 #micro{position:absolute;left:62%;top:30%;width:22%;display:none}
@@ -359,7 +359,7 @@ async function decir(t, { quien = "Alma", c = "feliz", esperar = true } = {}) {
   if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = (e) => { if (e.target.closest && e.target.closest("button,a")) return; document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); }
 }
 const callar = () => globo.classList.remove("ver");
-function boton(id) { return new Promise((r) => { const b = $(id); b.classList.add("ver"); b.onclick = (e) => { e.stopPropagation(); b.classList.remove("ver"); tono(880, .1, .03); r(); }; }); }
+function boton(id) { return new Promise((r) => { const b = $(id); b.classList.add("ver"); if (globo.classList.contains("ver")) b.style.bottom = (innerHeight - globo.offsetTop + 12) + "px"; else b.style.bottom = ""; b.onclick = (e) => { e.stopPropagation(); b.classList.remove("ver"); tono(880, .1, .03); r(); }; }); }
 async function mover(el, x, y, ms = 2200) { el.classList.add("camina"); el.style.left = x + "%"; el.style.top = y + "%"; await espera(ms); el.classList.remove("camina"); }
 function corazones(n = 14) { for (let i = 0; i < n; i++) { const h = document.createElement("div"); h.className = "corazon"; h.textContent = ["💗", "✨", "💕", "🎵", "❤️"][i % 5];
   h.style.left = innerWidth * (.25 + Math.random() * .5) + "px"; h.style.top = innerHeight * (.45 + Math.random() * .2) + "px"; h.style.setProperty("--dx", (Math.random() - .5) * 140 + "px"); h.style.animationDelay = Math.random() * .8 + "s"; document.body.appendChild(h); setTimeout(() => h.remove(), 3500); } }
@@ -371,7 +371,7 @@ function notas(on) { clearInterval(notasT); if (!on) return; notasT = setInterva
 function camara(z, oz) { const e = $("#escena"); e.style.setProperty("--z", z); e.style.setProperty("--oz", oz + "%"); }
 
 /* ---------- la función ---------- */
-const P = { almaAsientos: [50, 90], centro: [50, 64], lado: [39, 64], fuera: [68, 64] };
+const P = { almaAsientos: [50, 79], centro: [50, 64], lado: [39, 64], fuera: [68, 64] };
 const W_ALMA_SALA = 7, W_ALMA_ESC = 6.5;
 
 async function funcion() {
