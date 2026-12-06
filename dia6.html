@@ -495,9 +495,9 @@ async function subtitulos(audio) {
 }
 // herramienta de sincronización: dia6.html?vista=todo&sincronizar=1
 if (previa && q.has("sincronizar")) {
-  const box = $("#sinc"), au = new Audio(CANCION); box.style.display = "block"; let ls = [], k = 0, out = [];
+  const box = $("#sinc"), au = new Audio(CANCION); au.controls = true; au.style.cssText = "width:100%;margin:6px 0"; box.insertBefore(au, $("#sincOut")); box.style.display = "block"; let ls = [], k = 0, out = [];
   const fmt = (t) => `[${String(Math.floor(t / 60)).padStart(2, "0")}:${(t % 60).toFixed(2).padStart(5, "0")}]`;
-  const marcar = () => { if (au.paused || k >= ls.length) return; out.push(fmt(au.currentTime) + " " + ls[k]); k++; $("#sincOut").value = out.join("\n"); $("#sincEstado").textContent = k < ls.length ? `  siguiente: «${ls[k]}»` : "  ✓ ¡listo!"; };
+  const marcar = () => { if (k >= ls.length) return; if (au.paused) au.play(); out.push(fmt(au.currentTime) + " " + ls[k]); k++; $("#sincOut").value = out.join("\n"); $("#sincEstado").textContent = k < ls.length ? `  siguiente: «${ls[k]}»` : "  ✓ ¡listo!"; };
   $("#sincPlay").onclick = () => { ls = $("#sincIn").value.split("\n").map((x) => x.trim()).filter(Boolean); k = 0; out = []; au.currentTime = 0; au.play(); $("#sincEstado").textContent = `  siguiente: «${ls[0] || ""}»`; };
   $("#sincNext").onclick = marcar; addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); marcar(); } });
   $("#sincCopiar").onclick = () => { $("#sincOut").select(); try { navigator.clipboard.writeText($("#sincOut").value); } catch (e) { document.execCommand("copy"); } $("#sincCopiar").textContent = "¡Copiado! ✓"; };
