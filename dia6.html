@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#14050a">
+<title>Día 6 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DÍA 6 — El concierto 🎵  (teatro de Higgsfield + Alma + el guitarrista)
+   Canción: assets/dia6-cancion.mp3 (si no existe, suena una guitarra suave generada aquí)
+   ============================================================ */
+:root{--serif:"Cormorant Garamond",Georgia,serif;--redonda:"Nunito",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--oro:#e0bb6c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;background:#0b0306;color:#f6ebe0;font-family:var(--sans)}
+
+/* ---------- escena (foto 16:9 que cubre la pantalla) ---------- */
+#camara{position:fixed;inset:0;overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 1.7917));aspect-ratio:2752/1536;transform:translate(-50%,-50%) scale(var(--z,1));
+  transform-origin:50% var(--oz,60%);transition:transform 3s cubic-bezier(.45,0,.2,1)}
+#escena > img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#abierto{clip-path:inset(0 50% 0 50%);transition:clip-path 5s cubic-bezier(.5,0,.3,1)}
+body.telon #abierto{clip-path:inset(0 0 0 0)}
+#sala{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,#0000 30%,#0008);transition:background 2.5s,opacity 2.5s;pointer-events:none}
+body.oscuro #sala{background:radial-gradient(40% 40% at 50% 42%,#0000 10%,#000c 70%,#000e)}
+body.negro #sala{background:#000f}
+.foco{position:absolute;top:-6%;width:26%;height:84%;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.6s;
+  background:radial-gradient(50% 18% at 50% 96%,#fff3cc66,#0000 70%),linear-gradient(#fff6d855,#ffe9b022 60%,#0000);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);mix-blend-mode:screen;filter:blur(2px)}
+body.focos .foco.f-escena,body.foco1 .foco.f-solo{opacity:1}
+.luzCalida{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.5s;mix-blend-mode:screen;
+  background:radial-gradient(14% 22% at 30% 40%,#ffb45c55,#0000),radial-gradient(14% 22% at 70% 40%,#ff7fa055,#0000),radial-gradient(20% 18% at 50% 20%,#ffd98a44,#0000)}
+body.show .luzCalida{opacity:1;animation:pulsaLuz 1.6s ease-in-out infinite alternate}
+@keyframes pulsaLuz{to{filter:hue-rotate(25deg) brightness(1.25)}}
+
+/* letrero */
+#letrero{position:absolute;left:50%;top:73%;transform:translateX(-50%);padding:.55% 1.6%;border-radius:8px;background:linear-gradient(#3a0c16,#24060d);
+  border:1px solid #e0bb6c88;box-shadow:0 0 18px #e0bb6c44,inset 0 0 12px #0008;text-align:center;white-space:nowrap;transition:opacity 1.5s}
+#letrero b{display:block;font:italic 500 clamp(12px,1.25vw,26px) var(--serif);color:#ffe3a6;text-shadow:0 0 8px #ffcf7a99}
+body.oscuro #letrero{opacity:.15}
+
+/* personajes (posiciones en % de la foto) */
+.pj{position:absolute;transform:translate(-50%,-100%);transition:left 2.2s cubic-bezier(.45,.05,.3,1),top 2.2s cubic-bezier(.45,.05,.3,1),opacity 1s;pointer-events:none}
+.pj.camina{animation:pasito .32s ease-in-out infinite alternate}
+@keyframes pasito{from{rotate:-4deg}to{rotate:4deg;translate:0 -4px}}
+#almaPj{left:50%;top:95%;width:7%}
+#almaPj #capi{width:100%!important;height:auto!important;aspect-ratio:100/112}
+#almaPj.espejo #capi{scale:-1 1}
+#micro{position:absolute;left:62%;top:30%;width:22%;display:none}
+#almaPj.conMicro #micro{display:block}
+#guit{left:50%;top:64%;width:9%;opacity:0}
+#guit.ver{opacity:1}
+#soporte{position:absolute;left:50%;top:64%;width:4%;transform:translate(-50%,-100%);opacity:0;transition:opacity 1.2s;pointer-events:none}
+#soporte.ver{opacity:1}
+
+/* ---------- el guitarrista (SVG con partes animadas) ---------- */
+#guit svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 10px #000a)}
+#guit .cuerpo{transform-box:fill-box;transform-origin:50% 100%}
+#guit .cabeza{transform-box:view-box;transform-origin:50px 52px}
+#guit .boca{transform-box:fill-box;transform-origin:50% 0}
+#guit .brazo{transform-box:view-box;transform-origin:60px 70px}
+#guit .rubor{transition:opacity 1s}
+#guit .ojosA{transform-box:fill-box;transform-origin:center;animation:parpadea 4.2s infinite}
+#guit.toca .cuerpo{animation:balanceo calc(var(--beat) * 2) ease-in-out infinite}
+#guit.toca .cabeza{animation:cabeceo var(--beat) ease-in-out infinite}
+#guit.toca .brazo{animation:rasgueo calc(var(--beat) / 2) ease-in-out infinite}
+#guit.toca .boca{animation:canta calc(var(--beat) * .75) ease-in-out infinite}
+#guit.toca .ojosA{animation:none;transform:scaleY(.12)}
+@keyframes balanceo{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-1%)}}
+@keyframes cabeceo{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(1px)}}
+@keyframes rasgueo{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+@keyframes canta{0%,100%{transform:scaleY(.25)}45%{transform:scaleY(1.15)}}
+@keyframes parpadea{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+#guit.reverencia .cuerpo{animation:reverencia 1.6s ease-in-out}
+@keyframes reverencia{40%,60%{transform:rotate(14deg) translateY(4%)}}
+#guit.sonrojado .rubor{opacity:1!important}
+#guit.saluda .brazo{animation:saludo .5s ease-in-out 4 alternate}
+@keyframes saludo{to{transform:rotate(-40deg)}}
+
+/* ---------- textos, globo y botones ---------- */
+#globo{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%) translateY(14px);width:min(94vw,560px);z-index:20;
+  background:#fffdf8;color:#4b2f2a;border-radius:20px;padding:16px 18px 14px;font:700 17px/1.4 var(--redonda);box-shadow:0 14px 34px #000a;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+#globo.ver{opacity:1;transform:translateX(-50%)}
+#globo .nombre{position:absolute;left:14px;top:-11px;background:#e992ad;color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+#globo .nombre.el{background:#5a3e30}
+#texto{min-height:24px;white-space:pre-line}
+#sigue{position:absolute;right:14px;bottom:6px;font-size:12px;color:#e992ad;opacity:0}
+#sigue.ver{opacity:1;animation:bota 1s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(3px)}}
+.btn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 34px);transform:translateX(-50%);z-index:21;display:none;border:none;cursor:pointer;
+  padding:15px 28px;border-radius:999px;font:800 17px var(--redonda);color:#3a0a12;background:linear-gradient(180deg,#ffe7a8,#d9a94f);box-shadow:0 8px 0 #9b7030,0 16px 30px #000a;animation:llama 1.8s ease-in-out infinite}
+.btn.ver{display:block}
+.btn:active{transform:translateX(-50%) translateY(4px);box-shadow:0 3px 0 #9b7030}
+@keyframes llama{50%{box-shadow:0 8px 0 #9b7030,0 0 0 6px #ffe7a855,0 16px 40px #ffcf7a77}}
+#rotulo{position:fixed;left:0;right:0;top:24%;z-index:19;text-align:center;font:italic 500 clamp(26px,4.4vw,52px)/1.1 var(--serif);color:#fff4d6;text-shadow:0 0 24px #ffcf7aaa,0 3px 12px #000;
+  opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 20px}
+#rotulo.ver{opacity:1}
+header{position:fixed;left:0;right:0;top:0;z-index:30;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:flex;justify-content:space-between;pointer-events:none}
+header > *{pointer-events:auto}
+.volver{position:absolute;left:14px;top:calc(env(safe-area-inset-top) + 14px);font-size:13px;color:#8e0d22;font-weight:600;text-decoration:none;padding:6px 4px}
+.volver{display:inline-flex!important;align-items:center;gap:7px}
+.volver .mini{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10, 0 0 0 1.5px #e0bb6c;position:relative;flex:none}
+.volver .mini::after{content:"";position:absolute;right:3px;top:10px;width:2.5px;height:2.5px;border-radius:50%;background:#e0bb6c}
+.volver{position:relative!important;left:auto!important;top:auto!important;color:#f6dfa4!important;background:#16040acc;border:1px solid #e0bb6c55;border-radius:999px;padding:7px 13px 7px 9px!important;font-size:12.5px!important}
+#otraVez{font:600 12px var(--sans);color:#f6dfa4;background:#16040acc;border:1px solid #e0bb6c55;border-radius:999px;padding:7px 12px;display:none;cursor:pointer}
+.corazon{position:fixed;z-index:25;pointer-events:none;font-size:22px;animation:sube 2.4s ease-out forwards}
+@keyframes sube{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-220px) scale(1.2)}}
+.nota{position:absolute;pointer-events:none;font-size:clamp(14px,1.8vw,30px);color:#ffe7a8;text-shadow:0 0 10px #ffcf7a;animation:notaSube 2.2s ease-out forwards}
+@keyframes notaSube{0%{opacity:0;transform:translateY(0) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) rotate(15deg)}}
+.confeti{position:fixed;z-index:24;top:-20px;width:8px;height:12px;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+#bloqueo{position:fixed;inset:0;z-index:100;display:none;place-items:center;text-align:center;padding:30px;background:#14050a}
+#bloqueo h2{font-family:var(--serif);font-weight:500;font-size:32px;margin:10px 0}
+#bloqueo a{display:inline-block;margin-top:18px;color:#e992ad;font-weight:600}
+/* capibara */
+#capi{position:relative;width:240px;height:270px;flex:none;transform-origin:50% 100%}
+#capi svg{width:100%;height:100%;overflow:visible}
+#capi .resp{transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.015,.985)}}
+#capi.salta{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes salta{35%{transform:translateY(-34px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.07,.93)}}
+#capi.tiembla{animation:tiembla .5s}
+@keyframes tiembla{20%,60%{transform:translateX(-7px) rotate(-3deg)}40%,80%{transform:translateX(7px) rotate(3deg)}}
+#capi.gira{animation:gira .8s cubic-bezier(.4,0,.3,1)}
+@keyframes gira{50%{transform:scaleX(-1) translateY(-14px)}100%{transform:scaleX(1)}}
+#capi.baila{animation:baila .5s ease-in-out 4 alternate}
+@keyframes baila{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-6px)}}
+/* caras */
+.cara{display:none}
+#capi[data-cara="normal"] .c-normal,#capi[data-cara="feliz"] .c-feliz,#capi[data-cara="sorpresa"] .c-sorpresa,
+#capi[data-cara="sonrojada"] .c-sonrojada,#capi[data-cara="triste"] .c-triste,#capi[data-cara="picara"] .c-picara{display:inline}
+#capi[data-cara="sonrojada"] .mejillas ellipse{fill:#ef7f9c;opacity:1}
+.ojos-n{transform-box:fill-box;transform-origin:center;animation:parpadea 4.5s infinite}
+@keyframes parpadea{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+#sobreCapi{transform-box:fill-box;transform-origin:50% 50%}
+#capi.entrega #sobreCapi{animation:entrega .7s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes entrega{to{transform:translate(-8px,-40px) scale(1.4) rotate(-8deg)}}
+
+#capi.cerca{transform:scale(1.16)}#capi{transition:transform .8s cubic-bezier(.3,1.2,.4,1)}
+#sobreCapi{opacity:0}
+#capi.consobre #sobreCapi{opacity:1;animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
+#capi.patitas .patas{animation:patas .4s ease-in-out 6 alternate}
+.patas{transform-box:fill-box;transform-origin:50% 90%}
+@keyframes patas{to{transform:translateY(-8px) rotate(-10deg)}}
+.lagrima{position:fixed;z-index:30;pointer-events:none;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8fc8ec;animation:cae .9s ease-in forwards}
+@keyframes cae{to{transform:translateY(60px);opacity:0}}
+
+#capi{transition:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="camara">
+  <div id="escena">
+    <img id="cerrado" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261206_045204_2240f683-8acc-419e-b2ab-761822fa058f.png" alt="Teatro" fetchpriority="high">
+    <img id="abierto" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261206_045603_480c98f6-4295-4d59-85ed-111b95a8950b.png" alt="">
+    <div class="luzCalida"></div>
+    <div class="foco f-escena" style="left:38%"></div><div class="foco f-escena" style="left:62%"></div><div class="foco f-solo" style="left:50%"></div>
+    <div id="letrero"><b>Esta noche hay una sorpresa para ti ✨</b></div>
+    <svg id="soporte" viewBox="0 0 60 120">
+      <path d="M30 118 L14 118 M30 118 L46 118 M30 118 L30 70 M30 70 L18 58 M30 70 L42 58" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g transform="rotate(-6 30 60)">
+        <rect x="27.5" y="4" width="5" height="52" rx="1.5" fill="#3b2a20"/><rect x="25" y="0" width="10" height="10" rx="2" fill="#2a1d16"/>
+        <ellipse cx="30" cy="72" rx="17" ry="20" fill="#a7663a"/><ellipse cx="30" cy="58" rx="12" ry="12" fill="#b4723f"/>
+        <circle cx="30" cy="66" r="5" fill="#4a2c18"/><rect x="24" y="80" width="12" height="3" rx="1" fill="#3b2a20"/>
+        <g stroke="#e8dcc8" stroke-width=".4"><line x1="28.6" y1="2" x2="28.6" y2="82"/><line x1="30" y1="2" x2="30" y2="82"/><line x1="31.4" y1="2" x2="31.4" y2="82"/></g>
+      </g>
+    </svg>
+    <div class="pj" id="almaPj"><div id="capi" data-cara="normal">
+    <svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
+        <!-- sobrecito rosa -->
+        <g id="sobreCapi">
+          <rect x="44" y="64" width="30" height="21" rx="3" fill="#f6bfd0" transform="rotate(-10 59 74)"/>
+          <path d="M45.5 66.5 L59 76 L72.5 62" stroke="#e992ad" stroke-width="1.4" fill="none" transform="rotate(-10 59 74)"/>
+          <circle cx="59" cy="75" r="3" fill="#d9708f"/>
+        </g>
+        <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
+        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
+        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+        <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
+        <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
+        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
+        <!-- ojos y boca según la cara -->
+        <g class="cara c-normal c-sonrojada">
+          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
+        </g>
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- lacito -->
+        <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
+        <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
+        <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
+      </g>
+    </svg>
+  </div>
+      <svg id="micro" viewBox="0 0 20 40"><rect x="8" y="12" width="4" height="26" rx="2" fill="#2b2b2b"/><circle cx="10" cy="8" r="7" fill="#9aa1a8"/><circle cx="10" cy="8" r="7" fill="url(#rejilla)"/>
+        <defs><pattern id="rejilla" width="2" height="2" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".45" fill="#5f666c"/></pattern></defs></svg>
+    </div>
+    <div class="pj" id="guit">
+      <svg viewBox="0 0 100 120">
+        <g class="cuerpo">
+          <ellipse cx="50" cy="117" rx="34" ry="3.5" fill="#000" opacity=".35"/>
+          <!-- patas -->
+          <ellipse cx="36" cy="112" rx="10" ry="5" fill="#b9845a"/><ellipse cx="64" cy="112" rx="10" ry="5" fill="#b9845a"/>
+          <!-- cuerpo -->
+          <ellipse cx="50" cy="86" rx="30" ry="28" fill="#d39f72"/>
+          <!-- camisa y chaqueta -->
+          <path d="M34 62 Q50 70 66 62 L64 104 Q50 110 36 104 Z" fill="#f4efe4"/>
+          <path d="M22 76 Q22 60 36 58 L44 66 L42 108 Q28 106 22 96 Z" fill="#3d3836"/>
+          <path d="M78 76 Q78 60 64 58 L56 66 L58 108 Q72 106 78 96 Z" fill="#3d3836"/>
+          <path d="M36 58 L44 66 L40 70 Z M64 58 L56 66 L60 70 Z" fill="#2b2726"/>
+          <path d="M45 64 L50 70 L55 64 L50 66 Z" fill="#8e0d22"/>
+          <!-- guitarra -->
+          <g transform="rotate(-24 50 92)">
+            <rect x="46" y="44" width="40" height="5.5" rx="2" fill="#3b2a20" transform="rotate(0)"/>
+            <rect x="84" y="42" width="11" height="9.5" rx="2.5" fill="#2a1d16"/>
+            <g fill="#e8c87a"><circle cx="88" cy="41" r="1.4"/><circle cx="92" cy="41" r="1.4"/><circle cx="88" cy="52.5" r="1.4"/><circle cx="92" cy="52.5" r="1.4"/></g>
+            <ellipse cx="34" cy="47" rx="18" ry="15" fill="#a7663a"/><ellipse cx="48" cy="47" rx="11" ry="11.5" fill="#b4723f"/>
+            <ellipse cx="34" cy="47" rx="18" ry="15" fill="none" stroke="#7a4524" stroke-width="1.2"/>
+            <circle cx="43" cy="47" r="4.6" fill="#4a2c18"/><rect x="24" y="43" width="3" height="8" rx="1" fill="#3b2a20"/>
+            <g stroke="#f2e6cf" stroke-width=".35"><line x1="25" y1="45.2" x2="94" y2="45.2"/><line x1="25" y1="46.4" x2="94" y2="46.4"/><line x1="25" y1="47.6" x2="94" y2="47.6"/><line x1="25" y1="48.8" x2="94" y2="48.8"/></g>
+          </g>
+          <!-- mano del mástil -->
+          <ellipse cx="80" cy="66" rx="5" ry="5.5" fill="#d39f72"/><path d="M74 72 Q80 64 86 70" stroke="#3d3836" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- brazo que rasguea -->
+          <g class="brazo"><path d="M30 74 Q36 88 50 90" stroke="#3d3836" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="52" cy="90" r="5.5" fill="#d39f72"/><rect x="45.5" y="86.5" width="3.5" height="7" rx="1.4" fill="#f4efe4"/></g>
+          <!-- cabeza -->
+          <g class="cabeza">
+            <ellipse cx="34" cy="20" rx="7" ry="6" fill="#c08454"/><path d="M31 19 Q34 16 37 20" stroke="#5c3b28" stroke-width="1.6" fill="none"/>
+            <ellipse cx="66" cy="20" rx="7" ry="6" fill="#c08454"/>
+            <rect x="26" y="16" width="48" height="42" rx="19" fill="#d39f72"/>
+            <rect x="44" y="30" width="30" height="27" rx="12" fill="#c08454"/>
+            <path d="M54 36 Q58 33 62 36 Q58 41 54 36Z" fill="#3d2a20"/>
+            <g class="ojosA"><path d="M33 33 Q37 37 41 33" stroke="#3d2a20" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+            <path d="M33 28 Q37 26 41 28" stroke="#3d2a20" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <ellipse class="rubor" cx="34" cy="41" rx="5" ry="3.4" fill="#e3796b" opacity=".55"/>
+            <ellipse class="rubor" cx="70" cy="41" rx="3" ry="2.4" fill="#e3796b" opacity="0"/>
+            <path d="M58 41 L58 46" stroke="#3d2a20" stroke-width="1.2"/>
+            <ellipse class="boca" cx="58" cy="47.5" rx="3.4" ry="2.6" fill="#6b2a2a"/>
+            <path d="M52 47 Q58 51 64 47" stroke="#3d2a20" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <!-- sombrero -->
+            <path d="M18 19 Q50 11 82 17 Q84 22 76 21 Q50 17 22 23 Q14 24 18 19Z" fill="#4a3f3c"/>
+            <path d="M30 18 Q31 2 50 2 Q68 2 70 16 Q50 13 30 18Z" fill="#544643"/>
+            <path d="M30 15 Q50 10 70 13 L70 17 Q50 13 30 18Z" fill="#6d84a3"/>
+            <path d="M30 15.6 Q50 10.6 70 13.6" stroke="#c7b56a" stroke-width=".5" fill="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div id="sala"></div>
+  </div>
+</div>
+<header><a class="volver" href="index.html"><span class="mini"></span>Volver al castillo</a><button id="otraVez">↺ ver el concierto otra vez</button></header>
+<div id="rotulo"></div>
+<div id="globo"><span class="nombre" id="quien">Alma</span><div id="texto"></div><span id="sigue">toca ▾</span></div>
+<button class="btn" id="btnSentar">Sentarme para el concierto 🎟️</button>
+<button class="btn" id="btnPlay">Empezar concierto 🎵</button>
+<audio id="cancion" preload="auto"></audio>
+<div id="bloqueo"><div><div style="font-size:40px">🎭</div><h2>Aún no, amor</h2><p>El teatro abre el 6 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+
+<script>
+(() => {
+const ABRE = Date.UTC(2026, 11, 6, 6, 0, 0);   // 6 dic, 12:00 AM hora del Centro (7:00 AM Madrid)
+const CLAVE = "amanda-dia6";
+const CANCION = "assets/dia6-cancion.mp3";       // ← el fragmento de 30 s que mande Francis
+let DURACION = 30; const BPM = 84;
+const $ = (s) => document.querySelector(s);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const capi = $("#capi"), alma = $("#almaPj"), guit = $("#guit"), globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue"), B = document.body;
+let estado = {}; try { estado = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
+document.documentElement.style.setProperty("--beat", (60 / BPM) + "s");
+
+/* ---------- sonido ---------- */
+let ac; const ctx = () => (ac = ac || new (window.AudioContext || window.webkitAudioContext)());
+function tono(f, d = .08, v = .03, tipo = "sine", t0 = 0) {
+  try { const a = ctx(), o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.value = f; const t = a.currentTime + t0;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); } catch (e) {}
+}
+// cuerda pulsada (Karplus–Strong) para la guitarra de respaldo
+function cuerda(f, t, v = .22, dur = 2.2) {
+  const a = ctx(), sr = a.sampleRate, n = Math.floor(sr * dur), buf = a.createBuffer(1, n, sr), d = buf.getChannelData(0), p = Math.round(sr / f);
+  const r = new Float32Array(p); for (let i = 0; i < p; i++) r[i] = Math.random() * 2 - 1;
+  for (let i = 0; i < n; i++) { const k = i % p, nx = (k + 1) % p; const s = r[k]; d[i] = s * v; r[k] = .4985 * (s + r[nx]); }
+  const src = a.createBufferSource(), lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200; src.buffer = buf; src.connect(lp).connect(a.destination); src.start(t);
+}
+function guitarraRespaldo() {
+  const a = ctx(), t0 = a.currentTime + .1, b = 60 / BPM;
+  const N = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const acordes = [[48, 55, 60, 64, 67], [43, 50, 55, 59, 62], [45, 52, 57, 60, 64], [41, 48, 53, 57, 60]];   // C G Am F
+  const patron = [0, 2, 3, 4, 3, 2, 3, 4];
+  const compases = Math.ceil(DURACION / (b * 4));
+  for (let c = 0; c < compases; c++) {
+    const ac2 = acordes[c % 4];
+    patron.forEach((idx, i) => { const t = t0 + (c * 4 + i / 2) * b; if (t - t0 < DURACION - .3) cuerda(N(ac2[idx]), t, i === 0 ? .3 : .17); });
+  }
+}
+async function hayCancion() { try { const r = await fetch(CANCION, { method: "HEAD", cache: "no-store" }); return r.ok; } catch (e) { return false; } }
+
+/* ---------- Alma y el globo ---------- */
+function cara(c) { capi.dataset.cara = c; }
+function animar(a) { capi.classList.remove(a); void capi.offsetWidth; capi.classList.add(a); setTimeout(() => capi.classList.remove(a), 2200); }
+let tok = 0;
+async function decir(t, { quien = "Alma", c = "feliz", esperar = true } = {}) {
+  const yo = ++tok; $("#quien").textContent = quien; $("#quien").classList.toggle("el", quien !== "Alma");
+  if (quien === "Alma") cara(c);
+  globo.classList.add("ver"); sigue.classList.remove("ver"); texto.textContent = "";
+  for (let i = 0; i < t.length; i++) { if (yo !== tok) return; texto.textContent += t[i]; if (i % 3 === 0) tono(quien === "Alma" ? 600 + Math.random() * 120 : 330 + Math.random() * 60, .03, .012); await espera(18); }
+  if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = (e) => { if (e.target.closest("button,a")) return; document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); }
+}
+const callar = () => globo.classList.remove("ver");
+function boton(id) { return new Promise((r) => { const b = $(id); b.classList.add("ver"); b.onclick = (e) => { e.stopPropagation(); b.classList.remove("ver"); tono(880, .1, .03); r(); }; }); }
+async function mover(el, x, y, ms = 2200) { el.classList.add("camina"); el.style.left = x + "%"; el.style.top = y + "%"; await espera(ms); el.classList.remove("camina"); }
+function corazones(n = 14) { for (let i = 0; i < n; i++) { const h = document.createElement("div"); h.className = "corazon"; h.textContent = ["💗", "✨", "💕", "🎵", "❤️"][i % 5];
+  h.style.left = innerWidth * (.25 + Math.random() * .5) + "px"; h.style.top = innerHeight * (.45 + Math.random() * .2) + "px"; h.style.setProperty("--dx", (Math.random() - .5) * 140 + "px"); h.style.animationDelay = Math.random() * .8 + "s"; document.body.appendChild(h); setTimeout(() => h.remove(), 3500); } }
+function confeti(n = 60) { const cs = ["#e0bb6c", "#e992ad", "#fff4d6", "#8e0d22", "#ffd1dc"]; for (let i = 0; i < n; i++) { const c = document.createElement("div"); c.className = "confeti"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cs[i % 5];
+  c.style.setProperty("--dx", (Math.random() - .5) * 160 + "px"); c.style.setProperty("--r", Math.random() * 900 + "deg"); c.style.animationDuration = 3 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 8000); } }
+let notasT = null;
+function notas(on) { clearInterval(notasT); if (!on) return; notasT = setInterval(() => { const n = document.createElement("div"); n.className = "nota"; n.textContent = ["♪", "♫", "♬"][Math.random() * 3 | 0];
+  n.style.left = 50 + (Math.random() - .3) * 14 + "%"; n.style.top = 64 - 22 - Math.random() * 6 + "%"; $("#escena").appendChild(n); setTimeout(() => n.remove(), 2300); }, 520); }
+function camara(z, oz) { const e = $("#escena"); e.style.setProperty("--z", z); e.style.setProperty("--oz", oz + "%"); }
+
+/* ---------- la función ---------- */
+const P = { almaAsientos: [50, 95], centro: [50, 64], lado: [39, 64], fuera: [68, 64] };
+const W_ALMA_SALA = 7, W_ALMA_ESC = 6.5;
+
+async function funcion() {
+  // 1. La entrada al teatro
+  await espera(900);
+  cara("feliz"); animar("salta");
+  await decir("¡Holaaaa, Amanda! ¡Qué alegría que hayas venido! 🎭");
+  await decir("Hoy tenemos preparado algo muy especial para ti.");
+  await decir("Pero antes de comenzar… ¡necesito que encuentres tu asiento! 🎟️", { esperar: false });
+  await boton("#btnSentar"); callar();
+  // te sientas: la cámara baja a tu asiento, se apaga la sala y se encienden las luces del escenario
+  camara(1.22, 52); alma.style.opacity = 0; await espera(2200);
+  B.classList.add("oscuro"); tono(220, 1.2, .02, "triangle"); await espera(1400);
+  B.classList.add("focos"); [523, 659, 784].forEach((f, i) => tono(f, .8, .025, "sine", i * .2)); await espera(900);
+  B.classList.add("telon"); tono(110, 4, .018, "sawtooth"); await espera(5200);
+
+  // 2. La presentación de Alma
+  alma.style.transition = "none"; alma.style.left = P.lado[0] + "%"; alma.style.top = P.lado[1] + "%"; alma.style.width = W_ALMA_ESC + "%"; alma.classList.add("conMicro");
+  void alma.offsetWidth; alma.style.transition = ""; alma.style.opacity = 1;
+  await mover(alma, P.centro[0], P.centro[1], 1800); animar("salta");
+  await decir("¡Buenas, público! ¡Y especialmente buenas a ti, Amanda! 🎤");
+  await decir("Hoy Francis no me ha enviado sola. Ha preparado una sorpresa que llevaba mucho tiempo pensando.");
+  await decir("Porque hay canciones que son bonitas… pero hay otras que parecen estar hechas para dedicárselas a alguien especial. Y ese alguien especial eres tú. 💕");
+  await decir("Y esta noche hemos traído a un invitado muy especial que tiene algo que tocar para ti.");
+  await decir("¡Así que quiero que recibas con un fuerte aplauso a nuestro artista invitado! 👏");
+  callar(); capi.classList.add("reverencia"); animar("gira"); aplausos(); await espera(900);
+  alma.style.transform = "translate(-50%,-100%) scaleX(-1)";
+  await mover(alma, P.fuera[0], P.fuera[1], 2000); alma.style.opacity = 0; alma.style.transform = "";
+
+  // 3. La aparición del invitado
+  B.classList.remove("focos"); B.classList.add("negro"); await espera(1500);
+  $("#soporte").classList.add("ver"); B.classList.remove("negro"); B.classList.add("foco1"); camara(1.5, 56); await espera(2600);
+  $("#soporte").classList.remove("ver"); guit.classList.add("ver"); await espera(1500);
+  $("#rotulo").textContent = "Una canción para alguien muy especial…"; $("#rotulo").classList.add("ver");
+  await boton("#btnPlay"); $("#rotulo").classList.remove("ver");
+
+  // 4. La actuación
+  camara(1.28, 58); B.classList.add("focos", "show");
+  const audio = $("#cancion"); let real = await hayCancion();
+  if (real) { audio.src = CANCION; audio.currentTime = 0; try { await audio.play(); } catch (e) { real = false; } }
+  if (real && isFinite(audio.duration) && audio.duration > 5) DURACION = audio.duration - .3;
+  if (!real) guitarraRespaldo();
+  guit.classList.add("toca"); notas(true);
+  const t0 = performance.now();
+  // Alma aparece de vez en cuando bailando desde un lado
+  alma.classList.remove("conMicro"); alma.style.transition = "none"; alma.style.left = P.fuera[0] + "%"; alma.style.top = P.lado[1] + "%"; void alma.offsetWidth; alma.style.transition = "";
+  const bailes = DURACION > 45 ? [9, 30, DURACION - 16] : [8, 19];
+  for (const s of bailes) {
+    await espera(Math.max(0, s * 1000 - (performance.now() - t0)));
+    alma.style.opacity = 1; await mover(alma, P.lado[0], P.lado[1], 1300); cara("feliz"); capi.classList.add("baila"); await espera(3200); capi.classList.remove("baila");
+    alma.style.transform = "translate(-50%,-100%) scaleX(-1)"; await mover(alma, P.fuera[0], P.fuera[1], 1300); alma.style.opacity = 0; alma.style.transform = "";
+  }
+  await espera(Math.max(0, DURACION * 1000 - (performance.now() - t0)));
+  if (real) { const v0 = audio.volume; for (let i = 10; i >= 0; i--) { audio.volume = v0 * i / 10; await espera(80); } audio.pause(); audio.volume = v0; }
+
+  // 5. El final del concierto
+  guit.classList.remove("toca"); notas(false); B.classList.remove("show");
+  guit.classList.add("reverencia"); aplausos(); await espera(1700); guit.classList.remove("reverencia");
+  alma.style.opacity = 1; await mover(alma, P.lado[0] + 6, P.lado[1], 1000); animar("salta");
+  guit.classList.add("saluda"); capi.classList.add("patitas"); corazones(18); confeti(70); [523, 659, 784, 1047].forEach((f, i) => tono(f, .7, .03, "sine", i * .12));
+  await espera(2400); guit.classList.remove("saluda"); capi.classList.remove("patitas");
+
+  // 6. Después de la celebración
+  await decir("¡Espero que te haya gustado nuestra pequeña actuación! 🥹");
+  await decir("Nuestro invitado estaba un poquito nervioso porque quería que todo saliera perfecto para ti.");
+  await decir("Pero tengo que admitir algo…", { c: "picara" });
+  await decir("¡Creo que alguien por aquí está muy enamorado de ti! 😏", { c: "picara" });
+  guit.classList.add("sonrojado"); corazones(6); await espera(1200);
+  await decir("Ya ella es de Francis… ¡vámonos, anda! 😂", { c: "feliz" });
+  callar();
+  alma.style.transform = guit.style.transform = "translate(-50%,-100%)";
+  mover(guit, P.fuera[0], P.fuera[1], 3000); await mover(alma, P.fuera[0] + 4, P.fuera[1], 3000);
+  alma.style.opacity = guit.style.opacity = 0;
+  B.classList.remove("focos", "foco1"); B.classList.add("negro"); await espera(1200);
+  B.classList.remove("telon"); await espera(1500); B.classList.remove("negro"); camara(1, 60);
+  await espera(3800); B.classList.remove("oscuro");
+  estado.final = true; guardar();
+  $("#rotulo").textContent = "Gracias por venir, mi amor ❤️"; $("#rotulo").classList.add("ver"); $("#otraVez").style.display = "block";
+}
+function aplausos() { const a = ctx(); for (let i = 0; i < 70; i++) { const t = a.currentTime + Math.random() * 2.2, n = a.createBufferSource(), b = a.createBuffer(1, 800, a.sampleRate), d = b.getChannelData(0);
+  for (let k = 0; k < 800; k++) d[k] = (Math.random() * 2 - 1) * Math.exp(-k / 120); n.buffer = b; const g = a.createGain(); g.gain.value = .12; n.connect(g).connect(a.destination); n.start(t); } }
+
+$("#otraVez").onclick = () => { estado = {}; guardar(); location.reload(); };
+if (estado.final && !q.has("repetir")) {
+  // al volver: el teatro con el telón cerrado y la opción de verlo otra vez
+  alma.style.left = P.almaAsientos[0] + "%"; cara("feliz");
+  $("#otraVez").style.display = "block"; $("#rotulo").textContent = "Gracias por venir, mi amor ❤️"; $("#rotulo").classList.add("ver");
+  decir("¡Hola otra vez, Amanda! 🎭 ¿Quieres volver a ver el concierto? Toca «ver el concierto otra vez» arriba.", { esperar: false });
+} else funcion();
+})();
+</script>
+</body>
+</html>
