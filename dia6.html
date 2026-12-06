@@ -40,6 +40,7 @@ body.show .luzCalida{opacity:1;animation:pulsaLuz 1.6s ease-in-out infinite alte
   border:1px solid #e0bb6c88;box-shadow:0 0 18px #e0bb6c44,inset 0 0 12px #0008;text-align:center;white-space:nowrap;transition:opacity 1.5s}
 #letrero b{display:block;font:italic 500 clamp(12px,1.25vw,26px) var(--serif);color:#ffe3a6;text-shadow:0 0 8px #ffcf7a99}
 body.oscuro #letrero{opacity:0}
+#letrero.fuera{opacity:0;visibility:hidden}
 
 /* personajes (posiciones en % de la foto) */
 .pj{position:absolute;transform:translate(-50%,-100%);transition:left 2.2s cubic-bezier(.45,.05,.3,1),top 2.2s cubic-bezier(.45,.05,.3,1),opacity 1s;pointer-events:none}
@@ -381,7 +382,7 @@ async function funcion() {
   await decir("¡Holaaaa, Amanda! ¡Qué alegría que hayas venido! 🎭");
   await decir("Hoy tenemos preparado algo muy especial para ti.");
   await decir("Pero antes de comenzar… ¡necesito que encuentres tu asiento! 🎟️", { esperar: false });
-  await boton("#btnSentar"); callar();
+  await boton("#btnSentar"); callar(); $("#letrero").classList.add("fuera");
   // te sientas: la cámara baja a tu asiento, se apaga la sala y se encienden las luces del escenario
   camara(1.22, 52); alma.style.opacity = 0; await espera(2200);
   B.classList.add("oscuro"); tono(220, 1.2, .02, "triangle"); await espera(1400);
@@ -505,6 +506,7 @@ if (previa && q.has("sincronizar")) {
 }
 $("#otraVez").onclick = () => { estado = {}; guardar(); location.reload(); };
 if (estado.final && !q.has("repetir")) {
+  $("#letrero").classList.add("fuera");
   // al volver: el teatro con el telón cerrado y la opción de verlo otra vez
   alma.style.left = P.almaAsientos[0] + "%"; cara("feliz");
   $("#otraVez").style.display = "block"; $("#rotulo").textContent = "Gracias por venir, mi amor ❤️"; $("#rotulo").classList.add("ver");
