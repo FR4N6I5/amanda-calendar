@@ -45,7 +45,7 @@ body.oscuro #letrero{opacity:.15}
 .pj{position:absolute;transform:translate(-50%,-100%);transition:left 2.2s cubic-bezier(.45,.05,.3,1),top 2.2s cubic-bezier(.45,.05,.3,1),opacity 1s;pointer-events:none}
 .pj.camina{animation:pasito .32s ease-in-out infinite alternate}
 @keyframes pasito{from{rotate:-4deg}to{rotate:4deg;translate:0 -4px}}
-#almaPj{left:50%;top:95%;width:7%}
+#almaPj{left:50%;top:90%;width:7%}
 #almaPj #capi{width:100%!important;height:auto!important;aspect-ratio:100/112}
 #almaPj.espejo #capi{scale:-1 1}
 #micro{position:absolute;left:62%;top:30%;width:22%;display:none}
@@ -356,7 +356,7 @@ function notas(on) { clearInterval(notasT); if (!on) return; notasT = setInterva
 function camara(z, oz) { const e = $("#escena"); e.style.setProperty("--z", z); e.style.setProperty("--oz", oz + "%"); }
 
 /* ---------- la función ---------- */
-const P = { almaAsientos: [50, 95], centro: [50, 64], lado: [39, 64], fuera: [68, 64] };
+const P = { almaAsientos: [50, 90], centro: [50, 64], lado: [39, 64], fuera: [68, 64] };
 const W_ALMA_SALA = 7, W_ALMA_ESC = 6.5;
 
 async function funcion() {
