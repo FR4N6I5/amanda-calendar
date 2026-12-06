@@ -60,7 +60,7 @@ body.oscuro #letrero{opacity:.15}
 #guit .cuerpo{transform-box:fill-box;transform-origin:50% 100%}
 #guit .cabeza{transform-box:view-box;transform-origin:50px 52px}
 #guit .boca{transform-box:fill-box;transform-origin:50% 0}
-#guit .brazo{transform-box:view-box;transform-origin:60px 70px}
+#guit .brazo{transform-box:view-box;transform-origin:30px 74px}
 #guit .rubor{transition:opacity 1s}
 #guit .ojosA{transform-box:fill-box;transform-origin:center;animation:parpadea 4.2s infinite}
 #guit.toca .cuerpo{animation:balanceo calc(var(--beat) * 2) ease-in-out infinite}
@@ -244,20 +244,20 @@ header > *{pointer-events:auto}
           <path d="M78 76 Q78 60 64 58 L56 66 L58 108 Q72 106 78 96 Z" fill="#3d3836"/>
           <path d="M36 58 L44 66 L40 70 Z M64 58 L56 66 L60 70 Z" fill="#2b2726"/>
           <path d="M45 64 L50 70 L55 64 L50 66 Z" fill="#8e0d22"/>
-          <!-- guitarra -->
-          <g transform="rotate(-24 50 92)">
-            <rect x="46" y="44" width="40" height="5.5" rx="2" fill="#3b2a20" transform="rotate(0)"/>
-            <rect x="84" y="42" width="11" height="9.5" rx="2.5" fill="#2a1d16"/>
-            <g fill="#e8c87a"><circle cx="88" cy="41" r="1.4"/><circle cx="92" cy="41" r="1.4"/><circle cx="88" cy="52.5" r="1.4"/><circle cx="92" cy="52.5" r="1.4"/></g>
-            <ellipse cx="34" cy="47" rx="18" ry="15" fill="#a7663a"/><ellipse cx="48" cy="47" rx="11" ry="11.5" fill="#b4723f"/>
-            <ellipse cx="34" cy="47" rx="18" ry="15" fill="none" stroke="#7a4524" stroke-width="1.2"/>
-            <circle cx="43" cy="47" r="4.6" fill="#4a2c18"/><rect x="24" y="43" width="3" height="8" rx="1" fill="#3b2a20"/>
-            <g stroke="#f2e6cf" stroke-width=".35"><line x1="25" y1="45.2" x2="94" y2="45.2"/><line x1="25" y1="46.4" x2="94" y2="46.4"/><line x1="25" y1="47.6" x2="94" y2="47.6"/><line x1="25" y1="48.8" x2="94" y2="48.8"/></g>
+          <!-- guitarra (cruzada sobre la barriga, mástil hacia arriba a la derecha) -->
+          <g transform="translate(42 95) rotate(-28)">
+            <rect x="16" y="-2.6" width="34" height="5.2" rx="1.5" fill="#3b2a20"/>
+            <rect x="49" y="-4.2" width="10" height="8.4" rx="2.2" fill="#2a1d16"/>
+            <g fill="#e8c87a"><circle cx="52" cy="-5.2" r="1.2"/><circle cx="56" cy="-5.2" r="1.2"/><circle cx="52" cy="5.2" r="1.2"/><circle cx="56" cy="5.2" r="1.2"/></g>
+            <ellipse cx="-4" cy="0" rx="15" ry="13" fill="#a7663a" stroke="#7a4524" stroke-width="1"/>
+            <ellipse cx="9" cy="0" rx="10" ry="10" fill="#b4723f" stroke="#7a4524" stroke-width="1"/>
+            <circle cx="6" cy="0" r="4.2" fill="#4a2c18"/><rect x="-13" y="-4" width="2.6" height="8" rx="1" fill="#3b2a20"/>
+            <g stroke="#f2e6cf" stroke-width=".32"><line x1="-12" y1="-1.6" x2="57" y2="-1.6"/><line x1="-12" y1="-.55" x2="57" y2="-.55"/><line x1="-12" y1=".55" x2="57" y2=".55"/><line x1="-12" y1="1.6" x2="57" y2="1.6"/></g>
           </g>
           <!-- mano del mástil -->
-          <ellipse cx="80" cy="66" rx="5" ry="5.5" fill="#d39f72"/><path d="M74 72 Q80 64 86 70" stroke="#3d3836" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M70 66 Q78 66 77 74" stroke="#3d3836" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="77" cy="76" rx="4.2" ry="4.6" fill="#d39f72"/>
           <!-- brazo que rasguea -->
-          <g class="brazo"><path d="M30 74 Q36 88 50 90" stroke="#3d3836" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="52" cy="90" r="5.5" fill="#d39f72"/><rect x="45.5" y="86.5" width="3.5" height="7" rx="1.4" fill="#f4efe4"/></g>
+          <g class="brazo"><path d="M28 72 Q32 86 44 90" stroke="#3d3836" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="42" y="86" width="3.2" height="7" rx="1.4" fill="#f4efe4"/><circle cx="49" cy="91" r="5" fill="#d39f72"/></g>
           <!-- cabeza -->
           <g class="cabeza">
             <ellipse cx="34" cy="20" rx="7" ry="6" fill="#c08454"/><path d="M31 19 Q34 16 37 20" stroke="#5c3b28" stroke-width="1.6" fill="none"/>
