@@ -39,7 +39,7 @@ body.show .luzCalida{opacity:1;animation:pulsaLuz 1.6s ease-in-out infinite alte
 #letrero{position:absolute;left:50%;top:73%;transform:translateX(-50%);padding:.55% 1.6%;border-radius:8px;background:linear-gradient(#3a0c16,#24060d);
   border:1px solid #e0bb6c88;box-shadow:0 0 18px #e0bb6c44,inset 0 0 12px #0008;text-align:center;white-space:nowrap;transition:opacity 1.5s}
 #letrero b{display:block;font:italic 500 clamp(12px,1.25vw,26px) var(--serif);color:#ffe3a6;text-shadow:0 0 8px #ffcf7a99}
-body.oscuro #letrero{opacity:.15}
+body.oscuro #letrero{opacity:0}
 
 /* personajes (posiciones en % de la foto) */
 .pj{position:absolute;transform:translate(-50%,-100%);transition:left 2.2s cubic-bezier(.45,.05,.3,1),top 2.2s cubic-bezier(.45,.05,.3,1),opacity 1s;pointer-events:none}
@@ -111,6 +111,15 @@ header > *{pointer-events:auto}
 @keyframes notaSube{0%{opacity:0;transform:translateY(0) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) rotate(15deg)}}
 .confeti{position:fixed;z-index:24;top:-20px;width:8px;height:12px;pointer-events:none;animation:cae linear forwards}
 @keyframes cae{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+#letra{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:22;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s;padding:0 18px}
+#letra.ver{opacity:1}
+#letra div{font:800 clamp(16px,2.3vw,26px)/1.3 var(--redonda);color:#ffffff55;transition:color .35s,transform .35s,opacity .35s;text-shadow:0 2px 10px #000c;margin:4px 0}
+#letra .actual{color:#fff;font-size:clamp(20px,3vw,34px);transform:scale(1.02)}
+#letra .prev{opacity:.5}
+/* herramienta para sincronizar la letra (solo Francis) */
+#sinc{position:fixed;inset:auto 12px 12px 12px;z-index:200;background:#1b0a10f2;border:1px solid #e0bb6c66;border-radius:14px;padding:12px;font:500 13px var(--sans);color:#f6ebe0;display:none;max-height:70vh;overflow:auto}
+#sinc textarea{width:100%;height:150px;margin:6px 0;background:#0d0407;color:#fff;border:1px solid #e0bb6c55;border-radius:8px;padding:8px;font:13px monospace;-webkit-user-select:text;user-select:text}
+#sinc button{margin:4px 6px 4px 0;padding:8px 12px;border-radius:999px;border:none;font:700 13px var(--redonda);background:#e0bb6c;color:#3a0a12;cursor:pointer}
 #bloqueo{position:fixed;inset:0;z-index:100;display:none;place-items:center;text-align:center;padding:30px;background:#14050a}
 #bloqueo h2{font-family:var(--serif);font-weight:500;font-size:32px;margin:10px 0}
 #bloqueo a{display:inline-block;margin-top:18px;color:#e992ad;font-weight:600}
@@ -289,13 +298,19 @@ header > *{pointer-events:auto}
 <button class="btn" id="btnSentar">Sentarme para el concierto 🎟️</button>
 <button class="btn" id="btnPlay">Empezar concierto 🎵</button>
 <audio id="cancion" preload="auto"></audio>
+<div id="letra"><div class="prev"></div><div class="actual"></div><div class="sig"></div></div>
+<div id="sinc"><b>🎵 Sincronizar la letra</b> — 1) pega la letra (una línea por renglón) · 2) dale a ▶ · 3) toca «Siguiente línea» (o la barra espaciadora) justo cuando empieza cada línea · 4) copia el resultado.
+<textarea id="sincIn" placeholder="Pega aquí la letra, una línea por renglón"></textarea>
+<button id="sincPlay">▶ Empezar</button><button id="sincNext">Siguiente línea ⏎</button><span id="sincEstado"></span>
+<textarea id="sincOut" placeholder="Aquí sale el archivo dia6-letra.lrc"></textarea><button id="sincCopiar">Copiar resultado</button></div>
 <div id="bloqueo"><div><div style="font-size:40px">🎭</div><h2>Aún no, amor</h2><p>El teatro abre el 6 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
 
 <script>
 (() => {
 const ABRE = Date.UTC(2026, 11, 6, 6, 0, 0);   // 6 dic, 12:00 AM hora del Centro (7:00 AM Madrid)
 const CLAVE = "amanda-dia6";
-const CANCION = "assets/dia6-cancion.mp3";       // ← el fragmento de 30 s que mande Francis
+const CANCION = "assets/dia6-cancion.mp3";
+const LETRA = "assets/dia6-letra.lrc";              // ← subtítulos: [mm:ss.cc] línea       // ← el fragmento de 30 s que mande Francis
 let DURACION = 30; const BPM = 84;
 const $ = (s) => document.querySelector(s);
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
@@ -400,6 +415,7 @@ async function funcion() {
   if (real && isFinite(audio.duration) && audio.duration > 5) DURACION = audio.duration - .3;
   if (!real) guitarraRespaldo();
   guit.classList.add("toca"); notas(true);
+  if (real) subtitulos(audio);
   const t0 = performance.now();
   // Alma aparece de vez en cuando bailando desde un lado
   alma.classList.remove("conMicro"); alma.style.transition = "none"; alma.style.left = P.fuera[0] + "%"; alma.style.top = P.lado[1] + "%"; void alma.offsetWidth; alma.style.transition = "";
@@ -413,7 +429,7 @@ async function funcion() {
   if (real) { const v0 = audio.volume; for (let i = 10; i >= 0; i--) { audio.volume = v0 * i / 10; await espera(80); } audio.pause(); audio.volume = v0; }
 
   // 5. El final del concierto
-  guit.classList.remove("toca"); notas(false); B.classList.remove("show");
+  guit.classList.remove("toca"); notas(false); B.classList.remove("show"); $("#letra").classList.remove("ver"); subOn = false;
   guit.classList.add("reverencia"); aplausos(); await espera(1700); guit.classList.remove("reverencia");
   alma.style.opacity = 1; await mover(alma, P.lado[0] + 6, P.lado[1], 1000); animar("salta");
   guit.classList.add("saluda"); capi.classList.add("patitas"); corazones(18); confeti(70); [523, 659, 784, 1047].forEach((f, i) => tono(f, .7, .03, "sine", i * .12));
@@ -436,9 +452,57 @@ async function funcion() {
   estado.final = true; guardar();
   $("#rotulo").textContent = "Gracias por venir, mi amor ❤️"; $("#rotulo").classList.add("ver"); $("#otraVez").style.display = "block";
 }
-function aplausos() { const a = ctx(); for (let i = 0; i < 70; i++) { const t = a.currentTime + Math.random() * 2.2, n = a.createBufferSource(), b = a.createBuffer(1, 800, a.sampleRate), d = b.getChannelData(0);
-  for (let k = 0; k < 800; k++) d[k] = (Math.random() * 2 - 1) * Math.exp(-k / 120); n.buffer = b; const g = a.createGain(); g.gain.value = .12; n.connect(g).connect(a.destination); n.start(t); } }
+function aplausos(dur = 3.6) {
+  // público aplaudiendo: muchas palmadas cortas de ruido filtrado, cada "persona" a su ritmo, que crecen y se apagan
+  const a = ctx(), sr = a.sampleRate, t0 = a.currentTime + .05;
+  const sal = a.createGain(); sal.gain.setValueAtTime(0, t0); sal.gain.linearRampToValueAtTime(.55, t0 + .5); sal.gain.setValueAtTime(.55, t0 + dur * .6); sal.gain.exponentialRampToValueAtTime(.001, t0 + dur);
+  const sala = a.createConvolver(), ir = a.createBuffer(2, sr * 1.2, sr);            // un poco de eco de teatro
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3) * .5; }
+  sala.buffer = ir; const seco = a.createGain(), mojado = a.createGain(); seco.gain.value = .8; mojado.gain.value = .25;
+  sal.connect(seco).connect(a.destination); sal.connect(sala).connect(mojado).connect(a.destination);
+  const palmada = (t, f, v, pan) => {
+    const n = Math.floor(sr * .06), b = a.createBuffer(1, n, sr), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sr * .011));
+    const s2 = a.createBufferSource(); s2.buffer = b;
+    const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = .9;
+    const g = a.createGain(); g.gain.value = v; const p = a.createStereoPanner ? a.createStereoPanner() : null;
+    s2.connect(bp).connect(g); if (p) { p.pan.value = pan; g.connect(p).connect(sal); } else g.connect(sal);
+    s2.start(t);
+  };
+  for (let persona = 0; persona < 14; persona++) {
+    const f = 900 + Math.random() * 1700, ritmo = .2 + Math.random() * .12, pan = Math.random() * 1.6 - .8, v = .35 + Math.random() * .4;
+    for (let t = Math.random() * .35; t < dur; t += ritmo * (.9 + Math.random() * .2)) palmada(t0 + t, f * (.95 + Math.random() * .1), v * (.7 + Math.random() * .3), pan);
+  }
+}
 
+/* ---------- subtítulos ---------- */
+let subOn = false;
+function parsearLRC(txt) {
+  return txt.split(/\r?\n/).map((l) => { const m = l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/); return m ? { t: +m[1] * 60 + +m[2], x: m[3] } : null; }).filter(Boolean).sort((a, b) => a.t - b.t);
+}
+async function subtitulos(audio) {
+  let lineas = [];
+  try { const r = await fetch(LETRA + "?v=" + Date.now(), { cache: "no-store" }); if (r.ok) lineas = parsearLRC(await r.text()); } catch (e) {}
+  if (!lineas.length) return;
+  const L = $("#letra"), [p, c, n] = L.children; let idx = -2; subOn = true; L.classList.add("ver");
+  const paso = () => {
+    if (!subOn) return;
+    const t = audio.currentTime; let i = -1; while (i + 1 < lineas.length && lineas[i + 1].t <= t + .05) i++;
+    if (i !== idx) { idx = i; p.textContent = i > 0 ? lineas[i - 1].x : ""; c.textContent = i >= 0 ? lineas[i].x : "♪"; n.textContent = i + 1 < lineas.length ? lineas[i + 1].x : ""; c.animate([{ opacity: .3, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 350 }); }
+    requestAnimationFrame(paso);
+  };
+  paso();
+}
+// herramienta de sincronización: dia6.html?vista=todo&sincronizar=1
+if (previa && q.has("sincronizar")) {
+  const box = $("#sinc"), au = new Audio(CANCION); box.style.display = "block"; let ls = [], k = 0, out = [];
+  const fmt = (t) => `[${String(Math.floor(t / 60)).padStart(2, "0")}:${(t % 60).toFixed(2).padStart(5, "0")}]`;
+  const marcar = () => { if (au.paused || k >= ls.length) return; out.push(fmt(au.currentTime) + " " + ls[k]); k++; $("#sincOut").value = out.join("\n"); $("#sincEstado").textContent = k < ls.length ? `  siguiente: «${ls[k]}»` : "  ✓ ¡listo!"; };
+  $("#sincPlay").onclick = () => { ls = $("#sincIn").value.split("\n").map((x) => x.trim()).filter(Boolean); k = 0; out = []; au.currentTime = 0; au.play(); $("#sincEstado").textContent = `  siguiente: «${ls[0] || ""}»`; };
+  $("#sincNext").onclick = marcar; addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); marcar(); } });
+  $("#sincCopiar").onclick = () => { $("#sincOut").select(); try { navigator.clipboard.writeText($("#sincOut").value); } catch (e) { document.execCommand("copy"); } $("#sincCopiar").textContent = "¡Copiado! ✓"; };
+  return;
+}
 $("#otraVez").onclick = () => { estado = {}; guardar(); location.reload(); };
 if (estado.final && !q.has("repetir")) {
   // al volver: el teatro con el telón cerrado y la opción de verlo otra vez
