@@ -282,6 +282,7 @@ body.intro .op{width:min(15vw,23vh)}
 #filaArr{grid-row:1;grid-column:2 / 13;display:grid;grid-template-columns:repeat(10,1fr);min-width:0}
 
 #filaArr .sp .color{order:-1;margin:calc(var(--u)*.07) auto calc(var(--u)*.03)}
+#almaPie{display:none!important}
 </style>
 </head>
 <body class="lejos">
@@ -739,7 +740,7 @@ async function finalViaje() {
   // la ficha vuelve, Amanda se sube y despegan hacia el horizonte
   $("#cielo").style.backgroundImage = `url('${IMG.madeira}')`; $("#cielo").classList.add("ver"); $("#anfi").classList.add("fuera"); await espera(1600);
   $("#almaPie").classList.remove("fuera"); B.classList.add("conAlma"); await espera(700);
-  await decir("¡Gracias por venir, Amanda! ¡Nos vemos muy pronto! 💕", { quien: "Alma", esperar: false }); await espera(2600); $("#almaPie").classList.add("fuera"); B.classList.remove("conAlma"); callar();
+   $("#almaPie").classList.add("fuera"); B.classList.remove("conAlma"); callar();
   $("#continuara").classList.add("ver"); corazones(24); magia(); await espera(2500);
   $("#otraVez").style.display = "block"; libre = true;
 }
@@ -766,7 +767,7 @@ async function iniciar() {
   if (q.has("repetir")) { estado = { vistos: [] }; pos = 0; ponerFicha(); colocarFicha(0, false); }
   if (!estado.ficha) {
     await bienvenida();
-    const f = await elegir(); estado.ficha = f; guardar(); await decir({ perro: "¡El perrito! ¡Me encanta! 🐶💕", coche: "¡El coche! ¡Brrrum, brrrum! 🚗💕", sombrero: "¡El sombrero mágico! ¡Qué elegante! 🎩💕" }[f], { quien: "Alma", esperar: false }); await espera(1800);
+    const f = await elegir(); estado.ficha = f; guardar(); await espera(500);
     // se enciende el tablero y la ficha cae en la Salida
     $("#elige").classList.remove("ver", "elegida"); $("#elige").querySelectorAll(".si").forEach((x) => x.classList.remove("si"));
     callar(); $("#anfi").classList.add("fuera"); $("#almaPie").classList.add("fuera");
