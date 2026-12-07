@@ -64,7 +64,8 @@ body.lejos #fondo{transform:scale(1.04)}
 #ficha .sombra{position:absolute;left:-40%;top:-18%;width:80%;height:36%;border-radius:50%;background:#0006;filter:blur(3px)}
 #ficha.salto .pie{animation:saltito .32s ease-out}
 @keyframes saltito{50%{transform:translate(-50%,-130%) rotateX(calc(var(--tilt) * -1))}}
-#ficha .amor{position:absolute;left:50%;top:-12%;transform:translateX(-50%);font-size:calc(var(--u)*.38);filter:drop-shadow(0 2px 3px #0006)}
+#ficha .amor{position:absolute;left:50%;top:-34%;width:58%;transform:translateX(-50%);filter:drop-shadow(0 2px 3px #0006)}
+.jinete svg{width:100%;height:auto;overflow:visible;display:block}.jinete .cara{display:none}.jinete .c-feliz{display:inline}
 
 /* ---------- la miniatura que aparece al llegar a un lugar ---------- */
 #postal{position:fixed;left:50%;top:7%;width:min(46vh,40vw);transform:translateX(-50%) translateY(30px) scale(.6);opacity:0;z-index:12;pointer-events:none;
@@ -90,7 +91,7 @@ body.lejos #fondo{transform:scale(1.04)}
 #vuelo.ver{display:block}
 #vuelo .veh{position:absolute;left:50%;top:58%;width:min(34vw,42vh);aspect-ratio:1;transform:translate(-50%,-50%)}
 #vuelo .veh img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 18px #0009)}
-#vuelo .cora{position:absolute;font-size:min(5vw,6vh);left:-30%;top:60%;filter:drop-shadow(0 3px 5px #0007);transition:left .9s cubic-bezier(.4,0,.3,1),top .9s cubic-bezier(.3,1.6,.5,1)}
+#vuelo .cora{position:absolute;width:min(10vw,14vh);left:-30%;top:60%;filter:drop-shadow(0 3px 5px #0007);transition:left .9s cubic-bezier(.4,0,.3,1),top .9s cubic-bezier(.3,1.6,.5,1)}
 #vuelo .cora small{display:block;font:800 11px var(--redonda);color:#fff;text-align:center;text-shadow:0 1px 4px #000}
 #vuelo .luz{position:absolute;width:30%;height:22%;border-radius:50%;background:radial-gradient(#fff9d0,#ffe86a88 40%,#0000 70%);opacity:0;transition:opacity .6s;mix-blend-mode:screen}
 #vuelo.faros .luz{opacity:1}
@@ -153,7 +154,8 @@ body.lejos #fondo{transform:scale(1.04)}
 #globo{position:fixed;left:calc(min(15vw,22vh) + 4vw);right:3vw;bottom:calc(env(safe-area-inset-bottom) + 22px);max-width:640px;z-index:20;
   background:#fffdf8;color:#4b2f2a;border-radius:20px;padding:16px 18px 14px;font:700 17px/1.4 var(--redonda);box-shadow:0 14px 34px #000a;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
 #globo.ver{opacity:1;transform:none}
-#globo .nombre{position:absolute;left:14px;top:-11px;background:#e992ad;color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+#globo .nombre.alma{background:#e992ad!important}
+#globo .nombre{position:absolute;left:14px;top:-11px;background:#1f2f5c;color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px}
 #texto{min-height:24px;white-space:pre-line}
 #sigue{position:absolute;right:14px;bottom:6px;font-size:12px;color:#e992ad;opacity:0}
 #sigue.ver{opacity:1;animation:bota 1s ease-in-out infinite}
@@ -212,7 +214,7 @@ header > *{pointer-events:auto}
 </head>
 <body class="lejos">
 <div id="fondo"></div><div id="fondoPt"></div><div id="vineta"></div>
-<div id="vista"><div id="plano" class="oculto"><div id="tablero"></div><div id="ficha"><div class="pie"><div class="sombra"></div><img alt=""><div class="amor">💗</div></div></div></div></div>
+<div id="vista"><div id="plano" class="oculto"><div id="tablero"></div><div id="ficha"><div class="pie"><div class="sombra"></div><img alt=""><div class="amor"></div></div></div></div></div>
 <div id="postal"><img alt=""><div class="placa"><span></span><b></b></div></div>
 
 <div id="elige">
@@ -220,10 +222,71 @@ header > *{pointer-events:auto}
   <button class="op" data-f="coche"><img alt="Coche"><b>El coche</b></button>
   <button class="op" data-f="sombrero"><img alt="Sombrero"><b>El sombrero</b></button>
 </div>
-<div id="vuelo"><div class="veh"><img alt=""><div class="luz" style="left:2%;top:46%"></div><div class="luz" style="left:20%;top:50%"></div></div><div class="cora">💗<small>Amanda</small></div></div>
+<div id="vuelo"><div class="veh"><img alt=""><div class="luz" style="left:2%;top:46%"></div><div class="luz" style="left:20%;top:50%"></div></div><div class="cora"></div></div>
 
 <div id="anfi" class="fuera"><div class="pj">    <div class="pj" id="almaPj"><div id="capi" data-cara="normal">
     <svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#a47a55"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#c8a983"/>
+        <!-- uniforme -->
+        <path d="M14 66 Q16 44 40 43 Q64 44 66 66 Q68 92 40 99 Q12 92 14 66Z" fill="#1f2f5c"/>
+        <path d="M33 44 L40 70 L47 44 Q40 46 33 44Z" fill="#f7f1e3"/>
+        <path d="M36 47 L40 50 L44 47 L44 52 L40 50 L36 52Z" fill="#b3263a"/>
+        <path d="M33 44 L38 62 L30 50Z" fill="#2c3f75"/><path d="M47 44 L42 62 L50 50Z" fill="#2c3f75"/>
+        <circle cx="34" cy="74" r="1.8" fill="#e0bb6c"/><circle cx="34" cy="83" r="1.8" fill="#e0bb6c"/><circle cx="46" cy="74" r="1.8" fill="#e0bb6c"/><circle cx="46" cy="83" r="1.8" fill="#e0bb6c"/>
+        <path d="M46 60 Q54 64 52 72" stroke="#e0bb6c" stroke-width="1" fill="none"/><circle cx="52" cy="73" r="2.6" fill="#e0bb6c"/><circle cx="52" cy="73" r="1.6" fill="#fff4d0"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#8d6846" transform="rotate(18 16 74)"/></g>
+        <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#8d6846" transform="rotate(-40 62 76)"/></g>
+        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#7e5b40"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#7e5b40"/>
+        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+        <rect x="18" y="13" width="44" height="42" rx="17" fill="#a47a55"/>
+        <rect x="25" y="30" width="30" height="25" rx="12" fill="#94704f"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#a07b58" opacity=".7"/>
+        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
+        <!-- ojos y boca según la cara -->
+        <g class="cara c-normal c-sonrojada">
+          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
+        </g>
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+            <g id="gorra">
+          <path d="M19 15 Q20 1 40 0 Q60 1 61 15Z" fill="#1f2f5c"/>
+          <rect x="19" y="11" width="42" height="5" rx="1.5" fill="#e0bb6c"/>
+          <path d="M22 16 Q40 24 58 16 Q40 19 22 16Z" fill="#111a33"/>
+          <circle cx="40" cy="7" r="3.2" fill="#e0bb6c"/><path d="M40 4.6 L40.8 6.4 L42.6 6.6 L41.3 7.8 L41.6 9.6 L40 8.7 L38.4 9.6 L38.7 7.8 L37.4 6.6 L39.2 6.4Z" fill="#fff4d0"/>
+        </g>
+        <!-- billete -->
+        <g transform="rotate(-18 66 78)"><rect x="58" y="72" width="16" height="10" rx="1.5" fill="#fff6dc" stroke="#e0bb6c" stroke-width=".8"/><path d="M61 76 H71 M61 79 H68" stroke="#b3263a" stroke-width="1"/></g>
+      </g>
+    </svg>
+  </div></div></div></div>
+<div id="almaMini" style="display:none"><svg viewBox="-10 -6 100 112">
       <g class="resp">
         <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
         <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
@@ -270,17 +333,9 @@ header > *{pointer-events:auto}
         <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
         <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
         <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
-      <g id="sombrero" transform="rotate(14 60 12)">
-          <ellipse cx="60" cy="12.5" rx="13" ry="3.2" fill="#1c1c1f"/>
-          <rect x="51" y="-8" width="18" height="21" rx="2.5" fill="#1c1c1f"/>
-          <ellipse cx="60" cy="-8" rx="9" ry="2.2" fill="#2c2c31"/>
-          <rect x="51" y="6.5" width="18" height="4.2" fill="#ec98b2"/>
-          <rect x="53" y="-6" width="3" height="11" rx="1.5" fill="#ffffff" opacity=".12"/>
-        </g>
-      </g>
-    </svg>
-  </div></div></div></div>
-<div id="globo"><span class="nombre">Alma</span><div id="texto"></div><span id="sigue">toca ▾</span></div>
+            </g>
+    </svg></div>
+<div id="globo"><span class="nombre" id="quien">Don Capi</span><div id="texto"></div><span id="sigue">toca ▾</span></div>
 <div id="botones"><button class="btn" id="btnExplorar">Explorar este sitio 📸</button><button class="btn sec" id="btnSeguir">Seguir el viaje ▶</button><button class="btn" id="btnTirar">¡A rodar! 🎲</button></div>
 
 <div id="tarjeta"><div class="carta"><button class="cerrar" aria-label="Cerrar">✕</button><div class="foto"></div>
@@ -310,6 +365,7 @@ const $ = (s) => document.querySelector(s);
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
 if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; $("#cargando").classList.add("fuera"); return; }
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+document.querySelectorAll("#ficha .amor, #vuelo .cora").forEach((d) => { d.classList.add("jinete"); d.innerHTML = $("#almaMini").innerHTML; });
 const B = document.body, capi = $("#capi"), globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue");
 let estado = {}; try { estado = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {}
 estado.vistos = estado.vistos || [];
@@ -378,8 +434,8 @@ const magia = () => [1047, 1319, 1568, 2093, 2637].forEach((f, i) => tono(f, .6,
 function cara(c) { capi.dataset.cara = c; }
 function animar(a) { capi.classList.remove(a); void capi.offsetWidth; capi.classList.add(a); setTimeout(() => capi.classList.remove(a), 1600); }
 let tok = 0;
-async function decir(t, { c = "feliz", esperar = true } = {}) {
-  const yo = ++tok; cara(c); globo.classList.add("ver"); sigue.classList.remove("ver"); texto.textContent = "";
+async function decir(t, { c = "feliz", esperar = true, quien = "Don Capi" } = {}) {
+  const yo = ++tok; $("#quien").textContent = quien; $("#quien").classList.toggle("alma", quien === "Alma"); if (quien !== "Alma") cara(c); globo.classList.add("ver"); sigue.classList.remove("ver"); texto.textContent = "";
   for (let i = 0; i < t.length; i++) { if (yo !== tok) return; texto.textContent += t[i]; if (i % 3 === 0) tono(600 + Math.random() * 120, .03, .012); await espera(16); }
   if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = (e) => { if (e.target.closest && e.target.closest("button,a,.sp")) return; document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); }
 }
@@ -489,12 +545,12 @@ function abrirTarjeta(i) {
 /* ---------- 1. la bienvenida ---------- */
 async function bienvenida() {
   $("#anfi").classList.remove("fuera"); await espera(700); animar("salta"); capi.classList.add("saluda"); setTimeout(() => capi.classList.remove("saluda"), 1300);
-  await decir("Bueno, bueno, bueno… ¡Miren a quién tenemos aquí! 🎩");
-  await decir("¡Bienvenida, Amanda! Te he estado esperando.");
+  await decir("Bueno, bueno, bueno… ¡Miren a quién tenemos aquí! 🎫");
+  await decir("¡Bienvenida, Amanda! Soy Don Capi, el revisor de este tablero… y te he estado esperando.");
   plano.classList.remove("oculto"); camaraGeneral(); B.classList.remove("lejos");
   await decir("Hoy te voy a enseñar algunas cosas del Monopoly que quizás no sabías…");
   await decir("Algunas de sus estaciones, algunas reglas… e incluso curiosidades. 🤓");
-  await decir("Pero primero necesitas un acompañante. Todo viajero necesita uno… Tú ya tienes a Francis, así que ayúdame a escoger uno para este viaje:", { esperar: false });
+  await decir("Hoy Alma va a recorrer el tablero por ti… pero necesita un acompañante. Todo viajero necesita uno… Tú ya tienes a Francis, así que ayúdame a escoger uno para Alma:", { esperar: false });
 }
 
 /* ---------- 2. elegir la ficha y despegar ---------- */
@@ -513,7 +569,7 @@ async function despegue(f, final = false) {
   // Amanda (el corazoncito) se sube
   const sube = (x, y) => { cora.style.left = x; cora.style.top = y; };
   if (f === "perro") { sube("47%", "36%"); await espera(1000); tono(520, .25, .03, "triangle", 0, 760); cora.style.transition = "none"; veh.appendChild(cora); cora.style.left = "40%"; cora.style.top = "2%"; await espera(400);
-    img.classList.add("corre"); await decir("¡Agárrate fuerte de su cuello! 🐶", { esperar: false }); await espera(900);
+    img.classList.add("corre"); await decir("¡Agárrate fuerte de su cuello, Alma! 🐶", { esperar: false }); await espera(900);
     veh.animate([{ transform: "translate(-50%,-50%)" }, { transform: "translate(-30%,-50%)" }, { transform: "translate(-10%,-75%) rotate(-10deg)" }, { transform: "translate(120%,-260%) rotate(-18deg) scale(.4)" }], { duration: 3200, easing: "cubic-bezier(.5,0,.6,1)", fill: "forwards" });
     estela(veh, ["✨", "🐾", "💗"]); tono(300, 2.4, .02, "sine", .3, 900); await espera(3300);
   } else if (f === "coche") { sube("48%", "40%"); await espera(1000); cora.style.transition = "none"; veh.appendChild(cora); cora.style.left = "44%"; cora.style.top = "8%"; await espera(300);
@@ -524,7 +580,7 @@ async function despegue(f, final = false) {
     estela(veh, ["💨", "✨", "💗"]); await espera(3100);
   } else { img.classList.add("crece"); magia(); img.style.transform = "scale(1.45)"; await espera(1200); sube("47%", "25%"); await espera(1000);
     cora.animate([{ transform: "none" }, { transform: "translateY(60px) scale(.6)", opacity: 0 }], { duration: 600, fill: "forwards" }); tono(900, .3, .03, "sine", 0, 300); await espera(700);
-    await decir("¡Adentro! Este sombrero es mágico… 🎩✨", { esperar: false }); veh.classList.add("flotando"); await espera(1500);
+    await decir("¡Adentro, Alma! Este sombrero es mágico… 🎩✨", { esperar: false }); veh.classList.add("flotando"); await espera(1500);
     veh.animate([{ transform: "translate(-50%,-50%)" }, { transform: "translate(-50%,-90%) rotate(-4deg)" }, { transform: "translate(140%,-300%) rotate(10deg) scale(.4)" }], { duration: 3200, easing: "cubic-bezier(.5,0,.6,1)", fill: "forwards" });
     estela(veh, ["✨", "⭐", "💗"]); magia(); await espera(3300);
   }
@@ -569,7 +625,7 @@ async function recorrido() {
 /* ---------- 6–7. de vuelta a la Salida y el despegue final ---------- */
 async function finalViaje() {
   camaraGeneral(); confeti(80); ding(); await espera(1400);
-  await decir("¡Bueno, Amanda! ¡Qué viaje! 🎩");
+  await decir("¡Bueno, Amanda! ¡Qué viaje! 🎫");
   await decir("Espera un momento… todos estos lugares…", { c: "sorpresa" });
   await decir("España, Portugal… todos estos destinos tan bonitos…", { c: "sorpresa" });
   await decir("Estos lugares me suenan muchísimo…", { c: "picara" });
@@ -585,7 +641,7 @@ async function finalViaje() {
   callar(); estado.final = true; estado.pos = 0; guardar();
   // la ficha vuelve, Amanda se sube y despegan hacia el horizonte
   $("#cielo").style.backgroundImage = `url('${IMG.madeira}')`; $("#cielo").classList.add("ver"); $("#anfi").classList.add("fuera"); await espera(1600);
-  await despegue(estado.ficha, true); callar();
+  await decir("¡Gracias por acompañarme, Amanda! ¡Nos vemos muy pronto! 💕", { quien: "Alma", esperar: false }); await despegue(estado.ficha, true); callar();
   $("#continuara").classList.add("ver"); corazones(24); magia(); await espera(2500);
   $("#otraVez").style.display = "block"; libre = true;
 }
@@ -605,17 +661,17 @@ async function iniciar() {
   $("#otraVez").onclick = () => { estado = { vistos: [] }; guardar(); location.reload(); };
   if (estado.final && !q.has("repetir")) {          // al volver: el tablero completo para tocar los recuerdos
     plano.classList.remove("oculto"); camaraGeneral(); B.classList.remove("lejos"); $("#anfi").classList.remove("fuera"); libre = true; $("#otraVez").style.display = "block";
-    await decir("¡Hola otra vez, Amanda! 🎩 Toca cualquier lugar del tablero para volver a ver su recuerdo… o «jugar otra vez» arriba.", { esperar: false });
+    await decir("¡Hola otra vez, Amanda! 🎫 Toca cualquier lugar del tablero para volver a ver su recuerdo… o «jugar otra vez» arriba.", { esperar: false });
     return;
   }
   if (q.has("repetir")) { estado = { vistos: [] }; pos = 0; }
   if (!estado.ficha) {
     await bienvenida();
-    const f = await elegir(); estado.ficha = f; guardar(); ficha.querySelector("img").src = fichaImg(); await espera(700);
+    const f = await elegir(); estado.ficha = f; guardar(); await decir({ perro: "¡El perrito! ¡Me encanta! 🐶💕", coche: "¡El coche! ¡Brrrum, brrrum! 🚗💕", sombrero: "¡El sombrero mágico! ¡Qué elegante! 🎩💕" }[f], { quien: "Alma", esperar: false }); await espera(1600); ficha.querySelector("img").src = fichaImg(); await espera(700);
     $("#elige").classList.remove("ver", "elegida"); $("#elige").querySelectorAll(".si").forEach((x) => x.classList.remove("si"));
     callar(); await despegue(f);
     plano.style.opacity = ""; camaraGeneral(); animar("salta");
-    await decir("¡Excelente! Amárrate fuerte, Amanda… ¡tenemos todo un tablero por recorrer! 🎲", { esperar: false });
+    await decir("¡Excelente! Amárrate fuerte, Alma… y tú también, Amanda: ¡tenemos todo un tablero por recorrer! 🎲", { esperar: false });
     await botones(["#btnTirar"]); callar();
   } else {
     plano.classList.remove("oculto"); B.classList.remove("lejos"); $("#anfi").classList.remove("fuera"); camaraGeneral();
