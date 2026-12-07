@@ -29,7 +29,8 @@ body.lejos #fondo{transform:scale(1.04)}
 #plano{filter:brightness(1);position:absolute;left:50%;top:50%;width:calc(var(--u) * 16);height:calc(var(--u) * 10.5);margin:calc(var(--u) * -5.25) 0 0 calc(var(--u) * -8);
   transform-style:preserve-3d;transform:rotateX(var(--tilt)) scale(var(--z,1)) translate(var(--tx,0px),var(--ty,0px));
   transition:transform 1.6s cubic-bezier(.45,.05,.25,1),opacity 1.4s,filter 2.2s ease;will-change:transform}
-body.apagado #plano{filter:brightness(.22) saturate(.6)}
+#apagon{position:fixed;inset:0;z-index:10;pointer-events:none;background:radial-gradient(60% 60% at 50% 45%,#000a,#000e);opacity:0;transition:opacity 2.2s ease}
+body.apagado #apagon{opacity:1}
 #plano.rapido{transition:transform .5s cubic-bezier(.4,0,.3,1)}
 #plano.oculto{opacity:0;transform:rotateX(70deg) scale(.4)}
 #tablero{position:absolute;inset:0;display:grid;grid-template-columns:calc(var(--u) * 2.6) repeat(4,1fr) calc(var(--u) * 2.6);grid-template-rows:calc(var(--u) * 2.6) repeat(4,1fr) calc(var(--u) * 2.6);border-radius:calc(var(--u) * .9);overflow:hidden;
@@ -251,6 +252,7 @@ body.intro .op{width:min(15vw,23vh)}
 <body class="lejos">
 <div id="fondo"></div><div id="fondoPt"></div><div id="vineta"></div>
 <div id="vista"><div id="plano" class="oculto"><div id="tablero"></div><div id="ficha"><div class="pie"><div class="sombra"></div><img alt=""><div class="amor"></div></div></div></div></div>
+<div id="apagon"></div>
 <div id="postal"><img alt=""><div class="placa"><span></span><b></b></div></div>
 
 <div id="elige">
