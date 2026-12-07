@@ -605,11 +605,14 @@ function pista(el, txt) { const p = $("#pista"), r = el.getBoundingClientRect();
 /* ---------- tamaño y cámara ---------- */
 function medir() { const u = Math.min(innerWidth * .97 / 15, innerHeight * .93 / 11); document.documentElement.style.setProperty("--u", u + "px"); return u; }
 let U = medir(); addEventListener("resize", () => { U = medir(); colocarFicha(pos, false); });
-function centroCasilla(i) { const [r, k, j] = celda(i); if (k === "arriba") return [(2 + (j + .5) * 1.1) * U, 1.4 * U]; const x = (k === 1 ? 1 : k === 13 ? 14 : k + .5) * U;
+function centroCasilla(i) { const [r, k, j] = celda(i); if (k === "arriba") return [(2 + (j + .5) * 1.1) * U, 2.95 * U]; const x = (k === 1 ? 1 : k === 13 ? 14 : k + .5) * U;
   if (i === 12) return [1.05 * U, 10.9 * U];
   if (ESQ.includes(i)) return [x, (r === 1 ? 1 : 10) * U];
-  const top = r === 1 ? 0 : r === 9 ? 9 : r, h = r === 1 || r === 9 ? 2 : 1;
-  return [x, (top + h * .7) * U]; }
+  // la ficha va por fuera de la casilla, del lado del centro del tablero, para no tapar los dibujos
+  if (r === 9) return [x, 9.02 * U];
+  if (k === 1) return [2.5 * U, (r + .95) * U];
+  if (k === 13) return [12.5 * U, (r + .95) * U];
+  return [x, (r + .7) * U]; }
 const plano = $("#plano");
 function camara(z, x, y, dy = 0) { plano.style.setProperty("--z", z); plano.style.setProperty("--tx", (7.5 * U - x) + "px"); plano.style.setProperty("--ty", (5.5 * U - y + dy) + "px"); }
 const camaraGeneral = () => camara(1, 7.5 * U, 5.5 * U, 0);
