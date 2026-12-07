@@ -469,9 +469,9 @@ C[13] = { g: "rosa", n: "Maribel Resort", s: ["E", 0], c: "¡Empieza el road tri
 C[14] = { g: "rosa", n: "Granada", s: ["A", 7], c: "Granada y su Alhambra… dicen que quien la visita se enamora. Bueno, ustedes ya venían enamorados. 🏯", m: "Hay lugares que parecen sacados de un cuento.\n\nGranada fue uno de ellos, y tú eras la princesa." };
 C[15] = { g: "rosa", n: "Sierra Nevada", s: ["A", 8], c: "¡Sierra Nevada! Nieve, frío y narices rojas. ❄️", m: "Gracias a Dios solo tengo foto de esta caída y no de la otra, lol… 😂⛷️" };
 C[16] = { g: "tren", n: "Estación de Alicante", s: ["B", 0], c: "Segunda estación: Alicante. 🚉 En el juego, cuantas más estaciones tienes, más cobras… ¡así que a coleccionarlas!", m: "Otra estación, otro viaje,\notra aventura juntos." };
-C[17] = { g: "naranja", n: "Real Jardín Botánico", s: ["B", 1], c: "El Real Jardín Botánico de Madrid… flores, flores y más flores. ¡Tu sitio! 🌷", m: "Entre tantas flores,\nla más bonita siempre fuiste tú." };
+C[17] = { g: "naranja", n: "Cine", s: ["B", 3], c: "¡Una de cine! 🍿 ¿Quién escogió la peli? Mejor no preguntemos…", m: "Palomitas, una peli y tu mano en la mía.\n\nNo hace falta nada más." };
 C[18] = { g: "naranja", n: "Picalagartos", s: ["B", 2], c: "Picalagartos: Madrid a tus pies y una vista de película. 🌇", m: "Las mejores vistas de Madrid…\n\ny yo mirándote a ti." };
-C[19] = { g: "naranja", n: "Cine", s: ["B", 3], c: "¡Una de cine! 🍿 ¿Quién escogió la peli? Mejor no preguntemos…", m: "Palomitas, una peli y tu mano en la mía.\n\nNo hace falta nada más." };
+C[19] = { g: "naranja", n: "Real Jardín Botánico", s: ["B", 1], c: "El Real Jardín Botánico de Madrid… flores, flores y más flores. ¡Tu sitio! 🌷", m: "Entre tantas flores,\nla más bonita siempre fuiste tú." };
 C[20] = { t: "parking", n: "Parking gratis", emo: "🅿️", c: "Parking gratis. Curiosidad: según las reglas oficiales aquí no pasa nada… lo de juntar dinero en el centro ¡es una regla inventada en casa! 🤫" };
 C[21] = { g: "rojo", n: "Benidorm", s: ["B", 4], c: "¡Benidorm! Sol, playa y rascacielos. ☀️", m: "Un hermoso día, de principio…" };
 C[22] = { t: "suerte", n: "Sorpresa", emo: "❓", c: "¡Otra sorpresa! Las calles del Monopoly original salieron de Atlantic City, en Estados Unidos. Las de este tablero salieron de vuestro 2026. 😉" };
@@ -496,7 +496,7 @@ const PRECIO = { 1: 60, 3: 60, 5: 200, 6: 100, 8: 100, 9: 120, 10: 150, 13: 140,
 const PAGA = { 4: 200, 37: 100 };
 C.forEach((c, i) => { if (PRECIO[i]) c.p = PRECIO[i]; if (PAGA[i]) c.paga = PAGA[i]; });
 // paradas de Don Capi durante el recorrido (elegidas por Francis)
-const PARADAS = [1, 5, 9, 13, 15, 17, 21, 23, 27, 33, 34, 36];   // Retiro, Barajas, Puerto, Maribel Resort, Sierra Nevada, Botánico, Benidorm, Altea, Parque de Atracciones, Porto Moniz, Calheta, Murcia
+const PARADAS = [1, 5, 9, 13, 15, 19, 21, 23, 27, 33, 34, 36];   // Retiro, Barajas, Puerto, Maribel Resort, Sierra Nevada, Botánico, Benidorm, Altea, Parque de Atracciones, Porto Moniz, Calheta, Murcia
 // fotos reales de Francis, una por parada (assets/d7/p1…p12.jpg)
 PARADAS.forEach((i, k) => { C[i].foto = `assets/d7/p${k + 1}.jpg`; });
 
