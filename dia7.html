@@ -184,7 +184,7 @@ body.lejos #fondo{transform:scale(1.04)}
 @media (max-aspect-ratio:1/1){#tarjeta .carta{grid-template-columns:1fr}#tarjeta .foto{min-height:38vh}}
 
 /* ---------- final ---------- */
-#cielo{position:fixed;inset:0;z-index:30;background:center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity 2s}
+#cielo{position:fixed;inset:0;z-index:11;background:center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity 2s}
 #cielo.ver{opacity:1}
 #cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#0006)}
 #continuara{position:fixed;left:0;right:0;top:38%;z-index:35;text-align:center;font:italic 600 clamp(40px,7vw,96px)/1 var(--serif);color:#fff6e4;text-shadow:0 0 30px #ffcf7a,0 4px 18px #000;opacity:0;transition:opacity 2.4s;pointer-events:none}
@@ -549,7 +549,7 @@ async function parada(i) {
   const c = C[i], el = tab.querySelector(`.sp[data-i="${i}"]`);
   el.classList.add("activa"); camaraEn(i, 2.3); await espera(700);
   if (c.m) { mostrarPostal(i); ding(); } else tono(660, .3, .03);
-  if (c.joya) { $("#cielo").style.backgroundImage = `url('${IMG.madeira}')`; $("#cielo").classList.add("ver"); ocultarPostal(); corazones(16); }
+  if (c.joya) { $("#cielo").style.backgroundImage = `url('${IMG.madeira}')`; $("#cielo").classList.add("ver"); corazones(16); magia(); }
   animar("salta");
   if (c.m) {
     await decir(c.c, { esperar: false });
