@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#0f1a14">
+<title>Día 7 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DÍA 7 — Nuestro 2026: la vuelta al tablero 🎩🎲
+   Tablero de viajes con los lugares de Francis y Amanda. Anfitriona: Alma.
+   ============================================================ */
+:root{--serif:"Cormorant Garamond",Georgia,serif;--redonda:"Nunito",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--oro:#e0bb6c;--u:60px;--tilt:34deg}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;background:#0f1a14;color:#2b2118;font-family:var(--sans)}
+
+/* ---------- mundo de fondo ---------- */
+#fondo{position:fixed;inset:-3%;background:#1c2a20 center/cover no-repeat;transition:opacity 2.5s,filter 2.5s,transform 6s ease;filter:saturate(1.05) brightness(.9)}
+#fondoPt{position:fixed;inset:-3%;background:center/cover no-repeat;opacity:0;transition:opacity 2.5s}
+body.portugal #fondoPt{opacity:1}
+#vineta{position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 70% at 50% 55%,#0000 40%,#000a)}
+body.lejos #fondo{transform:scale(1.04)}
+
+/* ---------- el tablero en 3D ---------- */
+#vista{position:fixed;inset:0;perspective:1500px;perspective-origin:50% 30%;overflow:hidden}
+#plano{position:absolute;left:50%;top:52%;width:calc(var(--u) * 13);height:calc(var(--u) * 13);margin:calc(var(--u) * -6.5) 0 0 calc(var(--u) * -6.5);
+  transform-style:preserve-3d;transform:rotateX(var(--tilt)) scale(var(--z,1)) translate(var(--tx,0px),var(--ty,0px));
+  transition:transform 1.6s cubic-bezier(.45,.05,.25,1),opacity 1.4s;will-change:transform}
+#plano.rapido{transition:transform .5s cubic-bezier(.4,0,.3,1)}
+#plano.oculto{opacity:0;transform:rotateX(70deg) scale(.4)}
+#tablero{position:absolute;inset:0;display:grid;grid-template-columns:2fr repeat(9,1fr) 2fr;grid-template-rows:2fr repeat(9,1fr) 2fr;
+  background:#cfe6d0;border:calc(var(--u) * .06) solid #1d1d1d;box-shadow:0 0 0 calc(var(--u)*.12) #f3ead6,0 calc(var(--u)*.5) calc(var(--u)*1.2) #000c;transform-style:preserve-3d}
+.sp{position:relative;border:1px solid #1d1d1d;background:#d4ebd5;overflow:hidden;cursor:pointer;transition:box-shadow .5s,background .5s}
+.sp .in{position:absolute;left:50%;top:50%;width:var(--u);height:calc(var(--u) * 2);transform:translate(-50%,-50%) rotate(var(--r,0deg));display:flex;flex-direction:column;align-items:center;text-align:center}
+.sp.izq{--r:90deg}.sp.arr{--r:180deg}.sp.der{--r:-90deg}
+.sp.esq .in{width:calc(var(--u) * 2);height:calc(var(--u) * 2);justify-content:center}
+.sp.esq.izq{--r:45deg}.sp.esq.arr{--r:135deg}.sp.esq.der{--r:-135deg}.sp.esq.abj{--r:-45deg}
+.barra{width:100%;height:calc(var(--u) * .42);flex:none;border-bottom:1px solid #1d1d1d}
+.nom{font:800 calc(var(--u) * .118)/1.12 var(--sans);text-transform:uppercase;letter-spacing:.01em;color:#1d1d1d;padding:calc(var(--u)*.05) calc(var(--u)*.04) 0}
+.mini{width:88%;flex:1;min-height:0;background:center/contain no-repeat;margin:calc(var(--u)*.03) 0}
+.emo{font-size:calc(var(--u) * .5);line-height:1;margin:auto 0}
+.precio{font:700 calc(var(--u) * .11) var(--sans);color:#1d1d1d;padding-bottom:calc(var(--u)*.06)}
+.esq .nom{font-size:calc(var(--u) * .2)}
+.esq .emo{font-size:calc(var(--u) * .7);margin:calc(var(--u)*.08) 0}
+.sp.activa{box-shadow:inset 0 0 0 calc(var(--u)*.05) #ffcf4a,0 0 calc(var(--u)*.6) #ffd96a;background:#fff8dc;z-index:2}
+.sp.visto::after{content:"❤";position:absolute;right:3%;top:3%;font-size:calc(var(--u)*.16);color:#e2557a}
+#centro{grid-column:2/11;grid-row:2/11;position:relative;background:radial-gradient(80% 80% at 50% 50%,#d9eedb,#c3dfc6);display:grid;place-items:center;overflow:hidden}
+#centro .banda{transform:rotate(-45deg);text-align:center;padding:calc(var(--u)*.25) calc(var(--u)*1.1);background:linear-gradient(180deg,#d22a2a,#a81616);border:calc(var(--u)*.06) solid #fff;box-shadow:0 0 0 calc(var(--u)*.05) #1d1d1d,0 calc(var(--u)*.15) calc(var(--u)*.3) #0005}
+#centro .banda b{display:block;font:900 calc(var(--u) * .95)/1 var(--redonda);color:#fff;letter-spacing:.06em;text-shadow:0 calc(var(--u)*.05) 0 #0004}
+#centro .banda i{display:block;font:italic 600 calc(var(--u) * .42)/1.1 var(--serif);color:#ffe9b0;margin-top:calc(var(--u)*.08)}
+#centro .mazo{position:absolute;width:calc(var(--u)*2.3);height:calc(var(--u)*1.4);border:calc(var(--u)*.04) dashed #1d1d1d;border-radius:calc(var(--u)*.12);display:grid;place-items:center;font:800 calc(var(--u)*.17) var(--sans);color:#1d1d1d;text-align:center}
+#centro .m1{left:14%;top:16%;transform:rotate(135deg);background:#f6d1dc}
+#centro .m2{right:14%;bottom:16%;transform:rotate(-45deg);background:#ffe4a8}
+#centro .fecha{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);font:700 calc(var(--u)*.2) var(--sans);color:#2e5a35;letter-spacing:.3em}
+
+/* ficha sobre el tablero (de pie, mirando a la cámara) */
+#ficha{position:absolute;left:0;top:0;width:calc(var(--u) * 1.05);height:calc(var(--u) * 1.05);transform-style:preserve-3d;pointer-events:none;z-index:5;
+  transition:left .32s cubic-bezier(.4,0,.3,1),top .32s cubic-bezier(.4,0,.3,1)}
+#ficha .pie{position:absolute;inset:0;transform-origin:50% 100%;transform:translate(-50%,-92%) rotateX(calc(var(--tilt) * -1));transform-style:preserve-3d}
+#ficha img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 6px #0008)}
+#ficha .sombra{position:absolute;left:-40%;top:-18%;width:80%;height:36%;border-radius:50%;background:#0006;filter:blur(3px)}
+#ficha.salto .pie{animation:saltito .32s ease-out}
+@keyframes saltito{50%{transform:translate(-50%,-130%) rotateX(calc(var(--tilt) * -1))}}
+#ficha .amor{position:absolute;left:50%;top:-12%;transform:translateX(-50%);font-size:calc(var(--u)*.38);filter:drop-shadow(0 2px 3px #0006)}
+
+/* ---------- la miniatura que aparece al llegar a un lugar ---------- */
+#postal{position:fixed;left:50%;top:7%;width:min(46vh,40vw);transform:translateX(-50%) translateY(30px) scale(.6);opacity:0;z-index:12;pointer-events:none;
+  transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .5s;text-align:center}
+#postal.ver{opacity:1;transform:translateX(-50%)}
+#postal img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 18px 22px #000a);animation:flota 3.4s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-10px) rotate(1deg)}}
+#postal .placa{display:inline-flex;align-items:center;gap:8px;margin-top:-4%;padding:7px 16px 7px 8px;border-radius:999px;background:#fffdf6;box-shadow:0 8px 20px #0007;font:800 15px var(--redonda);color:#2b2118}
+#postal .placa span{width:18px;height:18px;border-radius:5px;border:1.5px solid #1d1d1d}
+
+/* ---------- elegir ficha ---------- */
+#elige{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;gap:4vw;padding:0 4vw 18vh;background:radial-gradient(60% 60% at 50% 50%,#0000,#0007)}
+#elige.ver{display:flex}
+.op{width:min(24vw,30vh);aspect-ratio:1;border:none;border-radius:28px;cursor:pointer;background:radial-gradient(70% 70% at 50% 40%,#fffbea,#f1dfb5);box-shadow:0 10px 0 #b89154,0 24px 40px #000a;
+  display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1);position:relative}
+.op:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.op img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 10px 10px #0006)}
+.op b{position:absolute;bottom:-34px;left:0;right:0;font:800 16px var(--redonda);color:#fff;text-shadow:0 2px 8px #000}
+#elige.elegida .op:not(.si){opacity:0;transform:scale(.7);transition:all .5s}
+
+/* ---------- despegue (pantalla completa) ---------- */
+#vuelo{position:fixed;inset:0;z-index:15;display:none;pointer-events:none;overflow:hidden}
+#vuelo.ver{display:block}
+#vuelo .veh{position:absolute;left:50%;top:58%;width:min(34vw,42vh);aspect-ratio:1;transform:translate(-50%,-50%)}
+#vuelo .veh img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 18px #0009)}
+#vuelo .cora{position:absolute;font-size:min(5vw,6vh);left:-30%;top:60%;filter:drop-shadow(0 3px 5px #0007);transition:left .9s cubic-bezier(.4,0,.3,1),top .9s cubic-bezier(.3,1.6,.5,1)}
+#vuelo .cora small{display:block;font:800 11px var(--redonda);color:#fff;text-align:center;text-shadow:0 1px 4px #000}
+#vuelo .luz{position:absolute;width:30%;height:22%;border-radius:50%;background:radial-gradient(#fff9d0,#ffe86a88 40%,#0000 70%);opacity:0;transition:opacity .6s;mix-blend-mode:screen}
+#vuelo.faros .luz{opacity:1}
+#vuelo .estela{position:absolute;font-size:22px;animation:estela 1.4s ease-out forwards}
+@keyframes estela{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(30px) scale(.3)}}
+.corre{animation:corre .22s ease-in-out infinite alternate}
+@keyframes corre{to{transform:translateY(-5%) rotate(3deg)}}
+.motor{animation:motor .07s linear infinite}
+@keyframes motor{50%{transform:translate(1px,-1px)}}
+.crece{transition:transform 1.4s cubic-bezier(.3,1.4,.5,1)}
+.flotando{animation:flotando 1.6s ease-in-out infinite}
+@keyframes flotando{50%{transform:translateY(-6%) rotate(-3deg)}}
+
+/* ---------- Alma (anfitriona) ---------- */
+#anfi{position:fixed;left:2.5vw;bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(15vw,22vh);z-index:16;transition:transform .8s cubic-bezier(.3,1.3,.5,1),opacity .6s;pointer-events:none}
+#anfi.fuera{transform:translateX(-140%);opacity:0}
+#anfi #capi{width:100%!important;height:auto!important;aspect-ratio:100/112}
+/* capibara */
+#capi{position:relative;width:240px;height:270px;flex:none;transform-origin:50% 100%}
+#capi svg{width:100%;height:100%;overflow:visible}
+#capi .resp{transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.015,.985)}}
+#capi.salta{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes salta{35%{transform:translateY(-34px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.07,.93)}}
+#capi.tiembla{animation:tiembla .5s}
+@keyframes tiembla{20%,60%{transform:translateX(-7px) rotate(-3deg)}40%,80%{transform:translateX(7px) rotate(3deg)}}
+#capi.gira{animation:gira .8s cubic-bezier(.4,0,.3,1)}
+@keyframes gira{50%{transform:scaleX(-1) translateY(-14px)}100%{transform:scaleX(1)}}
+#capi.baila{animation:baila .5s ease-in-out 4 alternate}
+@keyframes baila{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-6px)}}
+/* caras */
+.cara{display:none}
+#capi[data-cara="normal"] .c-normal,#capi[data-cara="feliz"] .c-feliz,#capi[data-cara="sorpresa"] .c-sorpresa,
+#capi[data-cara="sonrojada"] .c-sonrojada,#capi[data-cara="triste"] .c-triste,#capi[data-cara="picara"] .c-picara{display:inline}
+#capi[data-cara="sonrojada"] .mejillas ellipse{fill:#ef7f9c;opacity:1}
+.ojos-n{transform-box:fill-box;transform-origin:center;animation:parpadea 4.5s infinite}
+@keyframes parpadea{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+#sobreCapi{transform-box:fill-box;transform-origin:50% 50%}
+#capi.entrega #sobreCapi{animation:entrega .7s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes entrega{to{transform:translate(-8px,-40px) scale(1.4) rotate(-8deg)}}
+
+#capi.cerca{transform:scale(1.16)}#capi{transition:transform .8s cubic-bezier(.3,1.2,.4,1)}
+#sobreCapi{opacity:0}
+#capi.consobre #sobreCapi{opacity:1;animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
+#capi.patitas .patas{animation:patas .4s ease-in-out 6 alternate}
+.patas{transform-box:fill-box;transform-origin:50% 90%}
+@keyframes patas{to{transform:translateY(-8px) rotate(-10deg)}}
+.lagrima{position:fixed;z-index:30;pointer-events:none;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8fc8ec;animation:cae .9s ease-in forwards}
+@keyframes cae{to{transform:translateY(60px);opacity:0}}
+
+#capi{transition:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+#sombrero{transform-box:view-box;transform-origin:62px 6px}
+#capi.saluda #sombrero{animation:quitaSombrero 1.2s ease-in-out}
+@keyframes quitaSombrero{40%,60%{transform:translate(4px,-10px) rotate(14deg)}}
+
+/* ---------- globo, botones, tarjeta ---------- */
+#globo{position:fixed;left:calc(min(15vw,22vh) + 4vw);right:3vw;bottom:calc(env(safe-area-inset-bottom) + 22px);max-width:640px;z-index:20;
+  background:#fffdf8;color:#4b2f2a;border-radius:20px;padding:16px 18px 14px;font:700 17px/1.4 var(--redonda);box-shadow:0 14px 34px #000a;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+#globo.ver{opacity:1;transform:none}
+#globo .nombre{position:absolute;left:14px;top:-11px;background:#e992ad;color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+#texto{min-height:24px;white-space:pre-line}
+#sigue{position:absolute;right:14px;bottom:6px;font-size:12px;color:#e992ad;opacity:0}
+#sigue.ver{opacity:1;animation:bota 1s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(3px)}}
+#botones{position:fixed;left:calc(min(15vw,22vh) + 4vw);bottom:0;z-index:21;display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:none;cursor:pointer;padding:13px 24px;border-radius:999px;font:800 16px var(--redonda);color:#3a0a12;background:linear-gradient(180deg,#ffe7a8,#d9a94f);box-shadow:0 7px 0 #9b7030,0 14px 26px #0009;display:none}
+.btn.ver{display:inline-block;animation:llama 1.8s ease-in-out infinite}
+.btn.sec{background:linear-gradient(180deg,#fff,#e9e1d3);box-shadow:0 7px 0 #a99c86,0 14px 26px #0009;animation:none!important}
+.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #9b7030}
+@keyframes llama{50%{box-shadow:0 7px 0 #9b7030,0 0 0 6px #ffe7a855,0 14px 34px #ffcf7a77}}
+
+#tarjeta{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px;background:#0a0f0ccc;backdrop-filter:blur(6px)}
+#tarjeta.ver{display:grid;animation:aparece .4s ease}
+@keyframes aparece{from{opacity:0}}
+#tarjeta .carta{position:relative;width:min(92vw,860px);max-height:92vh;display:grid;grid-template-columns:1.25fr 1fr;background:#fffaf0;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px #000c;animation:sube .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes sube{from{transform:translateY(40px) scale(.94)}}
+#tarjeta .foto{position:relative;min-height:min(56vh,480px);background:#e8efe6 center/cover no-repeat}
+#tarjeta .foto.mini{background-size:contain;background-color:transparent;background-image:none}
+#tarjeta .foto .fondoMini{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 45%,#fffdf3,#e7dcc2)}
+#tarjeta .foto img.m{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 16px 18px #0006)}
+#tarjeta .txt{padding:34px 30px 28px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+#tarjeta .grupo{display:inline-flex;align-items:center;gap:8px;font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#7a6a58}
+#tarjeta .grupo span{width:26px;height:10px;border-radius:3px;border:1px solid #1d1d1d}
+#tarjeta h3{font:600 38px/1.05 var(--serif);color:#2b1a14}
+#tarjeta p{font:500 17px/1.6 var(--sans);color:#4a3a30;white-space:pre-line}
+#tarjeta .firma{margin-top:auto;font:italic 600 20px var(--serif);color:#b0476a}
+#tarjeta .cerrar{position:absolute;right:12px;top:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:none;background:#fffaf0;box-shadow:0 3px 10px #0004;font:700 18px var(--sans);cursor:pointer}
+@media (max-aspect-ratio:1/1){#tarjeta .carta{grid-template-columns:1fr}#tarjeta .foto{min-height:38vh}}
+
+/* ---------- final ---------- */
+#cielo{position:fixed;inset:0;z-index:30;background:center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity 2s}
+#cielo.ver{opacity:1}
+#cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#0006)}
+#continuara{position:fixed;left:0;right:0;top:38%;z-index:35;text-align:center;font:italic 600 clamp(40px,7vw,96px)/1 var(--serif);color:#fff6e4;text-shadow:0 0 30px #ffcf7a,0 4px 18px #000;opacity:0;transition:opacity 2.4s;pointer-events:none}
+#continuara.ver{opacity:1}
+#continuara small{display:block;font:600 clamp(14px,1.6vw,20px) var(--sans);letter-spacing:.3em;margin-top:18px;color:#ffe9c4}
+.corazon{position:fixed;z-index:45;pointer-events:none;font-size:22px;animation:subeC 2.4s ease-out forwards}
+@keyframes subeC{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-220px) scale(1.2)}}
+.confeti{position:fixed;z-index:44;top:-20px;width:8px;height:12px;pointer-events:none;animation:caeC linear forwards}
+@keyframes caeC{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+
+header{position:fixed;left:0;right:0;top:0;z-index:50;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+header > *{pointer-events:auto}
+.volver{display:inline-flex;align-items:center;gap:7px;color:#f6dfa4;background:#0c160fcc;border:1px solid #e0bb6c55;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez{font:600 12px var(--sans);color:#f6dfa4;background:#0c160fcc;border:1px solid #e0bb6c55;border-radius:999px;padding:7px 12px;display:none;cursor:pointer}
+#cargando{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#0f1a14;color:#f6dfa4;font:700 16px var(--redonda);transition:opacity .8s}
+#cargando.fuera{opacity:0;pointer-events:none}
+#cargando .dado{font-size:46px;animation:rueda 1s linear infinite;display:block;text-align:center}
+@keyframes rueda{to{transform:rotate(360deg)}}
+#bloqueo{position:fixed;inset:0;z-index:100;display:none;place-items:center;text-align:center;padding:30px;background:#0f1a14;color:#f6ebe0}
+#bloqueo h2{font-family:var(--serif);font-weight:500;font-size:32px;margin:10px 0}
+#bloqueo a{display:inline-block;margin-top:18px;color:#e992ad;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="lejos">
+<div id="fondo"></div><div id="fondoPt"></div><div id="vineta"></div>
+<div id="vista"><div id="plano" class="oculto"><div id="tablero"></div><div id="ficha"><div class="pie"><div class="sombra"></div><img alt=""><div class="amor">💗</div></div></div></div></div>
+<div id="postal"><img alt=""><div class="placa"><span></span><b></b></div></div>
+
+<div id="elige">
+  <button class="op" data-f="perro"><img alt="Perrito"><b>El perrito</b></button>
+  <button class="op" data-f="coche"><img alt="Coche"><b>El coche</b></button>
+  <button class="op" data-f="sombrero"><img alt="Sombrero"><b>El sombrero</b></button>
+</div>
+<div id="vuelo"><div class="veh"><img alt=""><div class="luz" style="left:2%;top:46%"></div><div class="luz" style="left:20%;top:50%"></div></div><div class="cora">💗<small>Amanda</small></div></div>
+
+<div id="anfi" class="fuera"><div class="pj">    <div class="pj" id="almaPj"><div id="capi" data-cara="normal">
+    <svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
+        
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- lacito -->
+        <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
+        <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
+        <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
+      <g id="sombrero" transform="rotate(14 60 12)">
+          <ellipse cx="60" cy="12.5" rx="13" ry="3.2" fill="#1c1c1f"/>
+          <rect x="51" y="-8" width="18" height="21" rx="2.5" fill="#1c1c1f"/>
+          <ellipse cx="60" cy="-8" rx="9" ry="2.2" fill="#2c2c31"/>
+          <rect x="51" y="6.5" width="18" height="4.2" fill="#ec98b2"/>
+          <rect x="53" y="-6" width="3" height="11" rx="1.5" fill="#ffffff" opacity=".12"/>
+        </g>
+      </g>
+    </svg>
+  </div></div></div>
+<div id="globo"><span class="nombre">Alma</span><div id="texto"></div><span id="sigue">toca ▾</span></div>
+<div id="botones"><button class="btn" id="btnExplorar">Explorar este sitio 📸</button><button class="btn sec" id="btnSeguir">Seguir el viaje ▶</button><button class="btn" id="btnTirar">¡A rodar! 🎲</button></div>
+
+<div id="tarjeta"><div class="carta"><button class="cerrar" aria-label="Cerrar">✕</button><div class="foto"></div>
+  <div class="txt"><div class="grupo"><span></span><em></em></div><h3></h3><p></p><div class="firma">— Francis ❤️</div></div></div></div>
+
+<div id="cielo"></div>
+<div id="continuara">Continuará… ❤️<small>NUESTRO 2026 · Y LO QUE VIENE</small></div>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a><button id="otraVez">↺ jugar otra vez</button></header>
+<div id="cargando"><div><span class="dado">🎲</span><br>Preparando el tablero…</div></div>
+<div id="bloqueo"><div><div style="font-size:40px">🎲</div><h2>Aún no, amor</h2><p>El tablero abre el 7 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+
+<script>
+(() => {
+const ABRE = Date.UTC(2026, 11, 7, 6, 0, 0);   // 7 dic, 12:00 AM hora del Centro (7:00 AM Madrid)
+const CLAVE = "amanda-dia7";
+const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/";
+const IMG = {
+  mesa: CDN + "hf_20261207_042239_519753b6-d13a-4b15-93ee-ba3ad1dfd4a5.png",       // mundo en miniatura
+  madeira: CDN + "hf_20261207_042509_d3bb6714-ed96-4909-8e85-3f0e88fe8ff4.png",    // panorámica de Madeira
+  hojaA: CDN + "hf_20261207_042339_7cb41224-9454-42e2-ad80-a8be6f4a4c6b.png",
+  hojaB: CDN + "hf_20261207_042430_7e5c5423-ae89-4724-b6b3-c2e46a03981b.png",
+  hojaC: CDN + "hf_20261207_042604_e3ae2da6-e4f1-4dee-84d4-6cc0dfd4d58f.png",
+  fichas: CDN + "hf_20261207_042454_b2ced577-7e5d-4fb4-82f2-3d48033dca9d.png",
+  hojaD: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261207_042825_61e6f0fe-6bdb-4457-a926-6c4ff6007eff.png",
+};
+const $ = (s) => document.querySelector(s);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; $("#cargando").classList.add("fuera"); return; }
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const B = document.body, capi = $("#capi"), globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue");
+let estado = {}; try { estado = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {}
+estado.vistos = estado.vistos || [];
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
+
+/* ---------- los colores de cada grupo ---------- */
+const COL = { marron: "#8a4b2a", celeste: "#a9d8f2", rosa: "#d6338a", naranja: "#f29421", rojo: "#e3262b", amarillo: "#ffe23d", verde: "#1fa64a", azul: "#1b4aa3" };
+const GRUPO = { marron: "Marrón", celeste: "Azul claro", rosa: "Rosa · road trip", naranja: "Naranja", rojo: "Rojo", amarillo: "Amarillo", verde: "Verde · Portugal 🇵🇹", azul: "Azul oscuro", tren: "Estación", avion: "Aeropuerto", servicio: "Servicio" };
+
+/* ---------- las 40 casillas ----------
+   s: [hoja, número de miniatura]   c: lo que dice Alma   m: el mensaje de la tarjeta   foto: foto real (opcional) */
+const C = [];
+C[0]  = { t: "salida", n: "Salida", emo: "➡️" };
+C[1]  = { g: "marron", n: "Parque El Retiro", s: ["A", 0], c: "¡Primera parada: el Retiro! Barquitas, árboles y paseos de domingo. Empezamos fuerte. 🌳", m: "Nuestro viaje por el tablero empieza en el Retiro, entre árboles y calma.\n\nContigo, cualquier parque se siente como un lugar mágico." };
+C[2]  = { t: "cofre", n: "Cofre de recuerdos", emo: "💌" };
+C[3]  = { g: "marron", n: "Santiago Bernabéu", s: ["A", 1], c: "¡El Bernabéu! Aquí se canta, se grita… y se sufre un poquito. ⚽", m: "Un estadio gigante, miles de personas…\n\ny yo pendiente solo de ti." };
+C[4]  = { t: "impuesto", n: "Impuesto de besos", emo: "💋", c: "¡Casilla de impuestos! En el juego le pagas al banco… aquí el impuesto se paga en besos. 💋 Francis pasa a cobrar luego." };
+C[5]  = { g: "tren", n: "Estación Barajas", s: ["A", 2], c: "Primera estación: Barajas. 🚆 ¿Sabías que en el tablero original hay cuatro estaciones de tren? Aquí también hay cuatro… pero con sorpresas.", m: "Todos los viajes empiezan en una estación.\n\nY todos los míos quiero empezarlos contigo." };
+C[6]  = { g: "celeste", n: "Castillo de Santa Bárbara", s: ["A", 3], c: "Un castillo en lo alto de Alicante, con todo el Mediterráneo a sus pies. 🏰", m: "Desde arriba se veía todo el mar.\n\nY aun así, lo más bonito de la vista eras tú." };
+C[7]  = { t: "suerte", n: "Sorpresa", emo: "❓", c: "¡Casilla sorpresa! ¿Sabías que el Monopoly nació de otro juego, «The Landlord's Game», que inventó Lizzie Magie en 1904? 🤓" };
+C[8]  = { g: "celeste", n: "Bowling Center Vista Hermosa", s: ["A", 4], c: "¡Bolos! No voy a decir quién ganó… pero alguien hizo un strike directo al corazón. 🎳", m: "Risas, bolos y un poquito de competencia (sana… o no tanto).\n\nMe encanta jugar contigo, a lo que sea." };
+C[9]  = { g: "celeste", n: "Puerto de Alicante", s: ["A", 5], c: "El Puerto de Alicante: barquitos, brisa de mar y atardeceres. ⛵", m: "Caminar contigo junto al mar es de mis cosas favoritas en el mundo." };
+C[10] = { t: "carcel", n: "Solo de visita", emo: "🏠", c: "Esta esquina es la cárcel… pero tranquila, solo estás de visita. 😌 Dato: si sacas dobles tres veces seguidas, ¡vas directo a la cárcel!" };
+C[11] = { g: "rosa", n: "Murcia", s: ["A", 6], c: "¡Empieza el road trip! 🚗💨 Primera parada: Murcia.", m: "Carretera, música y tú de copiloto.\n\nEl mejor plan del mundo." };
+C[12] = { g: "servicio", n: "Sushi Cero", emo: "🍣", s: ["C", 2], c: "En lugar de la compañía de electricidad… ¡Sushi Cero! Mucha más energía, dónde va a parar. 🍣", m: "Palillos, sushi y tú enfrente.\n\nEsa es la energía que de verdad necesito." };
+C[13] = { g: "rosa", n: "Granada", s: ["A", 7], c: "Granada y su Alhambra… dicen que quien la visita se enamora. Bueno, ustedes ya venían enamorados. 🏯", m: "Hay lugares que parecen sacados de un cuento.\n\nGranada fue uno de ellos, y tú eras la princesa." };
+C[14] = { g: "rosa", n: "Sierra Nevada", s: ["A", 8], c: "¡Sierra Nevada! Nieve, frío y narices rojas. ❄️", m: "Hasta en el frío de la montaña, contigo todo se siente calentito." };
+C[15] = { g: "tren", n: "Estación de Alicante", s: ["B", 0], c: "Segunda estación: Alicante. 🚉 En el juego, cuantas más estaciones tienes, más cobras… ¡así que a coleccionarlas!", m: "Otra estación, otro viaje,\notra aventura juntos." };
+C[16] = { g: "naranja", n: "Real Jardín Botánico", s: ["B", 1], c: "El Real Jardín Botánico de Madrid… flores, flores y más flores. ¡Tu sitio! 🌷", m: "Entre tantas flores,\nla más bonita siempre fuiste tú." };
+C[17] = { t: "cofre", n: "Cofre de recuerdos", emo: "💌" };
+C[18] = { g: "naranja", n: "Picalagartos", s: ["B", 2], c: "Picalagartos: Madrid a tus pies y una vista de película. 🌇", m: "Las mejores vistas de Madrid…\n\ny yo mirándote a ti." };
+C[19] = { g: "naranja", n: "Cine", s: ["B", 3], c: "¡Una de cine! 🍿 ¿Quién escogió la peli? Mejor no preguntemos…", m: "Palomitas, una peli y tu mano en la mía.\n\nNo hace falta nada más." };
+C[20] = { t: "parking", n: "Parking gratis", emo: "🅿️", c: "Parking gratis. Curiosidad: según las reglas oficiales aquí no pasa nada… lo de juntar dinero en el centro ¡es una regla inventada en casa! 🤫" };
+C[21] = { g: "rojo", n: "Benidorm", s: ["B", 4], c: "¡Benidorm! Sol, playa y rascacielos. ☀️", m: "Playa, sol y tú.\n\nMis tres cosas favoritas." };
+C[22] = { t: "suerte", n: "Sorpresa", emo: "❓", c: "¡Otra sorpresa! Las calles del Monopoly original salieron de Atlantic City, en Estados Unidos. Las de este tablero salieron de vuestro 2026. 😉" };
+C[23] = { g: "rojo", n: "Altea", s: ["B", 5], estrella: true, c: "¡La parada principal del rojo: Altea! El pueblo blanco con la cúpula azul más bonita del Mediterráneo. 💙", m: "Calles blancas, el mar al fondo y tú a mi lado.\n\nAltea se quedó para siempre en mi memoria." };
+C[24] = { g: "rojo", n: "Mirador de Altea", s: ["B", 6], c: "El Mirador de Altea… perfecto para una foto. O para veinte. 📸", m: "Desde aquí el mar parecía infinito.\n\nComo lo que siento por ti." };
+C[25] = { g: "avion", n: "Aeropuerto de Madrid", s: ["B", 7], c: "¡Atención, pasajeros! La tercera estación no es un tren… ¡es un avión! ✈️", m: "Cada vuelo nos ha llevado a un recuerdo nuevo.\n\nY todavía quedan muchos por despegar." };
+C[26] = { g: "amarillo", n: "Parque de Atracciones de Madrid", s: ["B", 8], c: "¡El Parque de Atracciones! Gritos, montañas rusas y mucha adrenalina. 🎢", m: "Contigo hasta la montaña rusa da menos miedo.\n\nBueno… un poquito menos." };
+C[27] = { g: "amarillo", n: "Lana", s: ["C", 0], c: "Lana… aquí se comió muy, muy bien. 🥩🍷", m: "Una buena cena se disfruta el doble\ncuando es contigo." };
+C[28] = { g: "servicio", n: "Samoa Café", emo: "🥂", s: ["C", 6], c: "Y en lugar de la compañía de agua… ¡Samoa Café! ¡Chin, chin! 🥂", m: "Brindo por nosotros,\npor este año y por todos los que vienen." };
+C[29] = { g: "amarillo", n: "Plaza Sol", s: ["C", 1], c: "¡La Puerta del Sol! El kilómetro cero de España… y de muchos planes. 🐻", m: "Desde el centro de Madrid\nhasta el centro de mi corazón." };
+C[30] = { t: "vuela", n: "¡Al aeropuerto!", emo: "✈️", c: "En el tablero original esta esquina te manda a la cárcel… ¡pero aquí te manda directo a Portugal! ✈️🇵🇹" };
+C[31] = { g: "verde", n: "Funchal", s: ["C", 3], foto: "assets/jardin-madeira.jpg", c: "¡Bienvenida a Portugal! 🇵🇹 Funchal: casitas de colores trepando las montañas y el Atlántico enfrente.", m: "Funchal nos recibió con colores, flores y mar.\n\nFue el comienzo de algo inolvidable." };
+C[32] = { g: "verde", n: "Porto Moniz", s: ["C", 4], c: "Porto Moniz: piscinas naturales hechas de lava volcánica. ¡Qué locura de lugar! 🌊", m: "Agua cristalina, rocas volcánicas\ny tú riéndote.\n\nUn recuerdo perfecto." };
+C[33] = { t: "cofre", n: "Cofre de recuerdos", emo: "💌" };
+C[34] = { g: "verde", n: "Calheta · Madeira", s: ["C", 5], foto: "assets/jardin-madeira-2.jpg", joya: true, c: "Y la joya del tablero… ¡MADEIRA! 🌺 El océano, las montañas, los jardines… ¡qué maravilla!", m: "Madeira fue un sueño.\n\nGracias por vivirlo conmigo, mi amor." };
+C[35] = { g: "avion", n: "Aeropuerto de Madeira", s: ["C", 7], c: "Cuarta estación: el aeropuerto de Madeira, con su pista sobre el océano. ¡Aterrizaje de película! 🛬", m: "Despegar contigo hacia cualquier lugar\nes la mejor aventura." };
+C[36] = { t: "suerte", n: "Sorpresa", emo: "❓", c: "Última sorpresa: Parker Brothers empezó a vender el Monopoly en 1935. Casi cien años después… la gente sigue peleándose por las estaciones. 😂" };
+C[37] = { g: "azul", n: "Alicante", s: ["D", 0], c: "¡Azul oscuro: las casillas más caras del tablero! En el Monopoly español son el Paseo del Prado y la Castellana… pero aquí valen muchísimo más. Primero: Alicante. 💎", m: "Alicante se volvió un lugar especial\nporque lo recorrimos juntos." };
+C[38] = { t: "impuesto", n: "Impuesto de besos", emo: "💋" };
+C[39] = { g: "azul", n: "Murcia", s: ["C", 8], c: "…y Murcia. Cerramos el tablero en el mismo sitio donde empezó el road trip. 🧡", m: "Volver a Murcia, volver a ti.\n\nSiempre." };
+const PARADAS = C.map((c, i) => (c.c ? i : -1)).filter((i) => i > 0);
+
+/* ---------- sonido ---------- */
+let ac; const ctx = () => (ac = ac || new (window.AudioContext || window.webkitAudioContext)());
+function tono(f, d = .08, v = .03, tipo = "sine", t0 = 0, f2) {
+  try { const a = ctx(), o = a.createOscillator(), g = a.createGain(); o.type = tipo; const t = a.currentTime + t0; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); } catch (e) {}
+}
+const tic = () => tono(1300 + Math.random() * 200, .05, .02, "triangle");
+const ding = () => [784, 988, 1319].forEach((f, i) => tono(f, .5, .025, "sine", i * .09));
+const magia = () => [1047, 1319, 1568, 2093, 2637].forEach((f, i) => tono(f, .6, .018, "sine", i * .07));
+
+/* ---------- Alma y el globo ---------- */
+function cara(c) { capi.dataset.cara = c; }
+function animar(a) { capi.classList.remove(a); void capi.offsetWidth; capi.classList.add(a); setTimeout(() => capi.classList.remove(a), 1600); }
+let tok = 0;
+async function decir(t, { c = "feliz", esperar = true } = {}) {
+  const yo = ++tok; cara(c); globo.classList.add("ver"); sigue.classList.remove("ver"); texto.textContent = "";
+  for (let i = 0; i < t.length; i++) { if (yo !== tok) return; texto.textContent += t[i]; if (i % 3 === 0) tono(600 + Math.random() * 120, .03, .012); await espera(16); }
+  if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = (e) => { if (e.target.closest && e.target.closest("button,a,.sp")) return; document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); }
+}
+const callar = () => globo.classList.remove("ver");
+function botones(ids) {
+  return new Promise((r) => {
+    const bb = $("#botones"); bb.style.bottom = globo.classList.contains("ver") ? (innerHeight - globo.offsetTop + 14) + "px" : "28px";
+    ids.forEach((id) => { const b = $(id); b.classList.add("ver"); b.onclick = (e) => { e.stopPropagation(); tono(880, .1, .03); if (id !== "#btnExplorar") ids.forEach((x) => $(x).classList.remove("ver")); r(id); }; });
+  });
+}
+function corazones(n = 14) { for (let i = 0; i < n; i++) { const h = document.createElement("div"); h.className = "corazon"; h.textContent = ["💗", "✨", "💕", "🎲", "❤️"][i % 5];
+  h.style.left = innerWidth * (.2 + Math.random() * .6) + "px"; h.style.top = innerHeight * (.4 + Math.random() * .3) + "px"; h.style.setProperty("--dx", (Math.random() - .5) * 160 + "px"); h.style.animationDelay = Math.random() * .8 + "s"; document.body.appendChild(h); setTimeout(() => h.remove(), 3500); } }
+function confeti(n = 70) { const cs = ["#e3262b", "#1fa64a", "#ffe23d", "#1b4aa3", "#f29421", "#d6338a", "#a9d8f2"]; for (let i = 0; i < n; i++) { const c = document.createElement("div"); c.className = "confeti"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cs[i % cs.length];
+  c.style.setProperty("--dx", (Math.random() - .5) * 160 + "px"); c.style.setProperty("--r", Math.random() * 900 + "deg"); c.style.animationDuration = 3 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 8000); } }
+
+/* ---------- recortar las miniaturas (fondo azul → transparente) ---------- */
+async function cargar(url) { const im = new Image(); im.crossOrigin = "anonymous"; im.src = url; await im.decode(); return im; }
+function quitarAzul(x, w, h) {
+  const d = x.getImageData(0, 0, w, h), px = d.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const r = px[i], g = px[i + 1], b = px[i + 2], m = Math.max(r, g), az = b - m;
+    if (b > 100 && az > 60) px[i + 3] = 0;
+    else if (b > 70 && az > 25) { px[i + 3] = Math.max(0, 255 - (az - 25) * 7); px[i + 2] = m + 8; }
+    else if (az > 8) px[i + 2] = m + 6;
+  }
+  x.putImageData(d, 0, 0); return d;
+}
+// corta una hoja en una rejilla (cols × filas) dentro de la zona [y0, y1] y ajusta cada pieza a su contenido
+async function cortar(url, cols, filas, y0 = 0, y1 = 1) {
+  const im = await cargar(url); const W = 1500, H = Math.round(im.naturalHeight * W / im.naturalWidth);
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true });
+  x.drawImage(im, 0, 0, W, H); const px = quitarAzul(x, W, H).data;
+  const out = [], cw = W / cols, zy0 = H * y0, ch = H * (y1 - y0) / filas;
+  for (let f = 0; f < filas; f++) for (let k = 0; k < cols; k++) {
+    const X0 = Math.round(k * cw), Y0 = Math.round(zy0 + f * ch), X1 = Math.round(X0 + cw), Y1 = Math.round(Y0 + ch);
+    let a = X1, b = Y1, A = X0, Bb = Y0;
+    for (let y = Y0; y < Y1; y += 2) for (let xx = X0; xx < X1; xx += 2) if (px[(y * W + xx) * 4 + 3] > 90) { if (xx < a) a = xx; if (xx > A) A = xx; if (y < b) b = y; if (y > Bb) Bb = y; }
+    if (A <= a) { out.push(""); continue; }
+    a = Math.max(0, a - 6); b = Math.max(0, b - 6); A = Math.min(W, A + 6); Bb = Math.min(H, Bb + 6);
+    const lado = Math.max(A - a, Bb - b), e = document.createElement("canvas"); e.width = e.height = lado;
+    e.getContext("2d").drawImage(c, a, b, A - a, Bb - b, (lado - (A - a)) / 2, (lado - (Bb - b)) / 2, A - a, Bb - b);
+    out.push(e.toDataURL("image/webp", .9));
+  }
+  return out;
+}
+const HOJAS = {};
+const mini = (c) => (c && c.s && HOJAS[c.s[0]] ? HOJAS[c.s[0]][c.s[1]] || "" : "");
+
+/* ---------- construir el tablero ---------- */
+const tab = $("#tablero");
+function celda(i) {           // fila y columna (1–11) de la casilla i
+  if (i === 0) return [11, 11]; if (i < 10) return [11, 11 - i]; if (i === 10) return [11, 1];
+  if (i < 20) return [21 - i, 1]; if (i === 20) return [1, 1]; if (i < 30) return [1, i - 19]; if (i === 30) return [1, 11]; return [i - 29, 11];
+}
+function lado(i) { if (i % 10 === 0) return ["abj", "izq", "arr", "der"][i / 10]; return i < 10 ? "abj" : i < 20 ? "izq" : i < 30 ? "arr" : "der"; }
+function construir() {
+  tab.innerHTML = "";
+  C.forEach((c, i) => {
+    const [r, k] = celda(i), d = document.createElement("div");
+    d.className = "sp " + lado(i) + (i % 10 === 0 ? " esq" : ""); d.dataset.i = i;
+    d.style.gridRow = r; d.style.gridColumn = k;
+    let h = "";
+    if (i % 10 === 0) h = `<div class="nom">${c.n}</div><div class="emo">${c.emo}</div>${i === 0 ? '<div class="precio">Cobra un beso al pasar</div>' : ""}`;
+    else if (COL[c.g]) h = `<div class="barra" style="background:${COL[c.g]}"></div><div class="nom">${c.n}</div><div class="mini" style="background-image:url('${mini(c)}')"></div><div class="precio">${c.estrella || c.joya ? "★ 2026 ★" : "2026"}</div>`;
+    else if (c.g) h = `<div class="nom">${c.n}</div>${c.g === "servicio" ? `<div class="emo">${c.emo}</div>` : `<div class="mini" style="background-image:url('${mini(c)}')"></div>`}<div class="precio">${c.g === "avion" ? "✈ VUELO" : c.g === "tren" ? "🚆 TREN" : "2026"}</div>`;
+    else h = `<div class="nom">${c.n}</div><div class="emo">${c.emo}</div>`;
+    d.innerHTML = `<div class="in">${h}</div>`;
+    if (estado.vistos.includes(i)) d.classList.add("visto");
+    d.onclick = () => { if (libre && c.m && (estado.vistos.includes(i) || estado.final)) abrirTarjeta(i); };
+    tab.appendChild(d);
+  });
+  const ce = document.createElement("div"); ce.id = "centro";
+  ce.innerHTML = `<div class="mazo m1">❓<br>SORPRESA</div><div class="mazo m2">💌<br>COFRE DE<br>RECUERDOS</div><div class="banda"><b>NUESTRO 2026</b><i>la vuelta al tablero · Amanda & Francis</i></div><div class="fecha">ESPAÑA · PORTUGAL</div>`;
+  tab.appendChild(ce);
+}
+let libre = false;   // se puede tocar el tablero para ver recuerdos
+
+/* ---------- tamaño y cámara ---------- */
+function medir() { const u = Math.min(innerWidth * .9, innerHeight * 1.15) / 13; document.documentElement.style.setProperty("--u", u + "px"); return u; }
+let U = medir(); addEventListener("resize", () => { U = medir(); colocarFicha(pos, false); });
+function centroCasilla(i) { const [r, k] = celda(i); const pos = (n) => (n === 1 ? 1 : n === 11 ? 12 : n + .5); return [pos(k) * U, pos(r) * U]; }
+const plano = $("#plano");
+function camara(z, x, y, dy = 0) { plano.style.setProperty("--z", z); plano.style.setProperty("--tx", (6.5 * U - x) + "px"); plano.style.setProperty("--ty", (6.5 * U - y + dy) + "px"); }
+const camaraGeneral = () => camara(1, 6.5 * U, 6.5 * U, -0.2 * U);
+const camaraEn = (i, z = 2.1) => { const [x, y] = centroCasilla(i); camara(z, x, y, 1.1 * U); };
+
+/* ---------- la ficha ---------- */
+const ficha = $("#ficha"); let pos = estado.pos || 0;
+function colocarFicha(i, salto = true) { const [x, y] = centroCasilla(i); ficha.style.left = x + "px"; ficha.style.top = y + "px"; if (salto) { ficha.classList.remove("salto"); void ficha.offsetWidth; ficha.classList.add("salto"); tic(); } }
+let FICHAS = {};
+const fichaImg = () => FICHAS[estado.ficha] || "";
+
+/* ---------- la miniatura flotante y la tarjeta ---------- */
+function mostrarPostal(i) { const c = C[i]; const p = $("#postal"); const src = mini(c);
+  if (!src) return; p.querySelector("img").src = src; p.querySelector("b").textContent = c.n; p.querySelector("span").style.background = COL[c.g] || "#fff"; p.classList.add("ver"); }
+const ocultarPostal = () => $("#postal").classList.remove("ver");
+function abrirTarjeta(i) {
+  const c = C[i], t = $("#tarjeta"), f = t.querySelector(".foto");
+  f.className = "foto"; f.innerHTML = ""; f.style.backgroundImage = "";
+  if (c.foto) f.style.backgroundImage = `url('${c.foto}')`;
+  else { f.classList.add("mini"); f.innerHTML = `<div class="fondoMini"></div><img class="m" src="${mini(c)}" alt="">`; }
+  t.querySelector(".grupo span").style.background = COL[c.g] || "#ddd"; t.querySelector(".grupo em").textContent = GRUPO[c.g] || "";
+  t.querySelector("h3").textContent = c.n; t.querySelector("p").textContent = c.m; t.classList.add("ver"); magia();
+  return new Promise((r) => { const cerrar = () => { t.classList.remove("ver"); r(); }; t.querySelector(".cerrar").onclick = cerrar; t.onclick = (e) => { if (e.target === t) cerrar(); }; });
+}
+
+/* ---------- 1. la bienvenida ---------- */
+async function bienvenida() {
+  $("#anfi").classList.remove("fuera"); await espera(700); animar("salta"); capi.classList.add("saluda"); setTimeout(() => capi.classList.remove("saluda"), 1300);
+  await decir("Bueno, bueno, bueno… ¡Miren a quién tenemos aquí! 🎩");
+  await decir("¡Bienvenida, Amanda! Te he estado esperando.");
+  plano.classList.remove("oculto"); camaraGeneral(); B.classList.remove("lejos");
+  await decir("Hoy te voy a enseñar algunas cosas del Monopoly que quizás no sabías…");
+  await decir("Algunas de sus estaciones, algunas reglas… e incluso curiosidades. 🤓");
+  await decir("Pero primero necesitas un acompañante. Todo viajero necesita uno… Tú ya tienes a Francis, así que ayúdame a escoger uno para este viaje:", { esperar: false });
+}
+
+/* ---------- 2. elegir la ficha y despegar ---------- */
+function elegir() {
+  return new Promise((r) => {
+    const el = $("#elige"); el.classList.add("ver"); plano.style.opacity = .35;
+    el.querySelectorAll(".op").forEach((b) => { b.querySelector("img").src = FICHAS[b.dataset.f]; b.onclick = () => { tono(880, .1, .03); el.classList.add("elegida"); b.classList.add("si"); r(b.dataset.f); }; });
+  });
+}
+async function despegue(f, final = false) {
+  const v = $("#vuelo"), veh = v.querySelector(".veh"), img = veh.querySelector("img"), cora = v.querySelector(".cora");
+  img.src = FICHAS[f]; img.className = ""; veh.style.cssText = ""; veh.className = "veh"; cora.style.cssText = ""; v.classList.remove("faros"); v.classList.add("ver");
+  if (f === "coche") img.style.transform = "scaleX(-1)";   // el coche mira hacia la derecha
+  veh.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 1 }], { duration: 700, easing: "cubic-bezier(.3,1.4,.5,1)" });
+  await espera(900);
+  // Amanda (el corazoncito) se sube
+  const sube = (x, y) => { cora.style.left = x; cora.style.top = y; };
+  if (f === "perro") { sube("47%", "36%"); await espera(1000); tono(520, .25, .03, "triangle", 0, 760); cora.style.transition = "none"; veh.appendChild(cora); cora.style.left = "40%"; cora.style.top = "2%"; await espera(400);
+    img.classList.add("corre"); await decir("¡Agárrate fuerte de su cuello! 🐶", { esperar: false }); await espera(900);
+    veh.animate([{ transform: "translate(-50%,-50%)" }, { transform: "translate(-30%,-50%)" }, { transform: "translate(-10%,-75%) rotate(-10deg)" }, { transform: "translate(120%,-260%) rotate(-18deg) scale(.4)" }], { duration: 3200, easing: "cubic-bezier(.5,0,.6,1)", fill: "forwards" });
+    estela(veh, ["✨", "🐾", "💗"]); tono(300, 2.4, .02, "sine", .3, 900); await espera(3300);
+  } else if (f === "coche") { sube("48%", "40%"); await espera(1000); cora.style.transition = "none"; veh.appendChild(cora); cora.style.left = "44%"; cora.style.top = "8%"; await espera(300);
+    img.classList.add("motor"); tono(70, 1.2, .05, "sawtooth", 0, 120); await espera(700); v.classList.add("faros"); ding(); await espera(900);
+    await decir("¡Motor encendido, luces listas… y a volar! 🚗💨", { esperar: false });
+    tono(90, 2.5, .05, "sawtooth", 0, 520);
+    veh.animate([{ transform: "translate(-50%,-50%)" }, { transform: "translate(-20%,-50%)" }, { transform: "translate(40%,-90%) rotate(-12deg)" }, { transform: "translate(160%,-280%) rotate(-20deg) scale(.4)" }], { duration: 3000, easing: "cubic-bezier(.6,0,.6,1)", fill: "forwards" });
+    estela(veh, ["💨", "✨", "💗"]); await espera(3100);
+  } else { img.classList.add("crece"); magia(); img.style.transform = "scale(1.45)"; await espera(1200); sube("47%", "25%"); await espera(1000);
+    cora.animate([{ transform: "none" }, { transform: "translateY(60px) scale(.6)", opacity: 0 }], { duration: 600, fill: "forwards" }); tono(900, .3, .03, "sine", 0, 300); await espera(700);
+    await decir("¡Adentro! Este sombrero es mágico… 🎩✨", { esperar: false }); veh.classList.add("flotando"); await espera(1500);
+    veh.animate([{ transform: "translate(-50%,-50%)" }, { transform: "translate(-50%,-90%) rotate(-4deg)" }, { transform: "translate(140%,-300%) rotate(10deg) scale(.4)" }], { duration: 3200, easing: "cubic-bezier(.5,0,.6,1)", fill: "forwards" });
+    estela(veh, ["✨", "⭐", "💗"]); magia(); await espera(3300);
+  }
+  if (!final) { v.classList.remove("ver"); veh.getAnimations().forEach((a) => a.cancel()); }
+}
+function estela(el, emojis) {
+  let n = 0; const t = setInterval(() => { const r = el.getBoundingClientRect(); const s = document.createElement("div"); s.className = "estela"; s.textContent = emojis[n++ % emojis.length];
+    s.style.left = r.left + r.width * (.2 + Math.random() * .3) + "px"; s.style.top = r.top + r.height * (.5 + Math.random() * .3) + "px"; $("#vuelo").appendChild(s); setTimeout(() => s.remove(), 1500); if (n > 40) clearInterval(t); }, 90);
+}
+
+/* ---------- 3–5. el recorrido ---------- */
+async function avanzarHasta(dest) {
+  plano.classList.add("rapido");
+  while (pos !== dest) {
+    pos = (pos + 1) % 40; colocarFicha(pos); camaraEn(pos, 1.9);
+    if (pos === 31) B.classList.add("portugal");
+    await espera(360);
+  }
+  plano.classList.remove("rapido"); estado.pos = pos; guardar();
+}
+async function parada(i) {
+  const c = C[i], el = tab.querySelector(`.sp[data-i="${i}"]`);
+  el.classList.add("activa"); camaraEn(i, 2.3); await espera(700);
+  if (c.m) { mostrarPostal(i); ding(); } else tono(660, .3, .03);
+  if (c.joya) { $("#cielo").style.backgroundImage = `url('${IMG.madeira}')`; $("#cielo").classList.add("ver"); ocultarPostal(); corazones(16); }
+  animar("salta");
+  if (c.m) {
+    await decir(c.c, { esperar: false });
+    let b; while ((b = await botones(["#btnExplorar", "#btnSeguir"])) === "#btnExplorar") { await abrirTarjeta(i); if (!estado.vistos.includes(i)) { estado.vistos.push(i); guardar(); el.classList.add("visto"); } }
+    if (!estado.vistos.includes(i)) { estado.vistos.push(i); guardar(); el.classList.add("visto"); }
+  } else await decir(c.c);
+  if (c.joya) $("#cielo").classList.remove("ver");
+  ocultarPostal(); el.classList.remove("activa"); callar();
+}
+async function recorrido() {
+  libre = true;
+  const pendientes = PARADAS.filter((i) => i > pos);
+  for (const i of pendientes) { await avanzarHasta(i); await parada(i); }
+  await avanzarHasta(0); B.classList.remove("portugal");
+}
+
+/* ---------- 6–7. de vuelta a la Salida y el despegue final ---------- */
+async function finalViaje() {
+  camaraGeneral(); confeti(80); ding(); await espera(1400);
+  await decir("¡Bueno, Amanda! ¡Qué viaje! 🎩");
+  await decir("Espera un momento… todos estos lugares…", { c: "sorpresa" });
+  await decir("España, Portugal… todos estos destinos tan bonitos…", { c: "sorpresa" });
+  await decir("Estos lugares me suenan muchísimo…", { c: "picara" });
+  await decir("Un momento…", { c: "sorpresa" });
+  await decir("¡¿Estos son los lugares que visitaron Francis y tú este año?! 😱", { c: "sorpresa" });
+  animar("baila"); tono(400, .15, .03, "square", 0); tono(500, .15, .03, "square", .18); tono(600, .15, .03, "square", .36);
+  await decir("¡JAJAJAJAJA! ¡Y ESTO FUE SOLO EL 2026! 😂", { c: "feliz" });
+  await decir("Les queda muchísimo por delante…");
+  await decir("Más ciudades, más aventuras, más recuerdos, más lugares por descubrir…");
+  await decir("Así que agárrate fuerte, Amanda…", { c: "picara" });
+  animar("salta"); corazones(20);
+  await decir("¡¡PORQUE TU VIAJE ACABA DE EMPEZAAAAAR!! 🚀💕");
+  callar(); estado.final = true; estado.pos = 0; guardar();
+  // la ficha vuelve, Amanda se sube y despegan hacia el horizonte
+  $("#cielo").style.backgroundImage = `url('${IMG.madeira}')`; $("#cielo").classList.add("ver"); $("#anfi").classList.add("fuera"); await espera(1600);
+  await despegue(estado.ficha, true); callar();
+  $("#continuara").classList.add("ver"); corazones(24); magia(); await espera(2500);
+  $("#otraVez").style.display = "block"; libre = true;
+}
+
+/* ---------- arranque ---------- */
+async function iniciar() {
+  try {
+    const [a, b, c, f] = await Promise.all([cortar(IMG.hojaA, 3, 3), cortar(IMG.hojaB, 3, 3), cortar(IMG.hojaC, 3, 3), cortar(IMG.fichas, 3, 1, 0, .37)]);
+    HOJAS.A = a; HOJAS.B = b; HOJAS.C = c; FICHAS = { perro: f[0], coche: f[1], sombrero: f[2] };
+    if (IMG.hojaD.startsWith("http")) HOJAS.D = await cortar(IMG.hojaD, 3, 1);
+  } catch (e) { console.warn("miniaturas", e); }
+  if (!HOJAS.D) HOJAS.D = [HOJAS.A ? HOJAS.A[5] : ""];
+  $("#fondo").style.backgroundImage = `url('${IMG.mesa}')`; $("#fondoPt").style.backgroundImage = `url('${IMG.madeira}')`;
+  construir(); colocarFicha(pos, false); ficha.querySelector("img").src = fichaImg();
+  await espera(300); $("#cargando").classList.add("fuera");
+
+  $("#otraVez").onclick = () => { estado = { vistos: [] }; guardar(); location.reload(); };
+  if (estado.final && !q.has("repetir")) {          // al volver: el tablero completo para tocar los recuerdos
+    plano.classList.remove("oculto"); camaraGeneral(); B.classList.remove("lejos"); $("#anfi").classList.remove("fuera"); libre = true; $("#otraVez").style.display = "block";
+    await decir("¡Hola otra vez, Amanda! 🎩 Toca cualquier lugar del tablero para volver a ver su recuerdo… o «jugar otra vez» arriba.", { esperar: false });
+    return;
+  }
+  if (q.has("repetir")) { estado = { vistos: [] }; pos = 0; }
+  if (!estado.ficha) {
+    await bienvenida();
+    const f = await elegir(); estado.ficha = f; guardar(); ficha.querySelector("img").src = fichaImg(); await espera(700);
+    $("#elige").classList.remove("ver", "elegida"); $("#elige").querySelectorAll(".si").forEach((x) => x.classList.remove("si"));
+    callar(); await despegue(f);
+    plano.style.opacity = ""; camaraGeneral(); animar("salta");
+    await decir("¡Excelente! Amárrate fuerte, Amanda… ¡tenemos todo un tablero por recorrer! 🎲", { esperar: false });
+    await botones(["#btnTirar"]); callar();
+  } else {
+    plano.classList.remove("oculto"); B.classList.remove("lejos"); $("#anfi").classList.remove("fuera"); camaraGeneral();
+    await decir(pos > 0 ? "¡Has vuelto! Seguimos el viaje justo donde lo dejamos. 🎲" : "¡Has vuelto! ¿Lista para recorrer el tablero? 🎲", { esperar: false });
+    await botones(["#btnTirar"]); callar();
+  }
+  await recorrido();
+  await finalViaje();
+}
+iniciar();
+})();
+</script>
+</body>
+</html>
