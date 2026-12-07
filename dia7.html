@@ -110,6 +110,7 @@ body.lejos #fondo{transform:scale(1.04)}
 #anfi{position:fixed;left:2.5vw;bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(15vw,22vh);z-index:16;transition:transform .8s cubic-bezier(.3,1.3,.5,1),opacity .6s;pointer-events:none}
 #anfi.fuera{transform:translateX(-140%);opacity:0}
 #almaPie{position:fixed;right:2.5vw;bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(15vw,22vh);z-index:16;transition:transform .8s cubic-bezier(.3,1.3,.5,1),opacity .6s;pointer-events:none;filter:drop-shadow(0 8px 10px #0006)}
+#vuelo .cora,#ficha .amor{display:none!important}
 #almaPie.fuera{transform:translateX(140%);opacity:0}
 body.conAlma #globo{right:calc(min(15vw,22vh) + 4vw)}
 #anfi #capi{width:100%!important;height:auto!important;aspect-ratio:100/112}
@@ -556,7 +557,7 @@ async function bienvenida() {
   plano.classList.remove("oculto"); camaraGeneral(); B.classList.remove("lejos");
   await decir("Hoy te voy a enseñar algunas cosas del Monopoly que quizás no sabías…");
   await decir("Algunas de sus estaciones, algunas reglas… e incluso curiosidades. 🤓");
-  await decir("Hoy Alma va a recorrer el tablero por ti… pero necesita un acompañante. Todo viajero necesita uno… Tú ya tienes a Francis, así que ayúdame a escoger uno para Alma:", { esperar: false });
+  await decir("Pero primero necesitas un acompañante. Todo viajero necesita uno… Tú ya tienes a Francis, así que ayúdanos a escoger una ficha para este viaje:", { esperar: false });
 }
 
 /* ---------- 2. elegir la ficha y despegar ---------- */
@@ -575,7 +576,7 @@ async function despegue(f, final = false) {
   // Amanda (el corazoncito) se sube
   const sube = (x, y) => { cora.style.left = x; cora.style.top = y; };
   if (f === "perro") { sube("47%", "36%"); await espera(1000); tono(520, .25, .03, "triangle", 0, 760); cora.style.transition = "none"; veh.appendChild(cora); cora.style.left = "40%"; cora.style.top = "2%"; await espera(400);
-    img.classList.add("corre"); await decir("¡Agárrate fuerte de su cuello, Alma! 🐶", { esperar: false }); await espera(900);
+    img.classList.add("corre"); await decir("¡Mira cómo corre! 🐶", { esperar: false }); await espera(900);
     veh.animate([{ transform: "translate(-50%,-50%)" }, { transform: "translate(-30%,-50%)" }, { transform: "translate(-10%,-75%) rotate(-10deg)" }, { transform: "translate(120%,-260%) rotate(-18deg) scale(.4)" }], { duration: 3200, easing: "cubic-bezier(.5,0,.6,1)", fill: "forwards" });
     estela(veh, ["✨", "🐾", "💗"]); tono(300, 2.4, .02, "sine", .3, 900); await espera(3300);
   } else if (f === "coche") { sube("48%", "40%"); await espera(1000); cora.style.transition = "none"; veh.appendChild(cora); cora.style.left = "44%"; cora.style.top = "8%"; await espera(300);
@@ -586,7 +587,7 @@ async function despegue(f, final = false) {
     estela(veh, ["💨", "✨", "💗"]); await espera(3100);
   } else { img.classList.add("crece"); magia(); img.style.transform = "scale(1.45)"; await espera(1200); sube("47%", "25%"); await espera(1000);
     cora.animate([{ transform: "none" }, { transform: "translateY(60px) scale(.6)", opacity: 0 }], { duration: 600, fill: "forwards" }); tono(900, .3, .03, "sine", 0, 300); await espera(700);
-    await decir("¡Adentro, Alma! Este sombrero es mágico… 🎩✨", { esperar: false }); veh.classList.add("flotando"); await espera(1500);
+    await decir("¡Este sombrero es mágico! 🎩✨", { esperar: false }); veh.classList.add("flotando"); await espera(1500);
     veh.animate([{ transform: "translate(-50%,-50%)" }, { transform: "translate(-50%,-90%) rotate(-4deg)" }, { transform: "translate(140%,-300%) rotate(10deg) scale(.4)" }], { duration: 3200, easing: "cubic-bezier(.5,0,.6,1)", fill: "forwards" });
     estela(veh, ["✨", "⭐", "💗"]); magia(); await espera(3300);
   }
@@ -647,7 +648,8 @@ async function finalViaje() {
   callar(); estado.final = true; estado.pos = 0; guardar();
   // la ficha vuelve, Amanda se sube y despegan hacia el horizonte
   $("#cielo").style.backgroundImage = `url('${IMG.madeira}')`; $("#cielo").classList.add("ver"); $("#anfi").classList.add("fuera"); await espera(1600);
-  await decir("¡Gracias por acompañarme, Amanda! ¡Nos vemos muy pronto! 💕", { quien: "Alma", esperar: false }); await despegue(estado.ficha, true); callar();
+  $("#almaPie").classList.remove("fuera"); B.classList.add("conAlma"); await espera(700);
+  await decir("¡Gracias por venir, Amanda! ¡Nos vemos muy pronto! 💕", { quien: "Alma", esperar: false }); await espera(2600); $("#almaPie").classList.add("fuera"); B.classList.remove("conAlma"); await despegue(estado.ficha, true); callar();
   $("#continuara").classList.add("ver"); corazones(24); magia(); await espera(2500);
   $("#otraVez").style.display = "block"; libre = true;
 }
@@ -675,9 +677,9 @@ async function iniciar() {
     await bienvenida();
     const f = await elegir(); estado.ficha = f; guardar(); ponerFicha(); await decir({ perro: "¡El perrito! ¡Me encanta! 🐶💕", coche: "¡El coche! ¡Brrrum, brrrum! 🚗💕", sombrero: "¡El sombrero mágico! ¡Qué elegante! 🎩💕" }[f], { quien: "Alma", esperar: false }); await espera(1600); ficha.querySelector("img").src = fichaImg(); await espera(700);
     $("#elige").classList.remove("ver", "elegida"); $("#elige").querySelectorAll(".si").forEach((x) => x.classList.remove("si"));
-    callar(); $("#almaPie").classList.add("fuera"); B.classList.remove("conAlma"); await espera(500); await despegue(f);
+    callar(); await despegue(f); $("#almaPie").classList.add("fuera"); B.classList.remove("conAlma");
     plano.style.opacity = ""; camaraGeneral(); animar("salta");
-    await decir("¡Excelente! Amárrate fuerte, Alma… y tú también, Amanda: ¡tenemos todo un tablero por recorrer! 🎲", { esperar: false });
+    await decir("¡Excelente! Amárrate fuerte, Amanda… ¡tenemos todo un tablero por recorrer! 🎲", { esperar: false });
     await botones(["#btnTirar"]); callar();
   } else {
     plano.classList.remove("oculto"); B.classList.remove("lejos"); $("#anfi").classList.remove("fuera"); camaraGeneral();
