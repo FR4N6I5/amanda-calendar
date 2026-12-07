@@ -414,7 +414,7 @@ body.intro .op{width:min(15vw,23vh)}
 
 <div id="cielo"></div>
 <div id="continuara">Continuará… ❤️</div>
-<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a><button id="otraVez">↺ jugar otra vez</button></header>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a><button id="otraVez">↺ ver tablero otra vez</button></header>
 <div id="cargando"><div><span class="dado">🎲</span><br>Preparando el tablero…</div></div>
 <div id="bloqueo"><div><div style="font-size:40px">🎲</div><h2>Aún no, amor</h2><p>El tablero abre el 7 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
 
@@ -753,7 +753,7 @@ async function iniciar() {
   $("#otraVez").onclick = () => { estado = { vistos: [] }; guardar(); location.reload(); };
   if (estado.final && !q.has("repetir")) {          // al volver: el tablero completo para tocar los recuerdos
     plano.classList.remove("oculto"); camaraGeneral(); B.classList.remove("lejos"); $("#anfi").classList.remove("fuera"); libre = true; $("#otraVez").style.display = "block";
-    await decir("¡Hola otra vez, Amanda! 🎫 Toca cualquier lugar del tablero para volver a ver su recuerdo… o «jugar otra vez» arriba.", { esperar: false });
+    await decir("¡Hola otra vez, Amanda! 🎫 Toca cualquier lugar del tablero para volver a ver su recuerdo… o «ver tablero otra vez» arriba.", { esperar: false });
     return;
   }
   if (q.has("repetir")) { estado = { vistos: [] }; pos = 0; ponerFicha(); colocarFicha(0, false); }
