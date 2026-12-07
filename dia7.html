@@ -278,6 +278,8 @@ body.intro .op{width:min(15vw,23vh)}
 #tarjeta .foto{overflow:hidden;background:#1d1a17!important}
 #tarjeta .foto .fondoFoto{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(22px) brightness(.75)}
 #tarjeta .foto img.ft{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+
+#filaArr{grid-row:1;grid-column:2 / 13;display:grid;grid-template-columns:repeat(10,1fr);min-width:0}
 </style>
 </head>
 <body class="lejos">
@@ -476,26 +478,25 @@ C[22] = { t: "suerte", n: "Sorpresa", emo: "❓", c: "¡Otra sorpresa! Las calle
 C[23] = { g: "rojo", n: "Altea", s: ["B", 5], estrella: true, c: "¡La parada principal del rojo: Altea! El pueblo blanco con la cúpula azul más bonita del Mediterráneo. 💙", m: "…hasta fin." };
 C[24] = { g: "rojo", n: "Mirador de Altea", s: ["B", 6], c: "El Mirador de Altea… perfecto para una foto. O para veinte. 📸", m: "Desde aquí el mar parecía infinito.\n\nComo lo que siento por ti." };
 C[25] = { g: "avion", n: "Aeropuerto de Madrid", s: ["B", 7], c: "¡Atención, pasajeros! La tercera estación no es un tren… ¡es un avión! ✈️", m: "Cada vuelo nos ha llevado a un recuerdo nuevo.\n\nY todavía quedan muchos por despegar." };
-C[26] = { g: "amarillo", n: "Parque de Atracciones de Madrid", s: ["B", 8], c: "¡El Parque de Atracciones! Gritos, montañas rusas y mucha adrenalina. 🎢", m: "Horas antes de un pequeño accidente que nos mantiene humildes :)" };
-C[27] = { g: "amarillo", n: "Lana", s: ["C", 0], c: "Lana… aquí se comió muy, muy bien. 🥩🍷", m: "Una buena cena se disfruta el doble\ncuando es contigo." };
+C[26] = { g: "amarillo", n: "Lana", s: ["C", 0], c: "Lana… aquí se comió muy, muy bien. 🥩🍷", m: "Una buena cena se disfruta el doble\ncuando es contigo." };
+C[27] = { g: "amarillo", n: "Parque de Atracciones de Madrid", s: ["B", 8], c: "¡El Parque de Atracciones! Gritos, montañas rusas y mucha adrenalina. 🎢", m: "Horas antes de un pequeño accidente que nos mantiene humildes :)" };
 C[28] = { g: "servicio", n: "Samoa Café", emo: "🥂", s: ["C", 6], c: "Y en lugar de la compañía de agua… ¡Samoa Café! ¡Chin, chin! 🥂", m: "Brindo por nosotros,\npor este año y por todos los que vienen." };
 C[29] = { g: "amarillo", n: "Plaza Sol", s: ["C", 1], c: "¡La Puerta del Sol! El kilómetro cero de España… y de muchos planes. 🐻", m: "Desde el centro de Madrid\nhasta el centro de mi corazón." };
 C[30] = { t: "cofre", n: "Cofre de recuerdos", emo: "💌" };
-C[31] = { t: "suerte", n: "Sorpresa", emo: "❓", c: "Última sorpresa: Parker Brothers empezó a vender el Monopoly en 1935. Casi cien años después… la gente sigue peleándose por las estaciones. 😂" };
-C[32] = { t: "vuela", n: "¡Al aeropuerto!", emo: "✈️", c: "En el juego, esta esquina te manda directo al gate a esperar tu vuelo… ¡pero hoy te manda a Portugal! ✈️🇵🇹" };
-C[33] = { g: "verde", n: "Funchal", s: ["C", 3], foto: "assets/jardin-madeira.jpg", c: "¡Bienvenida a Portugal! 🇵🇹 Funchal: casitas de colores trepando las montañas y el Atlántico enfrente.", m: "Funchal nos recibió con colores, flores y mar.\n\nFue el comienzo de algo inolvidable." };
-C[34] = { g: "verde", n: "Porto Moniz", s: ["C", 4], c: "Porto Moniz: piscinas naturales hechas de lava volcánica. ¡Qué locura de lugar! 🌊", m: "Gracias a Dios que estabas ahí para mantener el agua caliente, jaja. 🌊" };
-C[35] = { g: "verde", n: "Calheta", s: ["C", 5], foto: "assets/jardin-madeira-2.jpg", joya: true, c: "Y la joya del tablero… ¡MADEIRA! 🌺 El océano, las montañas, los jardines… ¡qué maravilla!", m: "Madeira fue un sueño.\n\nGracias por vivirlo conmigo, mi amor." };
-C[36] = { g: "avion", n: "Aeropuerto de Madeira", s: ["C", 7], c: "Cuarta estación: el aeropuerto de Madeira, con su pista sobre el océano. ¡Aterrizaje de película! 🛬", m: "Despegar contigo hacia cualquier lugar\nes la mejor aventura." };
-C[37] = { g: "azul", n: "Murcia", s: ["C", 8], c: "¡Azul oscuro: las casillas más caras del tablero! En el Monopoly español son el Paseo del Prado y la Castellana… pero aquí valen muchísimo más. Nuestra última parada: Murcia. 🧡", m: "¿Podemos coincidir en que estas son las tres mejores personas que tiene Murcia, cierto?\n\nLove you all ❤️" };
-C[38] = { t: "impuesto", n: "Impuesto de lujo", emo: "💎" };
-C[39] = { g: "azul", n: "Alicante", s: ["D", 0], c: "…y Alicante. ¡Cerramos el tablero a lo grande! 💎", m: "Alicante se volvió un lugar especial\nporque lo recorrimos juntos." };
-const ESQ = [0, 12, 20, 32];
-const PRECIO = { 1: 60, 3: 60, 5: 200, 6: 100, 8: 100, 9: 120, 10: 150, 13: 140, 14: 140, 15: 160, 16: 200, 17: 180, 18: 180, 19: 200, 21: 220, 23: 220, 24: 240, 25: 200, 26: 260, 27: 260, 28: 150, 29: 280, 33: 300, 34: 300, 35: 320, 36: 200, 37: 350, 39: 400 };
-const PAGA = { 4: 200, 38: 100 };
+C[31] = { t: "vuela", n: "¡Al aeropuerto!", emo: "✈️", c: "En el juego, esta esquina te manda directo al gate a esperar tu vuelo… ¡pero hoy te manda a Portugal! ✈️🇵🇹" };
+C[32] = { g: "verde", n: "Funchal", s: ["C", 3], foto: "assets/jardin-madeira.jpg", c: "¡Bienvenida a Portugal! 🇵🇹 Funchal: casitas de colores trepando las montañas y el Atlántico enfrente.", m: "Funchal nos recibió con colores, flores y mar.\n\nFue el comienzo de algo inolvidable." };
+C[33] = { g: "verde", n: "Porto Moniz", s: ["C", 4], c: "Porto Moniz: piscinas naturales hechas de lava volcánica. ¡Qué locura de lugar! 🌊", m: "Gracias a Dios que estabas ahí para mantener el agua caliente, jaja. 🌊" };
+C[34] = { g: "verde", n: "Calheta", s: ["C", 5], foto: "assets/jardin-madeira-2.jpg", joya: true, c: "Y la joya del tablero… ¡MADEIRA! 🌺 El océano, las montañas, los jardines… ¡qué maravilla!", m: "Madeira fue un sueño.\n\nGracias por vivirlo conmigo, mi amor." };
+C[35] = { g: "avion", n: "Aeropuerto de Madeira", s: ["C", 7], c: "Cuarta estación: el aeropuerto de Madeira, con su pista sobre el océano. ¡Aterrizaje de película! 🛬", m: "Despegar contigo hacia cualquier lugar\nes la mejor aventura." };
+C[36] = { g: "azul", n: "Murcia", s: ["C", 8], c: "¡Azul oscuro: las casillas más caras del tablero! En el Monopoly español son el Paseo del Prado y la Castellana… pero aquí valen muchísimo más. Nuestra última parada: Murcia. 🧡", m: "¿Podemos coincidir en que estas son las tres mejores personas que tiene Murcia, cierto?\n\nLove you all ❤️" };
+C[37] = { t: "impuesto", n: "Impuesto de lujo", emo: "💎" };
+C[38] = { g: "azul", n: "Alicante", s: ["D", 0], c: "…y Alicante. ¡Cerramos el tablero a lo grande! 💎", m: "Alicante se volvió un lugar especial\nporque lo recorrimos juntos." };
+const ESQ = [0, 12, 20, 31], N = 39;
+const PRECIO = { 1: 60, 3: 60, 5: 200, 6: 100, 8: 100, 9: 120, 10: 150, 13: 140, 14: 140, 15: 160, 16: 200, 17: 180, 18: 180, 19: 200, 21: 220, 23: 220, 24: 240, 25: 200, 26: 260, 27: 260, 28: 150, 29: 280, 32: 300, 33: 300, 34: 320, 35: 200, 36: 350, 38: 400 };
+const PAGA = { 4: 200, 37: 100 };
 C.forEach((c, i) => { if (PRECIO[i]) c.p = PRECIO[i]; if (PAGA[i]) c.paga = PAGA[i]; });
 // paradas de Don Capi durante el recorrido (elegidas por Francis)
-const PARADAS = [1, 5, 9, 13, 15, 17, 21, 23, 26, 34, 35, 37];   // Retiro, Barajas, Puerto, Maribel Resort, Sierra Nevada, Botánico, Benidorm, Altea, Parque de Atracciones, Porto Moniz, Calheta, Murcia
+const PARADAS = [1, 5, 9, 13, 15, 17, 21, 23, 27, 33, 34, 36];   // Retiro, Barajas, Puerto, Maribel Resort, Sierra Nevada, Botánico, Benidorm, Altea, Parque de Atracciones, Porto Moniz, Calheta, Murcia
 // fotos reales de Francis, una por parada (assets/d7/p1…p12.jpg)
 PARADAS.forEach((i, k) => { C[i].foto = `assets/d7/p${k + 1}.jpg`; });
 
@@ -567,17 +568,18 @@ const mini = (c) => (c && c.s && HOJAS[c.s[0]] ? HOJAS[c.s[0]][c.s[1]] || "" : "
 /* ---------- construir el tablero ---------- */
 const tab = $("#tablero");
 // tablero apaisado: 11 casillas abajo y arriba, 7 a cada lado (filas 1–9, columnas 1–13)
+// abajo 11 casillas, arriba 10 (en su propia fila, un poco más anchas), 7 por lado
 function celda(i) {
   if (i === 0) return [9, 13]; if (i < 12) return [9, 13 - i]; if (i === 12) return [9, 1];
-  if (i < 20) return [21 - i, 1]; if (i === 20) return [1, 1]; if (i < 32) return [1, i - 19]; if (i === 32) return [1, 13]; return [i - 31, 13];
+  if (i < 20) return [21 - i, 1]; if (i === 20) return [1, 1]; if (i < 31) return [1, "arriba", i - 21]; if (i === 31) return [1, 13]; return [i - 30, 13];
 }
-function lado(i) { return i <= 12 ? "abj" : i < 20 ? "izq" : i <= 32 ? "arr" : "der"; }
+function lado(i) { return i <= 12 ? "abj" : i < 20 ? "izq" : i <= 31 ? "arr" : "der"; }
 function construir() {
-  tab.innerHTML = "";
+  tab.innerHTML = ""; const filaArr = document.createElement("div"); filaArr.id = "filaArr"; tab.appendChild(filaArr);
   C.forEach((c, i) => {
     const [r, k] = celda(i), d = document.createElement("div");
     d.className = "sp " + lado(i) + (ESQ.includes(i) ? " esq" : ""); d.dataset.i = i;
-    d.style.gridRow = r; d.style.gridColumn = k;
+    if (k !== "arriba") { d.style.gridRow = r; d.style.gridColumn = k; }
     let h = "";
     if (i === 12) h = `<div class="gate"><div class="emo">✈️🔒</div><div class="nom">EN EL GATE</div><div class="reglas">dobles · $50 · 3 turnos</div></div><div class="visita">DE VISITA</div>`;
     else if (ESQ.includes(i)) h = `<div class="nom">${c.n}</div><div class="emo">${c.emo}</div>${i === 0 ? '<div class="precio">Cobra $200 (y un beso) al pasar</div>' : ""}`;
@@ -589,7 +591,7 @@ function construir() {
     d.onclick = (e) => { e.stopPropagation(); if (!libre) return; if (c.m && (estado.vistos.includes(i) || estado.final)) abrirTarjeta(i); else pista(d, c.m ? "¡Aún no hemos llegado aquí! 🎲" : c.n); };
     d.onmouseenter = () => { if (!B.classList.contains("apagado")) { pista(d, c.n + (estado.vistos.includes(i) ? " · ❤️ visto" : "")); tono(1500 + Math.random() * 300, .04, .008, "triangle"); } };
     d.onmouseleave = () => $("#pista").classList.remove("ver");
-    tab.appendChild(d);
+    (k === "arriba" ? filaArr : tab).appendChild(d);
   });
   const ce = document.createElement("div"); ce.id = "centro";
   ce.innerHTML = `<div class="mazo m1">❓<br>SORPRESA</div><div class="mazo m2">💌<br>COFRE DE<br>RECUERDOS</div><div class="banda"><b>NUESTRO 2026</b><i>Amanda & Francis</i></div><div class="fecha">ESPAÑA · PORTUGAL</div>`;
@@ -601,7 +603,7 @@ function pista(el, txt) { const p = $("#pista"), r = el.getBoundingClientRect();
 /* ---------- tamaño y cámara ---------- */
 function medir() { const u = Math.min(innerWidth * .97 / 15, innerHeight * .93 / 11); document.documentElement.style.setProperty("--u", u + "px"); return u; }
 let U = medir(); addEventListener("resize", () => { U = medir(); colocarFicha(pos, false); });
-function centroCasilla(i) { const [r, k] = celda(i); const x = (k === 1 ? 1 : k === 13 ? 14 : k + .5) * U;
+function centroCasilla(i) { const [r, k, j] = celda(i); if (k === "arriba") return [(2 + (j + .5) * 1.1) * U, 1.4 * U]; const x = (k === 1 ? 1 : k === 13 ? 14 : k + .5) * U;
   if (i === 12) return [1.05 * U, 10.9 * U];
   if (ESQ.includes(i)) return [x, (r === 1 ? 1 : 10) * U];
   const top = r === 1 ? 0 : r === 9 ? 9 : r, h = r === 1 || r === 9 ? 2 : 1;
@@ -685,8 +687,8 @@ function estela(el, emojis) {
 async function avanzarHasta(dest) {
   plano.classList.add("rapido");
   while (pos !== dest) {
-    pos = (pos + 1) % 40; colocarFicha(pos); camaraEn(pos, 1.9);
-    if (pos === 33) B.classList.add("portugal");
+    pos = (pos + 1) % N; colocarFicha(pos); camaraEn(pos, 1.9);
+    if (pos === 32) B.classList.add("portugal");
     await espera(360);
   }
   plano.classList.remove("rapido"); estado.pos = pos; guardar();
