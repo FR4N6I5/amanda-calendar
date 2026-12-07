@@ -413,7 +413,7 @@ body.intro .op{width:min(15vw,23vh)}
   <div class="txt"><div class="grupo"><span></span><em></em></div><h3></h3><p></p><div class="firma">— Francis ❤️</div></div></div></div>
 
 <div id="cielo"></div>
-<div id="continuara">Continuará… ❤️<small>NUESTRO 2026 · Y LO QUE VIENE</small></div>
+<div id="continuara">Continuará… ❤️</div>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a><button id="otraVez">↺ jugar otra vez</button></header>
 <div id="cargando"><div><span class="dado">🎲</span><br>Preparando el tablero…</div></div>
 <div id="bloqueo"><div><div style="font-size:40px">🎲</div><h2>Aún no, amor</h2><p>El tablero abre el 7 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
@@ -732,7 +732,7 @@ async function finalViaje() {
   // la ficha vuelve, Amanda se sube y despegan hacia el horizonte
   $("#cielo").style.backgroundImage = `url('${IMG.madeira}')`; $("#cielo").classList.add("ver"); $("#anfi").classList.add("fuera"); await espera(1600);
   $("#almaPie").classList.remove("fuera"); B.classList.add("conAlma"); await espera(700);
-  await decir("¡Gracias por venir, Amanda! ¡Nos vemos muy pronto! 💕", { quien: "Alma", esperar: false }); await espera(2600); $("#almaPie").classList.add("fuera"); B.classList.remove("conAlma"); await despegue(estado.ficha, true); callar();
+  await decir("¡Gracias por venir, Amanda! ¡Nos vemos muy pronto! 💕", { quien: "Alma", esperar: false }); await espera(2600); $("#almaPie").classList.add("fuera"); B.classList.remove("conAlma"); callar();
   $("#continuara").classList.add("ver"); corazones(24); magia(); await espera(2500);
   $("#otraVez").style.display = "block"; libre = true;
 }
