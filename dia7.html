@@ -403,6 +403,7 @@ const IMG = {
   hojaB: CDN + "hf_20261207_042430_7e5c5423-ae89-4724-b6b3-c2e46a03981b.png",
   hojaC: CDN + "hf_20261207_042604_e3ae2da6-e4f1-4dee-84d4-6cc0dfd4d58f.png",
   fichas: CDN + "hf_20261207_042454_b2ced577-7e5d-4fb4-82f2-3d48033dca9d.png",
+  hojaE: CDN + "hf_20261207_071645_e1896bbf-f9d4-49ab-badd-092157506b4a.png",   // Maribel Resort, Sushi Date
   hojaD: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261207_042825_61e6f0fe-6bdb-4457-a926-6c4ff6007eff.png",
 };
 const $ = (s) => document.querySelector(s);
@@ -432,10 +433,10 @@ C[6] = { g: "celeste", n: "Castillo de Santa Bárbara", s: ["A", 3], c: "Un cast
 C[7] = { t: "suerte", n: "Sorpresa", emo: "❓", c: "¡Casilla sorpresa! ¿Sabías que el Monopoly nació de otro juego, «The Landlord's Game», que inventó Lizzie Magie en 1904? 🤓" };
 C[8] = { g: "celeste", n: "Bowling Center Vista Hermosa", s: ["A", 4], c: "¡Bolos! No voy a decir quién ganó… pero alguien hizo un strike directo al corazón. 🎳", m: "Risas, bolos y un poquito de competencia (sana… o no tanto).\n\nMe encanta jugar contigo, a lo que sea." };
 C[9] = { g: "celeste", n: "Puerto de Alicante", s: ["A", 5], c: "El Puerto de Alicante: barquitos, brisa de mar y atardeceres. ⛵", m: "Caminar contigo junto al mar es de mis cosas favoritas en el mundo." };
-C[10] = { g: "servicio", n: "Sushi Date", emo: "🍣", s: ["C", 2], c: "En lugar de la compañía de electricidad… ¡Sushi Date! Mucha más energía, dónde va a parar. 🍣", m: "Palillos, sushi y tú enfrente.\n\nEsa es la energía que de verdad necesito." };
+C[10] = { g: "servicio", n: "Sushi Date", emo: "🍣", s: ["E", 1], c: "En lugar de la compañía de electricidad… ¡Sushi Date! Mucha más energía, dónde va a parar. 🍣", m: "Palillos, sushi y tú enfrente.\n\nEsa es la energía que de verdad necesito." };
 C[11] = { t: "cofre", n: "Cofre de recuerdos", emo: "💌" };
 C[12] = { t: "carcel", n: "Solo de visita", emo: "🏠", c: "Esta esquina es la cárcel… pero tranquila, solo estás de visita. 😌 Dato: si sacas dobles tres veces seguidas, ¡vas directo a la cárcel!" };
-C[13] = { g: "rosa", n: "Maribel Resort", s: ["A", 6], c: "¡Empieza el road trip! 🚗💨 Primera parada: Maribel Resort.", m: "Carretera, música y tú de copiloto.\n\nEl mejor plan del mundo." };
+C[13] = { g: "rosa", n: "Maribel Resort", s: ["E", 0], c: "¡Empieza el road trip! 🚗💨 Primera parada: Maribel Resort.", m: "Carretera, música y tú de copiloto.\n\nEl mejor plan del mundo." };
 C[14] = { g: "rosa", n: "Granada", s: ["A", 7], c: "Granada y su Alhambra… dicen que quien la visita se enamora. Bueno, ustedes ya venían enamorados. 🏯", m: "Hay lugares que parecen sacados de un cuento.\n\nGranada fue uno de ellos, y tú eras la princesa." };
 C[15] = { g: "rosa", n: "Sierra Nevada", s: ["A", 8], c: "¡Sierra Nevada! Nieve, frío y narices rojas. ❄️", m: "Hasta en el frío de la montaña, contigo todo se siente calentito." };
 C[16] = { g: "tren", n: "Estación de Alicante", s: ["B", 0], c: "Segunda estación: Alicante. 🚉 En el juego, cuantas más estaciones tienes, más cobras… ¡así que a coleccionarlas!", m: "Otra estación, otro viaje,\notra aventura juntos." };
@@ -703,6 +704,7 @@ async function iniciar() {
     const [a, b, c, f] = await Promise.all([cortar(IMG.hojaA, 3, 3), cortar(IMG.hojaB, 3, 3), cortar(IMG.hojaC, 3, 3), cortar(IMG.fichas, 3, 1, 0, .37)]);
     HOJAS.A = a; HOJAS.B = b; HOJAS.C = c; FICHAS = { perro: f[0], coche: f[1], sombrero: f[2] };
     if (IMG.hojaD.startsWith("http")) HOJAS.D = await cortar(IMG.hojaD, 3, 1);
+    try { HOJAS.E = await cortar(IMG.hojaE, 3, 1); } catch (e) {}
   } catch (e) { console.warn("miniaturas", e); }
   if (!HOJAS.D) HOJAS.D = [HOJAS.A ? HOJAS.A[5] : ""];
   $("#fondo").style.backgroundImage = `url('${IMG.mesa}')`; $("#fondoPt").style.backgroundImage = `url('${IMG.madeira}')`;
