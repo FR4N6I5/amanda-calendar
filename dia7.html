@@ -26,7 +26,7 @@ body.lejos #fondo{transform:scale(1.04)}
 
 /* ---------- el tablero en 3D ---------- */
 #vista{position:fixed;inset:0;perspective:1500px;perspective-origin:50% 30%;overflow:hidden}
-#plano{position:absolute;left:50%;top:52%;width:calc(var(--u) * 13);height:calc(var(--u) * 13);margin:calc(var(--u) * -6.5) 0 0 calc(var(--u) * -6.5);
+#plano{position:absolute;left:50%;top:47%;width:calc(var(--u) * 13);height:calc(var(--u) * 13);margin:calc(var(--u) * -6.5) 0 0 calc(var(--u) * -6.5);
   transform-style:preserve-3d;transform:rotateX(var(--tilt)) scale(var(--z,1)) translate(var(--tx,0px),var(--ty,0px));
   transition:transform 1.6s cubic-bezier(.45,.05,.25,1),opacity 1.4s;will-change:transform}
 #plano.rapido{transition:transform .5s cubic-bezier(.4,0,.3,1)}
@@ -458,7 +458,7 @@ function construir() {
 let libre = false;   // se puede tocar el tablero para ver recuerdos
 
 /* ---------- tamaño y cámara ---------- */
-function medir() { const u = Math.min(innerWidth * .9, innerHeight * 1.15) / 13; document.documentElement.style.setProperty("--u", u + "px"); return u; }
+function medir() { const u = Math.min(innerWidth * .64, innerHeight * .98) / 13; document.documentElement.style.setProperty("--u", u + "px"); return u; }
 let U = medir(); addEventListener("resize", () => { U = medir(); colocarFicha(pos, false); });
 function centroCasilla(i) { const [r, k] = celda(i); const pos = (n) => (n === 1 ? 1 : n === 11 ? 12 : n + .5); return [pos(k) * U, pos(r) * U]; }
 const plano = $("#plano");
