@@ -59,6 +59,7 @@ body.lejos #fondo{transform:scale(1.04)}
 /* ficha sobre el tablero (de pie, mirando a la cámara) */
 #ficha{position:absolute;left:0;top:0;width:calc(var(--u) * 1.05);height:calc(var(--u) * 1.05);transform-style:preserve-3d;pointer-events:none;z-index:5;
   transition:left .32s cubic-bezier(.4,0,.3,1),top .32s cubic-bezier(.4,0,.3,1)}
+#ficha:not(.lista){visibility:hidden}
 #ficha .pie{position:absolute;inset:0;transform-origin:50% 100%;transform:translate(-50%,-92%) rotateX(calc(var(--tilt) * -1));transform-style:preserve-3d}
 #ficha img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 6px #0008)}
 #ficha .sombra{position:absolute;left:-40%;top:-18%;width:80%;height:36%;border-radius:50%;background:#0006;filter:blur(3px)}
@@ -526,6 +527,7 @@ const camaraEn = (i, z = 2.1) => { const [x, y] = centroCasilla(i); camara(z, x,
 const ficha = $("#ficha"); let pos = estado.pos || 0;
 function colocarFicha(i, salto = true) { const [x, y] = centroCasilla(i); ficha.style.left = x + "px"; ficha.style.top = y + "px"; if (salto) { ficha.classList.remove("salto"); void ficha.offsetWidth; ficha.classList.add("salto"); tic(); } }
 let FICHAS = {};
+function ponerFicha() { const src = fichaImg(); if (src) { ficha.querySelector("img").src = src; ficha.classList.add("lista"); } else ficha.classList.remove("lista"); }
 const fichaImg = () => FICHAS[estado.ficha] || "";
 
 /* ---------- la miniatura flotante y la tarjeta ---------- */
@@ -655,7 +657,7 @@ async function iniciar() {
   } catch (e) { console.warn("miniaturas", e); }
   if (!HOJAS.D) HOJAS.D = [HOJAS.A ? HOJAS.A[5] : ""];
   $("#fondo").style.backgroundImage = `url('${IMG.mesa}')`; $("#fondoPt").style.backgroundImage = `url('${IMG.madeira}')`;
-  construir(); colocarFicha(pos, false); ficha.querySelector("img").src = fichaImg();
+  construir(); colocarFicha(pos, false); ponerFicha();
   await espera(300); $("#cargando").classList.add("fuera");
 
   $("#otraVez").onclick = () => { estado = { vistos: [] }; guardar(); location.reload(); };
@@ -664,10 +666,10 @@ async function iniciar() {
     await decir("¡Hola otra vez, Amanda! 🎫 Toca cualquier lugar del tablero para volver a ver su recuerdo… o «jugar otra vez» arriba.", { esperar: false });
     return;
   }
-  if (q.has("repetir")) { estado = { vistos: [] }; pos = 0; }
+  if (q.has("repetir")) { estado = { vistos: [] }; pos = 0; ponerFicha(); colocarFicha(0, false); }
   if (!estado.ficha) {
     await bienvenida();
-    const f = await elegir(); estado.ficha = f; guardar(); await decir({ perro: "¡El perrito! ¡Me encanta! 🐶💕", coche: "¡El coche! ¡Brrrum, brrrum! 🚗💕", sombrero: "¡El sombrero mágico! ¡Qué elegante! 🎩💕" }[f], { quien: "Alma", esperar: false }); await espera(1600); ficha.querySelector("img").src = fichaImg(); await espera(700);
+    const f = await elegir(); estado.ficha = f; guardar(); ponerFicha(); await decir({ perro: "¡El perrito! ¡Me encanta! 🐶💕", coche: "¡El coche! ¡Brrrum, brrrum! 🚗💕", sombrero: "¡El sombrero mágico! ¡Qué elegante! 🎩💕" }[f], { quien: "Alma", esperar: false }); await espera(1600); ficha.querySelector("img").src = fichaImg(); await espera(700);
     $("#elige").classList.remove("ver", "elegida"); $("#elige").querySelectorAll(".si").forEach((x) => x.classList.remove("si"));
     callar(); await despegue(f);
     plano.style.opacity = ""; camaraGeneral(); animar("salta");
