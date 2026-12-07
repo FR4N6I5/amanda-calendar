@@ -251,6 +251,15 @@ body.intro .op{width:min(15vw,23vh)}
 #centro{box-shadow:inset 0 0 calc(var(--u)*.4) #0002}
 #pista{position:fixed;z-index:25;pointer-events:none;padding:7px 13px;border-radius:999px;background:#fffdf6;color:#2b2118;font:800 14px var(--redonda);box-shadow:0 8px 20px #0007;opacity:0;transform:translate(-50%,-120%) scale(.8);transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
 #pista.ver{opacity:1;transform:translate(-50%,-140%) scale(1)}
+
+/* ---------- casilla: el lugar arriba, el nombre abajo y su color debajo ---------- */
+.sp{border-radius:calc(var(--u) * .16)!important;border:1.5px solid #2a2a2a!important;margin:1px}
+.sp .in,.sp.arr .in,.sp.izq .in,.sp.der .in{flex-direction:column!important;justify-content:flex-end}
+.sp .mini,.sp.izq .mini,.sp.der .mini{flex:1;width:92%!important;height:auto!important;min-height:0;margin:calc(var(--u)*.04) auto 0!important}
+.sp:not(.esq) .emo{flex:1;display:grid;place-items:center;margin:0}
+.sp .nom{flex:none;padding:calc(var(--u)*.03) calc(var(--u)*.05) 0!important;text-align:center!important;line-height:1.05}
+.sp .color{flex:none;width:72%;height:calc(var(--u)*.07);border-radius:99px;margin:calc(var(--u)*.04) auto calc(var(--u)*.06);box-shadow:inset 0 1px 0 #fff6,0 1px 2px #0003}
+#ficha{width:calc(var(--u) * .9)!important;height:calc(var(--u) * .9)!important}
 </style>
 </head>
 <body class="lejos">
@@ -258,7 +267,7 @@ body.intro .op{width:min(15vw,23vh)}
 <div id="vista"><div id="plano" class="oculto"><div id="tablero"></div><div id="ficha"><div class="pie"><div class="sombra"></div><img alt=""><div class="amor"></div></div></div></div></div>
 <div id="apagon"></div>
 <div id="pista"></div>
-<div id="postal"><img alt=""><div class="placa"><span></span><b></b></div></div>
+<div id="postal"><img alt=""><div class="placa" style="display:none"><span></span><b></b></div></div>
 
 <div id="elige">
   <button class="op" data-f="perro"><img alt="Perrito"><b>El perrito</b></button>
@@ -458,7 +467,7 @@ C[31] = { t: "impuesto", n: "Impuesto de besos", emo: "💋" };
 C[32] = { t: "vuela", n: "¡Al aeropuerto!", emo: "✈️", c: "En el tablero original esta esquina te manda a la cárcel… ¡pero aquí te manda directo a Portugal! ✈️🇵🇹" };
 C[33] = { g: "verde", n: "Funchal", s: ["C", 3], foto: "assets/jardin-madeira.jpg", c: "¡Bienvenida a Portugal! 🇵🇹 Funchal: casitas de colores trepando las montañas y el Atlántico enfrente.", m: "Funchal nos recibió con colores, flores y mar.\n\nFue el comienzo de algo inolvidable." };
 C[34] = { g: "verde", n: "Porto Moniz", s: ["C", 4], c: "Porto Moniz: piscinas naturales hechas de lava volcánica. ¡Qué locura de lugar! 🌊", m: "Agua cristalina, rocas volcánicas\ny tú riéndote.\n\nUn recuerdo perfecto." };
-C[35] = { g: "verde", n: "Calheta · Madeira", s: ["C", 5], foto: "assets/jardin-madeira-2.jpg", joya: true, c: "Y la joya del tablero… ¡MADEIRA! 🌺 El océano, las montañas, los jardines… ¡qué maravilla!", m: "Madeira fue un sueño.\n\nGracias por vivirlo conmigo, mi amor." };
+C[35] = { g: "verde", n: "Calheta", s: ["C", 5], foto: "assets/jardin-madeira-2.jpg", joya: true, c: "Y la joya del tablero… ¡MADEIRA! 🌺 El océano, las montañas, los jardines… ¡qué maravilla!", m: "Madeira fue un sueño.\n\nGracias por vivirlo conmigo, mi amor." };
 C[36] = { g: "avion", n: "Aeropuerto de Madeira", s: ["C", 7], c: "Cuarta estación: el aeropuerto de Madeira, con su pista sobre el océano. ¡Aterrizaje de película! 🛬", m: "Despegar contigo hacia cualquier lugar\nes la mejor aventura." };
 C[37] = { t: "suerte", n: "Sorpresa", emo: "❓", c: "Última sorpresa: Parker Brothers empezó a vender el Monopoly en 1935. Casi cien años después… la gente sigue peleándose por las estaciones. 😂" };
 C[38] = { g: "azul", n: "Murcia", s: ["C", 8], c: "¡Azul oscuro: las casillas más caras del tablero! En el Monopoly español son el Paseo del Prado y la Castellana… pero aquí valen muchísimo más. Primero: Murcia, donde empezó el road trip. 🧡", m: "Volver a Murcia, volver a ti.\n\nSiempre." };
@@ -546,9 +555,9 @@ function construir() {
     d.style.gridRow = r; d.style.gridColumn = k;
     let h = "";
     if (ESQ.includes(i)) h = `<div class="nom">${c.n}</div><div class="emo">${c.emo}</div>${i === 0 ? '<div class="precio">Cobra un beso al pasar</div>' : ""}`;
-    else if (COL[c.g]) h = `<div class="barra" style="background:${COL[c.g]}"></div><div class="txt"><div class="nom">${c.n}</div><div class="mini" style="background-image:url('${mini(c)}')"></div><div class="precio">${c.estrella || c.joya ? "★ 2026 ★" : "2026"}</div></div>`;
-    else if (c.g) h = `<div class="txt"><div class="nom">${c.n}</div>${c.g === "servicio" ? `<div class="emo">${c.emo}</div>` : `<div class="mini" style="background-image:url('${mini(c)}')"></div>`}<div class="precio">${c.g === "avion" ? "✈ VUELO" : c.g === "tren" ? "🚆 TREN" : "2026"}</div></div>`;
-    else h = `<div class="txt"><div class="nom">${c.n}</div><div class="emo">${c.emo}</div></div>`;
+    else if (COL[c.g]) h = `<div class="mini" style="background-image:url('${mini(c)}')"></div><div class="nom">${c.n}${c.estrella || c.joya ? " ★" : ""}</div><div class="color" style="background:${COL[c.g]}"></div>`;
+    else if (c.g) h = `${c.g === "servicio" ? `<div class="emo">${c.emo}</div>` : `<div class="mini" style="background-image:url('${mini(c)}')"></div>`}<div class="nom">${c.g === "avion" ? "✈ " : c.g === "tren" ? "🚆 " : ""}${c.n}</div><div class="color" style="background:#cdbf9f"></div>`;
+    else h = `<div class="emo">${c.emo}</div><div class="nom">${c.n}</div><div class="color" style="background:#cdbf9f"></div>`;
     d.innerHTML = `<div class="in">${h}</div>`;
     if (estado.vistos.includes(i)) d.classList.add("visto");
     d.onclick = (e) => { e.stopPropagation(); if (!libre) return; if (c.m && (estado.vistos.includes(i) || estado.final)) abrirTarjeta(i); else pista(d, c.m ? "¡Aún no hemos llegado aquí! 🎲" : c.n); };
@@ -566,7 +575,10 @@ function pista(el, txt) { const p = $("#pista"), r = el.getBoundingClientRect();
 /* ---------- tamaño y cámara ---------- */
 function medir() { const u = Math.min(innerWidth * .97 / 15, innerHeight * .93 / 11); document.documentElement.style.setProperty("--u", u + "px"); return u; }
 let U = medir(); addEventListener("resize", () => { U = medir(); colocarFicha(pos, false); });
-function centroCasilla(i) { const [r, k] = celda(i); return [(k === 1 ? 1 : k === 13 ? 14 : k + .5) * U, (r === 1 ? 1 : r === 9 ? 10 : r + .5) * U]; }
+function centroCasilla(i) { const [r, k] = celda(i); const x = (k === 1 ? 1 : k === 13 ? 14 : k + .5) * U;
+  if (ESQ.includes(i)) return [x, (r === 1 ? 1 : 10) * U];
+  const top = r === 1 ? 0 : r === 9 ? 9 : r, h = r === 1 || r === 9 ? 2 : 1;
+  return [x, (top + h * .7) * U]; }
 const plano = $("#plano");
 function camara(z, x, y, dy = 0) { plano.style.setProperty("--z", z); plano.style.setProperty("--tx", (7.5 * U - x) + "px"); plano.style.setProperty("--ty", (5.5 * U - y + dy) + "px"); }
 const camaraGeneral = () => camara(1, 7.5 * U, 5.5 * U, 0);
