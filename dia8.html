@@ -22,13 +22,13 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 .volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
 #otraVez{display:none;color:#f6dfa4;background:#1c030acc;border:1px solid #e0bb6c55;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer}
 
-#escena{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding-top:40px}
+#escena{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.4vh;padding-top:50px}
 #titulo{text-align:center;text-shadow:0 2px 14px #0008}
 #titulo small{display:block;font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
 #titulo h1{font:500 clamp(30px,4.6vh,46px) var(--serif);font-style:italic;color:#fff8e6}
 #titulo p{font:500 clamp(15px,2.1vh,19px) var(--serif);color:#f3dcc0;margin-top:4px}
 
-#ruedaZona{position:relative;width:min(80vw,62vh);aspect-ratio:1}
+#ruedaZona{position:relative;width:min(80vw,54vh);aspect-ratio:1}
 #marco{position:absolute;inset:-3.2%;border-radius:50%;background:conic-gradient(from 0deg,#b8862f,#f6e1a6,#c8973b,#f6e1a6,#b8862f,#f6e1a6,#c8973b,#f6e1a6,#b8862f);box-shadow:0 30px 70px #000a,0 0 0 2px #5a3a10,inset 0 0 18px #0006}
 .bombilla{position:absolute;width:2.2%;aspect-ratio:1;border-radius:50%;background:#fff3cf;box-shadow:0 0 8px 3px #ffd98a;transform:translate(-50%,-50%)}
 .bombilla.par{animation:parpadea 1.2s steps(1) infinite}
@@ -119,7 +119,7 @@ if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return
 // ====== LOS 10 VALES (editar aquí) ======
 const VALES = [
   { emo: "🍣", corto: "Sushi date",        tit: "Una cena de sushi",                 txt: "Tú eliges el sitio, yo invito. Y sí, puedes pedir lo que quieras." },
-  { emo: "💆‍♀️", corto: "Masaje",          tit: "Un masaje de 30 minutos",           txt: "Sin prisas, sin trampas y sin que me pidas \"cinco minutitos más\"… bueno, vale, también." },
+  { emo: "💆", corto: "Masaje",          tit: "Un masaje de 30 minutos",           txt: "Sin prisas, sin trampas y sin que me pidas \"cinco minutitos más\"… bueno, vale, también." },
   { emo: "🎬", corto: "Tú eliges la peli",  tit: "Elegir la peli",                    txt: "Y no me quejo. Ni aunque sea la tercera vez que la vemos." },
   { emo: "☕", corto: "Desayuno",           tit: "Un desayuno en la cama",            txt: "Café, algo rico y yo de camarero personal." },
   { emo: "✨", corto: "Día del sí",         tit: "Un día de \"sí a todo\"",           txt: "Durante un día entero, todo lo que pidas es un sí. (Dentro de lo razonable… o casi.)" },
@@ -143,8 +143,8 @@ VALES.forEach((v, i) => {
   g.appendChild(p);
   const claro = i % 2 === 1;
   const t = document.createElementNS(NS, "g"); t.setAttribute("transform", `rotate(${i * ANG} 200 200)`);
-  t.innerHTML = `<text x="200" y="52" text-anchor="middle" font-size="26">${v.emo}</text>
-    <text x="200" y="${claro ? 80 : 80}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11.5" fill="${claro ? "#6a0a1c" : "#fff4dd"}">${v.corto}</text>`;
+  t.innerHTML = `<text x="200" y="46" text-anchor="middle" font-size="24">${v.emo}</text>
+    <text transform="translate(200 118) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="${claro ? "#6a0a1c" : "#fff4dd"}">${v.corto}</text>`;
   g.appendChild(t);
 });
 g.insertAdjacentHTML("beforeend", `<circle cx="200" cy="200" r="196" fill="none" stroke="#8a5f1d" stroke-width="3"/>`);
