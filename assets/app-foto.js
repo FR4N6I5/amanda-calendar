@@ -159,6 +159,7 @@
   function regaloListo(n) {
     const d = C.dias.find((x) => x.dia === n);
     if (!d || !d.carta || !d.carta.requiere) return true;
+    if (d.carta.vale) { try { return !!JSON.parse(localStorage.getItem(d.carta.requiere) || "{}").tit; } catch (e) { return false; } }   // el regalo es el vale que ganó
     if (diaPasado(n)) return true;            // si el día ya pasó, la carta ya está bajo el árbol
     try { const e = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); return !!(e[d.carta.campo || "final"] || e.triste); } catch (e) { return false; }
   }
@@ -273,7 +274,11 @@
     ocupado = true;
     let d = C.dias.find((x) => x.dia === n) || { dia: n, tipo: "carta", titulo: "Día " + n, texto: "" };
     // desde el regalo bajo el árbol: la carta del día (aunque el día sea una experiencia)
-    if (!puerta && d.carta && regaloListo(n)) d = Object.assign({ dia: n, tipo: "carta" }, d.carta);
+    if (!puerta && d.carta && regaloListo(n)) {
+      if (d.carta.vale) { let v = {}; try { v = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); } catch (e) {}
+        d = { dia: n, tipo: "vale", titulo: (v.emo ? v.emo + " " : "") + "Vale por " + (v.tit || "").replace(/^./, (c) => c.toLowerCase()), texto: v.txt || "" }; }
+      else d = Object.assign({ dia: n, tipo: "carta" }, d.carta);
+    }
     const nuevo = !abiertas.includes(n);
     marcar(n);
     luzT.style.transition = "none";

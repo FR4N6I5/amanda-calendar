@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#2a0610">
+<title>Día 8 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@600;800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* DÍA 8 — La ruleta de vales 🎡  ·  localStorage "amanda-dia8" {vale, fecha} */
+:root{--vino:#4a0a17;--vino2:#8e0d22;--oro:#e0bb6c;--crema:#fbf6ef;--rosa:#e992ad;--tinta:#4b2f2a;
+  --serif:"Cormorant Garamond",Georgia,serif;--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);color:#fff4e0;background:radial-gradient(120% 90% at 50% 35%,#6d1226 0%,#3a0713 55%,#1c030a 100%)}
+.luz{position:fixed;border-radius:50%;filter:blur(2px);opacity:.0;animation:flota 7s ease-in-out infinite;pointer-events:none;background:radial-gradient(#ffe7b0,#e0bb6c00 70%)}
+@keyframes flota{50%{opacity:.55;transform:translateY(-18px)}}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 14px 0}
+.volver{display:inline-flex;align-items:center;gap:7px;color:#f6dfa4;background:#1c030acc;border:1px solid #e0bb6c55;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez{display:none;color:#f6dfa4;background:#1c030acc;border:1px solid #e0bb6c55;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer}
+
+#escena{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding-top:40px}
+#titulo{text-align:center;text-shadow:0 2px 14px #0008}
+#titulo small{display:block;font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
+#titulo h1{font:500 clamp(30px,4.6vh,46px) var(--serif);font-style:italic;color:#fff8e6}
+#titulo p{font:500 clamp(15px,2.1vh,19px) var(--serif);color:#f3dcc0;margin-top:4px}
+
+#ruedaZona{position:relative;width:min(80vw,62vh);aspect-ratio:1}
+#marco{position:absolute;inset:-3.2%;border-radius:50%;background:conic-gradient(from 0deg,#b8862f,#f6e1a6,#c8973b,#f6e1a6,#b8862f,#f6e1a6,#c8973b,#f6e1a6,#b8862f);box-shadow:0 30px 70px #000a,0 0 0 2px #5a3a10,inset 0 0 18px #0006}
+.bombilla{position:absolute;width:2.2%;aspect-ratio:1;border-radius:50%;background:#fff3cf;box-shadow:0 0 8px 3px #ffd98a;transform:translate(-50%,-50%)}
+.bombilla.par{animation:parpadea 1.2s steps(1) infinite}
+.bombilla.impar{animation:parpadea 1.2s steps(1) infinite .6s}
+#ruedaZona.girando .bombilla{animation-duration:.3s}
+@keyframes parpadea{50%{background:#a7782c;box-shadow:none}}
+#rueda{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;filter:drop-shadow(0 0 1px #0008)}
+#rueda g.giro{transform-origin:200px 200px}
+#flecha{position:absolute;left:50%;top:-6.5%;width:9%;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 4px 4px #0008);transform-origin:50% 25%}
+#flecha.tic{animation:tic .12s ease}
+@keyframes tic{50%{transform:translateX(-50%) rotate(-14deg)}}
+#girar{position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:none;cursor:pointer;z-index:4;
+  background:radial-gradient(circle at 35% 30%,#c21a36,#7a0b1d 70%);box-shadow:0 0 0 4px #f1d28a,0 0 0 7px #8a5f1d,0 10px 22px #0009;color:#fff4d6;font:600 clamp(15px,2.6vh,22px) var(--fr);letter-spacing:.02em;transition:transform .2s}
+#girar:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.06)}
+#girar:disabled{cursor:default;filter:saturate(.7)}
+#girar.late{animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 4px #f1d28a,0 0 0 7px #8a5f1d,0 0 34px 10px #ffd98a88}}
+#pista{font:600 clamp(22px,3vh,28px) var(--mano);color:#f6dfa4;min-height:1.2em;text-align:center}
+
+/* ---------- el vale ---------- */
+#velo{position:fixed;inset:0;z-index:30;background:#12020799;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .6s}
+#velo.ver{opacity:1;pointer-events:auto}
+#vale{position:relative;width:min(92vw,620px);background:var(--crema);color:var(--tinta);border-radius:14px;padding:30px 34px 26px;text-align:center;
+  box-shadow:0 30px 80px #000b;transform:scale(.6) rotate(-6deg);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+#velo.ver #vale{transform:none;opacity:1}
+#vale::before{content:"";position:absolute;inset:10px;border:2px dashed #c9a35d;border-radius:9px;pointer-events:none}
+#vale .muesca{position:absolute;top:50%;width:30px;height:30px;border-radius:50%;background:#3a0713;transform:translateY(-50%)}
+#vale .muesca.i{left:-15px}#vale .muesca.d{right:-15px}
+#vale small{display:block;font:600 11px var(--sans);letter-spacing:.32em;color:var(--vino2);text-transform:uppercase}
+#vale .emo{font-size:54px;margin:10px 0 4px}
+#vale h2{font:500 clamp(28px,4vh,38px)/1.1 var(--fr);color:var(--vino)}
+#vale p{font:500 19px/1.4 var(--serif);font-style:italic;margin:10px auto 0;max-width:440px}
+#vale .pie{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-top:12px;border-top:1px solid #e3cfa6;font:600 11px var(--sans);letter-spacing:.12em;color:#9a7a55;text-transform:uppercase}
+#vale .firma{font:600 26px var(--mano);color:var(--vino2);letter-spacing:0;text-transform:none}
+#vale .sello{position:absolute;right:26px;top:22px;width:66px;height:66px;border-radius:50%;border:2.5px solid #b0213bcc;color:#b0213bcc;display:grid;place-items:center;font:800 10px/1.15 var(--sans);letter-spacing:.06em;transform:rotate(14deg) scale(2);opacity:0;transition:transform .35s cubic-bezier(.5,0,.5,1.6) .9s,opacity .2s .9s}
+#velo.ver #vale .sello{transform:rotate(14deg);opacity:1}
+#nota{margin-top:16px;font:500 15px var(--sans);color:#f3dcc0;text-align:center}
+#cerrar{margin-top:14px;background:var(--oro);color:#3a0713;border:none;border-radius:999px;padding:11px 22px;font:700 14px var(--sans);cursor:pointer;box-shadow:0 8px 20px #0007}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:40}
+
+#bloqueo{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;background:#2a0610;color:#fff4e0;font-family:var(--serif)}
+#bloqueo h2{font:500 32px var(--serif);font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--oro);display:inline-block;margin-top:16px;font:600 14px var(--sans)}
+</style>
+</head>
+<body>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a><button id="otraVez">🎟️ ver mi vale</button></header>
+
+<div id="escena">
+  <div id="titulo"><small>Día 8</small><h1>La ruleta de los vales</h1><p>Diez premios, un solo giro… que la suerte decida 🍀</p></div>
+  <div id="ruedaZona">
+    <div id="marco"></div>
+    <svg id="flecha" viewBox="0 0 60 80"><defs><linearGradient id="fo" x1="0" x2="1"><stop offset="0" stop-color="#b8862f"/><stop offset=".5" stop-color="#fbe7b0"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs>
+      <path d="M30 78 L6 22 A26 26 0 1 1 54 22 Z" fill="url(#fo)" stroke="#6b4512" stroke-width="2"/><circle cx="30" cy="24" r="9" fill="#b0213b" stroke="#6b4512" stroke-width="2"/></svg>
+    <svg id="rueda" viewBox="0 0 400 400"><g class="giro" id="giro"></g></svg>
+    <button id="girar" class="late">Girar</button>
+  </div>
+  <div id="pista">¡Dale al botón, guapa!</div>
+</div>
+
+<div id="velo">
+  <div>
+    <div id="vale">
+      <span class="muesca i"></span><span class="muesca d"></span>
+      <div class="sello">VÁLIDO<br>PARA<br>SIEMPRE</div>
+      <small>Vale por</small>
+      <div class="emo" id="vEmo"></div>
+      <h2 id="vTit"></h2>
+      <p id="vTxt"></p>
+      <div class="pie"><span id="vFecha"></span><span>Firmado: <span class="firma">Francis</span></span></div>
+    </div>
+    <div id="nota">Tu vale te espera bajo el arbolito del castillo 🎄 Enséñamelo cuando quieras canjearlo 😉</div>
+    <div style="text-align:center"><button id="cerrar">Guardar mi vale ❤️</button></div>
+  </div>
+</div>
+<canvas id="confeti"></canvas>
+
+<div id="bloqueo"><div><div style="font-size:40px">🎡</div><h2>Aún no, amor</h2><p>La ruleta abre el 8 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+
+<script>
+(() => {
+const $ = (s) => document.querySelector(s);
+const CLAVE = "amanda-dia8";
+const ABRE = Date.UTC(2026, 11, 8, 6, 0, 0);   // 8 dic, 12:00 AM hora del Centro (7:00 AM Madrid)
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+
+// ====== LOS 10 VALES (editar aquí) ======
+const VALES = [
+  { emo: "🍣", corto: "Sushi date",        tit: "Una cena de sushi",                 txt: "Tú eliges el sitio, yo invito. Y sí, puedes pedir lo que quieras." },
+  { emo: "💆‍♀️", corto: "Masaje",          tit: "Un masaje de 30 minutos",           txt: "Sin prisas, sin trampas y sin que me pidas \"cinco minutitos más\"… bueno, vale, también." },
+  { emo: "🎬", corto: "Tú eliges la peli",  tit: "Elegir la peli",                    txt: "Y no me quejo. Ni aunque sea la tercera vez que la vemos." },
+  { emo: "☕", corto: "Desayuno",           tit: "Un desayuno en la cama",            txt: "Café, algo rico y yo de camarero personal." },
+  { emo: "✨", corto: "Día del sí",         tit: "Un día de \"sí a todo\"",           txt: "Durante un día entero, todo lo que pidas es un sí. (Dentro de lo razonable… o casi.)" },
+  { emo: "🤗", corto: "Abrazo eterno",      tit: "Un abrazo de 10 minutos",           txt: "Sin soltarte. Cronometrado. Ampliable." },
+  { emo: "💌", corto: "Cita sorpresa",      tit: "Una cita sorpresa",                 txt: "La planeo yo de principio a fin. Tú solo tienes que aparecer guapa (eso ya lo tienes)." },
+  { emo: "😇", corto: "Ganar discusión",    tit: "Ganar una discusión",               txt: "Aunque no tengas razón. Uso único, guárdalo para una buena." },
+  { emo: "🎲", corto: "Noche de juegos",    tit: "Una noche de juegos de mesa",       txt: "Monopoly incluido. Quien pierda, prepara la cena." },
+  { emo: "🌷", corto: "Flores",             tit: "Un ramo de flores",                 txt: "Tulipanes blancos, peonías coral… tú pides, yo llego con ellas." },
+];
+const COL = ["#8e0d22", "#fbf6ef", "#c2456a", "#f6e3c4", "#6a0a1c", "#fbf6ef", "#b0213b", "#f6e3c4", "#7a0b1d", "#f3d6de"];
+const N = VALES.length, ANG = 360 / N;
+
+// ---- dibujar la rueda ----
+const g = $("#giro"), NS = "http://www.w3.org/2000/svg";
+const pt = (r, a) => [200 + r * Math.sin(a * Math.PI / 180), 200 - r * Math.cos(a * Math.PI / 180)];
+VALES.forEach((v, i) => {
+  const a0 = i * ANG - ANG / 2, a1 = a0 + ANG, [x0, y0] = pt(196, a0), [x1, y1] = pt(196, a1);
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", `M200 200 L${x0} ${y0} A196 196 0 0 1 ${x1} ${y1} Z`);
+  p.setAttribute("fill", COL[i]); p.setAttribute("stroke", "#d9b468"); p.setAttribute("stroke-width", "1.5");
+  g.appendChild(p);
+  const claro = i % 2 === 1;
+  const t = document.createElementNS(NS, "g"); t.setAttribute("transform", `rotate(${i * ANG} 200 200)`);
+  t.innerHTML = `<text x="200" y="52" text-anchor="middle" font-size="26">${v.emo}</text>
+    <text x="200" y="${claro ? 80 : 80}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="11.5" fill="${claro ? "#6a0a1c" : "#fff4dd"}">${v.corto}</text>`;
+  g.appendChild(t);
+});
+g.insertAdjacentHTML("beforeend", `<circle cx="200" cy="200" r="196" fill="none" stroke="#8a5f1d" stroke-width="3"/>`);
+
+// bombillas alrededor
+const zona = $("#ruedaZona");
+for (let i = 0; i < 20; i++) {
+  const a = i * 18 * Math.PI / 180, b = document.createElement("span");
+  b.className = "bombilla " + (i % 2 ? "impar" : "par");
+  b.style.left = 50 + 51.6 * Math.sin(a) + "%"; b.style.top = 50 - 51.6 * Math.cos(a) + "%";
+  zona.appendChild(b);
+}
+for (let i = 0; i < 14; i++) {
+  const l = document.createElement("span"); l.className = "luz"; const s = 6 + Math.random() * 16;
+  Object.assign(l.style, { width: s + "px", height: s + "px", left: Math.random() * 100 + "vw", top: Math.random() * 100 + "vh", animationDelay: -Math.random() * 7 + "s" });
+  document.body.appendChild(l);
+}
+
+// ---- estado ----
+let estado = {};
+try { estado = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {}
+if (q.has("repetir")) estado = {};
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
+
+let rot = 0;
+const fijar = (i) => { rot = 360 * 3 - i * ANG; g.style.transform = `rotate(${rot}deg)`; };
+
+function mostrarVale(i, fiesta) {
+  const v = VALES[i];
+  $("#vEmo").textContent = v.emo; $("#vTit").textContent = v.tit; $("#vTxt").textContent = v.txt;
+  const f = estado.fecha ? new Date(estado.fecha) : new Date();
+  $("#vFecha").textContent = "Nº 008 · " + f.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+  $("#velo").classList.add("ver");
+  if (fiesta) confeti();
+}
+$("#cerrar").onclick = () => { $("#velo").classList.remove("ver"); $("#otraVez").style.display = "block"; };
+$("#otraVez").onclick = () => mostrarVale(estado.vale, false);
+
+if (estado.vale != null) {                 // ya giró: la rueda se queda en su premio
+  fijar(estado.vale); $("#girar").disabled = true; $("#girar").classList.remove("late"); $("#girar").textContent = "❤️";
+  $("#pista").textContent = "Te tocó: " + VALES[estado.vale].tit.toLowerCase() + " 🎟️";
+  $("#otraVez").style.display = "block";
+}
+
+// ---- sonido de tic ----
+let ac;
+function tic() {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), gn = ac.createGain(); o.type = "triangle"; o.frequency.value = 1400;
+    gn.gain.setValueAtTime(.12, ac.currentTime); gn.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .05);
+    o.connect(gn).connect(ac.destination); o.start(); o.stop(ac.currentTime + .06); } catch (e) {}
+  const f = $("#flecha"); f.classList.remove("tic"); void f.offsetWidth; f.classList.add("tic");
+}
+
+$("#girar").onclick = () => {
+  if (estado.vale != null) return;
+  const btn = $("#girar"); btn.disabled = true; btn.classList.remove("late"); btn.textContent = "…";
+  $("#pista").textContent = "Girando, girando… 🎡";
+  zona.classList.add("girando");
+  const gana = Math.floor(Math.random() * N);
+  const desv = (Math.random() - .5) * ANG * .7;
+  const inicio = rot, fin = 360 * 7 - gana * ANG + desv, D = 6200, t0 = performance.now();
+  let ultimo = Math.floor((inicio + ANG / 2) / ANG);
+  const ease = (t) => 1 - Math.pow(1 - t, 4);
+  (function paso(now) {
+    const t = Math.min(1, (now - t0) / D); rot = inicio + (fin - inicio) * ease(t);
+    g.style.transform = `rotate(${rot}deg)`;
+    const s = Math.floor((rot + ANG / 2) / ANG); if (s !== ultimo) { ultimo = s; tic(); }
+    if (t < 1) return requestAnimationFrame(paso);
+    zona.classList.remove("girando");
+    estado = { vale: gana, fecha: Date.now(), emo: VALES[gana].emo, tit: VALES[gana].tit, txt: VALES[gana].txt }; guardar();
+    btn.textContent = "❤️";
+    $("#pista").textContent = "¡Te tocó " + VALES[gana].tit.toLowerCase() + "! 🎉";
+    setTimeout(() => mostrarVale(gana, true), 700);
+  })(t0);
+};
+
+// ---- confeti ----
+function confeti() {
+  const c = $("#confeti"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#e0bb6c", "#e992ad", "#fff4dd", "#c21a36", "#f6e1a6"];
+  const P = Array.from({ length: 160 }, () => ({ x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 15 - 4, r: Math.random() * 6 + 3, c: cols[Math.floor(Math.random() * 5)], a: Math.random() * 6, corazon: Math.random() < .25 }));
+  let n = 0;
+  (function f() {
+    x.clearRect(0, 0, c.width, c.height);
+    P.forEach((p) => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += .15; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c;
+      if (p.corazon) { x.font = p.r * 3 + "px serif"; x.fillText("❤", 0, 0); } else x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
+    if (++n < 220) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+})();
+</script>
+</body>
+</html>
