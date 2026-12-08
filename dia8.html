@@ -120,13 +120,13 @@ if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return
 const VALES = [
   { emo: "🍣", corto: "Sushi date",        tit: "Una cena de sushi",                 txt: "Tú eliges el sitio, yo invito. Y sí, puedes pedir lo que quieras." },
   { emo: "💆", corto: "Masaje",          tit: "Un masaje de 30 minutos",           txt: "Sin prisas, sin trampas y sin que me pidas \"cinco minutitos más\"… bueno, vale, también." },
-  { emo: "🎬", corto: "Tú eliges la peli",  tit: "Elegir la peli",                    txt: "Y no me quejo. Ni aunque sea la tercera vez que la vemos." },
+  { emo: "🎬", corto: "La peli",  tit: "Elegir la peli",                    txt: "Y no me quejo. Ni aunque sea la tercera vez que la vemos." },
   { emo: "☕", corto: "Desayuno",           tit: "Un desayuno en la cama",            txt: "Café, algo rico y yo de camarero personal." },
   { emo: "✨", corto: "Día del sí",         tit: "Un día de \"sí a todo\"",           txt: "Durante un día entero, todo lo que pidas es un sí. (Dentro de lo razonable… o casi.)" },
-  { emo: "🤗", corto: "Abrazo eterno",      tit: "Un abrazo de 10 minutos",           txt: "Sin soltarte. Cronometrado. Ampliable." },
+  { emo: "🤗", corto: "Abrazo",      tit: "Un abrazo de 10 minutos",           txt: "Sin soltarte. Cronometrado. Ampliable." },
   { emo: "💌", corto: "Cita sorpresa",      tit: "Una cita sorpresa",                 txt: "La planeo yo de principio a fin. Tú solo tienes que aparecer guapa (eso ya lo tienes)." },
-  { emo: "😇", corto: "Ganar discusión",    tit: "Ganar una discusión",               txt: "Aunque no tengas razón. Uso único, guárdalo para una buena." },
-  { emo: "🎲", corto: "Noche de juegos",    tit: "Una noche de juegos de mesa",       txt: "Monopoly incluido. Quien pierda, prepara la cena." },
+  { emo: "😇", corto: "Tener razón",    tit: "Ganar una discusión",               txt: "Aunque no tengas razón. Uso único, guárdalo para una buena." },
+  { emo: "🎲", corto: "Juegos",    tit: "Una noche de juegos de mesa",       txt: "Monopoly incluido. Quien pierda, prepara la cena." },
   { emo: "🌷", corto: "Flores",             tit: "Un ramo de flores",                 txt: "Tulipanes blancos, peonías coral… tú pides, yo llego con ellas." },
 ];
 const COL = ["#8e0d22", "#fbf6ef", "#c2456a", "#f6e3c4", "#6a0a1c", "#fbf6ef", "#b0213b", "#f6e3c4", "#7a0b1d", "#f3d6de"];
@@ -144,7 +144,7 @@ VALES.forEach((v, i) => {
   const claro = i % 2 === 1;
   const t = document.createElementNS(NS, "g"); t.setAttribute("transform", `rotate(${i * ANG} 200 200)`);
   t.innerHTML = `<text x="200" y="46" text-anchor="middle" font-size="24">${v.emo}</text>
-    <text transform="translate(200 118) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="${claro ? "#6a0a1c" : "#fff4dd"}">${v.corto}</text>`;
+    <text transform="translate(200 104) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="${claro ? "#6a0a1c" : "#fff4dd"}">${v.corto}</text>`;
   g.appendChild(t);
 });
 g.insertAdjacentHTML("beforeend", `<circle cx="200" cy="200" r="196" fill="none" stroke="#8a5f1d" stroke-width="3"/>`);
