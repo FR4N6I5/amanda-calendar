@@ -148,7 +148,7 @@ VALES.forEach((v, i) => {
   const claro = i % 2 === 1;
   const t = document.createElementNS(NS, "g"); t.setAttribute("transform", `rotate(${i * ANG} 200 200)`);
   t.innerHTML = `<text x="200" y="46" text-anchor="middle" font-size="24">${v.emo}</text>
-    <text transform="translate(200 104) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="${claro ? "#6a0a1c" : "#fff4dd"}">${v.corto}</text>`;
+    <text transform="translate(200 104) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="${v.corto.length > 13 ? 10.5 : 12}" fill="${claro ? "#6a0a1c" : "#fff4dd"}">${v.corto}</text>`;
   g.appendChild(t);
 });
 g.insertAdjacentHTML("beforeend", `<circle cx="200" cy="200" r="196" fill="none" stroke="#8a5f1d" stroke-width="3"/>`);
