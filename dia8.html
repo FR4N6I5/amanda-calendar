@@ -70,6 +70,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 #velo.ver #vale .sello{transform:rotate(14deg);opacity:1}
 #nota{margin-top:16px;font:500 15px var(--sans);color:#f3dcc0;text-align:center}
 #cerrar{margin-top:14px;background:var(--oro);color:#3a0713;border:none;border-radius:999px;padding:11px 22px;font:700 14px var(--sans);cursor:pointer;box-shadow:0 8px 20px #0007}
+#denuevo{margin:14px 0 0 10px;background:#1c030acc;color:#f6dfa4;border:1px solid #e0bb6c88;border-radius:999px;padding:11px 20px;font:700 14px var(--sans);cursor:pointer;box-shadow:0 8px 20px #0007}
+#denuevo[hidden]{display:none}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:40}
 
 #bloqueo{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;background:#2a0610;color:#fff4e0;font-family:var(--serif)}
@@ -82,7 +84,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a><button id="otraVez">🎟️ ver mi vale</button></header>
 
 <div id="escena">
-  <div id="titulo"><small>Día 8</small><h1>La ruleta de los vales</h1><p>Diez premios, un solo giro… que la suerte decida 🍀</p></div>
+  <div id="titulo"><small>Día 8</small><h1>La ruleta de los vales</h1><p>Diez premios, tres intentos… que la suerte decida 🍀</p></div>
   <div id="ruedaZona">
     <div id="marco"></div>
     <svg id="flecha" viewBox="0 0 60 80"><defs><linearGradient id="fo" x1="0" x2="1"><stop offset="0" stop-color="#b8862f"/><stop offset=".5" stop-color="#fbe7b0"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs>
@@ -105,7 +107,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
       <div class="pie"><span id="vFecha"></span><span>Firmado: <span class="firma">Francis</span></span></div>
     </div>
     <div id="nota">Tu vale te espera bajo el arbolito del castillo 🎄 Enséñamelo cuando quieras canjearlo 😉</div>
-    <div style="text-align:center"><button id="cerrar">Guardar mi vale ❤️</button></div>
+    <div style="text-align:center"><button id="cerrar">Guardar mi vale ❤️</button><button id="denuevo">🎡 Jugar otra vez</button></div>
   </div>
 </div>
 <canvas id="confeti"></canvas>
@@ -134,6 +136,7 @@ const VALES = [
   { emo: "🌷", corto: "Flores",             tit: "Un ramo de flores",                 txt: "Tulipanes blancos, peonías coral… tú pides, yo llego con ellas." },
 ];
 const COL = ["#8e0d22", "#fbf6ef", "#c2456a", "#f6e3c4", "#6a0a1c", "#fbf6ef", "#b0213b", "#f6e3c4", "#7a0b1d", "#f3d6de"];
+const MAX = 3;
 const N = VALES.length, ANG = 360 / N;
 
 // ---- dibujar la rueda ----
@@ -181,15 +184,30 @@ function mostrarVale(i, fiesta) {
   $("#vEmo").textContent = v.emo; $("#vTit").textContent = v.tit; $("#vTxt").textContent = v.txt;
   const f = estado.fecha ? new Date(estado.fecha) : new Date();
   $("#vFecha").textContent = "Nº 008 · " + f.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+  const quedan = MAX - (estado.intentos || 0);
+  $("#denuevo").hidden = quedan <= 0;
+  $("#denuevo").textContent = "🎡 Jugar otra vez (" + (quedan === 1 ? "te queda 1 intento" : "te quedan " + quedan + " intentos") + ")";
+  $("#nota").textContent = quedan > 0
+    ? "Si vuelves a girar, este vale se cambia por el nuevo 😉 Si te lo quedas, te espera bajo el arbolito del castillo 🎄"
+    : "Este es tu vale definitivo 🎟️ Te espera bajo el arbolito del castillo 🎄 Enséñamelo cuando quieras canjearlo 😉";
   $("#velo").classList.add("ver");
   if (fiesta) confeti();
 }
-$("#cerrar").onclick = () => { $("#velo").classList.remove("ver"); $("#otraVez").style.display = "block"; };
+function ponerBoton() {
+  const quedan = MAX - (estado.intentos || 0), btn = $("#girar");
+  if (estado.vale == null) return;
+  if (quedan > 0) { btn.disabled = false; btn.textContent = "Otra vez"; btn.classList.add("late");
+    $("#pista").textContent = "Te tocó: " + VALES[estado.vale].tit.toLowerCase() + " 🎟️ · " + (quedan === 1 ? "te queda 1 intento" : "te quedan " + quedan + " intentos"); }
+  else { btn.disabled = true; btn.textContent = "❤️"; btn.classList.remove("late");
+    $("#pista").textContent = "Tu vale: " + VALES[estado.vale].tit.toLowerCase() + " 🎟️"; }
+}
+$("#cerrar").onclick = () => { $("#velo").classList.remove("ver"); $("#otraVez").style.display = "block"; ponerBoton(); };
+$("#denuevo").onclick = () => { $("#velo").classList.remove("ver"); setTimeout(girar, 500); };
 $("#otraVez").onclick = () => mostrarVale(estado.vale, false);
 
 if (estado.vale != null) {                 // ya giró: la rueda se queda en su premio
-  fijar(estado.vale); $("#girar").disabled = true; $("#girar").classList.remove("late"); $("#girar").textContent = "❤️";
-  $("#pista").textContent = "Te tocó: " + VALES[estado.vale].tit.toLowerCase() + " 🎟️";
+  if (estado.intentos == null) estado.intentos = 1;
+  fijar(estado.vale); ponerBoton();
   $("#otraVez").style.display = "block";
 }
 
@@ -203,14 +221,17 @@ function tic() {
   const f = $("#flecha"); f.classList.remove("tic"); void f.offsetWidth; f.classList.add("tic");
 }
 
-$("#girar").onclick = () => {
-  if (estado.vale != null) return;
+let girando = false;
+$("#girar").onclick = () => girar();
+function girar() {
+  if (girando || (estado.intentos || 0) >= MAX) return;
+  girando = true;
   const btn = $("#girar"); btn.disabled = true; btn.classList.remove("late"); btn.textContent = "…";
   $("#pista").textContent = "Girando, girando… 🎡";
   zona.classList.add("girando");
   const gana = Math.floor(Math.random() * N);
   const desv = (Math.random() - .5) * ANG * .7;
-  const inicio = rot, fin = 360 * 7 - gana * ANG + desv, D = 6200, t0 = performance.now();
+  const inicio = rot, objetivo = ((-gana * ANG + desv) % 360 + 360) % 360, fin = inicio - (((inicio % 360) + 360) % 360) + 360 * 7 + objetivo, D = 6200, t0 = performance.now();
   let ultimo = Math.floor((inicio + ANG / 2) / ANG);
   const ease = (t) => 1 - Math.pow(1 - t, 4);
   (function paso(now) {
@@ -219,12 +240,12 @@ $("#girar").onclick = () => {
     const s = Math.floor((rot + ANG / 2) / ANG); if (s !== ultimo) { ultimo = s; tic(); }
     if (t < 1) return requestAnimationFrame(paso);
     zona.classList.remove("girando");
-    estado = { vale: gana, fecha: Date.now(), emo: VALES[gana].emo, tit: VALES[gana].tit, txt: VALES[gana].txt }; guardar();
-    btn.textContent = "❤️";
+    estado = { vale: gana, fecha: Date.now(), emo: VALES[gana].emo, tit: VALES[gana].tit, txt: VALES[gana].txt, intentos: (estado.intentos || 0) + 1 }; guardar();
+    girando = false; btn.textContent = "❤️";
     $("#pista").textContent = "¡Te tocó " + VALES[gana].tit.toLowerCase() + "! 🎉";
     setTimeout(() => mostrarVale(gana, true), 700);
   })(t0);
-};
+}
 
 // ---- confeti ----
 function confeti() {
