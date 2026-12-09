@@ -276,7 +276,9 @@
     // desde el regalo bajo el árbol: la carta del día (aunque el día sea una experiencia)
     if (!puerta && d.carta && regaloListo(n)) {
       if (d.carta.vale) { let v = {}; try { v = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); } catch (e) {}
-        d = { dia: n, tipo: "vale", titulo: (v.emo ? v.emo + " " : "") + "Vale por " + (v.tit || "").replace(/^./, (c) => c.toLowerCase()), texto: v.txt || "" }; }
+        const nom = (x) => (x.emo ? x.emo + " " : "") + "Vale por " + (x.tit || "").replace(/^./, (c) => c.toLowerCase());
+        const lista = (v.ganados && v.ganados.length ? v.ganados : [v]).map((x) => ({ titulo: nom(x), texto: x.txt || "" }));
+        d = lista.length > 1 ? { dia: n, tipo: "vale", titulo: "Tus vales 🎟️", lista } : { dia: n, tipo: "vale", titulo: lista[0].titulo, texto: lista[0].texto }; }
       else d = Object.assign({ dia: n, tipo: "carta" }, d.carta);
     }
     const nuevo = !abiertas.includes(n);
@@ -415,6 +417,7 @@
       case "video":
         return (d.archivo ? `<video class="vid" src="${esc(d.archivo)}" controls playsinline></video>` : embed(d.enlace) || `<p class="aviso">Falta subir el video 🎬</p>`) + txt;
       case "vale":
+        if (d.lista) return d.lista.map((x) => `<div class="vale" style="margin-bottom:16px"><div class="t">${esc(x.titulo)}</div>${x.texto ? `<div class="s">${esc(x.texto)}</div>` : ""}<div class="sello2">Válido para ${esc(C.para)} · sin caducidad</div></div>`).join("");
         return `<div class="vale"><div class="t">${esc(d.titulo)}</div>${d.texto ? `<div class="s">${esc(d.texto)}</div>` : ""}<div class="sello2">Válido para ${esc(C.para)} · sin caducidad</div></div>`;
       case "experiencia":
         return `<div class="vale"><div style="color:var(--oro);margin-bottom:10px">${ico("experiencia", 34)}</div><div class="s" style="font-size:16px;white-space:pre-line">${esc(d.texto)}</div>

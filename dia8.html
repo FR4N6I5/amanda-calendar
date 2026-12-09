@@ -188,8 +188,8 @@ function mostrarVale(i, fiesta) {
   $("#denuevo").hidden = quedan <= 0;
   $("#denuevo").textContent = "🎡 Jugar otra vez (" + (quedan === 1 ? "te queda 1 intento" : "te quedan " + quedan + " intentos") + ")";
   $("#nota").textContent = quedan > 0
-    ? "Si vuelves a girar, este vale se cambia por el nuevo 😉 Si te lo quedas, te espera bajo el arbolito del castillo 🎄"
-    : "Este es tu vale definitivo 🎟️ Te espera bajo el arbolito del castillo 🎄 Enséñamelo cuando quieras canjearlo 😉";
+    ? "¡Este vale ya es tuyo! 🎟️ Si vuelves a girar, ganas otro más. Todos te esperan bajo el arbolito del castillo 🎄"
+    : "¡Ya tienes tus 3 vales! 🎟️ Te esperan bajo el arbolito del castillo 🎄 Enséñamelos cuando quieras canjearlos 😉";
   $("#velo").classList.add("ver");
   if (fiesta) confeti();
 }
@@ -199,7 +199,7 @@ function ponerBoton() {
   if (quedan > 0) { btn.disabled = false; btn.textContent = "Otra vez"; btn.classList.add("late");
     $("#pista").textContent = "Te tocó: " + VALES[estado.vale].tit.toLowerCase() + " 🎟️ · " + (quedan === 1 ? "te queda 1 intento" : "te quedan " + quedan + " intentos"); }
   else { btn.disabled = true; btn.textContent = "❤️"; btn.classList.remove("late");
-    $("#pista").textContent = "Tu vale: " + VALES[estado.vale].tit.toLowerCase() + " 🎟️"; }
+    $("#pista").textContent = "¡Tienes tus " + ((estado.ganados || []).length || 1) + " vales! Te esperan bajo el arbolito 🎄"; }
 }
 $("#cerrar").onclick = () => { $("#velo").classList.remove("ver"); $("#otraVez").style.display = "block"; ponerBoton(); };
 $("#denuevo").onclick = () => { $("#velo").classList.remove("ver"); setTimeout(girar, 500); };
@@ -240,7 +240,9 @@ function girar() {
     const s = Math.floor((rot + ANG / 2) / ANG); if (s !== ultimo) { ultimo = s; tic(); }
     if (t < 1) return requestAnimationFrame(paso);
     zona.classList.remove("girando");
-    estado = { vale: gana, fecha: Date.now(), emo: VALES[gana].emo, tit: VALES[gana].tit, txt: VALES[gana].txt, intentos: (estado.intentos || 0) + 1 }; guardar();
+    const v = { emo: VALES[gana].emo, tit: VALES[gana].tit, txt: VALES[gana].txt };
+    const ganados = (estado.ganados || (estado.tit ? [{ emo: estado.emo, tit: estado.tit, txt: estado.txt }] : [])).concat([v]);
+    estado = { vale: gana, fecha: Date.now(), ...v, ganados, intentos: (estado.intentos || 0) + 1 }; guardar();
     girando = false; btn.textContent = "❤️";
     $("#pista").textContent = "¡Te tocó " + VALES[gana].tit.toLowerCase() + "! 🎉";
     setTimeout(() => mostrarVale(gana, true), 700);
