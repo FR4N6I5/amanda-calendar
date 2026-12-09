@@ -207,6 +207,10 @@ $("#otraVez").onclick = () => mostrarVale(estado.vale, false);
 
 if (estado.vale != null) {                 // ya giró: la rueda se queda en su premio
   if (estado.intentos == null) estado.intentos = 1;
+  if (!estado.ganados && estado.intentos >= MAX) {   // Amanda giró con la versión vieja: sus 3 cupones (tragos → skincare)
+    estado.ganados = [2, 6, 5].map((i) => ({ emo: VALES[i].emo, tit: VALES[i].tit, txt: VALES[i].txt }));
+    estado.vale = 5; Object.assign(estado, estado.ganados[2]); guardar();
+  }
   fijar(estado.vale); ponerBoton();
   $("#otraVez").style.display = "block";
 }

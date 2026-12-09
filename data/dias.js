@@ -32,7 +32,13 @@ window.CALENDARIO = {
     { dia: 6,  tipo: "experiencia", titulo: "Día 6 🎵", texto: "Esta noche hay una sorpresa para ti en el teatro del castillo… 🎭", archivo: "dia6.html", boton: "Entrar al teatro 🎭" },
     { dia: 7,  tipo: "experiencia", titulo: "Día 7 🎲", texto: "Nuestro 2026 cabe en un tablero… ¿te subes? 🎩", archivo: "dia7.html", boton: "Entrar al tablero 🎲" },
     { dia: 8,  tipo: "experiencia", titulo: "Día 8 🎡", texto: "Diez premios, tres intentos… ¿te atreves? 🍀", archivo: "dia8.html", boton: "Girar la ruleta 🎡",
-      carta: { vale: true, requiere: "amanda-dia8" } },
+      carta: { vale: true, requiere: "amanda-dia8",
+        // los 3 cupones que le salieron a Amanda (el de tragos cambiado por skincare, pedido de Francis)
+        fijos: [
+          { emo: "🧴", tit: "Una noche de skincare", txt: "Mascarillas, cremitas and friends… 🧖‍♀️✨" },
+          { emo: "💌", tit: "Una cita sorpresa", txt: "La planeo yo de principio a fin. Tú solo tienes que aparecer guapa (eso ya lo tienes)." },
+          { emo: "🍿", tit: "Un domingo de Netflix & Chill", txt: "Mantita, palomitas y la serie que tú quieras. Sin planes, sin prisas, solo nosotros." }
+        ] } },
     { dia: 9,  tipo: "carta",   titulo: "Un año después ❤️", texto: "Diciembre 8, 2025…\n\nAcabo de aterrizar en Madrid. No sé en qué momento decidí hacer este viaje, pero aquí estoy… a 5000 millas de casa, con mucho frío y un corazón que no sabe cómo sentirse por el hecho de que te va a ver mañana…\n\nSinceramente, espero que esto funcione. Llevo meses haciendo las cosas bien y preparándome para ser mi mejor versión… Se puede decir que eres mi último tren, de cierta manera, Amanda… y en el fondo sé que no quiero perdérmelo…\n\nDiciembre 8, 2026:\n\nUn año después… y aún me sigo sintiendo de la misma manera con algunas cosas que tienen que ver contigo…\n\nEs increíble que el tiempo no me permita pensar en ti y no ponerme feliz… En este año han sido tantos los momentos felices que sería imposible etiquetarlos con un número…\n\nEspero que el próximo año sea aún mejor y esté lleno de momentos como esos…\n\nForever yours,\n\nFrancis" },
     { dia: 10, tipo: "vale",    titulo: "Vale por elegir la peli", texto: "Y no me quejo. Ni aunque sea la tercera vez que la vemos." },
     { dia: 11, tipo: "vale",    titulo: "Vale por un masaje", texto: "30 minutos. Sin prisas. Sin trampas." },

@@ -159,6 +159,7 @@
   function regaloListo(n) {
     const d = C.dias.find((x) => x.dia === n);
     if (!d || !d.carta || !d.carta.requiere) return true;
+    if (d.carta.fijos) return true;
     if (d.carta.vale) { try { return !!JSON.parse(localStorage.getItem(d.carta.requiere) || "{}").tit; } catch (e) { return false; } }   // el regalo es el vale que ganó
     if (diaPasado(n)) return true;            // si el día ya pasó, la carta ya está bajo el árbol
     try { const e = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); return !!(e[d.carta.campo || "final"] || e.triste); } catch (e) { return false; }
@@ -277,7 +278,7 @@
     if (!puerta && d.carta && regaloListo(n)) {
       if (d.carta.vale) { let v = {}; try { v = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); } catch (e) {}
         const nom = (x) => (x.emo ? x.emo + " " : "") + "Vale por " + (x.tit || "").replace(/^./, (c) => c.toLowerCase());
-        const lista = (v.ganados && v.ganados.length ? v.ganados : [v]).map((x) => ({ titulo: nom(x), texto: x.txt || "" }));
+        const lista = (d.carta.fijos || (v.ganados && v.ganados.length ? v.ganados : [v])).map((x) => ({ titulo: nom(x), texto: x.txt || "" }));
         d = lista.length > 1 ? { dia: n, tipo: "vale", titulo: "Tus vales 🎟️", lista } : { dia: n, tipo: "vale", titulo: lista[0].titulo, texto: lista[0].texto }; }
       else d = Object.assign({ dia: n, tipo: "carta" }, d.carta);
     }
