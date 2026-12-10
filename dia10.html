@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#14060a">
 <title>Día 10 · Para Amanda ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* DÍA 10 — Adivina la palabra 🔤 (tipo Wordle, 10 letras)  ·  localStorage "amanda-dia10" {filas, final, gano} */
 :root{--vino:#4a0a17;--vino2:#8e0d22;--oro:#e0bb6c;--crema:#fbf6ef;--rosa:#d9708f;--tinta:#4b2f2a;
@@ -88,6 +88,25 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 #velo.ver #vale .sello{transform:rotate(14deg);opacity:1}
 #nota{margin-top:16px;font:500 15px var(--sans);color:#f3dcc0;text-align:center}
 #cerrar{margin-top:14px;background:var(--oro);color:#2a0610;border:none;border-radius:999px;padding:11px 22px;font:700 14px var(--sans);cursor:pointer;box-shadow:0 8px 20px #0007}
+
+/* ---------- Alma explica las reglas ---------- */
+#intro{position:fixed;inset:0;z-index:36;background:#0b0305d9;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,40px);padding:20px;transition:opacity .5s}
+#intro.fuera{opacity:0;pointer-events:none}
+#capi{position:relative;width:clamp(170px,22vh,250px);aspect-ratio:100/112;flex:none;transform-origin:50% 100%}
+#capi svg{width:100%;height:100%;overflow:visible}
+#capi .resp{transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scaleY(1.025)}}
+#capi .cara{display:none}
+#capi[data-cara="normal"] .c-normal,#capi[data-cara="feliz"] .c-feliz,#capi[data-cara="sorpresa"] .c-sorpresa,#capi[data-cara="picara"] .c-picara{display:inline}
+#capi.salta{animation:saltaA .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes saltaA{40%{transform:translateY(-22px)}}
+#globo{position:relative;width:min(60vw,470px);background:#fffdf8;border-radius:20px;padding:20px 22px 30px;box-shadow:0 14px 34px #0007;font:700 17px/1.45 "Nunito",var(--sans);color:#4b2f2a;cursor:pointer;min-height:120px}
+#globo::before{content:"";position:absolute;left:-12px;top:50%;border:12px solid transparent;border-right-color:#fffdf8;border-left:0;transform:translateY(-50%)}
+#globo .nombre{position:absolute;left:16px;top:-11px;background:#e992ad;color:#fff;font:800 11.5px var(--sans);letter-spacing:.04em;padding:3px 10px;border-radius:999px}
+#sigue{position:absolute;right:14px;bottom:8px;font:700 12px var(--sans);color:#e992ad;animation:bota 1s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(-3px)}}
+#aJugar{display:none;margin-top:14px;background:var(--oro);color:#2a0610;border:none;border-radius:999px;padding:11px 22px;font:700 15px var(--sans);cursor:pointer;box-shadow:0 8px 20px #0005}
+@media (max-width:700px){#intro{flex-direction:column}#globo::before{display:none}#globo{width:92vw}}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:45}
 #bloqueo{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;background:#14060a;color:#fff4e0;font-family:var(--serif)}
 #bloqueo h2{font:500 32px var(--serif);font-style:italic;margin:8px 0}
@@ -120,6 +139,60 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
   <br><button id="comoOk">¡A jugar! 💕</button>
 </div></div>
 
+<div id="intro">
+  <div id="capi" data-cara="feliz">
+<svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
+                <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
+        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
+        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+        <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
+        <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
+        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
+        <!-- ojos y boca según la cara -->
+        <g class="cara c-normal c-sonrojada">
+          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
+        </g>
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- lacito -->
+        <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
+        <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
+        <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
+      </g>
+    </svg>
+  </div>
+  <div id="globo"><span class="nombre">Alma</span><div id="texto"></div><span id="sigue">toca para seguir ▸</span><button id="aJugar">¡A jugar! 💕</button></div>
+</div>
 <div id="velo"><div>
   <div id="msg"></div>
   <div id="vale">
@@ -161,7 +234,7 @@ for (let i = 0; i < 14; i++) { const l = document.createElement("span"); l.class
 // tamaño de casilla según la pantalla
 function medir() {
   const ancho = Math.min(innerWidth * .94, 980) - 44, alto = innerHeight * .92 - 330;
-  const t = Math.max(24, Math.min(58, (ancho - 9 * 7) / 10, (alto - 5 * 7) / 6));
+  const t = Math.max(24, Math.min(64, (ancho - 9 * 7) / 10, (alto - 5 * 7) / 6));
   document.documentElement.style.setProperty("--t", t + "px"); document.documentElement.style.setProperty("--g", Math.round(t * .12) + "px");
 }
 medir(); addEventListener("resize", medir);
@@ -226,7 +299,7 @@ async function tecla(k) {
   marcarActiva();
 }
 addEventListener("keydown", (e) => {
-  if ($("#como").classList.contains("ver") || $("#velo").classList.contains("ver")) return;
+  if ($("#como").classList.contains("ver") || $("#velo").classList.contains("ver") || !$("#intro").classList.contains("fuera")) return;
   const k = e.key.toUpperCase();
   if (k === "ENTER") tecla("⏎"); else if (k === "BACKSPACE") tecla("⌫");
   else if (/^[A-ZÑ]$/.test(k)) tecla(k);
@@ -242,8 +315,33 @@ $("#cerrar").onclick = () => $("#velo").classList.remove("ver");
 $("#premioBtn").onclick = () => premio(estado.gano);
 $("#comoBtn").onclick = () => $("#como").classList.add("ver");
 $("#comoOk").onclick = () => $("#como").classList.remove("ver");
+
+// ---- Alma explica las reglas ----
+const GUION = [
+  ["feliz", "¡Hola, Amanda! 💕 Hoy el castillo esconde un juego… y un premio."],
+  ["picara", "Hay una <b>palabra secreta de 10 letras</b>. Si la adivinas… ¡el premio es tuyo! 🎁"],
+  ["normal", "Tienes <b>6 intentos</b>. Escribe una palabra de 10 letras y pulsa <b>Enter</b>."],
+  ["sorpresa", "Después, cada letra cambia de color:<br>✨ <b style='color:#b8862f'>Dorada</b>: está y en su sitio.<br>💗 <b style='color:#c95c7d'>Rosa</b>: está, pero en otro sitio.<br>🖤 <b>Oscura</b>: esa letra no está."],
+  ["picara", "Una pista: es algo que Francis te dice muchísimo… 😉"],
+  ["feliz", "¡Mucha suerte, guapa! Yo te miro desde aquí 💕"],
+];
+let paso = -1, escribiendo = null;
+function decir() {
+  paso++; const [cara, t] = GUION[paso]; const capi = $("#capi"), tx = $("#texto");
+  capi.dataset.cara = cara; capi.classList.remove("salta"); void capi.offsetWidth; capi.classList.add("salta");
+  const plano = t.replace(/<br>/g, "\n").replace(/<[^>]+>/g, ""); let i = 0; clearInterval(escribiendo);
+  tx.style.whiteSpace = "pre-line"; tx.textContent = "";
+  escribiendo = setInterval(() => { i += 2; tx.textContent = plano.slice(0, i); if (i >= plano.length) { clearInterval(escribiendo); escribiendo = null; tx.innerHTML = t; } }, 22);
+  const ultimo = paso === GUION.length - 1; $("#sigue").style.display = ultimo ? "none" : ""; $("#aJugar").style.display = ultimo ? "inline-block" : "none";
+}
+$("#globo").onclick = (e) => {
+  if (e.target.id === "aJugar") return;
+  if (escribiendo) { clearInterval(escribiendo); escribiendo = null; $("#texto").innerHTML = GUION[paso][1]; return; }
+  if (paso < GUION.length - 1) decir();
+};
+$("#aJugar").onclick = () => { $("#intro").classList.add("fuera"); };
 if (estado.final) $("#premioBtn").style.display = "inline-block";
-else if (!estado.filas.length) $("#como").classList.add("ver");
+if (!estado.filas.length && !estado.final) decir(); else $("#intro").classList.add("fuera");
 
 function confeti() {
   const c = $("#confeti"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
