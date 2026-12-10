@@ -84,7 +84,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 #vale p{font:500 19px/1.4 var(--serif);font-style:italic;margin:10px auto 0;max-width:440px}
 #vale .pie{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-top:12px;border-top:1px solid #e3cfa6;font:600 11px var(--sans);letter-spacing:.12em;color:#9a7a55;text-transform:uppercase}
 #vale .firma{font:600 26px var(--mano);color:var(--vino2);letter-spacing:0;text-transform:none}
-#vale .sello{position:absolute;right:26px;top:22px;width:66px;height:66px;border-radius:50%;border:2.5px solid #b0213bcc;color:#b0213bcc;display:grid;place-items:center;font:800 10px/1.15 var(--sans);letter-spacing:.06em;transform:rotate(14deg) scale(2);opacity:0;transition:transform .35s cubic-bezier(.5,0,.5,1.6) 1.1s,opacity .2s 1.1s}
+#vale .sello{position:absolute;right:22px;top:20px;width:84px;height:84px;text-align:center;font-size:9px!important;border-radius:50%;border:2.5px solid #b0213bcc;color:#b0213bcc;display:grid;place-items:center;font:800 10px/1.15 var(--sans);letter-spacing:.06em;transform:rotate(14deg) scale(2);opacity:0;transition:transform .35s cubic-bezier(.5,0,.5,1.6) 1.1s,opacity .2s 1.1s}
 #velo.ver #vale .sello{transform:rotate(14deg);opacity:1}
 #nota{margin-top:16px;font:500 15px var(--sans);color:#f3dcc0;text-align:center}
 #cerrar{margin-top:14px;background:var(--oro);color:#2a0610;border:none;border-radius:999px;padding:11px 22px;font:700 14px var(--sans);cursor:pointer;box-shadow:0 8px 20px #0007}
@@ -197,10 +197,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
   <div id="msg"></div>
   <div id="vale">
     <span class="muesca i"></span><span class="muesca d"></span>
-    <div class="sello">VÁLIDO<br>PARA<br>SIEMPRE</div>
+    <div class="sello">VÁLIDO<br>A PARTIR DEL<br>22/01/2027</div>
     <small>Cupón para</small>
     <div class="emo" id="vEmo"></div>
-    <h2 id="vTit"></h2>
+    <h2 id="vTit" style="padding:0 70px"></h2>
     <p id="vTxt"></p>
     <div class="pie"><span>Nº 010 · 10 de diciembre de 2026</span><span>Firmado: <span class="firma">Francis</span></span></div>
   </div>
