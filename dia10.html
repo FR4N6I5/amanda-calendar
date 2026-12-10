@@ -120,7 +120,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 <div id="panel">
   <h1>Adivina la palabra</h1>
   <div id="reloj">🔒 Un premio escondido detrás de 8 letras</div>
-  <div id="sub">Una palabra que te digo muchísimo… tienes 6 intentos 😉</div>
+  <div id="sub">Una palabra secreta… tienes 6 intentos</div>
   <div id="tablero"></div>
   <div id="quedan">6 intentos</div>
   <div id="teclado"></div>
@@ -292,7 +292,6 @@ async function tecla(k) {
       celdas[fila - 1].forEach((c, i) => setTimeout(() => c.classList.add("baila"), i * 70));
       setTimeout(() => premio(true), 1300);
     } else if (fila >= FILAS) { estado.final = true; estado.gano = false; guardar(); setTimeout(() => premio(false), 700); }
-    else { const pistas = ["¡Casi! 💕", "Piensa en cómo te llamo… 👑", "Pista: empieza por P 😉", "¡Vamos, princesa!"]; if (fila >= 2) aviso(pistas[Math.min(fila - 2, pistas.length - 1)]); }
     bloqueado = false; quedanTxt(); marcarActiva(); return;
   } else if (actual.length < L) actual += k;
   celdas[fila].forEach((c, i) => { c.textContent = actual[i] || ""; c.classList.toggle("lleno", i < actual.length); });
@@ -322,7 +321,7 @@ const GUION = [
   ["picara", "Hay una <b>palabra secreta de 8 letras</b>. Si la adivinas… ¡el premio es tuyo! 🎁"],
   ["normal", "Tienes <b>6 intentos</b>. Escribe una palabra de 8 letras y pulsa <b>Enter</b>."],
   ["sorpresa", "Después, cada letra cambia de color:<br>✨ <b style='color:#b8862f'>Dorada</b>: está y en su sitio.<br>💗 <b style='color:#c95c7d'>Rosa</b>: está, pero en otro sitio.<br>🖤 <b>Oscura</b>: esa letra no está."],
-  ["picara", "Una pista: es algo que Francis te dice muchísimo… 😉"],
+  ["picara", "Una pista: es algo que Francis te dice muchísimo…"],
   ["feliz", "¡Mucha suerte, guapa! Yo te miro desde aquí 💕"],
 ];
 let paso = -1, escribiendo = null;
