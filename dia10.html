@@ -36,7 +36,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 #reloj{font:600 11.5px var(--sans);color:#c9a98a;margin-top:4px}
 #sub{font:500 clamp(15px,2vh,18px) var(--serif);font-style:italic;color:#f3dcc0;margin:6px 0 clamp(10px,1.8vh,18px);text-align:center}
 #tablero{display:grid;grid-template-rows:repeat(6,1fr);gap:var(--g)}
-.fila{display:grid;grid-template-columns:repeat(10,var(--t));gap:var(--g)}
+.fila{display:grid;grid-template-columns:repeat(var(--n),var(--t));gap:var(--g)}
 .fila.sacude{animation:sacude .45s}
 @keyframes sacude{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .c{width:var(--t);height:var(--t);border-radius:calc(var(--t)*.16);background:var(--celda);border:1.5px solid #ffffff14;display:grid;place-items:center;
@@ -119,7 +119,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 
 <div id="panel">
   <h1>Adivina la palabra</h1>
-  <div id="reloj">🔒 Un premio escondido detrás de 10 letras</div>
+  <div id="reloj">🔒 Un premio escondido detrás de 8 letras</div>
   <div id="sub">Una palabra que te digo muchísimo… tienes 6 intentos 😉</div>
   <div id="tablero"></div>
   <div id="quedan">6 intentos</div>
@@ -129,7 +129,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 
 <div id="como"><div class="caja">
   <h3>Cómo jugar</h3>
-  Adivina la palabra secreta de <b>10 letras</b> en 6 intentos. Escribe y pulsa <b>Enter</b>.
+  Adivina la palabra secreta de <b>8 letras</b> en 6 intentos. Escribe y pulsa <b>Enter</b>.
   <div class="ej"><div class="c bien">A</div><div class="c">M</div><div class="c">O</div><div class="c">R</div></div>
   <b style="color:var(--bien)">Dorada</b>: la letra está y en su sitio.
   <div class="ej"><div class="c">B</div><div class="c casi">E</div><div class="c">S</div><div class="c">O</div></div>
@@ -215,7 +215,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 (() => {
 const $ = (s) => document.querySelector(s);
 // ====== CONFIGURACIÓN (editar aquí) ======
-const PALABRA = "PRINCESITA";
+const PALABRA = "PRINCESA";
 const PREMIO = { emo: "🎁", tit: "Una sorpresa", txt: "Pronto te digo qué es… 😉" };
 // =========================================
 const CLAVE = "amanda-dia10", L = PALABRA.length, FILAS = 6;
@@ -234,8 +234,8 @@ for (let i = 0; i < 14; i++) { const l = document.createElement("span"); l.class
 // tamaño de casilla según la pantalla
 function medir() {
   const ancho = Math.min(innerWidth * .94, 980) - 44, alto = innerHeight * .92 - 330;
-  const t = Math.max(24, Math.min(64, (ancho - 9 * 7) / 10, (alto - 5 * 7) / 6));
-  document.documentElement.style.setProperty("--t", t + "px"); document.documentElement.style.setProperty("--g", Math.round(t * .12) + "px");
+  const t = Math.max(24, Math.min(64, (ancho - (L - 1) * 7) / L, (alto - 5 * 7) / 6));
+  document.documentElement.style.setProperty("--t", t + "px"); document.documentElement.style.setProperty("--n", L); document.documentElement.style.setProperty("--g", Math.round(t * .12) + "px");
 }
 medir(); addEventListener("resize", medir);
 
@@ -306,7 +306,7 @@ addEventListener("keydown", (e) => {
 });
 
 function premio(gano) {
-  $("#msg").textContent = gano ? "¡Lo adivinaste, princesita! 👑" : "Era " + PALABRA + "… pero el premio es tuyo igual ❤️";
+  $("#msg").textContent = gano ? "¡Lo adivinaste, princesa! 👑" : "Era " + PALABRA + "… pero el premio es tuyo igual ❤️";
   $("#vEmo").textContent = PREMIO.emo; $("#vTit").textContent = PREMIO.tit; $("#vTxt").textContent = PREMIO.txt;
   $("#velo").classList.add("ver"); $("#premioBtn").style.display = "inline-block";
   if (gano) confeti();
@@ -319,8 +319,8 @@ $("#comoOk").onclick = () => $("#como").classList.remove("ver");
 // ---- Alma explica las reglas ----
 const GUION = [
   ["feliz", "¡Hola, Amanda! 💕 Hoy el castillo esconde un juego… y un premio."],
-  ["picara", "Hay una <b>palabra secreta de 10 letras</b>. Si la adivinas… ¡el premio es tuyo! 🎁"],
-  ["normal", "Tienes <b>6 intentos</b>. Escribe una palabra de 10 letras y pulsa <b>Enter</b>."],
+  ["picara", "Hay una <b>palabra secreta de 8 letras</b>. Si la adivinas… ¡el premio es tuyo! 🎁"],
+  ["normal", "Tienes <b>6 intentos</b>. Escribe una palabra de 8 letras y pulsa <b>Enter</b>."],
   ["sorpresa", "Después, cada letra cambia de color:<br>✨ <b style='color:#b8862f'>Dorada</b>: está y en su sitio.<br>💗 <b style='color:#c95c7d'>Rosa</b>: está, pero en otro sitio.<br>🖤 <b>Oscura</b>: esa letra no está."],
   ["picara", "Una pista: es algo que Francis te dice muchísimo… 😉"],
   ["feliz", "¡Mucha suerte, guapa! Yo te miro desde aquí 💕"],
