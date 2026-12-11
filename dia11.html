@@ -16,7 +16,7 @@
   --serif:"Cormorant Garamond",Georgia,serif;--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif;--red:"Nunito",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
-body{font-family:var(--sans);color:var(--tinta);background:var(--crema)}
+body{font-family:var(--sans);color:var(--tinta);background:var(--crema);-webkit-user-select:none;user-select:none}
 button{font-family:inherit;cursor:pointer}
 
 /* ---------- pared cálida (fondo compartido) ---------- */
@@ -356,7 +356,7 @@ function revisar1() {
   $("#comprobar1").disabled = $$("#tablon1 .hueco .foto").length < CONFIG.nivel1.length;
 }
 $("#comprobar1").onclick = async () => {
-  intentos1++;
+  intentos1++; $("#comprobar1").disabled = true;
   const huecos = $$("#tablon1 .hueco"); let bien = true;
   huecos.forEach((h, i) => { const f = h.querySelector(".foto"); const ok = +f.dataset.id === i; f.classList.toggle("bien", ok); f.classList.toggle("mal", !ok); if (!ok) bien = false; });
   if (bien) {
@@ -422,7 +422,7 @@ $("#marcar").onclick = async () => {
   requestAnimationFrame(() => requestAnimationFrame(() => { const i = $("#n2info .barra i"); if (i) i.style.width = cerc + "%"; }));
   E.puntos += pts; E.detalle.n2 = (E.detalle.n2 || 0) + pts; E.detalle.idx2 = idx2 + 1; guardar(); pintarProgreso();
   if (pts >= 80) confeti();
-  await espera(1800);
+  await espera(3200);
   await ventana("📍", L2.lugar, L2.mensaje, pts, idx2 + 1 < CONFIG.nivel2.length ? "Siguiente foto ›" : "Siguiente nivel ›");
   idx2++;
   if (idx2 < CONFIG.nivel2.length) mostrarLugar(); else ir(3);
