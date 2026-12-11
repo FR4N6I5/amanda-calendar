@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 <style>
 /* DÍA 11 — ¿Cuánto recuerdas de nosotros?  ·  localStorage "amanda-dia11" {nivel, puntos, detalle, final} */
 :root{--crema:#fbf4ec;--crema2:#f4e6da;--rubor:#f2c4cf;--rosa:#d9708f;--rosa2:#e992ad;--oro:#c9a14f;--oro2:#e0bb6c;--vino:#7a1a2e;--tinta:#5a3e36;
@@ -328,15 +327,30 @@ function iniciar1() {
   const orden = CONFIG.nivel1.map((_, i) => i).sort(() => Math.random() - .5);
   if (orden.every((v, i) => v === i)) orden.reverse();
   $("#bandeja").innerHTML = orden.map((i) => fotoHTML(CONFIG.nivel1[i], i)).join("");
-  const opciones = { group: "recuerdos", animation: 220, forceFallback: true, fallbackTolerance: 3, onSort: revisar1 };
-  new Sortable($("#bandeja"), opciones);
-  huecos.forEach((h) => new Sortable(h, Object.assign({}, opciones, { draggable: ".foto",
-    onAdd: (ev) => { // un hueco solo admite una foto: la que ya estaba vuelve a la bandeja o al hueco de origen
-      const fotos = h.querySelectorAll(".foto"); if (fotos.length > 1) { const vieja = [...fotos].find((f) => f !== ev.item); (ev.from.classList.contains("hueco") ? ev.from : $("#bandeja")).appendChild(vieja); }
-      h.querySelector(".vacio").style.display = "none"; revisar1(); },
-    onRemove: () => { if (!h.querySelector(".foto")) h.querySelector(".vacio").style.display = ""; revisar1(); } })));
+  huecos.forEach((h) => h.querySelector(".vacio").style.display = "");
   revisar1();
 }
+
+// arrastrar fotos con ratón o dedo (sin librerías)
+let arrastre = null;
+document.addEventListener("pointerdown", (e) => {
+  const f = e.target.closest("#e1 .foto"); if (!f || E.nivel !== 1) return;
+  e.preventDefault(); const r = f.getBoundingClientRect();
+  const fant = f.cloneNode(true); Object.assign(fant.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", zIndex: 99, pointerEvents: "none", transform: "rotate(4deg) scale(1.06)", transition: "none", boxShadow: "0 18px 30px #0006" });
+  document.body.appendChild(fant); f.style.opacity = ".25";
+  arrastre = { f, fant, dx: e.clientX - r.left, dy: e.clientY - r.top };
+});
+document.addEventListener("pointermove", (e) => { if (!arrastre) return; arrastre.fant.style.left = e.clientX - arrastre.dx + "px"; arrastre.fant.style.top = e.clientY - arrastre.dy + "px";
+  $$("#tablon1 .hueco").forEach((h) => h.style.background = ""); const h = document.elementFromPoint(e.clientX, e.clientY)?.closest("#tablon1 .hueco"); if (h) h.style.background = "#fff5"; });
+document.addEventListener("pointerup", (e) => {
+  if (!arrastre) return; const { f, fant } = arrastre; arrastre = null; fant.remove(); f.style.opacity = "";
+  $$("#tablon1 .hueco").forEach((h) => h.style.background = "");
+  const bajo = document.elementFromPoint(e.clientX, e.clientY);
+  const h = bajo?.closest("#tablon1 .hueco"), band = bajo?.closest("#bandeja");
+  if (h) { const otra = h.querySelector(".foto"); if (otra && otra !== f) { const origen = f.parentElement; (origen.classList.contains("hueco") ? origen : $("#bandeja")).appendChild(otra); } h.appendChild(f); }
+  else if (band) band.appendChild(f);
+  revisar1();
+});
 function revisar1() {
   $$("#tablon1 .hueco").forEach((h) => { const v = h.querySelector(".vacio"); if (v) v.style.display = h.querySelector(".foto") ? "none" : ""; });
   $("#comprobar1").disabled = $$("#tablon1 .hueco .foto").length < CONFIG.nivel1.length;
