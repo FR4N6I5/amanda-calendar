@@ -322,11 +322,10 @@ $("#comprobar1").onclick = async () => {
     ir(2);
   } else {
     error();
-    $("#msg1").textContent = "Mmm… incorrecto. ¡Inténtalo otra vez! 💭";
+    $("#msg1").textContent = "Mmm… incorrecto. Cambia las fotos de sitio 💭";
     await espera(1300);
     $$("#tablon1 .foto").forEach((f) => f.classList.remove("mal", "bien"));
-    comprobando = false;
-    revisar1();
+    comprobando = false;   // vuelve a comprobarse sola cuando mueva alguna foto
   }
 };
 
