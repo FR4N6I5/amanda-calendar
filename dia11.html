@@ -140,7 +140,7 @@ h2.t{font-size:clamp(24px,3.8vh,36px)}
 #textoFinal{margin-top:16px;max-width:600px;text-align:center;font:500 clamp(17px,2.2vh,20px)/1.45 var(--serif);font-style:italic;color:#6a4a40}
 #textoFinal .firma{font:700 30px var(--mano);font-style:normal;color:var(--vino)}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
-@media (max-width:700px){#finalFila{flex-direction:column}#globo::before{display:none}#globo{width:92vw}.tablon{aspect-ratio:3/4.2;max-height:52vh}.tablon .zona{flex-direction:column;justify-content:space-between;padding:4px 0}.hueco{width:auto;height:30%;aspect-ratio:4/5}.tablon.una .hueco{height:80%;width:auto}}
+@media (max-width:700px){.escena{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 74px);overflow-y:auto}h1,h2.t{font-size:28px}#finalFila{flex-direction:column}#globo::before{display:none}#globo{width:92vw}.tablon{aspect-ratio:3/4.2;max-height:52vh}.tablon .zona{flex-direction:column;justify-content:space-between;padding:4px 0}.hueco{width:auto;height:30%;aspect-ratio:4/5}.tablon.una .hueco{height:80%;width:auto}}
 #bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:var(--crema);color:var(--vino);font-family:var(--serif)}
 #bloqueo h2{font:500 32px var(--serif);font-style:italic;margin:8px 0}
 #bloqueo a{color:var(--rosa);display:inline-block;margin-top:16px;font:600 14px var(--sans)}
@@ -168,7 +168,7 @@ h2.t{font-size:clamp(24px,3.8vh,36px)}
   <div class="tablon" id="tablon1"></div>
   <div id="bandeja"></div>
   <div class="msg" id="msg1"></div>
-  <button class="btn" id="comprobar1" disabled>Comprobar respuesta</button>
+  <button class="btn" id="comprobar1" style="display:none">Comprobar respuesta</button>
 </section>
 
 <!-- NIVEL 2 -->
@@ -305,10 +305,13 @@ document.addEventListener("pointerup", (e) => {
 });
 function revisar1() {
   $$("#tablon1 .hueco").forEach((h) => { const v = h.querySelector(".vacio"); if (v) v.style.display = h.querySelector(".foto") ? "none" : ""; });
-  $("#comprobar1").disabled = $$("#tablon1 .hueco .foto").length < CONFIG.nivel1.length;
+  const llenas = $$("#tablon1 .hueco .foto").length === CONFIG.nivel1.length;
+  clearTimeout(revisar1.t);
+  if (llenas && !comprobando) revisar1.t = setTimeout(() => $("#comprobar1").onclick(), 600);   // con las 3 puestas, se comprueba solo
 }
+let comprobando = false;
 $("#comprobar1").onclick = async () => {
-  intentos1++; $("#comprobar1").disabled = true;
+  if (comprobando) return; comprobando = true; intentos1++;
   const huecos = $$("#tablon1 .hueco"); let bien = true;
   huecos.forEach((h, i) => { const f = h.querySelector(".foto"); const ok = +f.dataset.id === i; f.classList.toggle("bien", ok); f.classList.toggle("mal", !ok); if (!ok) bien = false; });
   if (bien) {
@@ -322,6 +325,7 @@ $("#comprobar1").onclick = async () => {
     $("#msg1").textContent = "Mmm… incorrecto. ¡Inténtalo otra vez! 💭";
     await espera(1300);
     $$("#tablon1 .foto").forEach((f) => f.classList.remove("mal", "bien"));
+    comprobando = false;
     revisar1();
   }
 };
