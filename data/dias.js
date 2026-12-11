@@ -43,7 +43,7 @@ window.CALENDARIO = {
     { dia: 10, tipo: "experiencia", titulo: "Día 10 🔤", texto: "Hay un premio escondido detrás de una palabra secreta… ¿la adivinas? 🔒", archivo: "dia10.html", boton: "Adivinar la palabra 🔤",
       carta: { tipo: "vale", titulo: "👑 Cupón para un día entero de lo que tú quieras", texto: "Un vale a todo: durante un día completo, lo que tú digas lo vamos a hacer… así que escoge bien tus planes, princesa.\n\nVálido a partir del 22/01/2027", requiere: "amanda-dia10", campo: "final" } },
     { dia: 11, tipo: "experiencia", titulo: "Día 11 💭", texto: "Tres pequeños retos para descubrir cuánto recuerdas de nuestra historia… ¿te atreves? ❤️", archivo: "dia11.html", boton: "Comenzar aventura ❤️",
-      carta: { titulo: "Para ti 💌", texto: "Justo hoy cumplimos un año de este día…\n\nAún cierro los ojos y recuerdo todo lo que nos reímos ese día…\n\n¡Que vengan más noches así! ❤️\n\nFrancis", imagen: "assets/d7/p3.jpg", requiere: "amanda-dia11", campo: "final" } },
+      carta: { titulo: "Para ti 💌", texto: "Siempre voy a estar muy agradecido con la vida por ponerte en mi camino…\n\nGracias a ella y a Dios tengo una persona tan linda a mi lado…\n\nCruzo los dedos para que nunca cambie…\n\nForever yours,\n\nFrancis", imagen: "assets/d11/final.jpg", requiere: "amanda-dia11", campo: "final" } },
     { dia: 12, tipo: "cancion", titulo: "Una canción para hoy", texto: "Para escucharla con los ojos cerrados.", enlace: "" },
     { dia: 13, tipo: "video",   titulo: "Video del viaje", texto: "Para revivirlo.", archivo: "" },
     { dia: 14, tipo: "carta",   titulo: "Algo que nunca te he dicho", texto: "Escribe aquí algo que nunca le hayas dicho. ✍️" },
