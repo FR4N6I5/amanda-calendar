@@ -150,7 +150,7 @@ h2.t{font-size:clamp(24px,3.8vh,36px)}
 <div id="pared"></div>
 <svg class="cable" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 2 Q12.5 9 25 2 T50 2 T75 2 T100 2" stroke="#6b4a3a" stroke-width=".25" fill="none"/></svg>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a>
-  <div id="der"><div id="progreso"><span class="p" data-n="1">1</span><span class="linea"></span><span class="p" data-n="2">2</span><span class="linea"></span><span class="p" data-n="3">3</span></div><span id="puntos">0 pts</span><button id="musica" title="Música">🎵</button></div></header>
+  <div id="der"><div id="progreso"><span class="p" data-n="1">1</span><span class="linea"></span><span class="p" data-n="2">2</span><span class="linea"></span><span class="p" data-n="3">3</span></div><button id="musica" title="Música">🎵</button></div></header>
 
 <!-- INTRO -->
 <section class="escena" id="e0">
@@ -197,8 +197,7 @@ h2.t{font-size:clamp(24px,3.8vh,36px)}
 <!-- FINAL -->
 <section class="escena" id="e4">
   <div class="etiqueta">Fin del juego</div>
-  <div id="resumen"></div>
-  <div id="fotoFinal"><img src="assets/d11/final.jpg" alt=""></div>
+    <div id="fotoFinal"><img src="assets/d11/final.jpg" alt=""></div>
   <p id="textoFinal">Siempre voy a estar muy agradecido con la vida por ponerte en mi camino…<br>Gracias a ella y a Dios tengo una persona tan linda a mi lado…<br>Cruzo los dedos para que nunca cambie…<br><br>Forever yours,<br><span class="firma">Francis</span></p>
   <button class="btn suave" id="otraVez" style="margin-top:10px">↺ Jugar otra vez</button>
 </section>
@@ -223,8 +222,8 @@ const CONFIG = {
   ],
   // NIVEL 2 — una o varias fotos con su lugar real
   nivel2: [
-    { foto: "assets/d11/n3.jpg", lugar: "Madrid", lat: 40.4168, lng: -3.7038,
-      mensaje: "Creo que nunca nos habíamos alegrado tanto de encontrar un billete cubano, ¿cierto? JAJAJA 😂" },
+    { foto: "assets/d11/n2.jpg", lugar: "Playa del Estacio, Murcia", lat: 37.7330, lng: -0.7250,
+      mensaje: "Algo tan bonito como tú… ❤️" },
   ],
   margenKm: 25,          // dentro de este radio cuenta como acierto perfecto
   // NIVEL 3 — la foto y la fecha exacta (año, mes 1-12, día)
@@ -235,6 +234,7 @@ const CONFIG = {
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const CLAVE = "amanda-dia11";
+let ac;
 const ABRE = Date.UTC(2026, 11, 11, 6, 0, 0);
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
 if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
@@ -251,7 +251,6 @@ setInterval(() => { if (document.hidden) return; const c = document.createElemen
 // ---------- progreso y puntos ----------
 function pintarProgreso() {
   $$("#progreso .p").forEach((p) => { const n = +p.dataset.n; p.className = "p" + (n < E.nivel || E.nivel === 4 ? " ya" : n === E.nivel ? " ahora" : ""); });
-  $("#puntos").textContent = E.puntos + " pts";
 }
 function ir(n) {
   E.nivel = n; guardar(); pintarProgreso();
@@ -259,7 +258,7 @@ function ir(n) {
   setTimeout(() => { $("#e" + n).classList.add("ver"); ({ 1: iniciar1, 2: iniciar2, 3: iniciar3, 4: iniciar4 })[n]?.(); }, 350);
 }
 function ventana(emo, tit, txt, pts, boton) {
-  return new Promise((ok) => { $("#vEmo").textContent = emo; $("#vTit").textContent = tit; $("#vTxt").textContent = txt; $("#vPts").textContent = pts != null ? "+" + pts + " puntos" : "";
+  return new Promise((ok) => { $("#vEmo").textContent = emo; $("#vTit").textContent = tit; $("#vTxt").textContent = txt; $("#vPts").textContent = "";
     $("#vBtn").textContent = boton || "Continuar ›"; $("#velo").classList.add("ver"); $("#vBtn").onclick = () => { $("#velo").classList.remove("ver"); ok(); }; });
 }
 
@@ -319,15 +318,10 @@ $("#comprobar1").onclick = async () => {
     await ventana("🥰", "¡Lo recuerdas todo!", "Cada foto en su sitio… igual que cada momento contigo.", pts, "Siguiente nivel ›");
     ir(2);
   } else {
-    $("#msg1").textContent = "Mmm… casi. Este es el orden de verdad 👇";
-    await espera(1400);
-    huecos.forEach((h, i) => { const f = $(`#tablon1 .foto[data-id="${i}"]`); h.appendChild(f); });
-    $$("#tablon1 .foto").forEach((f) => { f.classList.remove("mal"); f.classList.add("bien"); });
-    await espera(2200);
-    $("#msg1").textContent = "¡Inténtalo otra vez! 💪";
-    $$("#tablon1 .foto").forEach((f) => f.classList.remove("bien"));
-    const orden = CONFIG.nivel1.map((_, i) => i).sort(() => Math.random() - .5); if (orden.every((v, i) => v === i)) orden.reverse();
-    orden.forEach((i) => $("#bandeja").appendChild($(`#tablon1 .foto[data-id="${i}"]`)));
+    error();
+    $("#msg1").textContent = "Mmm… incorrecto. ¡Inténtalo otra vez! 💭";
+    await espera(1300);
+    $$("#tablon1 .foto").forEach((f) => f.classList.remove("mal", "bien"));
     revisar1();
   }
 };
@@ -359,6 +353,13 @@ $("#descubrir").onclick = () => {
     mapa.invalidateSize(); mapa.setView([40.2, -3.7], 6);
   }, 1150);
 };
+function error() {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+    [0, .16].forEach((d, k) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "square"; o.frequency.value = k ? 160 : 220;
+      const t = ac.currentTime + d; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.08, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .15);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .16); }); } catch (e) {}
+  $("#tablon1").animate([{ transform: "translateX(0)" }, { transform: "translateX(-10px)" }, { transform: "translateX(10px)" }, { transform: "translateX(-6px)" }, { transform: "none" }], { duration: 420 });
+}
 function km(a, b) { const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
   const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
 $("#marcar").onclick = async () => {
@@ -407,7 +408,6 @@ $("#comprobar3").onclick = async () => {
 async function iniciar4() {
   E.final = true; guardar(); pintarProgreso();
   const max = 100 + CONFIG.nivel2.length * 100 + 150;
-  $("#resumen").innerHTML = `<div><b>${E.detalle.n1 || 0}</b>Nivel 1</div><div><b>${E.detalle.n2 || 0}</b>Nivel 2</div><div><b>${E.detalle.n3 || 0}</b>Nivel 3</div><div><b>${E.puntos}</b>de ${max} puntos</div>`;
   confeti();
 }
 $("#otraVez").onclick = () => { E = { nivel: 0, puntos: 0, detalle: {} }; guardar(); intentos1 = 0; ir(1); };
@@ -418,7 +418,7 @@ pintarProgreso();
 if (E.final) ir(4); else if (E.nivel >= 1 && E.nivel <= 3) ir(E.nivel); else $("#e0").classList.add("ver");
 
 // ---------- música suave (no suena hasta que ella la enciende) ----------
-let ac, sonando = false, temp;
+let sonando = false, temp;
 const NOTAS = [523.25, 659.25, 783.99, 987.77, 880, 783.99, 659.25, 587.33, 523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 698.46, 659.25];
 function nota(f, t) { const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.06, t + .02); g.gain.exponentialRampToValueAtTime(.0008, t + 1.6); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 1.7); }
 function bucle() { let t = ac.currentTime + .05; NOTAS.forEach((f, i) => nota(f, t + i * .42)); temp = setTimeout(() => { if (sonando) bucle(); }, NOTAS.length * 420); }
