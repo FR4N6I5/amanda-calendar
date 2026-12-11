@@ -134,6 +134,11 @@ h2.t{font-size:clamp(24px,3.8vh,36px)}
 #resumen b{display:block;font:600 24px var(--fr);color:var(--vino)}
 #cierre{font:700 clamp(28px,4vh,40px) var(--mano);color:var(--rosa);margin-top:16px;opacity:0;transition:opacity 1.5s}
 #cierre.ver{opacity:1}
+#fotoFinal{margin-top:16px;background:#fffdf8;padding:12px 12px 14px;box-shadow:0 18px 40px #5a2e1a40;transform:rotate(-1.5deg);position:relative}
+#fotoFinal::before{content:"";position:absolute;top:-10px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9ab0,#c2385a 70%);box-shadow:0 3px 4px #0005}
+#fotoFinal img{display:block;max-height:38vh;max-width:min(80vw,560px);object-fit:contain}
+#textoFinal{margin-top:16px;max-width:600px;text-align:center;font:500 clamp(17px,2.2vh,20px)/1.45 var(--serif);font-style:italic;color:#6a4a40}
+#textoFinal .firma{font:700 30px var(--mano);font-style:normal;color:var(--vino)}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media (max-width:700px){#finalFila{flex-direction:column}#globo::before{display:none}#globo{width:92vw}.tablon{aspect-ratio:3/4.2;max-height:52vh}.tablon .zona{flex-direction:column;justify-content:space-between;padding:4px 0}.hueco{width:auto;height:30%;aspect-ratio:4/5}.tablon.una .hueco{height:80%;width:auto}}
 #bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:var(--crema);color:var(--vino);font-family:var(--serif)}
@@ -192,61 +197,9 @@ h2.t{font-size:clamp(24px,3.8vh,36px)}
 <!-- FINAL -->
 <section class="escena" id="e4">
   <div class="etiqueta">Fin del juego</div>
-  <h1>Nuestra historia continúa ❤️</h1>
   <div id="resumen"></div>
-  <div id="finalFila">
-    <div id="capi"><svg viewBox="-10 -6 100 112">
-      <g class="resp">
-        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
-        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
-        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
-        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
-        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
-                <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
-        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
-        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
-        <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
-        <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
-        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
-        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
-        <!-- ojos y boca según la cara -->
-        <g class="cara c-normal c-sonrojada">
-          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
-          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
-        </g>
-        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
-        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
-        <g class="cara c-feliz">
-          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
-        </g>
-        <g class="cara c-sorpresa">
-          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
-          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
-          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
-        </g>
-        <g class="cara c-triste">
-          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
-          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
-          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
-        </g>
-        <g class="cara c-picara">
-          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
-          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        </g>
-        <!-- lacito -->
-        <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
-        <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
-        <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
-      </g>
-    </svg></div>
-    <div id="globo"><span class="nombre">Alma</span>Parece que has estado prestando mucha atención a nuestra historia. Pero recuerda algo: no importa si no recuerdas cada fecha o cada lugar. Lo importante es que todos esos momentos los hemos vivido juntos, y todavía nos quedan muchísimos más por recordar.</div>
-  </div>
-  <div id="cierre">Y esto apenas está comenzando… ❤️</div>
+  <div id="fotoFinal"><img src="assets/d11/final.jpg" alt=""></div>
+  <p id="textoFinal">Siempre voy a estar muy agradecido con la vida por ponerte en mi camino…<br>Gracias a ella y a Dios tengo una persona tan linda a mi lado…<br>Cruzo los dedos para que nunca cambie…<br><br>Forever yours,<br><span class="firma">Francis</span></p>
   <button class="btn suave" id="otraVez" style="margin-top:10px">↺ Jugar otra vez</button>
 </section>
 
@@ -455,9 +408,9 @@ async function iniciar4() {
   E.final = true; guardar(); pintarProgreso();
   const max = 100 + CONFIG.nivel2.length * 100 + 150;
   $("#resumen").innerHTML = `<div><b>${E.detalle.n1 || 0}</b>Nivel 1</div><div><b>${E.detalle.n2 || 0}</b>Nivel 2</div><div><b>${E.detalle.n3 || 0}</b>Nivel 3</div><div><b>${E.puntos}</b>de ${max} puntos</div>`;
-  confeti(); await espera(4200); $("#cierre").classList.add("ver");
+  confeti();
 }
-$("#otraVez").onclick = () => { E = { nivel: 0, puntos: 0, detalle: {} }; guardar(); intentos1 = 0; $("#cierre").classList.remove("ver"); ir(1); };
+$("#otraVez").onclick = () => { E = { nivel: 0, puntos: 0, detalle: {} }; guardar(); intentos1 = 0; ir(1); };
 
 // ---------- arranque ----------
 $("#empezar").onclick = () => ir(1);
