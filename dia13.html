@@ -52,11 +52,11 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 #brillo.ver{opacity:1;animation:pulsa 3s ease-in-out infinite}
 @keyframes pulsa{50%{opacity:.6}}
 
-#mensaje{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 4vh);transform:translateX(-50%) translateY(20px);width:min(90vw,560px);text-align:center;z-index:6;opacity:0;transition:opacity 1.6s,transform 1.6s;pointer-events:none}
+#mensaje{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 3vh);transform:translateX(-50%) translateY(20px);width:min(90vw,560px);text-align:center;z-index:6;opacity:0;transition:opacity 1.6s,transform 1.6s;pointer-events:none}
 #mensaje.ver{opacity:1;transform:translateX(-50%)}
-#mensaje p{font:500 clamp(18px,2.4vh,22px)/1.45 var(--serif);font-style:italic;color:#f4eefc;text-shadow:0 2px 12px #000;white-space:pre-line}
+#mensaje p{font:500 clamp(17px,2.3vh,21px)/1.42 var(--serif);font-style:italic;color:#f4eefc;text-shadow:0 2px 12px #000;white-space:pre-line}
 #mensaje .firma{font:700 clamp(28px,3.6vh,36px) var(--mano);color:var(--oro);margin-top:6px;display:block}
-body.final #zona{top:44%;width:min(70vw,48vh)}
+body.final #zona{top:40%;width:min(66vw,47vh)}
 #zona{transition:top 1.6s ease,width 1.6s ease}
 #bloqueo{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;background:#060a1c;color:#fff4e0;font-family:var(--serif)}
 #bloqueo h2{font:500 32px var(--serif);font-style:italic;margin:8px 0}
@@ -86,7 +86,7 @@ body.final #zona{top:44%;width:min(70vw,48vh)}
 <script>
 (() => {
 // ====== EDITAR AQUÍ ======
-const MENSAJE = "Mi vista favorita del mundo:\ntú, durmiendo tranquila a mi lado… ❤️";
+const MENSAJE = "No sabes las cosas que haría por tenerte durmiendo así en mis brazos… Extraño tanto sentir tu respiración en mi pecho, lo confieso.\n\nEs algo que necesito todas las noches al terminar mi día: mi princesa, mi novia, la chica de mis sueños acostada encima de mí… mi hogar…";
 // =========================
 const $ = (s) => document.querySelector(s);
 const CLAVE = "amanda-dia13";
