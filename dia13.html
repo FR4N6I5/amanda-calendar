@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#060a1c">
+<title>Día 13 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DÍA 13 — La constelación ✨  ·  localStorage "amanda-dia13" {final} */
+:root{--oro:#f3d58a;--serif:"Cormorant Garamond",Georgia,serif;--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;background:#04071a}
+body{font-family:var(--sans);color:#f4eefc;touch-action:none}
+#cielo{position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 110%,#2a1a4a 0%,#121236 35%,#060a1c 70%,#03050f 100%)}
+#estrellas{position:fixed;inset:0;width:100%;height:100%}
+.via{position:fixed;inset:-20%;background:radial-gradient(40% 12% at 50% 50%,#8f7ad022,transparent 70%);transform:rotate(-28deg);pointer-events:none}
+.fugaz{position:fixed;width:120px;height:2px;background:linear-gradient(90deg,#fff,#fff0);border-radius:2px;opacity:0;pointer-events:none;transform:rotate(-28deg)}
+.fugaz.va{animation:fugaz 1.2s ease-out forwards}
+@keyframes fugaz{0%{opacity:0;transform:rotate(-28deg) translateX(0)}15%{opacity:1}100%{opacity:0;transform:rotate(-28deg) translateX(-420px)}}
+#luna{position:fixed;right:7vw;top:12vh;width:min(9vw,80px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#e9dfb8 60%,#cbbf94);box-shadow:0 0 40px 10px #fff3c855,0 0 120px 30px #fff3c822}
+#luna::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 60%,#0000 40%,#04071a 41%);transform:translate(26%,-8%)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 14px 0}
+.volver{display:inline-flex;align-items:center;gap:7px;color:#f6dfa4;background:#0b0e26cc;border:1px solid #e0bb6c55;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez{display:none;color:#f6dfa4;background:#0b0e26cc;border:1px solid #e0bb6c55;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer}
+
+#titulo{position:fixed;top:calc(env(safe-area-inset-top) + 58px);left:0;right:0;text-align:center;z-index:5;pointer-events:none;transition:opacity 1.2s}
+#titulo small{font:700 11px var(--sans);letter-spacing:.32em;color:var(--oro);text-transform:uppercase}
+#titulo h1{font:500 clamp(26px,4.2vh,40px) var(--fr);font-style:italic;color:#fff8ea;text-shadow:0 0 20px #8f7ad088;margin-top:4px}
+#titulo p{font:500 clamp(16px,2.2vh,20px) var(--serif);font-style:italic;color:#d9d0f0;margin-top:6px}
+#pista{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 6vh);left:0;right:0;text-align:center;font:700 clamp(22px,3vh,28px) var(--mano);color:var(--oro);text-shadow:0 0 12px #000;z-index:5;transition:opacity .8s}
+
+#zona{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);width:min(82vw,58vh);aspect-ratio:1;z-index:4}
+#zona svg{width:100%;height:100%;overflow:visible}
+.est{cursor:pointer}
+.est .halo{fill:url(#gHalo);opacity:.35;transition:opacity .4s}
+.est .nucleo{fill:#fff;transition:r .3s}
+.est.siguiente .halo{opacity:1;animation:late 1.2s ease-in-out infinite}
+.est.unida .halo{opacity:.9}
+.est.unida .nucleo{fill:#fff6d6}
+@keyframes late{50%{opacity:.45}}
+.linea{stroke:#fff3c8;stroke-width:.55;stroke-linecap:round;filter:drop-shadow(0 0 1.2px #fff3c8);stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:traza .45s ease forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+#cuerda{stroke:#fff3c899;stroke-width:.4;stroke-dasharray:1 1;pointer-events:none}
+#foto{opacity:0;transition:opacity 2.5s ease}
+#foto.ver{opacity:1}
+#brillo{opacity:0;transition:opacity 1.5s}
+#brillo.ver{opacity:1;animation:pulsa 3s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.6}}
+
+#mensaje{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 4vh);transform:translateX(-50%) translateY(20px);width:min(90vw,560px);text-align:center;z-index:6;opacity:0;transition:opacity 1.6s,transform 1.6s;pointer-events:none}
+#mensaje.ver{opacity:1;transform:translateX(-50%)}
+#mensaje p{font:500 clamp(18px,2.4vh,22px)/1.45 var(--serif);font-style:italic;color:#f4eefc;text-shadow:0 2px 12px #000;white-space:pre-line}
+#mensaje .firma{font:700 clamp(28px,3.6vh,36px) var(--mano);color:var(--oro);margin-top:6px;display:block}
+body.final #zona{top:44%;width:min(70vw,48vh)}
+#zona{transition:top 1.6s ease,width 1.6s ease}
+#bloqueo{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;background:#060a1c;color:#fff4e0;font-family:var(--serif)}
+#bloqueo h2{font:500 32px var(--serif);font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--oro);display:inline-block;margin-top:16px;font:600 14px var(--sans)}
+</style>
+</head>
+<body>
+<div id="cielo"></div><div class="via"></div><canvas id="estrellas"></canvas><div id="luna"></div>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a><button id="otraVez">↺ unir las estrellas otra vez</button></header>
+<div id="titulo"><small>Día 13</small><h1>Esta noche el cielo tiene algo para ti</h1><p>Une las estrellas, una por una… ✨</p></div>
+<div id="zona"><svg viewBox="-12 -12 124 124" id="svg">
+  <defs>
+    <radialGradient id="gHalo"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".35" stop-color="#f3d58a" stop-opacity=".45"/><stop offset="1" stop-color="#f3d58a" stop-opacity="0"/></radialGradient>
+    <clipPath id="corazon"><path id="formaC"/></clipPath>
+    <filter id="suave"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <path id="brillo" fill="none" stroke="#fff3c8" stroke-width="2.4" filter="url(#suave)"/>
+  <image id="foto" href="assets/dia13-foto.jpg" x="-2" y="2" width="104" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#corazon)"/>
+  <g id="lineas"></g>
+  <line id="cuerda" x1="0" y1="0" x2="0" y2="0" style="display:none"/>
+  <g id="puntos"></g>
+</svg></div>
+<div id="pista">Toca la estrella que brilla ✨</div>
+<div id="mensaje"><p id="texto"></p><span class="firma">Francis</span></div>
+<div id="bloqueo"><div><div style="font-size:40px">✨</div><h2>Aún no, amor</h2><p>Las estrellas salen el 13 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+
+<script>
+(() => {
+// ====== EDITAR AQUÍ ======
+const MENSAJE = "Mi vista favorita del mundo:\ntú, durmiendo tranquila a mi lado… ❤️";
+// =========================
+const $ = (s) => document.querySelector(s);
+const CLAVE = "amanda-dia13";
+const ABRE = Date.UTC(2026, 11, 13, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let estado = {}; try { estado = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {}
+if (q.has("repetir")) estado = {};
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
+
+// ---------- cielo estrellado ----------
+const cv = $("#estrellas"), cx = cv.getContext("2d"); let E = [];
+function preparar() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  E = Array.from({ length: Math.round(innerWidth * innerHeight / 2600) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: (Math.random() ** 3 * 1.6 + .3) * devicePixelRatio, f: Math.random() * 6, v: .5 + Math.random() * 1.5 })); }
+preparar(); addEventListener("resize", preparar);
+(function brillar(t) { cx.clearRect(0, 0, cv.width, cv.height);
+  E.forEach((s) => { cx.globalAlpha = .35 + .65 * (.5 + .5 * Math.sin(t / 1000 * s.v + s.f)); cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); });
+  requestAnimationFrame(brillar); })(0);
+setInterval(() => { const f = document.createElement("span"); f.className = "fugaz"; f.style.left = 40 + Math.random() * 60 + "vw"; f.style.top = Math.random() * 40 + "vh"; document.body.appendChild(f);
+  requestAnimationFrame(() => f.classList.add("va")); setTimeout(() => f.remove(), 1400); }, 5200);
+
+// ---------- el corazón ----------
+const N = 14, P = [];
+for (let i = 0; i < N; i++) { const t = Math.PI - i / N * 2 * Math.PI;   // empieza abajo (la punta) y va subiendo
+  const x = 16 * Math.sin(t) ** 3, y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+  P.push([50 + x * 2.9, 46 - y * 2.9]); }
+// forma suave para la foto
+let d = ""; for (let i = 0; i <= 120; i++) { const t = i / 120 * 2 * Math.PI; const x = 16 * Math.sin(t) ** 3, y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); d += (i ? "L" : "M") + (50 + x * 2.9).toFixed(2) + " " + (46 - y * 2.9).toFixed(2); }
+$("#formaC").setAttribute("d", d + "Z"); $("#brillo").setAttribute("d", d + "Z");
+
+const NS = "http://www.w3.org/2000/svg";
+P.forEach(([x, y], i) => { const g = document.createElementNS(NS, "g"); g.setAttribute("class", "est"); g.dataset.i = i;
+  g.innerHTML = `<circle class="halo" cx="${x}" cy="${y}" r="7"/><circle class="nucleo" cx="${x}" cy="${y}" r="${i % 3 ? 1.1 : 1.5}"/><circle cx="${x}" cy="${y}" r="7" fill="transparent"/>`;
+  $("#puntos").appendChild(g); });
+
+let unidas = 0; const est = [...document.querySelectorAll(".est")];
+function marcar() { est.forEach((g, i) => { g.classList.toggle("unida", i < unidas); g.classList.toggle("siguiente", i === unidas % N && unidas < N + 1 && !estado.final); }); }
+function linea(a, b) { const [x1, y1] = P[a], [x2, y2] = P[b], l = Math.hypot(x2 - x1, y2 - y1);
+  const ln = document.createElementNS(NS, "line"); Object.entries({ x1, y1, x2, y2, class: "linea" }).forEach(([k, v]) => ln.setAttribute(k, v)); ln.style.setProperty("--l", l); $("#lineas").appendChild(ln); }
+
+// sonido de cada estrella (escala que sube)
+let ac; const ESC = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
+function campanita(i) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+  const f = ESC[i % ESC.length] * (i >= ESC.length ? 1 : 1), t = ac.currentTime; [1, 2.01].forEach((m, k) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f * m;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(k ? .02 : .07, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 1.5); }); } catch (e) {} }
+function acorde() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => campanita(i * 2), i * 160)); }
+
+function unir() {
+  if (estado.final || unidas > N) return;
+  if (unidas > 0) linea(unidas - 1, unidas % N);
+  campanita(unidas); unidas++;
+  if (unidas === 1) $("#pista").textContent = "Ahora la siguiente… sigue el brillo ✨";
+  if (unidas === N + 1) return completar();
+  marcar();
+}
+// tocar, o arrastrar el dedo de estrella en estrella
+const svg = $("#svg");
+function punto(e) { const r = svg.getBoundingClientRect(); const vb = 124; return [(e.clientX - r.left) / r.width * vb - 12, (e.clientY - r.top) / r.height * vb - 12]; }
+let pulsado = false;
+function probar(e) { if (estado.final) return; const [x, y] = punto(e), sig = P[unidas % N];
+  if (Math.hypot(x - sig[0], y - sig[1]) < 7) unir();
+  const c = $("#cuerda"); if (pulsado && unidas > 0 && unidas <= N) { const a = P[unidas - 1]; c.style.display = ""; c.setAttribute("x1", a[0]); c.setAttribute("y1", a[1]); c.setAttribute("x2", x); c.setAttribute("y2", y); } }
+addEventListener("pointerdown", (e) => { pulsado = true; probar(e); });
+addEventListener("pointermove", (e) => { if (pulsado) probar(e); });
+addEventListener("pointerup", () => { pulsado = false; $("#cuerda").style.display = "none"; });
+
+async function completar() {
+  estado.final = true; guardar(); marcar(); $("#cuerda").style.display = "none";
+  acorde();
+  $("#pista").style.opacity = 0; $("#titulo").style.opacity = 0;
+  $("#brillo").classList.add("ver");
+  await new Promise((r) => setTimeout(r, 900));
+  $("#foto").classList.add("ver"); document.body.classList.add("final");
+  await new Promise((r) => setTimeout(r, 2200));
+  $("#texto").textContent = MENSAJE; $("#mensaje").classList.add("ver"); $("#otraVez").style.display = "block";
+}
+function finalDirecto() {
+  for (let i = 0; i < N; i++) linea(i, (i + 1) % N); unidas = N + 1; marcar();
+  $("#pista").style.opacity = 0; $("#titulo").style.opacity = 0; $("#brillo").classList.add("ver"); $("#foto").classList.add("ver"); document.body.classList.add("final");
+  $("#texto").textContent = MENSAJE; $("#mensaje").classList.add("ver"); $("#otraVez").style.display = "block";
+}
+$("#otraVez").onclick = () => { localStorage.removeItem(CLAVE); location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+if (estado.final) finalDirecto(); else marcar();
+})();
+</script>
+</body>
+</html>
