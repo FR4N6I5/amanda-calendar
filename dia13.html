@@ -20,7 +20,7 @@ body{font-family:var(--sans);color:#f4eefc;touch-action:none}
 .fugaz{position:fixed;width:120px;height:2px;background:linear-gradient(90deg,#fff,#fff0);border-radius:2px;opacity:0;pointer-events:none;transform:rotate(-28deg)}
 .fugaz.va{animation:fugaz 1.2s ease-out forwards}
 @keyframes fugaz{0%{opacity:0;transform:rotate(-28deg) translateX(0)}15%{opacity:1}100%{opacity:0;transform:rotate(-28deg) translateX(-420px)}}
-#luna{position:fixed;right:7vw;top:12vh;width:min(9vw,80px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#e9dfb8 60%,#cbbf94);box-shadow:0 0 40px 10px #fff3c855,0 0 120px 30px #fff3c822}
+#luna{position:fixed;right:7vw;top:12vh;width:min(9vw,80px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 35%,#fffbe8,#e9dfb8 60%,#cbbf94);box-shadow:0 0 40px 10px #fff3c855,0 0 120px 30px #fff3c822}
 #luna::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 60%,#0000 40%,#04071a 41%);transform:translate(26%,-8%)}
 
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 14px 0}
@@ -34,7 +34,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 #titulo p{font:500 clamp(16px,2.2vh,20px) var(--serif);font-style:italic;color:#d9d0f0;margin-top:6px}
 #pista{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 6vh);left:0;right:0;text-align:center;font:700 clamp(22px,3vh,28px) var(--mano);color:var(--oro);text-shadow:0 0 12px #000;z-index:5;transition:opacity .8s}
 
-#zona{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);width:min(82vw,58vh);aspect-ratio:1;z-index:4}
+#zona{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);width:min(88vw,66vh);aspect-ratio:1;z-index:4}
 #zona svg{width:100%;height:100%;overflow:visible}
 .est{cursor:pointer}
 .est .halo{fill:url(#gHalo);opacity:.35;transition:opacity .4s}
@@ -56,7 +56,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 #mensaje.ver{opacity:1;transform:translateX(-50%)}
 #mensaje p{font:500 clamp(17px,2.3vh,21px)/1.42 var(--serif);font-style:italic;color:#f4eefc;text-shadow:0 2px 12px #000;white-space:pre-line}
 #mensaje .firma{font:700 clamp(28px,3.6vh,36px) var(--mano);color:var(--oro);margin-top:6px;display:block}
-body.final #zona{top:40%;width:min(66vw,47vh)}
+body.final #zona{top:39%;width:min(84vw,62vh)}
 #zona{transition:top 1.6s ease,width 1.6s ease}
 #bloqueo{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;background:#060a1c;color:#fff4e0;font-family:var(--serif)}
 #bloqueo h2{font:500 32px var(--serif);font-style:italic;margin:8px 0}
