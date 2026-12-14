@@ -89,7 +89,7 @@ header{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;
 #fin{position:fixed;inset:0;z-index:35;display:grid;place-items:center;background:#05061acc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .8s}
 #fin.ver{opacity:1;pointer-events:auto}
 #fin .caja{width:min(92vw,560px);text-align:center;padding:26px}
-#fin h2{font:400 clamp(30px,5vw,48px) var(--disp);color:var(--amarillo);text-shadow:0 0 20px #ff4f86}
+#fin h2{font:400 clamp(26px,4vw,42px) var(--disp);white-space:nowrap;color:var(--amarillo);text-shadow:0 0 20px #ff4f86}
 #fin .total{font:400 clamp(40px,7vw,80px) var(--disp);color:#fff;text-shadow:0 0 30px #3aa0f0}
 #fin p{font:700 18px/1.5 var(--red);color:#f3e8ff;margin-top:12px;white-space:pre-line}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
@@ -161,7 +161,7 @@ header{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;
         <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
       </g>
     </svg></div>
-  <div id="globo"><span class="nombre">Alma</span><div id="texto"></div><div id="elige"><button data-a="bien">Bien 😊</button><button data-a="enamorada">Enamorada 🥰</button></div><button class="btn" id="aJugar">¡A jugar! 🎳</button><span id="sigue">toca para seguir ▸</span></div>
+  <div id="globo"><span class="nombre">Alma</span><div id="texto"></div><div id="elige"><button data-a="bien">Bien 😊</button><button data-a="enamorada">Enamorada 🥰</button></div><button class="btn" id="aJugar">¡A jugar! 🎳</button><button class="btn" id="noGracias" style="display:none;margin-left:8px;background:#fde3ea;color:#8e0d22;box-shadow:none">No, gracias 🙅‍♀️</button><span id="sigue">toca para seguir ▸</span></div>
 </div>
 
 <div id="fin"><div class="caja"><h2>¡Fin de la partida!</h2><div class="total" id="fTotal"></div><div id="fGana" style="font:800 22px var(--red);margin-top:6px"></div><p id="fTxt"></p><button class="btn" id="verPista" style="margin-top:18px">Ver el marcador 🎳</button></div></div>
@@ -397,9 +397,9 @@ function terminar() {
   const ultimo = E.marcos[R - 1];
   if (ultimo && ultimo.pts > 0 && !E.ayuda) return ayudaAlma();
   E.final = true; guardar(); const [tot, totF] = marcador();
-  $("#fTotal").innerHTML = `<span style="font-size:.5em;color:#ffd83a">AMANDA</span> ${tot} · ${totF} <span style="font-size:.5em;color:#c9a0ff">FRANCIS</span>`;
+  $("#fTotal").innerHTML = `<div style="display:flex;justify-content:center;gap:clamp(20px,5vw,60px);align-items:flex-end"><div><div style="font-size:.32em;color:#ffd83a">AMANDA</div>${tot}</div><div style="font-size:.5em;opacity:.6;padding-bottom:.4em">VS</div><div><div style="font-size:.32em;color:#c9a0ff">FRANCIS</div>${totF}</div></div>`;
   $("#fGana").textContent = tot > totF ? "¡Ganó Amanda! 👑" : tot === totF ? "¡Empate! 🤝" : "Gana Francis… ¡esta vez! 😏";
-  $("#fTxt").textContent = "Gracias por jugar conmigo, princesa ❤️\n\nSea cual sea el resultado… nos vemos en la pista 13 en enero para la revancha de verdad 🎳";
+  $("#fTxt").textContent = "Gracias por jugar conmigo, princesa ❤️\n\nNos vemos en la pista 13 en enero para la revancha… ¡y el que gane escoge su premio! 😏🎳";
   $("#fin").classList.add("ver"); confeti(); fanfarria();
 }
 // si acierta la última pregunta, Alma aparece y le duplica los puntos
@@ -414,7 +414,13 @@ function ayudaAlma() {
               : ["feliz", "¡Voy a multiplicar tus puntos <b>×2</b>! ✨ Y como todavía no te alcanza… te regalo lo que falte para que ganes tú 😉👑"],
   ];
   paso = -1; $("#aJugar").textContent = "¡Sí, por favor! 💕"; $("#alma").classList.remove("fuera"); decir();
-  $("#aJugar").onclick = () => { E.ayuda = true; E.doble = true; if (a * 2 <= f) E.extra = f + 10; guardar(); $("#alma").classList.add("fuera"); marcador(); fanfarria(); confeti(); setTimeout(terminar, 1600); };
+  const ultimoPaso = () => paso === GUION.length - 1;
+  const mostrarNo = setInterval(() => { $("#noGracias").style.display = ultimoPaso() && !escribiendo && !E.ayuda ? "inline-block" : "none"; }, 150);
+  const despedida = (cara, texto) => { clearInterval(mostrarNo); $("#noGracias").style.display = "none";
+    GUION = GUION.concat([[cara, texto]]); decir(); $("#aJugar").style.display = "none"; $("#sigue").style.display = "";
+    $("#globo").addEventListener("click", function fin(e) { if (escribiendo) return; $("#globo").removeEventListener("click", fin); $("#alma").classList.add("fuera"); setTimeout(terminar, 600); }, true); };
+  $("#aJugar").onclick = () => { E.ayuda = "trampa"; guardar(); despedida("picara", "Francis sabía que harías trampa jajaja… ¡te atraparon! 😂🚨 Jajaja, los puntos se quedan como estaban 😜"); };
+  $("#noGracias").onclick = () => { E.ayuda = "honesta"; guardar(); despedida("sonrojada", "¡Qué honesta! 🥹 Francis va a estar muy orgulloso de ti… Los puntos se quedan como están ❤️"); };
 }
 $("#verPista").onclick = () => $("#fin").classList.remove("ver");
 
