@@ -43,6 +43,8 @@ body{font-family:var(--sans);color:#fff}
 #marcador .pie{margin-top:3px;background:var(--rosa);border-radius:3px;padding:3px 10px;font-family:var(--disp);font-size:clamp(11px,1.4vw,15px)}
 /* cabecera */
 header{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;z-index:30}
+body.terminado header{top:calc(env(safe-area-inset-top) + 14px);bottom:auto;z-index:45}
+body.terminado .volver{font-size:14px;padding:9px 16px 9px 11px}
 .volver{display:inline-flex;align-items:center;gap:7px;color:#f6dfa4;background:#0b0a2acc;border:1px solid #e0bb6c55;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none}
 .volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
 /* pregunta */
@@ -396,7 +398,7 @@ async function cerrar(pts) {
 function terminar() {
   const ultimo = E.marcos[R - 1];
   if (ultimo && ultimo.pts > 0 && !E.ayuda) return ayudaAlma();
-  E.final = true; guardar(); const [tot, totF] = marcador();
+  E.final = true; guardar(); document.body.classList.add("terminado"); const [tot, totF] = marcador();
   $("#fTotal").innerHTML = `<div style="display:flex;justify-content:center;gap:clamp(20px,5vw,60px);align-items:flex-end"><div><div style="font-size:.32em;color:#ffd83a">AMANDA</div>${tot}</div><div style="font-size:.5em;opacity:.6;padding-bottom:.4em">VS</div><div><div style="font-size:.32em;color:#c9a0ff">FRANCIS</div>${totF}</div></div>`;
   $("#fGana").textContent = tot > totF ? "¡Ganó Amanda! 👑" : tot === totF ? "¡Empate! 🤝" : "Gana Francis… ¡esta vez! 😏";
   $("#fTxt").textContent = "Gracias por jugar conmigo, princesa ❤️\n\nNos vemos en la pista 13 en enero para la revancha… ¡y el que gane escoge su premio! 😏🎳";
