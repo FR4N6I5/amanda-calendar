@@ -31,8 +31,9 @@ body{font-family:var(--sans);color:#fff}
 #marcador th{background:var(--rosa);color:#fff;font-size:clamp(11px,1.5vw,16px);font-weight:400;padding:4px 2px;border-radius:3px;text-shadow:0 1px 0 #a0124a}
 #marcador th.ahora{background:var(--morado)}
 #marcador th.nom{text-align:left;padding-left:10px}
-#marcador td{background:var(--azul);height:clamp(52px,7.4vh,74px);vertical-align:top;border-radius:3px;position:relative;color:#fff;font-size:clamp(14px,2vw,24px);text-align:center;text-shadow:0 2px 0 #0004}
+#marcador td{background:var(--azul);height:clamp(44px,6vh,62px);vertical-align:top;border-radius:3px;position:relative;color:#fff;font-size:clamp(14px,2vw,24px);text-align:center;text-shadow:0 2px 0 #0004}
 #marcador td.nom{background:var(--azul);font-size:clamp(18px,2.8vw,32px);text-align:left;padding:10px 10px 0;vertical-align:middle;width:16%}
+#marcador tr.fr td{background:var(--morado)}
 #marcador td.tot{background:var(--azul);font-size:clamp(22px,3.4vw,40px);vertical-align:middle;width:11%}
 #marcador .t1,#marcador .t2{position:absolute;top:0;height:50%;width:50%;display:grid;place-items:center;font-size:clamp(12px,1.7vw,20px)}
 #marcador .t1{left:0}#marcador .t2{right:0;background:var(--amarillo);color:#33103a;border-radius:0 3px 0 3px;text-shadow:none}
@@ -89,7 +90,7 @@ header{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;
 #fin.ver{opacity:1;pointer-events:auto}
 #fin .caja{width:min(92vw,560px);text-align:center;padding:26px}
 #fin h2{font:400 clamp(30px,5vw,48px) var(--disp);color:var(--amarillo);text-shadow:0 0 20px #ff4f86}
-#fin .total{font:400 clamp(60px,10vw,110px) var(--disp);color:#fff;text-shadow:0 0 30px #3aa0f0}
+#fin .total{font:400 clamp(40px,7vw,80px) var(--disp);color:#fff;text-shadow:0 0 30px #3aa0f0}
 #fin p{font:700 18px/1.5 var(--red);color:#f3e8ff;margin-top:12px;white-space:pre-line}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
 #bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#05061a;color:#fff4e0;font-family:Georgia,serif}
@@ -99,7 +100,7 @@ header{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;
 </head>
 <body>
 <div id="escena"><div id="pista"></div><div id="bolos"></div><div id="bola"></div></div>
-<div id="marcador"><table><thead><tr id="cab"></tr></thead><tbody><tr id="fila"></tr></tbody></table><div class="pie">🎳 Pista 13 · Amanda</div></div>
+<div id="marcador"><table><thead><tr id="cab"></tr></thead><tbody><tr id="filaF" class="fr"></tr><tr id="fila"></tr></tbody></table><div class="pie">🎳 Pista 13 · Amanda vs Francis</div></div>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
 
 <div id="preg">
@@ -163,7 +164,7 @@ header{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;
   <div id="globo"><span class="nombre">Alma</span><div id="texto"></div><div id="elige"><button data-a="bien">Bien 😊</button><button data-a="enamorada">Enamorada 🥰</button></div><button class="btn" id="aJugar">¡A jugar! 🎳</button><span id="sigue">toca para seguir ▸</span></div>
 </div>
 
-<div id="fin"><div class="caja"><h2>¡Fin de la partida!</h2><div class="total" id="fTotal"></div><p id="fTxt"></p><button class="btn" id="verPista" style="margin-top:18px">Ver el marcador 🎳</button></div></div>
+<div id="fin"><div class="caja"><h2>¡Fin de la partida!</h2><div class="total" id="fTotal"></div><div id="fGana" style="font:800 22px var(--red);margin-top:6px"></div><p id="fTxt"></p><button class="btn" id="verPista" style="margin-top:18px">Ver el marcador 🎳</button></div></div>
 <canvas id="confeti"></canvas>
 <div id="bloqueo"><div><div style="font-size:40px">🎳</div><h2>Aún no, amor</h2><p>La bolera abre el 14 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
 
@@ -248,7 +249,7 @@ const PREGUNTAS = [
   }
 ];
 // dónde están los bolos de la pista 13 en la imagen (en % de la escena 16:9)
-const PINES = { x: 50, y: 62.3, ancho: 1.2 };   // y = base de la primera fila, ancho = ancho de un bolo
+const PINES = { x: 50, y: 64, ancho: 1.2 };   // y = base de la primera fila, ancho = ancho de un bolo
 /* ========================================================= */
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -264,16 +265,22 @@ $("#pista").style.backgroundImage = `url("${PISTA_IMG}")`;
 const R = PREGUNTAS.length;
 
 /* ---------- marcador ---------- */
+const ptsFrancis = (p) => p === 10 ? 8 : 10;   // si ella hace strike él saca 8; si falla, él hace strike
+function celda(p, nuevo) {
+  const t1 = p === 10 ? "" : p === 8 ? "8" : "-", t2 = p === 10 ? "X" : p === 5 ? "5" : "-";
+  return [t1, t2];
+}
 function marcador(nuevo) {
   $("#cab").innerHTML = `<th class="nom">GAME 1</th>` + PREGUNTAS.map((_, i) => `<th class="${i === E.ronda && !E.final ? "ahora" : ""}">${i + 1}</th>`).join("") + `<th>TOT.</th>`;
-  let acum = 0;
-  $("#fila").innerHTML = `<td class="nom">AMANDA</td>` + PREGUNTAS.map((_, i) => { const m = E.marcos[i];
-    if (!m) return `<td></td>`;
-    acum += m.pts; const t1 = m.pts === 10 ? "" : "-", t2 = m.pts === 10 ? "X" : m.pts === 5 ? "5" : "-";
-    return `<td class="${i === nuevo ? "nuevo" : ""}"><span class="t1">${t1}</span><span class="t2">${t2}</span><span class="sum">${acum}</span></td>`; }).join("") + `<td class="tot">${acum}</td>`;
-  return acum;
+  let a = 0, f = 0;
+  const filaA = PREGUNTAS.map((_, i) => { const m = E.marcos[i]; if (!m) return `<td></td>`; a += m.pts; const [t1, t2] = celda(m.pts);
+    return `<td class="${i === nuevo ? "nuevo" : ""}"><span class="t1">${t1}</span><span class="t2">${t2}</span><span class="sum">${a}</span></td>`; }).join("");
+  const filaF = PREGUNTAS.map((_, i) => { const m = E.marcos[i]; if (!m) return `<td></td>`; const pf = ptsFrancis(m.pts); f += pf; const [t1, t2] = celda(pf);
+    return `<td class="${i === nuevo ? "nuevo" : ""}"><span class="t1">${t1}</span><span class="t2">${t2}</span><span class="sum">${f}</span></td>`; }).join("");
+  $("#filaF").innerHTML = `<td class="nom">FRANCIS</td>${filaF}<td class="tot">${f}</td>`;
+  $("#fila").innerHTML = `<td class="nom">AMANDA</td>${filaA}<td class="tot">${a}</td>`;
+  return [a, f];
 }
-
 /* ---------- bolos ---------- */
 const BOLO_SVG = `<svg viewBox="0 0 20 54"><defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#d9d9e3"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#b9b9c8"/></linearGradient></defs>
 <path d="M10 0C6.6 0 5.6 3.6 5.9 7.4c.3 3.4 1.4 5 1 7.6C6 19 1.6 24 1.6 34c0 9 2.6 15.5 4.4 20h8c1.8-4.5 4.4-11 4.4-20 0-10-4.4-15-5.3-19-.4-2.6.7-4.2 1-7.6C14.4 3.6 13.4 0 10 0Z" fill="url(#gb)"/>
@@ -367,8 +374,9 @@ async function cerrar(pts) {
   if (E.ronda >= R) return terminar(); mostrarPregunta(); marcador();
 }
 function terminar() {
-  E.final = true; guardar(); const tot = marcador();
-  $("#fTotal").textContent = tot + " / " + R * 10;
+  E.final = true; guardar(); const [tot, totF] = marcador();
+  $("#fTotal").innerHTML = `<span style="font-size:.5em;color:#ffd83a">AMANDA</span> ${tot} · ${totF} <span style="font-size:.5em;color:#c9a0ff">FRANCIS</span>`;
+  $("#fGana").textContent = tot > totF ? "¡Ganó Amanda! 👑" : tot === totF ? "¡Empate! 🤝" : "Gana Francis… ¡esta vez! 😏";
   $("#fTxt").textContent = "¡Partida terminada! ❤️";
   $("#fin").classList.add("ver"); confeti(); fanfarria();
 }
@@ -380,9 +388,10 @@ const GUION = [
   ["*"],
   ["picara", "Hoy tenemos un lugar que ustedes visitan muy a menudo… y seguro estoy de que lo visitarán varias veces más en enero 😏🎳"],
   ["feliz", "Hoy traemos un juego divertido para ti… y de paso comprobaremossss qué tan bien conoces a tu noviecito, ese que tanto dices que amas 😌"],
-  ["normal", "Las reglas son fáciles: la partida tiene <b>" + PREGUNTAS.length + " rondas</b>. En cada ronda te haré una pregunta sobre Francis."],
+  ["normal", "Las reglas son fáciles: la partida tiene <b>" + PREGUNTAS.length + " rondas</b> y juegas contra Francis. En cada ronda te haré una pregunta sobre él."],
   ["sorpresa", "Unas tienen <b>4 opciones</b> y en otras tendrás que <b>escribir</b> la respuesta. Al responder, ¡lanzas la bola! 🎳"],
   ["feliz", "Si aciertas a la primera… <b>¡STRIKE!</b> 10 puntos.<br>Si aciertas en el segundo tiro: <b>5 puntos</b>.<br>Si fallas las dos… cero 🙈"],
+  ["sorpresa", "Pero ojo 👀: cada vez que falles, Francis hace <b>strike</b>. Y si tú haces strike… él solo saca 8."],
   ["picara", "Ah, y no sabrás si acertaste hasta que veas caer los bolos… ¡Mucha suerte, guapa!"],
 ];
 const RESP_ANIMO = { bien: "¡Qué bien! Me alegra muchísimo 😊 Tú siempre iluminas cualquier lugar al que llegas… ¡hasta esta bolera! ✨",
