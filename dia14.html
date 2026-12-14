@@ -16,6 +16,8 @@ html,body{height:100%;overflow:hidden;background:#05061a}
 body{font-family:var(--sans);color:#fff}
 /* escena 16:9 que cubre la pantalla */
 #escena{position:fixed;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%)}
+#escena{transition:transform 1.3s cubic-bezier(.4,0,.2,1)}
+#escena.zoom{transform:translate(-50%,-50%) scale(2.3)}
 #pista{position:absolute;inset:0;background:#0b0a2a center/cover no-repeat}
 #bolos{position:absolute;inset:0;pointer-events:none}
 .bolo{position:absolute;width:var(--w);height:calc(var(--w)*2.7);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .5s .7s;filter:drop-shadow(0 calc(var(--w)*.12) calc(var(--w)*.15) #0008)}
@@ -303,7 +305,8 @@ async function lanzar(destino) {   // destino: "pleno" | "medio" | "izq" | "der"
   const bola = $("#bola"), w0 = 8, w1 = PINES.ancho * 1.5, iniY = 104, finY = PINES.y - .6;
   const borde = (y) => 6.6 + (27 - 6.6) * (y - finY) / (100 - finY);      // media anchura de la pista a esa altura
   const canal = destino === "izq" ? -1 : destino === "der" ? 1 : 0, desvio = destino === "medio" ? (Math.random() < .5 ? -1.6 : 1.6) : 0;
-  bola.style.opacity = 1; ruidoRodar(1.6);
+  bola.style.opacity = 1; bola.style.transition = "none"; ruidoRodar(1.6);
+  $("#escena").style.transformOrigin = PINES.x + "% " + (PINES.y - 2) + "%"; setTimeout(() => $("#escena").classList.add("zoom"), 500);
   const t0 = performance.now(), D = 1700;
   await new Promise((ok) => (function paso(t) {
     const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 1.7);
@@ -326,7 +329,7 @@ function fanfarria() { try { const a = audio(); [523, 659, 784, 1046].forEach((f
 function bajon() { try { const a = audio(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = "sawtooth"; o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(110, t + .6);
   g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.0001, t + .7); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .72); } catch (e) {} }
 
-async function cartel(txt, sub) { const c = $("#cartel"); c.innerHTML = txt + (sub ? `<small>${sub}</small>` : ""); c.classList.remove("ver"); void c.offsetWidth; c.classList.add("ver"); await espera(2700); }
+async function cartel(txt, sub) { setTimeout(() => $("#escena").classList.remove("zoom"), 1800); const c = $("#cartel"); c.innerHTML = txt + (sub ? `<small>${sub}</small>` : ""); c.classList.remove("ver"); void c.offsetWidth; c.classList.add("ver"); await espera(2700); }
 
 /* ---------- rondas ---------- */
 const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, "").replace(/\s+/g, " ").trim();
