@@ -46,7 +46,7 @@ window.CALENDARIO = {
       carta: { titulo: "Para ti 💌", texto: "Siempre voy a estar muy agradecido con la vida por ponerte en mi camino…\n\nGracias a ella y a Dios tengo una persona tan linda a mi lado…\n\nCruzo los dedos para que nunca cambie…\n\nForever yours,\n\nFrancis", imagen: "assets/d11/final.jpg", requiere: "amanda-dia11", campo: "final" } },
     { dia: 12, tipo: "cancion", titulo: "Una canción para hoy", texto: "Para escucharla con los ojos cerrados.", enlace: "" },
     { dia: 13, tipo: "experiencia", titulo: "Día 13 ✨", texto: "Esta noche el cielo tiene algo para ti… ¿lo descubres? 🌙", archivo: "dia13.html", boton: "Mirar las estrellas ✨" },
-    { dia: 14, tipo: "carta",   titulo: "Algo que nunca te he dicho", texto: "Escribe aquí algo que nunca le hayas dicho. ✍️" },
+    { dia: 14, tipo: "experiencia", titulo: "Día 14 🎳", texto: "Esta noche toca bolos en la pista 13… ¿cuánto conoces a tu novio? 🎳", archivo: "dia14.html", boton: "Entrar a la bolera 🎳" },
     { dia: 15, tipo: "foto",    titulo: "Mi foto favorita tuya", texto: "Sales preciosa. Como siempre.", archivo: "" },
     { dia: 16, tipo: "plan",    titulo: "Cita de chocolate caliente", texto: "Hoy (o cuando quieras) salimos por chocolate caliente y a ver luces de Navidad." },
     { dia: 17, tipo: "voz",     titulo: "Otra nota de voz", texto: "Porque sé que te gustan 😊", archivo: "" },

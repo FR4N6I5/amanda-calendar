@@ -177,74 +177,87 @@ const PISTA_IMG = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9Nm
 const PREGUNTAS = [
   {
     "tipo": "opciones",
-    "pregunta": "Pregunta de ejemplo 1",
+    "pregunta": "¿Cuál es el color favorito de Francis?",
     "opciones": [
-      "A",
-      "B",
-      "C",
-      "D"
+      "Blanco",
+      "Verde",
+      "Gris",
+      "Negro"
+    ],
+    "ok": 3
+  },
+  {
+    "tipo": "opciones",
+    "pregunta": "¿Cuál es el equipo de fútbol favorito de Francis?",
+    "opciones": [
+      "Barcelona",
+      "Man Utd",
+      "Real Madrid",
+      "Chelsea"
+    ],
+    "ok": 2
+  },
+  {
+    "tipo": "opciones",
+    "pregunta": "¿Cuál es la marca de coches favorita de Francis?",
+    "opciones": [
+      "Porsche",
+      "BMW",
+      "Mercedes",
+      "Audi"
+    ],
+    "ok": 0
+  },
+  {
+    "tipo": "opciones",
+    "pregunta": "¿Cuál es la comida favorita de Francis?",
+    "opciones": [
+      "Sushi",
+      "Steak",
+      "Pizza",
+      "Pasta"
     ],
     "ok": 1
   },
   {
     "tipo": "escribir",
-    "pregunta": "Pregunta de ejemplo 2",
+    "pregunta": "¿Quién es el mejor amigo de la infancia de Francis?",
     "validas": [
-      "sushi"
+      "Luiso",
+      "Luis"
     ]
   },
   {
-    "tipo": "opciones",
-    "pregunta": "Pregunta de ejemplo 3",
-    "opciones": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
-    "ok": 0
-  },
-  {
     "tipo": "escribir",
-    "pregunta": "Pregunta de ejemplo 4",
+    "pregunta": "¿Cómo se llamaba el primer y único perro de Francis?",
     "validas": [
-      "madrid"
+      "Rocky",
+      "Roky",
+      "Rocki"
     ]
   },
   {
-    "tipo": "opciones",
-    "pregunta": "Pregunta de ejemplo 5",
-    "opciones": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
-    "ok": 2
-  },
-  {
     "tipo": "escribir",
-    "pregunta": "Pregunta de ejemplo 6",
+    "pregunta": "Cuando la mamá de Francis iba a las reuniones de padres, ¿quién pensaban que era?",
     "validas": [
-      "azul"
+      "La abuela",
+      "abuela",
+      "su abuela",
+      "la abuelita",
+      "abuelita"
     ]
   },
   {
-    "tipo": "opciones",
-    "pregunta": "Pregunta de ejemplo 7",
-    "opciones": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
-    "ok": 3
-  },
-  {
     "tipo": "escribir",
-    "pregunta": "Pregunta de ejemplo 8",
+    "pregunta": "¿Quién es el primer amor de Francis?",
     "validas": [
-      "retiro"
+      "Amanda",
+      "yo",
+      "tu",
+      "tú",
+      "ella",
+      "mi",
+      "amandita"
     ]
   }
 ];
@@ -377,7 +390,7 @@ function terminar() {
   E.final = true; guardar(); const [tot, totF] = marcador();
   $("#fTotal").innerHTML = `<span style="font-size:.5em;color:#ffd83a">AMANDA</span> ${tot} · ${totF} <span style="font-size:.5em;color:#c9a0ff">FRANCIS</span>`;
   $("#fGana").textContent = tot > totF ? "¡Ganó Amanda! 👑" : tot === totF ? "¡Empate! 🤝" : "Gana Francis… ¡esta vez! 😏";
-  $("#fTxt").textContent = "¡Partida terminada! ❤️";
+  $("#fTxt").textContent = "Gracias por jugar conmigo, princesa ❤️\n\nSea cual sea el resultado… nos vemos en la pista 13 en enero para la revancha de verdad 🎳";
   $("#fin").classList.add("ver"); confeti(); fanfarria();
 }
 $("#verPista").onclick = () => $("#fin").classList.remove("ver");
