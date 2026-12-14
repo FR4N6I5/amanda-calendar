@@ -297,7 +297,8 @@ function marcador(nuevo) {
   const filaF = PREGUNTAS.map((_, i) => { const m = E.marcos[i]; if (!m) return `<td></td>`; const pf = ptsFrancis(m.pts); f += pf; const [t1, t2] = celda(pf);
     return `<td class="${i === nuevo ? "nuevo" : ""}"><span class="t1">${t1}</span><span class="t2">${t2}</span><span class="sum">${f}</span></td>`; }).join("");
   $("#filaF").innerHTML = `<td class="nom">FRANCIS</td>${filaF}<td class="tot">${f}</td>`;
-  $("#fila").innerHTML = `<td class="nom">AMANDA</td>${filaA}<td class="tot">${a}</td>`;
+  if (E.doble) a = Math.max(a * 2, E.extra || 0);
+  $("#fila").innerHTML = `<td class="nom">AMANDA</td>${filaA}<td class="tot">${a}${E.doble ? '<div style="font-size:.4em;color:#ffd83a">×2 ✨</div>' : ""}</td>`;
   return [a, f];
 }
 /* ---------- bolos ---------- */
@@ -393,16 +394,32 @@ async function cerrar(pts) {
   if (E.ronda >= R) return terminar(); mostrarPregunta(); marcador();
 }
 function terminar() {
+  const ultimo = E.marcos[R - 1];
+  if (ultimo && ultimo.pts > 0 && !E.ayuda) return ayudaAlma();
   E.final = true; guardar(); const [tot, totF] = marcador();
   $("#fTotal").innerHTML = `<span style="font-size:.5em;color:#ffd83a">AMANDA</span> ${tot} · ${totF} <span style="font-size:.5em;color:#c9a0ff">FRANCIS</span>`;
   $("#fGana").textContent = tot > totF ? "¡Ganó Amanda! 👑" : tot === totF ? "¡Empate! 🤝" : "Gana Francis… ¡esta vez! 😏";
   $("#fTxt").textContent = "Gracias por jugar conmigo, princesa ❤️\n\nSea cual sea el resultado… nos vemos en la pista 13 en enero para la revancha de verdad 🎳";
   $("#fin").classList.add("ver"); confeti(); fanfarria();
 }
+// si acierta la última pregunta, Alma aparece y le duplica los puntos
+function ayudaAlma() {
+  const [a, f] = marcador(); const conoce = a >= 50;
+  GUION = [
+    ["sorpresa", "¡Heyyy! 🎉 ¡Has adivinado la última pregunta!"],
+    conoce ? ["feliz", "Y mirando el marcador… ¡parece que conoces muchísimo a Francis! 😍 Se nota que prestas atención a todo lo suyo."]
+           : ["picara", "Aunque mirando el marcador… mmm, parece que todavía te quedan cositas por conocer de Francis 🙈 ¡Nada que no se arregle con muchas citas más!"],
+    ["picara", "¿Qué te parece si te doy una pequeña ayudita? 🤫 Como eres la princesa de Francis y él te ama tanto… seguro que me perdona esto."],
+    a * 2 > f ? ["feliz", "¡Voy a multiplicar tus puntos <b>×2</b>! ✨ Y así… ¡ganas tú! 👑"]
+              : ["feliz", "¡Voy a multiplicar tus puntos <b>×2</b>! ✨ Y como todavía no te alcanza… te regalo lo que falte para que ganes tú 😉👑"],
+  ];
+  paso = -1; $("#aJugar").textContent = "¡Sí, por favor! 💕"; $("#alma").classList.remove("fuera"); decir();
+  $("#aJugar").onclick = () => { E.ayuda = true; E.doble = true; if (a * 2 <= f) E.extra = f + 10; guardar(); $("#alma").classList.add("fuera"); marcador(); fanfarria(); confeti(); setTimeout(terminar, 1600); };
+}
 $("#verPista").onclick = () => $("#fin").classList.remove("ver");
 
 /* ---------- Alma ---------- */
-const GUION = [
+let GUION = [
   ["feliz", "¡Hola, Amanda! ¿Cómo estás? 💕", "elige"],
   ["*"],
   ["picara", "Hoy tenemos un lugar que ustedes visitan muy a menudo… y seguro estoy de que lo visitarán varias veces más en enero 😏🎳"],
@@ -426,14 +443,14 @@ function decir() {
   $("#elige").style.display = modo === "elige" ? "flex" : "none"; $("#sigue").style.display = ultimo || modo === "elige" ? "none" : ""; $("#aJugar").style.display = ultimo ? "inline-block" : "none";
 }
 $("#globo").onclick = (e) => { if (e.target.closest("button")) return;
-  if (escribiendo) { clearInterval(escribiendo); escribiendo = null; $("#texto").innerHTML = paso === 1 ? RESP_ANIMO[E.animo || "bien"] : GUION[paso][1]; return; }
+  if (escribiendo) { clearInterval(escribiendo); escribiendo = null; $("#texto").innerHTML = GUION[paso][0] === "*" ? RESP_ANIMO[E.animo || "bien"] : GUION[paso][1]; return; }
   if (GUION[paso][2] === "elige") return; if (paso < GUION.length - 1) decir(); };
 $$("#elige button").forEach((b) => b.onclick = () => { E.animo = b.dataset.a; guardar(); decir(); });
 $("#aJugar").onclick = () => { $("#alma").classList.add("fuera"); mostrarPregunta(); };
 
 /* ---------- arranque ---------- */
 marcador(); ponerBolos();
-if (E.final) { $("#alma").classList.add("fuera"); terminar(); }
+if (E.final || E.ronda >= R) { $("#alma").classList.add("fuera"); terminar(); }
 else if (E.ronda > 0) { $("#alma").classList.add("fuera"); mostrarPregunta(); }
 else decir();
 
