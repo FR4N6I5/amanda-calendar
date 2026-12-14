@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#0b0a2a">
+<title>Día 14 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Caveat:wght@700&family=Nunito:wght@700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* DÍA 14 — Noche de bolos 🎳 · localStorage "amanda-dia14" {ronda, marcos[], final, animo} */
+:root{--rosa:#ff4f86;--rosa2:#ff7aa5;--morado:#7a1ed6;--azul:#3aa0f0;--amarillo:#ffd83a;--sans:"Inter",system-ui,sans-serif;--red:"Nunito",system-ui,sans-serif;--disp:"Bungee",system-ui,sans-serif;--mano:"Caveat",cursive}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;background:#05061a}
+body{font-family:var(--sans);color:#fff}
+/* escena 16:9 que cubre la pantalla */
+#escena{position:fixed;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%)}
+#pista{position:absolute;inset:0;background:#0b0a2a center/cover no-repeat}
+#bolos{position:absolute;inset:0;pointer-events:none}
+.bolo{position:absolute;width:var(--w);height:calc(var(--w)*2.7);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .5s .7s;filter:drop-shadow(0 calc(var(--w)*.12) calc(var(--w)*.15) #0008)}
+.bolo svg{width:100%;height:100%;display:block}
+.bolo.cae{opacity:0}
+#bola{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ff9cc0,#e0336f 45%,#7a0b3a 80%);box-shadow:inset -6px -8px 16px #0006,0 10px 18px #0007;opacity:0;pointer-events:none}
+#bola::after{content:"";position:absolute;width:12%;height:12%;border-radius:50%;background:#2a0612;top:28%;left:40%;box-shadow:16% 6% 0 #2a0612}
+/* marcador */
+#marcador{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);width:min(96vw,980px);z-index:10;background:#0d0d24;border:3px solid #22225a;border-radius:10px;padding:8px;box-shadow:0 18px 40px #000a,0 0 30px #3a3aff33}
+#marcador table{width:100%;border-collapse:separate;border-spacing:3px;font-family:var(--disp)}
+#marcador th{background:var(--rosa);color:#fff;font-size:clamp(11px,1.5vw,16px);font-weight:400;padding:4px 2px;border-radius:3px;text-shadow:0 1px 0 #a0124a}
+#marcador th.ahora{background:var(--morado)}
+#marcador th.nom{text-align:left;padding-left:10px}
+#marcador td{background:var(--azul);height:clamp(52px,7.4vh,74px);vertical-align:top;border-radius:3px;position:relative;color:#fff;font-size:clamp(14px,2vw,24px);text-align:center;text-shadow:0 2px 0 #0004}
+#marcador td.nom{background:var(--azul);font-size:clamp(18px,2.8vw,32px);text-align:left;padding:10px 10px 0;vertical-align:middle;width:16%}
+#marcador td.tot{background:var(--azul);font-size:clamp(22px,3.4vw,40px);vertical-align:middle;width:11%}
+#marcador .t1,#marcador .t2{position:absolute;top:0;height:50%;width:50%;display:grid;place-items:center;font-size:clamp(12px,1.7vw,20px)}
+#marcador .t1{left:0}#marcador .t2{right:0;background:var(--amarillo);color:#33103a;border-radius:0 3px 0 3px;text-shadow:none}
+#marcador .sum{position:absolute;bottom:3px;left:0;right:0}
+#marcador .nuevo{animation:brilloM 1s ease 2}
+@keyframes brilloM{50%{background:#fff;color:var(--morado)}}
+#marcador .pie{margin-top:3px;background:var(--rosa);border-radius:3px;padding:3px 10px;font-family:var(--disp);font-size:clamp(11px,1.4vw,15px)}
+/* cabecera */
+header{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:12px;z-index:30}
+.volver{display:inline-flex;align-items:center;gap:7px;color:#f6dfa4;background:#0b0a2acc;border:1px solid #e0bb6c55;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+/* pregunta */
+#preg{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 3vh);transform:translate(-50%,30px);width:min(94vw,720px);z-index:20;background:#12123acc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid #ff4f8688;border-radius:20px;padding:18px 20px 18px;opacity:0;pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1);box-shadow:0 20px 50px #000b}
+#preg.ver{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#preg .ronda{font:400 12px var(--disp);color:var(--amarillo);letter-spacing:.06em}
+#preg .tiro{float:right;font:700 12px var(--sans);color:#ffb3cb}
+#preg h3{font:800 clamp(18px,2.6vh,23px)/1.3 var(--red);margin:6px 0 14px}
+#ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ops button{background:#ffffff12;border:2px solid #ffffff30;color:#fff;border-radius:14px;padding:13px 12px;font:700 15.5px var(--red);cursor:pointer;text-align:left;transition:.2s}
+#ops button:hover{background:#ff4f8644;border-color:var(--rosa)}
+#ops button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+#escribir{display:flex;gap:10px}
+#escribir input{flex:1;background:#ffffff14;border:2px solid #ffffff40;border-radius:14px;color:#fff;font:700 17px var(--red);padding:12px 14px;outline:none;-webkit-user-select:text;user-select:text}
+#escribir input:focus{border-color:var(--rosa)}
+.btn{background:linear-gradient(180deg,#ff6e9c,#e0336f);color:#fff;border:none;border-radius:999px;padding:12px 22px;font:800 15px var(--sans);cursor:pointer;box-shadow:0 8px 20px #e0336f55}
+/* cartel del resultado */
+#cartel{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.4);z-index:25;font:400 clamp(44px,9vw,110px) var(--disp);color:var(--amarillo);text-shadow:0 0 20px #ff4f86,0 6px 0 #a0124a,0 0 60px #ff4f86aa;opacity:0;pointer-events:none;text-align:center;white-space:nowrap}
+#cartel small{display:block;font:800 clamp(16px,2.4vw,24px) var(--red);color:#fff;text-shadow:0 2px 8px #000;margin-top:8px;white-space:normal}
+#cartel.ver{animation:cartel 2.6s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes cartel{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+/* Alma */
+#alma{position:fixed;inset:0;z-index:40;background:#05061ad9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px);padding:20px;transition:opacity .5s}
+#alma.fuera{opacity:0;pointer-events:none}
+#capi{width:clamp(160px,22vh,240px);aspect-ratio:100/112;flex:none;transform-origin:50% 100%}
+#capi svg{width:100%;height:100%;overflow:visible}
+#capi .resp{transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scaleY(1.025)}}
+#capi .cara{display:none}
+#capi[data-cara="normal"] .c-normal,#capi[data-cara="feliz"] .c-feliz,#capi[data-cara="sorpresa"] .c-sorpresa,#capi[data-cara="picara"] .c-picara,#capi[data-cara="sonrojada"] .c-sonrojada{display:inline}
+#capi[data-cara="sonrojada"] .mejillas ellipse{fill:#ef7f9c;opacity:1}
+#capi.salta{animation:saltaA .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes saltaA{40%{transform:translateY(-22px)}}
+#globo{position:relative;width:min(60vw,500px);background:#fffdf8;border-radius:20px;padding:20px 22px 34px;box-shadow:0 14px 34px #0007;font:700 17px/1.45 var(--red);color:#4b2f2a;cursor:pointer;min-height:120px}
+#globo::before{content:"";position:absolute;left:-12px;top:50%;border:12px solid transparent;border-right-color:#fffdf8;border-left:0;transform:translateY(-50%)}
+#globo .nombre{position:absolute;left:16px;top:-11px;background:#e992ad;color:#fff;font:800 11.5px var(--sans);padding:3px 10px;border-radius:999px}
+#sigue{position:absolute;right:14px;bottom:8px;font:700 12px var(--sans);color:#e992ad;animation:bota 1s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(-3px)}}
+#elige{display:none;gap:10px;margin-top:14px;flex-wrap:wrap}
+#elige button{background:#fde3ea;color:#8e0d22;border:2px solid #e992ad;border-radius:999px;padding:10px 18px;font:800 15px var(--red);cursor:pointer}
+#aJugar{display:none;margin-top:14px}
+@media (max-width:700px){#alma{flex-direction:column}#globo::before{display:none}#globo{width:92vw}#ops{grid-template-columns:1fr}}
+/* final */
+#fin{position:fixed;inset:0;z-index:35;display:grid;place-items:center;background:#05061acc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .8s}
+#fin.ver{opacity:1;pointer-events:auto}
+#fin .caja{width:min(92vw,560px);text-align:center;padding:26px}
+#fin h2{font:400 clamp(30px,5vw,48px) var(--disp);color:var(--amarillo);text-shadow:0 0 20px #ff4f86}
+#fin .total{font:400 clamp(60px,10vw,110px) var(--disp);color:#fff;text-shadow:0 0 30px #3aa0f0}
+#fin p{font:700 18px/1.5 var(--red);color:#f3e8ff;margin-top:12px;white-space:pre-line}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
+#bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#05061a;color:#fff4e0;font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:#e0bb6c;display:inline-block;margin-top:16px;font:600 14px var(--sans)}
+</style>
+</head>
+<body>
+<div id="escena"><div id="pista"></div><div id="bolos"></div><div id="bola"></div></div>
+<div id="marcador"><table><thead><tr id="cab"></tr></thead><tbody><tr id="fila"></tr></tbody></table><div class="pie">🎳 Pista 13 · Amanda</div></div>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+
+<div id="preg">
+  <div><span class="ronda" id="pRonda"></span><span class="tiro" id="pTiro"></span></div>
+  <h3 id="pTxt"></h3>
+  <div id="ops"></div>
+  <div id="escribir"><input id="resp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe tu respuesta…"><button class="btn" id="lanzar">Lanzar 🎳</button></div>
+</div>
+<div id="cartel"></div>
+
+<div id="alma">
+  <div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
+                <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
+        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
+        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+        <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
+        <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
+        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
+        <!-- ojos y boca según la cara -->
+        <g class="cara c-normal c-sonrojada">
+          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
+        </g>
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- lacito -->
+        <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
+        <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
+        <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
+      </g>
+    </svg></div>
+  <div id="globo"><span class="nombre">Alma</span><div id="texto"></div><div id="elige"><button data-a="bien">Bien 😊</button><button data-a="enamorada">Enamorada 🥰</button></div><button class="btn" id="aJugar">¡A jugar! 🎳</button><span id="sigue">toca para seguir ▸</span></div>
+</div>
+
+<div id="fin"><div class="caja"><h2>¡Fin de la partida!</h2><div class="total" id="fTotal"></div><p id="fTxt"></p><button class="btn" id="verPista" style="margin-top:18px">Ver el marcador 🎳</button></div></div>
+<canvas id="confeti"></canvas>
+<div id="bloqueo"><div><div style="font-size:40px">🎳</div><h2>Aún no, amor</h2><p>La bolera abre el 14 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+
+<script>
+(() => {
+/* =================== ✏️ CONFIGURACIÓN =================== */
+const PISTA_IMG = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261214_041113_d59b3bbd-690b-4196-aa4f-c6c85273e806.png";
+// tipo "opciones": 4 opciones y "ok" = índice de la correcta (0-3)
+// tipo "escribir": "validas" = respuestas aceptadas (sin importar mayúsculas ni tildes)
+const PREGUNTAS = [
+  {
+    "tipo": "opciones",
+    "pregunta": "Pregunta de ejemplo 1",
+    "opciones": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ok": 1
+  },
+  {
+    "tipo": "escribir",
+    "pregunta": "Pregunta de ejemplo 2",
+    "validas": [
+      "sushi"
+    ]
+  },
+  {
+    "tipo": "opciones",
+    "pregunta": "Pregunta de ejemplo 3",
+    "opciones": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ok": 0
+  },
+  {
+    "tipo": "escribir",
+    "pregunta": "Pregunta de ejemplo 4",
+    "validas": [
+      "madrid"
+    ]
+  },
+  {
+    "tipo": "opciones",
+    "pregunta": "Pregunta de ejemplo 5",
+    "opciones": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ok": 2
+  },
+  {
+    "tipo": "escribir",
+    "pregunta": "Pregunta de ejemplo 6",
+    "validas": [
+      "azul"
+    ]
+  },
+  {
+    "tipo": "opciones",
+    "pregunta": "Pregunta de ejemplo 7",
+    "opciones": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "ok": 3
+  },
+  {
+    "tipo": "escribir",
+    "pregunta": "Pregunta de ejemplo 8",
+    "validas": [
+      "retiro"
+    ]
+  }
+];
+// dónde están los bolos de la pista 13 en la imagen (en % de la escena 16:9)
+const PINES = { x: 50, y: 62.3, ancho: 1.2 };   // y = base de la primera fila, ancho = ancho de un bolo
+/* ========================================================= */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const CLAVE = "amanda-dia14";
+const ABRE = Date.UTC(2026, 11, 14, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = { ronda: 0, marcos: [] };
+try { E = Object.assign(E, JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch (e) {}
+if (q.has("repetir")) E = { ronda: 0, marcos: [] };
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+$("#pista").style.backgroundImage = `url("${PISTA_IMG}")`;
+const R = PREGUNTAS.length;
+
+/* ---------- marcador ---------- */
+function marcador(nuevo) {
+  $("#cab").innerHTML = `<th class="nom">GAME 1</th>` + PREGUNTAS.map((_, i) => `<th class="${i === E.ronda && !E.final ? "ahora" : ""}">${i + 1}</th>`).join("") + `<th>TOT.</th>`;
+  let acum = 0;
+  $("#fila").innerHTML = `<td class="nom">AMANDA</td>` + PREGUNTAS.map((_, i) => { const m = E.marcos[i];
+    if (!m) return `<td></td>`;
+    acum += m.pts; const t1 = m.pts === 10 ? "" : "-", t2 = m.pts === 10 ? "X" : m.pts === 5 ? "5" : "-";
+    return `<td class="${i === nuevo ? "nuevo" : ""}"><span class="t1">${t1}</span><span class="t2">${t2}</span><span class="sum">${acum}</span></td>`; }).join("") + `<td class="tot">${acum}</td>`;
+  return acum;
+}
+
+/* ---------- bolos ---------- */
+const BOLO_SVG = `<svg viewBox="0 0 20 54"><defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#d9d9e3"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#b9b9c8"/></linearGradient></defs>
+<path d="M10 0C6.6 0 5.6 3.6 5.9 7.4c.3 3.4 1.4 5 1 7.6C6 19 1.6 24 1.6 34c0 9 2.6 15.5 4.4 20h8c1.8-4.5 4.4-11 4.4-20 0-10-4.4-15-5.3-19-.4-2.6.7-4.2 1-7.6C14.4 3.6 13.4 0 10 0Z" fill="url(#gb)"/>
+<path d="M6.6 14.2h6.8M6.4 16.6h7.2" stroke="#e0336f" stroke-width="1.5"/></svg>`;
+// filas desde la delantera (1) hasta la del fondo (4)
+const FORM = [[0], [-.5, .5], [-1, 0, 1], [-1.5, -.5, .5, 1.5]];
+const POS = []; FORM.forEach((fila, f) => fila.forEach((c) => POS.push({ f, c })));
+let pinEls = [];
+function ponerBolos() {
+  const B = $("#bolos"); B.innerHTML = ""; pinEls = [];
+  // pintar del fondo hacia delante
+  [...POS.keys()].sort((a, b) => POS[b].f - POS[a].f).forEach((i) => { const { f, c } = POS[i];
+    const esc = 1 - f * .05, w = PINES.ancho * esc;
+    const d = document.createElement("div"); d.className = "bolo"; d.innerHTML = BOLO_SVG;
+    d.style.setProperty("--w", w + "%"); d.style.width = w + "%"; d.style.height = "auto"; d.style.aspectRatio = "20/54";
+    d.style.left = PINES.x + c * PINES.ancho * 1.85 * esc - w / 2 + "%";
+    d.style.bottom = (100 - PINES.y) + f * PINES.ancho * .55 + "%";
+    B.appendChild(d); pinEls[i] = d; });
+}
+function tirarBolos(indices) {
+  indices.forEach((i, k) => { const d = pinEls[i], c = POS[i].c, dir = c === 0 ? (Math.random() < .5 ? -1 : 1) : Math.sign(c);
+    setTimeout(() => { d.style.transform = `translate(${dir * (20 + Math.random() * 60)}%, ${-10 - Math.random() * 30}%) rotate(${dir * (70 + Math.random() * 40)}deg)`; d.classList.add("cae"); }, k * 45 + POS[i].f * 70); });
+}
+// 3 formas de dejar 5 bolos de pie (índices de los que caen)
+const DEJA5 = [ [0, 1, 2, 4, 7], [0, 2, 5, 8, 9], [0, 1, 3, 4, 6] ];
+
+/* ---------- la bola ---------- */
+async function lanzar(destino) {   // destino: "pleno" | "medio" | "izq" | "der"
+  const bola = $("#bola"), w0 = 8, w1 = PINES.ancho * 1.5, iniY = 104, finY = PINES.y - .6;
+  const borde = (y) => 6.6 + (27 - 6.6) * (y - finY) / (100 - finY);      // media anchura de la pista a esa altura
+  const canal = destino === "izq" ? -1 : destino === "der" ? 1 : 0, desvio = destino === "medio" ? (Math.random() < .5 ? -1.6 : 1.6) : 0;
+  bola.style.opacity = 1; ruidoRodar(1.6);
+  const t0 = performance.now(), D = 1700;
+  await new Promise((ok) => (function paso(t) {
+    const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 1.7);
+    const y = iniY + (finY - iniY) * e, w = w0 + (w1 - w0) * e;
+    const x = canal ? PINES.x + canal * (borde(y) + .6) * Math.min(1, e * 2.2) : PINES.x + desvio * e;
+    bola.style.width = w + "%"; bola.style.left = x - w / 2 + "%"; bola.style.top = `calc(${y}% - ${w * 1.6}%)`;
+    bola.style.transform = `rotate(${p * 900}deg)`;
+    if (p < 1) requestAnimationFrame(paso); else ok(); })(t0));
+  bola.style.transition = "opacity .25s"; bola.style.opacity = 0;
+}
+/* ---------- sonidos ---------- */
+let ac; function audio() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; }
+function ruido(dur, filtroHz, vol) { try { const a = audio(), b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "lowpass"; f.frequency.value = filtroHz; g.gain.value = vol; s.connect(f).connect(g).connect(a.destination); s.start(); } catch (e) {} }
+const ruidoRodar = (d) => ruido(d, 300, .5);
+const choque = (fuerte) => { ruido(.6, 2600, fuerte ? .9 : .5); setTimeout(() => ruido(.4, 1800, fuerte ? .6 : .3), 90); };
+function fanfarria() { try { const a = audio(); [523, 659, 784, 1046].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + i * .12; o.type = "triangle"; o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .55); }); } catch (e) {} }
+function bajon() { try { const a = audio(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = "sawtooth"; o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(110, t + .6);
+  g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.0001, t + .7); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .72); } catch (e) {} }
+
+async function cartel(txt, sub) { const c = $("#cartel"); c.innerHTML = txt + (sub ? `<small>${sub}</small>` : ""); c.classList.remove("ver"); void c.offsetWidth; c.classList.add("ver"); await espera(2700); }
+
+/* ---------- rondas ---------- */
+const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, "").replace(/\s+/g, " ").trim();
+let tiro = 1, ocupado = false;
+function mostrarPregunta() {
+  const P = PREGUNTAS[E.ronda]; tiro = 1;
+  $("#pRonda").textContent = `RONDA ${E.ronda + 1} DE ${R}`; $("#pTiro").textContent = "1.er tiro"; $("#pTxt").textContent = P.pregunta;
+  if (P.tipo === "opciones") { $("#ops").style.display = ""; $("#escribir").style.display = "none";
+    $("#ops").innerHTML = P.opciones.map((o, i) => `<button data-i="${i}">${["A", "B", "C", "D"][i]}. ${o}</button>`).join("");
+    $$("#ops button").forEach((b) => b.onclick = () => responder(+b.dataset.i === P.ok, b)); }
+  else { $("#ops").style.display = "none"; $("#escribir").style.display = ""; $("#resp").value = ""; setTimeout(() => $("#resp").focus(), 400); }
+  ponerBolos(); $("#preg").classList.add("ver");
+}
+$("#lanzar").onclick = () => { const v = norm($("#resp").value); if (!v) return; const P = PREGUNTAS[E.ronda];
+  responder(P.validas.some((a) => norm(a) === v || (norm(a).length > 3 && v.includes(norm(a))))); };
+$("#resp").onkeydown = (e) => { if (e.key === "Enter") $("#lanzar").onclick(); };
+
+async function responder(bien, boton) {
+  if (ocupado) return; ocupado = true; $("#preg").classList.remove("ver"); await espera(450);
+  if (tiro === 1) {
+    if (bien) { await lanzar("pleno"); choque(true); tirarBolos([...POS.keys()]); await espera(900); fanfarria(); confeti(); await cartel("¡STRIKE!", "¡Correcto a la primera! +10 🎳"); return cerrar(10); }
+    const lado = Math.random() < .5 ? "izq" : "der"; E.lado1 = lado;
+    await lanzar(lado); bajon(); await cartel("¡AL CANAL!", "Mmm… esa no era 🙈 ¡Te queda otro tiro!");
+    tiro = 2; $("#pTiro").textContent = "2.º tiro"; if (boton) boton.disabled = true; else { $("#resp").value = ""; setTimeout(() => $("#resp").focus(), 400); }
+    ocupado = false; $("#preg").classList.add("ver"); return;
+  }
+  if (bien) { await lanzar("medio"); choque(false); tirarBolos(DEJA5[Math.floor(Math.random() * 3)]); await espera(1100); fanfarria(); await cartel("¡5 BOLOS!", "¡Correcto en el segundo tiro! +5"); return cerrar(5); }
+  await lanzar(E.lado1 === "izq" ? "der" : "izq"); bajon();
+  const P = PREGUNTAS[E.ronda], sol = P.tipo === "opciones" ? P.opciones[P.ok] : P.validas[0];
+  await cartel("¡OTRA VEZ AL CANAL!", `La respuesta era: ${sol} 😅`); cerrar(0);
+}
+async function cerrar(pts) {
+  E.marcos[E.ronda] = { pts }; const n = E.ronda; E.ronda++; guardar(); marcador(n); ocupado = false;
+  await espera(900);
+  if (E.ronda >= R) return terminar(); mostrarPregunta(); marcador();
+}
+function terminar() {
+  E.final = true; guardar(); const tot = marcador();
+  $("#fTotal").textContent = tot + " / " + R * 10;
+  $("#fTxt").textContent = "¡Partida terminada! ❤️";
+  $("#fin").classList.add("ver"); confeti(); fanfarria();
+}
+$("#verPista").onclick = () => $("#fin").classList.remove("ver");
+
+/* ---------- Alma ---------- */
+const GUION = [
+  ["feliz", "¡Hola, Amanda! ¿Cómo estás? 💕", "elige"],
+  ["*"],
+  ["picara", "Hoy tenemos un lugar que ustedes visitan muy a menudo… y seguro estoy de que lo visitarán varias veces más en enero 😏🎳"],
+  ["feliz", "Hoy traemos un juego divertido para ti… y de paso comprobaremossss qué tan bien conoces a tu noviecito, ese que tanto dices que amas 😌"],
+  ["normal", "Las reglas son fáciles: la partida tiene <b>" + PREGUNTAS.length + " rondas</b>. En cada ronda te haré una pregunta sobre Francis."],
+  ["sorpresa", "Unas tienen <b>4 opciones</b> y en otras tendrás que <b>escribir</b> la respuesta. Al responder, ¡lanzas la bola! 🎳"],
+  ["feliz", "Si aciertas a la primera… <b>¡STRIKE!</b> 10 puntos.<br>Si aciertas en el segundo tiro: <b>5 puntos</b>.<br>Si fallas las dos… cero 🙈"],
+  ["picara", "Ah, y no sabrás si acertaste hasta que veas caer los bolos… ¡Mucha suerte, guapa!"],
+];
+const RESP_ANIMO = { bien: "¡Qué bien! Me alegra muchísimo 😊 Tú siempre iluminas cualquier lugar al que llegas… ¡hasta esta bolera! ✨",
+  enamorada: "¡Aaay, qué bonito! 🥰 Se te nota en la sonrisa… y no me extraña, ¡alguien por ahí está igual de loquito por ti!" };
+let paso = -1, escribiendo = null;
+function decir() {
+  paso++; let [cara, t, modo] = GUION[paso];
+  if (cara === "*") { cara = E.animo === "enamorada" ? "sonrojada" : "feliz"; t = RESP_ANIMO[E.animo || "bien"]; }
+  const capi = $("#capi"), tx = $("#texto"); capi.dataset.cara = cara; capi.classList.remove("salta"); void capi.offsetWidth; capi.classList.add("salta");
+  const plano = t.replace(/<br>/g, "\n").replace(/<[^>]+>/g, ""); let i = 0; clearInterval(escribiendo); tx.style.whiteSpace = "pre-line"; tx.textContent = "";
+  escribiendo = setInterval(() => { i += 2; tx.textContent = plano.slice(0, i); if (i >= plano.length) { clearInterval(escribiendo); escribiendo = null; tx.innerHTML = t; } }, 22);
+  const ultimo = paso === GUION.length - 1;
+  $("#elige").style.display = modo === "elige" ? "flex" : "none"; $("#sigue").style.display = ultimo || modo === "elige" ? "none" : ""; $("#aJugar").style.display = ultimo ? "inline-block" : "none";
+}
+$("#globo").onclick = (e) => { if (e.target.closest("button")) return;
+  if (escribiendo) { clearInterval(escribiendo); escribiendo = null; $("#texto").innerHTML = paso === 1 ? RESP_ANIMO[E.animo || "bien"] : GUION[paso][1]; return; }
+  if (GUION[paso][2] === "elige") return; if (paso < GUION.length - 1) decir(); };
+$$("#elige button").forEach((b) => b.onclick = () => { E.animo = b.dataset.a; guardar(); decir(); });
+$("#aJugar").onclick = () => { $("#alma").classList.add("fuera"); mostrarPregunta(); };
+
+/* ---------- arranque ---------- */
+marcador(); ponerBolos();
+if (E.final) { $("#alma").classList.add("fuera"); terminar(); }
+else if (E.ronda > 0) { $("#alma").classList.add("fuera"); mostrarPregunta(); }
+else decir();
+
+function confeti() {
+  const c = $("#confeti"), x = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#ffd83a", "#ff4f86", "#fff", "#3aa0f0", "#7a1ed6"];
+  const P = Array.from({ length: 160 }, () => ({ x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 17, vy: -Math.random() * 15 - 4, r: Math.random() * 6 + 3, c: cols[Math.floor(Math.random() * 5)], a: Math.random() * 6 }));
+  let n = 0; (function f() { x.clearRect(0, 0, c.width, c.height);
+    P.forEach((p) => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += .15; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
+    if (++n < 200) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height); })();
+}
+})();
+</script>
+</body>
+</html>
