@@ -17,7 +17,7 @@ body{font-family:var(--sans);color:#fff}
 #escena{position:fixed}
 #fondo{position:absolute;inset:0;background:#2a1a12 center/cover no-repeat}
 #fondoBlur{position:fixed;inset:0;background:center/cover no-repeat;filter:blur(24px) brightness(.6);transform:scale(1.1)}
-#foto{position:absolute;object-fit:cover;box-shadow:0 4px 10px #0006;transform:rotate(var(--r,0deg))}
+#foto{position:absolute;object-fit:cover;object-position:60% 50%;border:3px solid #fff;box-shadow:0 4px 10px #0006;transform:rotate(var(--r,0deg))}
 #lienzo{position:absolute;touch-action:none;cursor:crosshair;background:#fff;box-shadow:inset 0 0 0 1px #0001}
 /* herramientas "como Paint" alrededor */
 .barra{position:fixed;z-index:10;display:flex;gap:8px;background:#2a1a12d9;border:1px solid #e0bb6c55;border-radius:18px;padding:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px #0008}
@@ -110,7 +110,7 @@ Tienes lápiz, pinceles, spray, el bote de pintura, la goma y todos los colores 
 const FONDO = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261215_034039_5533bf8a-c98c-437f-8516-c9a4227b8940.png";            // estudio (Higgsfield)
 const HERRAMIENTAS_IMG = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261215_034052_d0f3ad11-7c96-4413-9c2c-84b28bfd68db.png";  // hoja de herramientas 4×2 sobre azul (Higgsfield)
 const FOTO = "assets/dia15-foto.jpg";
-const POS_FOTO = {"x": 23.0, "y": 41.0, "w": 14.4, "h": 19.2, "giro": 0};       // % de la escena: x, y, w, h, giro
+const POS_FOTO = {"x": 23.9, "y": 38.6, "w": 12.7, "h": 26.0, "giro": -1.5};       // % de la escena: x, y, w, h, giro
 const POS_LIENZO = {"x": 45.8, "y": 15.9, "w": 36.2, "h": 48.6};   // % de la escena: x, y, w, h
 const MENSAJE = "Sea como sea que te haya quedado… para mí ya es mi cuadro favorito ❤️";
 /* ========================================== */
