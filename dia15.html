@@ -17,7 +17,7 @@ body{font-family:var(--sans);color:#fff}
 #escena{position:fixed}
 #fondo{position:absolute;inset:0;background:#2a1a12 center/cover no-repeat}
 #fondoBlur{position:fixed;inset:0;background:center/cover no-repeat;filter:blur(24px) brightness(.6);transform:scale(1.1)}
-#foto{position:absolute;object-fit:cover;object-position:60% 50%;border:3px solid #fff;box-shadow:0 4px 10px #0006;transform:rotate(var(--r,0deg))}
+#foto{position:absolute;object-fit:cover;object-position:60% 50%;box-shadow:0 1px 3px #0004;transform:rotate(var(--r,0deg))}
 #lienzo{position:absolute;touch-action:none;cursor:crosshair;background:#fff;box-shadow:inset 0 0 0 1px #0001}
 /* herramientas "como Paint" alrededor */
 .barra{position:fixed;z-index:10;display:flex;gap:8px;background:#2a1a12d9;border:1px solid #e0bb6c55;border-radius:18px;padding:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px #0008}
@@ -106,11 +106,11 @@ Hope you enjoy it, good luck!</p>
 <script>
 (() => {
 /* ============ ✏️ CONFIGURACIÓN ============ */
-const FONDO = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261215_034039_5533bf8a-c98c-437f-8516-c9a4227b8940.png";            // estudio (Higgsfield)
+const FONDO = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261215_062113_06666c01-ce1c-4ba2-885a-cd9b062d2e8e.png";            // estudio (Higgsfield)
 const HERRAMIENTAS_IMG = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261215_034052_d0f3ad11-7c96-4413-9c2c-84b28bfd68db.png";  // hoja de herramientas 4×2 sobre azul (Higgsfield)
 const FOTO = "assets/dia15-foto.jpg";
-const POS_FOTO = {"x": 24.7, "y": 39.4, "w": 11.0, "h": 25.5, "giro": 0};       // % de la escena: x, y, w, h, giro
-const POS_LIENZO = {"x": 45.8, "y": 15.9, "w": 36.2, "h": 48.6};   // % de la escena: x, y, w, h
+const POS_FOTO = {"x": 23.7, "y": 36.2, "w": 13.9, "h": 32.5, "giro": 0};       // % de la escena: x, y, w, h, giro
+const POS_LIENZO = {"x": 45.6, "y": 14.6, "w": 36.3, "h": 51.9};   // % de la escena: x, y, w, h
 const MENSAJE = "Sea como sea que te haya quedado… para mí ya es mi cuadro favorito ❤️";
 /* ========================================== */
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -123,7 +123,7 @@ if (q.has("repetir")) E = {};
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) { try { delete E.borrador; localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (x) {} } };
 
 // cámara: el lienzo y la foto ocupan casi toda la pantalla
-const CAJA = { x0: 21, x1: 83, y0: 13, y1: 68 };   // zona de la escena que debe verse (en %)
+const CAJA = { x0: 21, x1: 83, y0: 12, y1: 70 };   // zona de la escena que debe verse (en %)
 function encuadrar() {
   const vw = innerWidth, vh = innerHeight, movil = vw < 760;
   const libreX = vw - (movil ? 16 : 2 * 96), libreY = vh - (movil ? 200 : 150);
