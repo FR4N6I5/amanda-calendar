@@ -48,7 +48,7 @@ window.CALENDARIO = {
     { dia: 13, tipo: "experiencia", titulo: "Día 13 ✨", texto: "Esta noche el cielo tiene algo para ti… ¿lo descubres? 🌙", archivo: "dia13.html", boton: "Mirar las estrellas ✨" },
     { dia: 14, tipo: "experiencia", titulo: "Día 14 🎳", texto: "Esta noche toca bolos en la pista 13… ¿cuánto conoces a tu novio? 🎳", archivo: "dia14.html", boton: "Entrar a la bolera 🎳" },
     { dia: 15, tipo: "experiencia", titulo: "Día 15 🎨", texto: "Hoy el estudio es tuyo… ¿te animas a pintar? 🖌️", archivo: "dia15.html", boton: "Entrar al estudio 🎨",
-      carta: { pintura: true, requiere: "amanda-dia15", titulo: "Tu cuadro 🖼️", texto: "Sea como sea que te haya quedado… para mí ya es mi cuadro favorito ❤️\n\nFrancis" } },
+      carta: { pintura: true, requiere: "amanda-dia15", titulo: "Tu cuadro 🖼️", texto: "Pintado por Amanda ❤️" } },
     { dia: 16, tipo: "plan",    titulo: "Cita de chocolate caliente", texto: "Hoy (o cuando quieras) salimos por chocolate caliente y a ver luces de Navidad." },
     { dia: 17, tipo: "voz",     titulo: "Otra nota de voz", texto: "Porque sé que te gustan 😊", archivo: "" },
     { dia: 18, tipo: "vale",    titulo: "Vale por un 'tienes razón'", texto: "Úsalo con sabiduría. Solo hay uno." },

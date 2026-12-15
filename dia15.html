@@ -229,13 +229,20 @@ $("#empezar").onclick = () => $("#intro").classList.add("fuera");
 function mostrarFin() {
   $("#cuadro").src = E.pintura; $("#finTxt").textContent = MENSAJE; $("#fin").classList.remove("fuera");
 }
-$("#terminar").onclick = () => {
-  // versión pequeña para guardar (y para el regalo bajo el árbol)
-  const c = document.createElement("canvas"), s = Math.min(1, 1000 / W); c.width = W * s; c.height = H * s; c.getContext("2d").drawImage(lz, 0, 0, c.width, c.height);
+function firmar(c) {   // "US ❤️" en la esquina de abajo a la derecha
+  const g = c.getContext("2d"), t = Math.round(c.height * .075);
+  g.font = `700 ${t}px Caveat, cursive`; g.textAlign = "right"; g.textBaseline = "alphabetic";
+  g.lineWidth = t * .14; g.strokeStyle = "#ffffffcc"; g.strokeText("US ❤️", c.width - t * .5, c.height - t * .45);
+  g.fillStyle = "#8e0d22"; g.fillText("US ❤️", c.width - t * .5, c.height - t * .45);
+}
+$("#terminar").onclick = async () => {
+  try { await document.fonts.load("700 40px Caveat"); } catch (e) {}
+  // versión pequeña para guardar (y para el regalo bajo el árbol), firmada "US ❤️"
+  const c = document.createElement("canvas"), s = Math.min(1, 1000 / W); c.width = W * s; c.height = H * s; c.getContext("2d").drawImage(lz, 0, 0, c.width, c.height); firmar(c);
   E.pintura = c.toDataURL("image/jpeg", .85); E.final = true; guardar(); mostrarFin();
 };
 $("#seguir").onclick = () => $("#fin").classList.add("fuera");
-$("#guardarImg").onclick = () => { const a = document.createElement("a"); a.href = lz.toDataURL("image/png"); a.download = "mi-cuadro-dia15.png"; a.click(); };
+$("#guardarImg").onclick = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(lz, 0, 0); firmar(c); const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "mi-cuadro-dia15.png"; a.click(); };
 if (E.final && E.pintura) { $("#intro").classList.add("fuera"); mostrarFin(); }
 else if (E.borrador) $("#intro").classList.add("fuera");
 })();
