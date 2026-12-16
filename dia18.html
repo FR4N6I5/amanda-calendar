@@ -116,19 +116,18 @@ const AVION = (c) => `<svg viewBox="0 0 64 64"><path d="M60 32c0-2-2-3-4-3H40L26
 function avion(ll, nombre, color) {
   return L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="avionM"><div class="giro">${AVION(color)}</div><div class="nom" style="background:${color}">${nombre}</div></div>`, iconSize: [0, 0] }), interactive: false, zIndexOffset: 1000 }).addTo(mapa);
 }
-// vuelo por una curva, con estela
+// vuelo en línea recta, despacio, con estela
 function volar(m, desde, hasta, ms = 3200) {
+  ms *= 1.7;
   return new Promise((ok) => {
     const a = L.latLng(desde), b = L.latLng(hasta);
-    const medio = L.latLng((a.lat + b.lat) / 2 + Math.abs(b.lng - a.lng) * .18, (a.lng + b.lng) / 2);
-    const punto = (t) => L.latLng((1 - t) ** 2 * a.lat + 2 * (1 - t) * t * medio.lat + t * t * b.lat, (1 - t) ** 2 * a.lng + 2 * (1 - t) * t * medio.lng + t * t * b.lng);
     const estela = L.polyline([a], { color: m.options.colorEstela, weight: 3, dashArray: "6 8", opacity: .85 }).addTo(mapa);
+    const A = mapa.latLngToContainerPoint(a), B = mapa.latLngToContainerPoint(b);
+    const ang = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, g = m.getElement()?.querySelector(".giro"); if (g) g.style.transform = `rotate(${ang}deg)`;
     const t0 = performance.now(); ruidoAvion(ms);
     (function paso(now) {
-      const t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      const p = punto(e), p2 = punto(Math.min(1, e + .01)); m.setLatLng(p); estela.addLatLng(p);
-      const A = mapa.latLngToContainerPoint(p), B = mapa.latLngToContainerPoint(p2);
-      const ang = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, g = m.getElement()?.querySelector(".giro"); if (g) g.style.transform = `rotate(${ang}deg)`;
+      const t = Math.min(1, (now - t0) / ms), e = t < .15 ? t * t / .3 : t > .85 ? 1 - (1 - t) * (1 - t) / .3 : (t - .075) / .85;   // arranca y aterriza suave, en medio velocidad constante
+      const p = L.latLng(a.lat + (b.lat - a.lat) * e, a.lng + (b.lng - a.lng) * e); m.setLatLng(p); estela.addLatLng(p);
       if (t < 1) requestAnimationFrame(paso); else ok(); })(t0);
   });
 }
