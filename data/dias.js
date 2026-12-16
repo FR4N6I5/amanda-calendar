@@ -50,7 +50,7 @@ window.CALENDARIO = {
     { dia: 15, tipo: "experiencia", titulo: "Día 15 🎨", texto: "Hoy el estudio es tuyo… ¿te animas a pintar? 🖌️", archivo: "dia15.html", boton: "Entrar al estudio 🎨",
       carta: { pintura: true, requiere: "amanda-dia15", titulo: "Tu cuadro 🖼️", texto: "Pintado por Amanda ❤️" } },
     { dia: 16, tipo: "experiencia", titulo: "Día 16 🌊", texto: "Algo llegó a la orilla esta mañana… 🍾", archivo: "dia16.html", boton: "Ir a la playa 🌊",
-      carta: { titulo: "Para ti, Amanda 💌", texto: "Si el mar te pudo entregar esta carta, ¿por qué no te puede traer conmigo también?\n\nSolo Dios sabe lo mucho que te extraño y la falta que me hace sentirte en mis brazos…\n\nTe pienso todo el tiempo, Amanda. Y aunque me preguntaras cuántas veces al día, no sabría decirte… quizás te diría que una vez, porque viniste y nunca te fuiste.\n\nForever yours,\n\nFrancis", requiere: "amanda-dia16", campo: "final" } },
+      carta: { titulo: "Para mi Amanda 💌", texto: "Si el mar te pudo entregar esta carta, ¿por qué no te puede traer conmigo también?\n\nSolo Dios sabe lo mucho que te extraño y la falta que me hace sentirte en mis brazos…\n\nTe pienso todo el tiempo, Amanda. Y aunque me preguntaras cuántas veces al día, no sabría decirte… quizás te diría que una vez, porque viniste y nunca te fuiste.\n\nForever yours,\n\nFrancis", requiere: "amanda-dia16", campo: "final" } },
     { dia: 17, tipo: "voz",     titulo: "Otra nota de voz", texto: "Porque sé que te gustan 😊", archivo: "" },
     { dia: 18, tipo: "vale",    titulo: "Vale por un 'tienes razón'", texto: "Úsalo con sabiduría. Solo hay uno." },
     { dia: 19, tipo: "carta",   titulo: "Nuestros planes para el próximo año", texto: "Lugares a los que quiero ir contigo:\n• \n• \n• " },
