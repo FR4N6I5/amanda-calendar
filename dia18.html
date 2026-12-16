@@ -39,6 +39,8 @@ body{font-family:var(--sans)}
 .corazon{font-size:34px;filter:drop-shadow(0 3px 4px #0005);animation:late 1.2s ease-in-out infinite;transform:translate(-50%,-50%)}
 @keyframes late{50%{transform:translate(-50%,-50%) scale(1.18)}}
 .avionM{position:relative;transform:translate(-50%,-50%)}
+.vueloCapa{position:fixed;left:0;top:0;z-index:450;pointer-events:none;will-change:transform}
+.estelaCapa{position:fixed;inset:0;width:100%;height:100%;z-index:440;pointer-events:none;overflow:visible}
 .avionM svg{width:46px;height:46px;display:block;filter:drop-shadow(0 4px 4px #0005)}
 .avionM .nom{position:absolute;left:50%;top:44px;transform:translateX(-50%);font:800 12px var(--sans);color:#fff;padding:3px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px #0004}
 /* la foto */
@@ -105,7 +107,7 @@ const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const L_ = {
-  cuba: [23.11, -82.37], quito: [-0.18, -78.47], houston: [29.76, -95.37], madrid: [40.42, -3.70],
+  cuba: [20.887, -76.263], quito: [-0.18, -78.47], houston: [29.76, -95.37], madrid: [40.42, -3.70],
 };
 const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, keyboard: false, zoomSnap: 0.25, worldCopyJump: false })
   .setView(L_.cuba, 5);
@@ -116,19 +118,26 @@ const AVION = (c) => `<svg viewBox="0 0 64 64"><path d="M60 32c0-2-2-3-4-3H40L26
 function avion(ll, nombre, color) {
   return L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="avionM"><div class="giro">${AVION(color)}</div><div class="nom" style="background:${color}">${nombre}</div></div>`, iconSize: [0, 0] }), interactive: false, zIndexOffset: 1000 }).addTo(mapa);
 }
-// vuelo en línea recta, despacio, con estela
+// vuelo en línea recta y suave: durante el vuelo el avión se mueve en una capa propia (sin saltos de píxel)
 function volar(m, desde, hasta, ms = 3200) {
   ms *= 1.7;
   return new Promise((ok) => {
-    const a = L.latLng(desde), b = L.latLng(hasta);
-    const estela = L.polyline([a], { color: m.options.colorEstela, weight: 3, dashArray: "6 8", opacity: .85 }).addTo(mapa);
-    const A = mapa.latLngToContainerPoint(a), B = mapa.latLngToContainerPoint(b);
-    const ang = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, g = m.getElement()?.querySelector(".giro"); if (g) g.style.transform = `rotate(${ang}deg)`;
+    const a = L.latLng(desde), b = L.latLng(hasta), A = mapa.latLngToContainerPoint(a), B = mapa.latLngToContainerPoint(b);
+    const ang = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI;
+    const el = m.getElement(); el.style.visibility = "hidden";
+    const capa = document.createElement("div"); capa.className = "vueloCapa"; capa.innerHTML = el.innerHTML; capa.querySelector(".giro").style.transform = `rotate(${ang}deg)`; document.body.appendChild(capa);
+    const ns = "http://www.w3.org/2000/svg", lienzo = document.createElementNS(ns, "svg"); lienzo.setAttribute("class", "estelaCapa"); const ln = document.createElementNS(ns, "line");
+    Object.entries({ x1: A.x, y1: A.y, x2: A.x, y2: A.y, stroke: m.options.colorEstela, "stroke-width": 3, "stroke-dasharray": "6 8", "stroke-linecap": "round" }).forEach(([k, v]) => ln.setAttribute(k, v)); lienzo.appendChild(ln); document.body.appendChild(lienzo);
     const t0 = performance.now(); ruidoAvion(ms);
     (function paso(now) {
-      const t = Math.min(1, (now - t0) / ms), e = t < .15 ? t * t / .255 : t > .85 ? 1 - (1 - t) * (1 - t) / .255 : (t - .075) / .85;   // arranca y aterriza suave, en medio velocidad constante
-      const p = L.latLng(a.lat + (b.lat - a.lat) * e, a.lng + (b.lng - a.lng) * e); m.setLatLng(p); estela.addLatLng(p);
-      if (t < 1) requestAnimationFrame(paso); else ok(); })(t0);
+      const t = Math.min(1, (now - t0) / ms), e = t < .15 ? t * t / .255 : t > .85 ? 1 - (1 - t) * (1 - t) / .255 : (t - .075) / .85;
+      const x = A.x + (B.x - A.x) * e, y = A.y + (B.y - A.y) * e;
+      capa.style.transform = `translate3d(${x}px, ${y}px, 0)`; ln.setAttribute("x2", x); ln.setAttribute("y2", y);
+      if (t < 1) return requestAnimationFrame(paso);
+      // al aterrizar: el avión y la estela pasan al mapa
+      m.setLatLng(b); const gg = el.querySelector(".giro"); if (gg) gg.style.transform = `rotate(${ang}deg)`; el.style.visibility = ""; capa.remove(); lienzo.remove();
+      L.polyline([a, b], { color: m.options.colorEstela, weight: 3, dashArray: "6 8", opacity: .85, interactive: false }).addTo(mapa);
+      ok(); })(t0);
   });
 }
 let ac; function ruidoAvion(ms) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
@@ -142,9 +151,9 @@ let paso = 0, corazon, mA, mF;
 const ROSA = "#e0336f", AZUL = "#2f6fb0";
 function inicio() {
   corazon = L.marker(L_.cuba, { icon: L.divIcon({ className: "", html: `<div class="corazon">❤️</div>`, iconSize: [0, 0] }), interactive: false }).addTo(mapa);
-  lugar(L_.cuba, "Cuba", "#c9a14f");
+  lugar(L_.cuba, "Holguín, Cuba", "#c9a14f");
   anio("2019", "Cuba");
-  narrar("Todo empezó aquí… en Cuba, en 2019. 🇨🇺<br>Dos chicos que todavía no sabían todo lo que vendría.");
+  narrar("Todo empezó aquí… en Holguín, Cuba, en 2019. 🇨🇺<br>Dos chicos que todavía no sabían todo lo que vendría.");
 }
 $("#seguir").onclick = async () => {
   $("#seguir").disabled = true; paso++;
