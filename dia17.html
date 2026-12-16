@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#1a0b2e">
+<title>Día 17 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* DÍA 17 — La máquina del tiempo ⏳ · localStorage "amanda-dia17" {etapa, presente:[], futuro:[], final} */
+:root{--fr:"Fraunces",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad;--crema:#fff8ec}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);background:#14072a;color:var(--crema)}
+#fondo{position:fixed;inset:0;background:radial-gradient(80% 60% at 50% 40%,#3b1660 0%,#1d0a36 55%,#0c0418 100%)}
+#estrellas{position:fixed;inset:0;pointer-events:none}
+.est{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tit 3s ease-in-out infinite}
+@keyframes tit{50%{opacity:.2}}
+/* reloj gigante de fondo */
+#esfera{position:fixed;left:50%;top:50%;width:min(130vh,130vw);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.13;pointer-events:none}
+#esfera svg{width:100%;height:100%;animation:gira 120s linear infinite}
+#aguja1,#aguja2{transform-origin:200px 200px}
+#aguja1{animation:gira 14s linear infinite}#aguja2{animation:gira 3s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:30}
+.volver{display:inline-flex;align-items:center;gap:7px;color:#fff;background:#ffffff14;border:1px solid #fff5;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none;backdrop-filter:blur(6px)}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+/* barra de etapas */
+#etapas{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:20}
+.et{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px;border:1px solid #ffffff33;color:#ffffff88;background:#ffffff0a;transition:.4s}
+.et.ahora{color:#2a0610;background:var(--oro);border-color:var(--oro);box-shadow:0 0 18px #e0bb6c88}
+.et.hecha{color:var(--oro);border-color:#e0bb6c88}
+@media (max-width:640px){#etapas{top:calc(env(safe-area-inset-top) + 58px)}.et{padding:6px 9px;font-size:10px}}
+/* la máquina */
+#maquina{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:5;transition:opacity .6s}
+#maquina.fuera{opacity:0;pointer-events:none}
+#portal{position:relative;width:min(46vh,72vw);aspect-ratio:1;margin:0 auto;border-radius:50%;background:conic-gradient(from 0deg,#e0bb6c,#8e0d22,#e992ad,#3b1660,#e0bb6c);padding:14px;box-shadow:0 0 60px #e992ad55,0 0 0 3px #e0bb6c inset}
+#portal::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dashed #e0bb6c88;animation:gira 30s linear infinite}
+#portalIn{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#2b0f4c 0%,#160626 70%);display:grid;place-items:center;box-shadow:inset 0 0 40px #000c;position:relative;overflow:hidden}
+#portalIn::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#ffffff08 0 8deg,#0000 8deg 16deg);animation:gira 40s linear infinite}
+#anio{position:relative;font:600 clamp(44px,9vh,84px) var(--fr);color:var(--oro);text-shadow:0 0 24px #e0bb6caa;font-variant-numeric:tabular-nums}
+#destino{position:relative;font:700 12px var(--sans);letter-spacing:.3em;color:#fff9;margin-top:-6px}
+#palanca{margin-top:26px;background:linear-gradient(#f1d48f,#c9993f);color:#2a0610;border:none;border-radius:999px;padding:14px 28px;font:800 16px var(--sans);cursor:pointer;box-shadow:0 10px 26px #0008,0 0 0 3px #ffffff22;transition:transform .15s}
+#palanca:hover{transform:translateY(-2px)}#palanca:active{transform:translateY(1px)}
+#titulo{margin-bottom:22px}
+#titulo small{font:700 11px var(--sans);letter-spacing:.3em;color:var(--rosa)}
+#titulo h1{font:500 clamp(26px,4vh,40px) var(--fr);font-style:italic}
+/* viaje */
+#viaje{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;display:grid;place-items:center;overflow:hidden}
+#viaje.on{opacity:1}
+#tunel{position:absolute;width:300vmax;height:300vmax;border-radius:50%;background:repeating-conic-gradient(#e0bb6c 0 4deg,#3b1660 4deg 12deg,#e992ad 12deg 15deg,#14072a 15deg 24deg);filter:blur(1px);animation:gira 1.2s linear infinite}
+#tunel2{position:absolute;inset:0;background:radial-gradient(circle,#fff 0%,#fff0 6%,#14072a00 30%,#14072a 70%)}
+#viajeAnio{position:relative;font:600 clamp(60px,14vh,140px) var(--fr);color:#fff;text-shadow:0 0 30px #e0bb6c}
+#flash{position:fixed;inset:0;background:#fff;z-index:41;opacity:0;pointer-events:none}
+/* tarjetas de etapa */
+.etapa{position:fixed;left:50%;top:52%;width:min(94vw,640px);max-height:84vh;overflow:auto;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;z-index:10;background:linear-gradient(#fffaf2,#f6ecdc);color:#4b2f2a;border-radius:22px;padding:20px 24px 20px;box-shadow:0 30px 80px #000a,0 0 0 2px #e0bb6c;transition:.6s cubic-bezier(.3,1.2,.5,1)}
+.etapa.ver{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.etapa .cab{font:700 11px var(--sans);letter-spacing:.3em;color:var(--vino);text-align:center}
+.etapa h2{font:500 clamp(24px,3.4vh,32px) var(--fr);font-style:italic;text-align:center;color:#3a1020;margin:2px 0 10px}
+.polaroid{display:block;margin:0 auto 16px;background:#fff;padding:8px 8px 30px;box-shadow:0 10px 26px #0003;transform:rotate(-2deg);width:min(70%,330px);position:relative}
+.polaroid img{width:100%;max-height:24vh;object-fit:cover;display:block;filter:sepia(.25) contrast(1.02)}
+.polaroid span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 22px var(--mano);color:#555}
+.preg{font:700 16px "Nunito",var(--sans);margin:8px 0 6px;color:#3a1020}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.ops{grid-template-columns:1fr}}
+.fila{display:flex;gap:8px}.fila .campo{flex:1}
+.comprobar{flex:none;width:50px;border:none;border-radius:14px;background:var(--vino);color:#fff;font:800 18px var(--sans);cursor:pointer}
+.comprobar:disabled{background:#c9993f}
+.campo.bien{background:#f3e3b5;border-color:#c9993f}.campo.mal{animation:tiembla .4s;border-color:#c2384f;background:#fbe2e6}
+.res{min-height:20px;font:700 13.5px "Nunito",var(--sans);margin-top:5px}.res.ok{color:#8a6a1a}.res.no{color:#c2384f}
+.op{background:#fff;border:2px solid #e8d7bd;border-radius:14px;padding:11px 12px;font:700 15px "Nunito",var(--sans);color:#4b2f2a;cursor:pointer;text-align:left;transition:.2s}
+.op:hover{border-color:var(--rosa)}
+.op.bien{background:#f3e3b5;border-color:#c9993f}
+.op.mal{animation:tiembla .4s;border-color:#c2384f;background:#fbe2e6}
+@keyframes tiembla{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.op:disabled{cursor:default}
+.campo{width:100%;border:2px solid #e8d7bd;border-radius:14px;padding:12px 14px;font:700 16px "Nunito",var(--sans);color:#4b2f2a;background:#fff;resize:none;outline:none}
+.campo:focus{border-color:var(--rosa)}
+.num{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.num b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--vino);color:#fff;display:grid;place-items:center;font:800 14px var(--sans);margin-top:8px}
+.listo{display:block;margin:14px auto 0;background:var(--vino);color:#fff;border:none;border-radius:999px;padding:13px 26px;font:800 15px var(--sans);cursor:pointer;box-shadow:0 8px 20px #8e0d2255}
+.listo:disabled{opacity:.35;cursor:default}
+.nota{font:600 13px var(--sans);color:#8a6a5a;text-align:center;margin-top:6px}
+/* certificado final */
+#cert{position:fixed;left:50%;top:50%;width:min(94vw,560px);max-height:90vh;overflow:auto;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;z-index:12;transition:.8s cubic-bezier(.3,1.2,.5,1)}
+#cert.ver{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+#certIn{background:#fffaf0;background-image:radial-gradient(#e0bb6c22 1px,transparent 1.5px);background-size:12px 12px;color:#4b2f2a;border-radius:10px;padding:28px 28px 22px;border:3px double #c9993f;box-shadow:0 30px 80px #000b;position:relative}
+#certIn .sello{position:absolute;right:18px;top:16px;width:70px;height:70px;border-radius:50%;border:2px dashed var(--vino);color:var(--vino);display:grid;place-items:center;text-align:center;font:800 9px/1.2 var(--sans);letter-spacing:.08em;transform:rotate(12deg);opacity:.75}
+#certIn small{font:700 10.5px var(--sans);letter-spacing:.3em;color:var(--vino)}
+#certIn h2{font:600 clamp(24px,3.4vh,30px) var(--fr);color:#3a1020;margin:4px 0 2px}
+#certIn .de{font:600 italic 17px var(--serif);color:#8a6a5a;margin-bottom:12px}
+#certIn h3{font:800 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--vino);margin:14px 0 6px}
+#certIn li{font:700 15.5px/1.4 "Nunito",var(--sans);margin:4px 0 4px 20px}
+#certIn .firmas{display:flex;justify-content:space-between;margin-top:18px;font:700 26px var(--mano);color:var(--vino)}
+#certIn .firmas span{border-top:1px solid #c9993f;padding-top:2px;min-width:40%;text-align:center}
+@media (max-width:520px){#certIn .sello{width:54px;height:54px;font-size:7px;right:10px;top:10px}#certIn h2{padding-right:44px}}
+#aviso{margin-top:14px;background:#2a0f3f;color:#fff;border-radius:16px;padding:14px 16px;font:700 15px/1.45 "Nunito",var(--sans);text-align:center;box-shadow:0 10px 30px #0008}
+#aviso b{color:var(--oro)}
+/* Alma */
+#intro{position:fixed;inset:0;z-index:36;background:#0b0418d9;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,40px);padding:20px;transition:opacity .5s}
+#intro.fuera{opacity:0;pointer-events:none}
+#capi{position:relative;width:clamp(170px,22vh,250px);aspect-ratio:100/112;flex:none;transform-origin:50% 100%}
+#capi svg{width:100%;height:100%;overflow:visible}
+#capi .resp{transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scaleY(1.025)}}
+#capi .cara{display:none}
+#capi[data-cara="normal"] .c-normal,#capi[data-cara="feliz"] .c-feliz,#capi[data-cara="sorpresa"] .c-sorpresa,#capi[data-cara="picara"] .c-picara{display:inline}
+#capi.salta{animation:saltaA .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes saltaA{40%{transform:translateY(-22px)}}
+#capi #gafas{position:absolute;left:20.5%;top:14.6%;width:58%;height:auto;pointer-events:none;overflow:visible}
+#globo{position:relative;width:min(60vw,470px);background:#fffdf8;border-radius:20px;padding:20px 22px 30px;box-shadow:0 14px 34px #0007;font:700 17px/1.45 "Nunito",var(--sans);color:#4b2f2a;cursor:pointer;min-height:120px}
+#globo::before{content:"";position:absolute;left:-12px;top:50%;border:12px solid transparent;border-right-color:#fffdf8;border-left:0;transform:translateY(-50%)}
+#globo .nombre{position:absolute;left:16px;top:-11px;background:var(--rosa);color:#fff;font:800 11.5px var(--sans);letter-spacing:.04em;padding:3px 10px;border-radius:999px}
+#sigue{position:absolute;right:14px;bottom:8px;font:700 12px var(--sans);color:var(--rosa);animation:bota 1s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(-3px)}}
+#aJugar{display:none;margin-top:14px;background:var(--oro);color:#2a0610;border:none;border-radius:999px;padding:11px 22px;font:700 15px var(--sans);cursor:pointer;box-shadow:0 8px 20px #0005}
+@media (max-width:700px){#intro{flex-direction:column}#globo::before{display:none}#globo{width:92vw}}
+#otraVez{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:30;display:none;color:#fff;background:#ffffff14;border:1px solid #fff5;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
+#bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#14072a;color:#fff4e0;font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--oro);display:inline-block;margin-top:16px;font:600 14px var(--sans)}
+</style>
+</head>
+<body>
+<div id="fondo"></div><div id="estrellas"></div>
+<div id="esfera"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="none" stroke="#e0bb6c" stroke-width="3"/><circle cx="200" cy="200" r="170" fill="none" stroke="#e0bb6c" stroke-width="1"/><g id="marcas"></g><line id="aguja1" x1="200" y1="200" x2="200" y2="80" stroke="#e0bb6c" stroke-width="6" stroke-linecap="round"/><line id="aguja2" x1="200" y1="200" x2="200" y2="50" stroke="#e992ad" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="200" r="8" fill="#e0bb6c"/></svg></div>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+<button id="otraVez">↺ jugar otra vez</button>
+<div id="etapas"><span class="et" data-i="0">Pasado</span><span class="et" data-i="1">Presente</span><span class="et" data-i="2">Futuro</span></div>
+
+<div id="maquina">
+  <div id="titulo"><small>DÍA 17</small><h1>La máquina del tiempo</h1></div>
+  <div id="portal"><div id="portalIn"><div><div id="anio">2026</div><div id="destino">HOY</div></div></div></div>
+  <button id="palanca">Viajar ⚡</button>
+</div>
+
+<div id="viaje"><div id="tunel"></div><div id="tunel2"></div><div id="viajeAnio"></div></div>
+<div id="flash"></div>
+
+<!-- PASADO -->
+<section class="etapa" id="e0">
+  <div class="cab">PRIMERA PARADA · EL PASADO</div>
+  <h2>¿Te acuerdas de este día?</h2>
+  <div class="polaroid"><img id="fotoPasado" alt=""><span>📸 ???</span></div>
+  <div id="pregPasado"></div>
+  <button class="listo" id="listo0" disabled>Siguiente parada ⏩</button>
+</section>
+<!-- PRESENTE -->
+<section class="etapa" id="e1">
+  <div class="cab">SEGUNDA PARADA · EL PRESENTE</div>
+  <h2>Nosotros, hoy</h2>
+  <div id="pregPresente"></div>
+  <button class="listo" id="listo1" disabled>Siguiente parada ⏩</button>
+</section>
+<!-- FUTURO -->
+<section class="etapa" id="e2">
+  <div class="cab">ÚLTIMA PARADA · EL FUTURO</div>
+  <h2>Lo que viene…</h2>
+  <p class="nota" style="font-size:14.5px;color:#6a4a3a">Escribe las 3 cosas que más quieres vivir conmigo en los próximos años.</p>
+  <div class="num"><b>1</b><textarea class="campo" rows="2" maxlength="140" placeholder="Quiero que vivamos…"></textarea></div>
+  <div class="num"><b>2</b><textarea class="campo" rows="2" maxlength="140" placeholder="Quiero que vivamos…"></textarea></div>
+  <div class="num"><b>3</b><textarea class="campo" rows="2" maxlength="140" placeholder="Quiero que vivamos…"></textarea></div>
+  <button class="listo" id="listo2" disabled>Guardar en la máquina ⚡</button>
+</section>
+
+<div id="cert"><div id="certIn">
+  <div class="sello">MÁQUINA<br>DEL TIEMPO<br>✦ 2026 ✦</div>
+  <small>CERTIFICADO OFICIAL</small>
+  <h2>Nuestro viaje en el tiempo</h2>
+  <div class="de">Aprobado por Alma, viajera del tiempo</div>
+  <h3>El pasado</h3><ul id="cPasado"></ul>
+  <h3>El presente</h3><ul id="cPresente"></ul>
+  <h3>El futuro que quiere vivir Amanda</h3><ul id="cFuturo"></ul>
+  <div class="firmas"><span>Amanda</span><span>Francis</span></div>
+</div>
+<div id="aviso">📸 <b>Hazle una foto a este certificado y envíasela a Francis.</b><br>Si no se la mandas… ¡los deseos del futuro no se cumplen! ⏳</div>
+</div>
+
+<div id="intro"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
+                <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
+        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
+        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+        <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
+        <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
+        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
+        <!-- ojos y boca según la cara -->
+        <g class="cara c-normal c-sonrojada">
+          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
+        </g>
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- lacito -->
+        <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
+        <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
+        <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
+      </g>
+    </svg><svg id="gafas" viewBox="0 0 60 24"><circle cx="15" cy="12" r="9" fill="#bfe6ff33" stroke="#c9993f" stroke-width="2.4"/><circle cx="45" cy="12" r="9" fill="#bfe6ff33" stroke="#c9993f" stroke-width="2.4"/><path d="M24 12 h12" stroke="#c9993f" stroke-width="3"/></svg></div>
+  <div id="globo"><span class="nombre">Alma</span><div id="texto"></div><span id="sigue">toca para seguir ▸</span><button id="aJugar">¡Vamos! ⚡</button></div></div>
+
+<div id="bloqueo"><div><div style="font-size:40px">⏳</div><h2>Aún no, amor</h2><p>La máquina del tiempo se enciende el 17 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script>
+(() => {
+/* ======== ✏️ EDITAR AQUÍ ======== */
+// ella escribe la respuesta; se acepta si contiene alguna de las palabras de "vale" (sin importar mayúsculas ni tildes)
+const PASADO = { foto: "assets/dia17-pasado.jpg", pie: "16 · 12 · 2025 · Sierra Nevada",
+  preguntas: [
+    { p: "¿Qué día fue esto?", ph: "Día y mes…", vale: ["16"], r: "16 de diciembre de 2025" },
+    { p: "¿Qué pasó ese día?", ph: "Ese día…", vale: ["road", "trip", "viaje", "carretera", "roadtrip"], r: "Nuestro primer road trip 🚗" },
+    { p: "¿A dónde íbamos?", ph: "Íbamos a…", vale: ["sierra", "nevada"], r: "Sierra Nevada ❄️" },
+  ] };
+const PRESENTE = [
+  { p: "¿Cuál es nuestro plan favorito?", ph: "Nuestro plan favorito es…", vale: ["bolo", "bolera", "bowling"], r: "Jugar bolos 🎳" },
+  { p: "¿Cuál es nuestra comida favorita?", ph: "Nuestra comida favorita es…", vale: ["sushi", "susi", "suchi"], r: "Sushi 🍣" },
+  { p: "¿Cuál es nuestra serie preferida?", ph: "Nuestra serie preferida es…", vale: ["friend", "frend", "frien"], r: "Friends ☕" },
+];
+/* ================================ */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const CLAVE = "amanda-dia17", ABRE = Date.UTC(2026, 11, 17, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// estrellas y marcas del reloj
+for (let i = 0; i < 90; i++) { const s = document.createElement("div"); s.className = "est"; Object.assign(s.style, { left: Math.random() * 100 + "%", top: Math.random() * 100 + "%", animationDelay: -Math.random() * 3 + "s", opacity: .3 + Math.random() * .7 }); $("#estrellas").appendChild(s); }
+for (let i = 0; i < 12; i++) { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); l.setAttribute("x1", 200); l.setAttribute("y1", 22); l.setAttribute("x2", 200); l.setAttribute("y2", 44); l.setAttribute("stroke", "#e0bb6c"); l.setAttribute("stroke-width", 4); l.setAttribute("transform", `rotate(${i * 30} 200 200)`); $("#marcas").appendChild(l); }
+
+// sonidos
+let ac; const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; };
+function tono(f, d = .15, tipo = "sine", v = .2, f2) { try { const a = audio(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02); } catch (e) {} }
+const bien = () => { tono(660, .12); setTimeout(() => tono(880, .18), 110); };
+const mal = () => tono(180, .25, "square", .12, 120);
+function zumbido(ms) { try { const a = audio(), t = a.currentTime, s = ms / 1000, o = a.createOscillator(), g = a.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(80, t); o.frequency.exponentialRampToValueAtTime(900, t + s * .8); o.frequency.exponentialRampToValueAtTime(200, t + s);
+  const fl = a.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 1200; g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.12, t + .3); g.gain.exponentialRampToValueAtTime(.001, t + s); o.connect(fl).connect(g).connect(a.destination); o.start(t); o.stop(t + s + .05); } catch (e) {} }
+
+// ---- Alma ----
+let guion = [], paso = -1, escribiendo = null, alTerminar = null;
+function hablar(lineas, boton, fin) { guion = lineas; paso = -1; alTerminar = fin; $("#aJugar").textContent = boton; $("#intro").classList.remove("fuera"); decir(); }
+function decir() {
+  paso++; const [cara, t] = guion[paso]; const capi = $("#capi"), tx = $("#texto");
+  capi.dataset.cara = cara; capi.classList.remove("salta"); void capi.offsetWidth; capi.classList.add("salta");
+  const plano = t.replace(/<br>/g, "\n").replace(/<[^>]+>/g, ""); let i = 0; clearInterval(escribiendo);
+  tx.style.whiteSpace = "pre-line"; tx.textContent = "";
+  escribiendo = setInterval(() => { i += 2; tx.textContent = plano.slice(0, i); if (i >= plano.length) { clearInterval(escribiendo); escribiendo = null; tx.innerHTML = t; } }, 22);
+  const ultimo = paso === guion.length - 1; $("#sigue").style.display = ultimo ? "none" : ""; $("#aJugar").style.display = ultimo ? "inline-block" : "none";
+}
+$("#globo").onclick = (e) => { if (e.target.id === "aJugar") return;
+  if (escribiendo) { clearInterval(escribiendo); escribiendo = null; $("#texto").innerHTML = guion[paso][1]; return; }
+  if (paso < guion.length - 1) decir(); };
+$("#aJugar").onclick = () => { $("#intro").classList.add("fuera"); const f = alTerminar; alTerminar = null; if (f) f(); };
+
+// ---- etapas ----
+const DESTINOS = [["2025", "EL PASADO"], ["2026", "EL PRESENTE"], ["20??", "EL FUTURO"]];
+function marcar(i) { $$(".et").forEach((e, k) => { e.classList.toggle("ahora", k === i); e.classList.toggle("hecha", k < i); }); }
+function prepararMaquina(i) { marcar(i); $("#anio").textContent = DESTINOS[i][0]; $("#destino").textContent = DESTINOS[i][1]; $("#maquina").classList.remove("fuera"); siguiente = i; }
+let siguiente = 0, viajando = false;
+$("#palanca").onclick = async () => {
+  if (viajando) return; viajando = true; const i = siguiente;
+  zumbido(2600); $("#maquina").classList.add("fuera"); const v = $("#viaje"); v.classList.add("on");
+  const desde = i === 2 ? 2026 : 2026, hasta = [2025, 2026, 2031][i]; const t0 = performance.now();
+  await new Promise((ok) => { (function cuenta(now) { const t = Math.min(1, (now - t0) / 2200);
+    $("#viajeAnio").textContent = t < 1 ? Math.round(1990 + Math.random() * 50) : DESTINOS[i][0]; if (t < 1) requestAnimationFrame(cuenta); else ok(); })(t0); });
+  const fl = $("#flash"); fl.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 700 }); await espera(300); v.classList.remove("on");
+  $("#e" + i).classList.add("ver"); viajando = false;
+};
+
+// PASADO
+$("#fotoPasado").src = PASADO.foto;
+const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+function opciones(caja, lista, alAcertar) {
+  lista.forEach((P, n) => { const d = document.createElement("div");
+    d.innerHTML = `<div class="preg">${P.p}</div><div class="fila"><input class="campo" placeholder="${P.ph}" maxlength="80" autocomplete="off"><button class="comprobar">✓</button></div><div class="res"></div>`; caja.appendChild(d);
+    const inp = d.querySelector("input"), bt = d.querySelector("button"), res = d.querySelector(".res");
+    const probar = () => { const v = norm(inp.value); if (!v || inp.disabled) return;
+      if (P.vale.some((w) => v.includes(norm(w)))) { bien(); inp.disabled = bt.disabled = true; inp.classList.remove("mal"); inp.classList.add("bien"); res.className = "res ok"; bt.textContent = "✔"; res.textContent = "¡Correcto! " + P.r; res.className = "res ok"; alAcertar(n); }
+      else { mal(); inp.classList.remove("mal"); void inp.offsetWidth; inp.classList.add("mal"); res.textContent = "Mmm… la máquina no lo reconoce. Inténtalo otra vez ⚡"; res.className = "res no"; } };
+    bt.onclick = probar; inp.onkeydown = (e) => { if (e.key === "Enter") probar(); };
+  });
+}
+let acPasado = new Set(), acPresente = new Set();
+opciones($("#pregPasado"), PASADO.preguntas, (n) => { acPasado.add(n); if (acPasado.size === PASADO.preguntas.length) { $(".polaroid span").textContent = PASADO.pie; $("#listo0").disabled = false; } });
+opciones($("#pregPresente"), PRESENTE, (n) => { acPresente.add(n); if (acPresente.size === PRESENTE.length) $("#listo1").disabled = false; });
+
+$("#listo0").onclick = () => { $("#e0").classList.remove("ver"); E.etapa = 1; guardar();
+  hablar([["feliz", "¡Sí! Nuestro primer road trip a Sierra Nevada 🚗💨❄️ ¡La máquina lo ha confirmado!"], ["picara", "Ahora volvamos al presente… allí hay tres preguntas esperándote. ¡A ver si conoces bien a vuestro <b>yo</b> de hoy!"]], "¡Al presente! ⚡", () => prepararMaquina(1)); };
+$("#listo1").onclick = () => { $("#e1").classList.remove("ver"); E.etapa = 2; guardar();
+  hablar([["sorpresa", "¡Tres de tres! Bolos, sushi y Friends… ¡qué pareja tan bonita! 🎳🍣☕"], ["normal", "Ahora viene lo más importante: <b>el futuro</b>. Allí todavía no hay nada escrito…"], ["feliz", "Así que tú vas a escribirlo. Piensa bien qué es lo que <b>más</b> quieres vivir con Francis. 💕"]], "¡Al futuro! ⚡", () => prepararMaquina(2)); };
+const campos = $$("#e2 .campo");
+campos.forEach((c) => (c.oninput = () => ($("#listo2").disabled = !campos.every((x) => x.value.trim().length > 1))));
+$("#listo2").onclick = () => { E.futuro = campos.map((c) => c.value.trim()); E.final = true; E.etapa = 3; guardar(); $("#e2").classList.remove("ver");
+  hablar([["sorpresa", "¡Guardado en la máquina! ⚡ Tus deseos ya viajan hacia el futuro…"], ["picara", "Pero ojo… hay una regla muy importante de los viajes en el tiempo:"], ["normal", "Tienes que hacerle una <b>foto a tu certificado</b> y enviársela a Francis. Si no… ¡los deseos <b>no se cumplen</b>! 📸"], ["feliz", "¡Gracias por ayudarme a viajar, Amanda! Ha sido el mejor viaje de mi vida 💕"]], "Ver mi certificado 📜", certificado); };
+
+function certificado() { marcar(3); $("#maquina").classList.add("fuera");
+  $("#cPasado").innerHTML = `<li>16 de diciembre de 2025: nuestro primer road trip a Sierra Nevada 🚗❄️</li>`;
+  $("#cPresente").innerHTML = PRESENTE.map((P) => `<li>${(t => t[0].toUpperCase() + t.slice(1))(P.p.replace("¿Cuál es ", "").replace("?", ""))}: ${P.r}</li>`).join("");
+  const ul = $("#cFuturo"); ul.innerHTML = ""; (E.futuro || []).forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  $("#cert").classList.add("ver"); $("#otraVez").style.display = "block"; }
+$("#otraVez").onclick = () => { localStorage.removeItem(CLAVE); location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+
+if (E.final) { $("#intro").classList.add("fuera"); certificado(); }
+else { marcar(0); hablar([
+  ["sorpresa", "¡Amanda! ¡Amanda! ¡No te lo vas a creer! 😱"],
+  ["picara", "Esta mañana estaba buscando bellotas en el sótano del castillo… y debajo de una manta llena de polvo me encontré… <b>¡una máquina del tiempo!</b> ⏳"],
+  ["normal", "Ya me he puesto las gafas de viajera y todo 🤓. Pero hay un problema: la máquina solo funciona con <b>recuerdos</b>… y yo no tengo los vuestros."],
+  ["feliz", "Por eso necesito tu ayuda. Vamos a viajar a <b>3 momentos</b> de vuestra historia: <b>el pasado</b>, <b>el presente</b> y <b>el futuro</b>."],
+  ["picara", "En cada parada tendrás que escribir las respuestas correctas para que la máquina pueda seguir. ¿Lista? ¡Abróchate el cinturón! 🚀"],
+], "¡Encender la máquina! ⚡", () => prepararMaquina(0)); }
+})();
+</script>
+</body>
+</html>

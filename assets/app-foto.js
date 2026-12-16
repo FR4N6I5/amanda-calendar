@@ -161,6 +161,7 @@
     if (!d || !d.carta || !d.carta.requiere) return true;
     if (d.carta.fijos) return true;
     if (d.carta.pintura) { try { return !!JSON.parse(localStorage.getItem(d.carta.requiere) || "{}").pintura; } catch (e) { return false; } }
+    if (d.carta.deseos) { try { return !!JSON.parse(localStorage.getItem(d.carta.requiere) || "{}").final; } catch (e) { return false; } }
     if (d.carta.vale) { try { return !!JSON.parse(localStorage.getItem(d.carta.requiere) || "{}").tit; } catch (e) { return false; } }   // el regalo es el vale que ganó
     if (diaPasado(n)) return true;            // si el día ya pasó, la carta ya está bajo el árbol
     try { const e = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); return !!(e[d.carta.campo || "final"] || e.triste); } catch (e) { return false; }
@@ -279,6 +280,8 @@
     if (!puerta && d.carta && regaloListo(n)) {
       if (d.carta.pintura) { let v = {}; try { v = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); } catch (e) {}
         d = { dia: n, tipo: "carta", titulo: d.carta.titulo, texto: d.carta.texto, imagen: v.pintura }; }
+      else if (d.carta.deseos) { let v = {}; try { v = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); } catch (e) {}
+        d = { dia: n, tipo: "carta", titulo: d.carta.titulo, texto: d.carta.texto + "\n\n" + (v.futuro || []).map((t, k) => (k + 1) + ". " + t).join("\n") + (d.carta.cierre ? "\n\n" + d.carta.cierre : ""), imagen: d.carta.imagen }; }
       else if (d.carta.vale) { let v = {}; try { v = JSON.parse(localStorage.getItem(d.carta.requiere) || "{}"); } catch (e) {}
         const nom = (x) => (x.emo ? x.emo + " " : "") + "Vale por " + (x.tit || "").replace(/^./, (c) => c.toLowerCase());
         const lista = (d.carta.fijos || (v.ganados && v.ganados.length ? v.ganados : [v])).map((x) => ({ titulo: nom(x), texto: x.txt || "" }));
