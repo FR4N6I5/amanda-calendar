@@ -151,7 +151,7 @@ $("#seguir").onclick = async () => {
   $("#seguir").disabled = true; paso++;
   if (paso === 1) {   // 2023: Amanda a Ecuador, Francis a Estados Unidos
     anio("2023", "Cada uno por su camino"); $("#nTxt").innerHTML = "Pero la vida nos llevó lejos… ✈️";
-    mapa.flyToBounds([L_.houston, L_.quito, L_.cuba], { padding: [90, 90], duration: 1.6 }); await espera(1700);
+    mapa.flyToBounds([L_.houston, L_.quito, L_.cuba], { paddingTopLeft: [60, 150], paddingBottomRight: [60, 220], duration: 1.6 }); await espera(1700);
     mapa.removeLayer(corazon);
     mA = avion(L_.cuba, "Amanda", ROSA); mA.options.colorEstela = ROSA; mF = avion(L_.cuba, "Francis", AZUL); mF.options.colorEstela = AZUL;
     lugar(L_.quito, "Ecuador", ROSA); lugar(L_.houston, "Houston", AZUL);
@@ -159,13 +159,13 @@ $("#seguir").onclick = async () => {
     narrar("Tú te fuiste a Ecuador… y yo a Estados Unidos. 🇪🇨 🇺🇸<br>Kilómetros y años de distancia.", "¿Y después? ✈️");
   } else if (paso === 2) {   // Amanda a España
     $("#nTxt").innerHTML = "Hasta que un día hiciste las maletas otra vez…";
-    mapa.flyToBounds([L_.houston, L_.quito, L_.madrid], { padding: [80, 80], duration: 1.8 }); await espera(1900);
+    mapa.flyToBounds([L_.houston, L_.quito, L_.madrid], { paddingTopLeft: [60, 150], paddingBottomRight: [60, 220], duration: 1.8 }); await espera(1900);
     lugar(L_.madrid, "Madrid", ROSA);
     await volar(mA, L_.quito, L_.madrid, 3800);
     narrar("…y llegaste a España. 🇪🇸<br>Ahora estábamos todavía más lejos.", "Seguir ✈️");
   } else if (paso === 3) {   // 2025: Francis Houston → Madrid
     anio("2025", "Por fin"); $("#nTxt").innerHTML = "Hasta que en 2025 decidí que ya era suficiente…";
-    mapa.flyToBounds([L_.houston, L_.madrid], { padding: [80, 80], duration: 1.6 }); await espera(1700);
+    mapa.flyToBounds([L_.houston, L_.madrid], { paddingTopLeft: [60, 150], paddingBottomRight: [60, 220], duration: 1.6 }); await espera(1700);
     await volar(mF, L_.houston, L_.madrid, 4200);
     narrar("…y crucé el océano para verte. ❤️", "Ver dónde nos encontramos 🔍");
   } else if (paso === 4) {   // zoom a España y la foto
