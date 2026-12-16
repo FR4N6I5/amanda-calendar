@@ -111,10 +111,8 @@ const g = document.createElement("div"); g.className = "gaviota"; g.textContent 
 
 // sonido de olas (ruido suave) y del corcho
 let ac; function audio() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; }
-function olas() { try { const a = audio(), b = a.createBuffer(1, a.sampleRate * 4, a.sampleRate), d = b.getChannelData(0); let ult = 0;
-  for (let i = 0; i < d.length; i++) { ult = (ult + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = ult * 3.5; }
-  const s = a.createBufferSource(), gg = a.createGain(), lfo = a.createOscillator(), lg = a.createGain(); s.buffer = b; s.loop = true; gg.gain.value = .18;
-  lfo.frequency.value = .12; lg.gain.value = .12; lfo.connect(lg).connect(gg.gain); s.connect(gg).connect(a.destination); s.start(); lfo.start(); } catch (e) {} }
+const sonidoMar = new Audio("assets/dia16-mar.mp3"); sonidoMar.loop = true; sonidoMar.volume = .8;
+function olas() { try { sonidoMar.currentTime = 0; sonidoMar.play(); } catch (e) {} }
 function pop() { try { const a = audio(), o = a.createOscillator(), gg = a.createGain(), t = a.currentTime; o.type = "sine"; o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(140, t + .12);
   gg.gain.setValueAtTime(.4, t); gg.gain.exponentialRampToValueAtTime(.001, t + .18); o.connect(gg).connect(a.destination); o.start(t); o.stop(t + .2); } catch (e) {} }
 
