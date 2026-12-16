@@ -126,7 +126,7 @@ function volar(m, desde, hasta, ms = 3200) {
     const ang = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, g = m.getElement()?.querySelector(".giro"); if (g) g.style.transform = `rotate(${ang}deg)`;
     const t0 = performance.now(); ruidoAvion(ms);
     (function paso(now) {
-      const t = Math.min(1, (now - t0) / ms), e = t < .15 ? t * t / .3 : t > .85 ? 1 - (1 - t) * (1 - t) / .3 : (t - .075) / .85;   // arranca y aterriza suave, en medio velocidad constante
+      const t = Math.min(1, (now - t0) / ms), e = t < .15 ? t * t / .255 : t > .85 ? 1 - (1 - t) * (1 - t) / .255 : (t - .075) / .85;   // arranca y aterriza suave, en medio velocidad constante
       const p = L.latLng(a.lat + (b.lat - a.lat) * e, a.lng + (b.lng - a.lng) * e); m.setLatLng(p); estela.addLatLng(p);
       if (t < 1) requestAnimationFrame(paso); else ok(); })(t0);
   });
