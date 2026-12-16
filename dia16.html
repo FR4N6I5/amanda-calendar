@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#f4a77a">
+<title>Día 16 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* DÍA 16 — Mensaje en una botella 🌊 · localStorage "amanda-dia16" {final} */
+:root{--fr:"Fraunces",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif;--vino:#7a1a2e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);background:#f7b58a}
+#playa{position:fixed;inset:0;background:url("assets/dia16-playa.jpg") 50% 42%/cover no-repeat;animation:respira 20s ease-in-out infinite alternate}
+@keyframes respira{to{transform:scale(1.05)}}
+#luz{position:fixed;inset:0;background:radial-gradient(40% 30% at 40% 38%,#ffd59a33,transparent 70%);pointer-events:none;animation:brilla2 4s ease-in-out infinite}
+@keyframes brilla2{50%{opacity:.4}}
+#cielo{position:fixed;inset:0;background:linear-gradient(#5c7fb8 0%,#a99ac4 28%,#f5a98b 52%,#ffd59a 62%)}
+#sol{position:fixed;left:50%;top:51%;width:min(18vw,150px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff6d8 0%,#ffd98a 45%,#ffb36b 70%,#ffb36b00 72%);box-shadow:0 0 120px 50px #ffcf8a88}
+.nube{position:fixed;height:26px;border-radius:30px;background:#fff8f0aa;filter:blur(2px);animation:nube linear infinite}
+@keyframes nube{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.gaviota{position:fixed;font-size:18px;color:#3a2a3a;animation:vuela 18s linear infinite;opacity:.7}
+@keyframes vuela{from{transform:translate(-10vw,0)}50%{transform:translate(50vw,-3vh)}to{transform:translate(110vw,0)}}
+#mar{position:fixed;left:0;right:0;top:45%;bottom:0;overflow:hidden;pointer-events:none}
+#reflejo{position:absolute;left:50%;top:0;width:min(14vw,120px);height:45%;transform:translateX(-50%);background:linear-gradient(#ffe4a8,#ffe4a800);filter:blur(6px);opacity:.8;animation:brilla 3s ease-in-out infinite}
+@keyframes brilla{50%{opacity:.5;transform:translateX(-50%) scaleX(1.3)}}
+.ola{position:absolute;left:-10%;width:120%;height:60px;opacity:.55}
+.ola path{fill:#ffffff18}
+#arena{position:fixed;left:-5%;right:-5%;bottom:-2%;height:30%;background:radial-gradient(120% 100% at 50% 100%,#f3d3a3 0%,#e9c08a 60%,#dcae76 100%);border-radius:50% 50% 0 0/22% 22% 0 0;box-shadow:0 -6px 0 #ffffff55}
+#espuma{position:fixed;left:-5%;right:-5%;bottom:25%;height:40px;animation:espuma 5s ease-in-out infinite}
+@keyframes espuma{50%{transform:translateY(10px)}}
+.concha{position:fixed;font-size:22px}
+/* la botella */
+#botella{position:fixed;left:62%;bottom:26%;width:min(12vw,110px);transform:translateX(-50%);cursor:pointer;z-index:5;transition:bottom 2.2s cubic-bezier(.4,0,.2,1),left 2.2s cubic-bezier(.4,0,.2,1),width 2.2s,transform .6s;filter:drop-shadow(0 8px 10px #0004)}
+#botella.flota{animation:flota 3s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateX(-50%) rotate(-12deg) translateY(0)}50%{transform:translateX(-50%) rotate(-4deg) translateY(-10px)}}
+#botella.orilla{left:50%;bottom:5%;width:min(26vw,165px);animation:none;transform:translateX(-50%) rotate(-8deg)}
+#botella svg{width:100%;display:block;overflow:visible}
+#corcho{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+#botella.sinCorcho #corcho{transform:translate(70px,-90px) rotate(60deg)}
+#botella.vacia #rollo{opacity:0;transition:opacity .3s}
+#pista{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 3vh);text-align:center;font:700 clamp(24px,3.4vh,32px) var(--mano);color:#fff;text-shadow:0 2px 10px #0006;z-index:6;transition:opacity .6s}
+#titulo{position:fixed;top:calc(env(safe-area-inset-top) + 58px);left:0;right:0;text-align:center;z-index:4;transition:opacity .8s}
+#titulo small{font:700 11px var(--sans);letter-spacing:.3em;color:#fff;opacity:.9}
+#titulo h1{font:500 clamp(28px,4.4vh,44px) var(--fr);font-style:italic;color:#fff;text-shadow:0 2px 16px #7a3a3a66}
+/* la carta */
+#carta{position:fixed;left:50%;top:50%;width:min(92vw,620px);max-height:86vh;transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:0;z-index:10;pointer-events:none;transition:transform 1s cubic-bezier(.3,1.3,.5,1),opacity .5s}
+#carta.ver{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+#papel{position:relative;background:#f6ead2;background-image:radial-gradient(#d9c39a55 1px,transparent 1.5px),linear-gradient(90deg,#e9d6b000,#e9d6b066 50%,#e9d6b000);background-size:14px 14px,100% 100%;border-radius:6px;padding:34px 34px 30px;box-shadow:0 30px 70px #0007,inset 0 0 40px #b8955a55;max-height:86vh;overflow:auto;clip-path:inset(0 0 100% 0);transition:clip-path 1.8s cubic-bezier(.4,0,.2,1) .7s}
+#carta.ver #papel{clip-path:inset(0 0 0 0)}
+#papel::before,#papel::after{content:"";position:absolute;left:-6px;right:-6px;height:22px;background:linear-gradient(#e2c99a,#c9a56a);border-radius:12px;box-shadow:0 3px 6px #0003}
+#papel::before{top:-8px}#papel::after{bottom:-8px}
+#papel h2{font:600 clamp(28px,3.6vh,36px) var(--mano);color:var(--vino);margin-bottom:10px}
+#texto{font:500 clamp(18px,2.4vh,21px)/1.5 var(--serif);color:#4b2f2a;white-space:pre-line}
+#firma{font:700 32px var(--mano);color:var(--vino);text-align:right;margin-top:10px}
+#fotoC{display:none;margin:18px auto 4px;max-width:100%;max-height:34vh;border:8px solid #fff;box-shadow:0 8px 20px #0003;transform:rotate(-1.5deg)}
+#otraVez{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12;display:none;color:#fff;background:#0003;border:1px solid #fff8;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
+header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12}
+.volver{display:inline-flex;align-items:center;gap:7px;color:#fff;background:#0003;border:1px solid #fff8;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none;backdrop-filter:blur(6px)}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#f7b58a;color:#4b2f2a;font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:#7a1a2e;display:inline-block;margin-top:16px;font:600 14px var(--sans)}
+</style>
+</head>
+<body>
+<div id="playa"></div><div id="mar"></div><div id="luz"></div>
+
+<div id="botella" class="flota">
+  <svg viewBox="0 0 120 300">
+    <defs>
+      <linearGradient id="vidrio" x1="0" x2="1"><stop offset="0" stop-color="#6fb7a8" stop-opacity=".75"/><stop offset=".3" stop-color="#c9f0e6" stop-opacity=".55"/><stop offset=".6" stop-color="#7cc0b0" stop-opacity=".5"/><stop offset="1" stop-color="#3e8f80" stop-opacity=".8"/></linearGradient>
+      <linearGradient id="papelG" x1="0" x2="1"><stop offset="0" stop-color="#e2c99a"/><stop offset=".5" stop-color="#f6ead2"/><stop offset="1" stop-color="#d2b27c"/></linearGradient>
+    </defs>
+    <g id="rollo"><rect x="42" y="120" width="36" height="140" rx="16" fill="url(#papelG)"/><path d="M50 150 h20 M50 170 h20 M50 190 h18" stroke="#b8955a" stroke-width="2"/><rect x="40" y="185" width="40" height="8" fill="#c2384f" rx="3"/></g>
+    <path d="M45 20 h30 v50 q0 20 25 45 q12 12 12 35 v130 q0 14 -14 14 h-76 q-14 0 -14 -14 v-130 q0 -23 12 -35 q25 -25 25 -45 Z" fill="url(#vidrio)" stroke="#2f7a6c" stroke-width="2"/>
+    <path d="M22 140 q-2 60 2 140" stroke="#ffffff99" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g id="corcho"><rect x="44" y="2" width="32" height="30" rx="5" fill="#b07a48"/><path d="M48 8 h24 M48 16 h24 M48 24 h24" stroke="#8a5a32" stroke-width="2"/></g>
+  </svg>
+</div>
+<div id="titulo"><small>DÍA 16</small><h1>Algo llegó a la orilla…</h1></div>
+<div id="pista">Toca la botella 🍾</div>
+<div id="carta"><div id="papel"><h2 id="tituloCarta"></h2><div id="texto"></div><img id="fotoC" alt=""><div id="firma">Francis</div></div></div>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+<button id="otraVez">↺ ver la botella otra vez</button>
+<div id="bloqueo"><div><div style="font-size:40px">🌊</div><h2>Aún no, amor</h2><p>La marea trae la botella el 16 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script>
+(() => {
+/* ======== ✏️ EDITAR AQUÍ ======== */
+const CARTA = { titulo: "Para ti, Amanda 💌", texto: "Si el mar te pudo entregar esta carta, ¿por qué no te puede traer conmigo también?\n\nSolo Dios sabe lo mucho que te extraño y la falta que me hace sentirte en mis brazos…\n\nTe pienso todo el tiempo, Amanda. Y aunque me preguntaras cuántas veces al día, no sabría decirte… quizás te diría que una vez, porque viniste y nunca te fuiste.\n\nForever yours,", foto: "" };
+/* ================================ */
+const $ = (s) => document.querySelector(s);
+const CLAVE = "amanda-dia16", ABRE = Date.UTC(2026, 11, 16, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+$("#tituloCarta").textContent = CARTA.titulo; $("#texto").textContent = CARTA.texto;
+if (CARTA.foto) { $("#fotoC").src = CARTA.foto; $("#fotoC").style.display = "block"; }
+
+// olas y adornos
+const mar = $("#mar");
+for (let i = 0; i < 6; i++) { const o = document.createElementNS("http://www.w3.org/2000/svg", "svg"); o.setAttribute("class", "ola"); o.setAttribute("viewBox", "0 0 100 10"); o.setAttribute("preserveAspectRatio", "none");
+  o.innerHTML = `<path d="M0 6 Q6 2 12 6 T24 6 T36 6 T48 6 T60 6 T72 6 T84 6 T96 6 T108 6 V10 H0Z"/>`; o.style.top = 8 + i * 15 + "%"; o.style.height = 20 + i * 10 + "px";
+  o.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8%)" }], { duration: 4000 + i * 900, iterations: Infinity, direction: "alternate", easing: "ease-in-out" }); mar.appendChild(o); }
+[].forEach(([t, h, w, d]) => { const n = document.createElement("div"); n.className = "nube"; Object.assign(n.style, { top: t + "%", height: h + "px", width: w + "px", animationDuration: d + "s", animationDelay: -Math.random() * d + "s" }); document.body.appendChild(n); });
+const g = document.createElement("div"); g.className = "gaviota"; g.textContent = "︶︶"; g.style.top = "18%"; document.body.appendChild(g);
+
+// sonido de olas (ruido suave) y del corcho
+let ac; function audio() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; }
+function olas() { try { const a = audio(), b = a.createBuffer(1, a.sampleRate * 4, a.sampleRate), d = b.getChannelData(0); let ult = 0;
+  for (let i = 0; i < d.length; i++) { ult = (ult + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = ult * 3.5; }
+  const s = a.createBufferSource(), gg = a.createGain(), lfo = a.createOscillator(), lg = a.createGain(); s.buffer = b; s.loop = true; gg.gain.value = .18;
+  lfo.frequency.value = .12; lg.gain.value = .12; lfo.connect(lg).connect(gg.gain); s.connect(gg).connect(a.destination); s.start(); lfo.start(); } catch (e) {} }
+function pop() { try { const a = audio(), o = a.createOscillator(), gg = a.createGain(), t = a.currentTime; o.type = "sine"; o.frequency.setValueAtTime(700, t); o.frequency.exponentialRampToValueAtTime(140, t + .12);
+  gg.gain.setValueAtTime(.4, t); gg.gain.exponentialRampToValueAtTime(.001, t + .18); o.connect(gg).connect(a.destination); o.start(t); o.stop(t + .2); } catch (e) {} }
+
+let paso = 0; const B = $("#botella"), espera = (ms) => new Promise((r) => setTimeout(r, ms));
+B.onclick = async () => {
+  if (paso === 0) { paso = -1; olas(); B.classList.remove("flota"); B.classList.add("orilla"); $("#pista").textContent = "Las olas la traen hasta ti… 🌊"; $("#titulo").style.opacity = 0; await espera(2300); $("#pista").textContent = "Ahora quítale el corcho 🍾"; paso = 1; }
+  else if (paso === 1) { paso = -1; pop(); B.classList.add("sinCorcho"); $("#pista").textContent = "Hay un mensaje dentro… 📜"; await espera(1100); B.classList.add("vacia"); abrirCarta(); }
+};
+function abrirCarta() { E.final = true; guardar(); $("#pista").style.opacity = 0; $("#carta").classList.add("ver"); $("#otraVez").style.display = "block"; }
+$("#otraVez").onclick = () => { localStorage.removeItem(CLAVE); location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+if (E.final) { B.classList.remove("flota"); B.classList.add("orilla", "sinCorcho", "vacia"); $("#titulo").style.opacity = 0; abrirCarta(); }
+})();
+</script>
+</body>
+</html>
