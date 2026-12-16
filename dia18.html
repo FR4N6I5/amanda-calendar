@@ -17,6 +17,7 @@
 html,body{height:100%;overflow:hidden;background:#f3ece2}
 body{font-family:var(--sans)}
 #mapa{position:fixed;inset:0;background:#cfe3ef}
+.teselas{filter:saturate(.75) sepia(.12) brightness(1.03)}
 .leaflet-container{background:#cfe3ef;font-family:var(--sans)}
 .leaflet-control-attribution{font-size:9px!important;opacity:.7}
 #tinte{position:fixed;inset:0;pointer-events:none;z-index:400;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,#3a1a2a33 100%)}
@@ -108,8 +109,7 @@ const L_ = {
 };
 const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, keyboard: false, zoomSnap: 0.25, worldCopyJump: false })
   .setView(L_.cuba, 5);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", { maxZoom: 18, subdomains: "abcd", attribution: "© OpenStreetMap © CARTO" }).addTo(mapa);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png", { maxZoom: 18, subdomains: "abcd", opacity: .7 }).addTo(mapa);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap", className: "teselas" }).addTo(mapa);
 
 function lugar(ll, nombre, color) { return L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="lugarM"><div class="pin" style="background:${color}"></div><div class="etq">${nombre}</div></div>`, iconSize: [0, 0] }), interactive: false }).addTo(mapa); }
 const AVION = (c) => `<svg viewBox="0 0 64 64"><path d="M60 32c0-2-2-3-4-3H40L26 8h-6l7 21H14l-5-6H5l3 9-3 9h4l5-6h13l-7 21h6l14-21h16c2 0 4-1 4-3Z" fill="${c}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
