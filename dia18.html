@@ -113,7 +113,7 @@ const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, dragg
   .setView(L_.cuba, 5);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap", className: "teselas" }).addTo(mapa);
 
-function lugar(ll, nombre, color) { return L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="lugarM"><div class="pin" style="background:${color}"></div><div class="etq">${nombre}</div></div>`, iconSize: [0, 0] }), interactive: false }).addTo(mapa); }
+function lugar(ll, nombre, color, sinPunto) { return L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="lugarM">${sinPunto ? "" : `<div class="pin" style="background:${color}"></div>`}<div class="etq">${nombre}</div></div>`, iconSize: [0, 0] }), interactive: false }).addTo(mapa); }
 const AVION = (c) => `<svg viewBox="0 0 64 64"><path d="M60 32c0-2-2-3-4-3H40L26 8h-6l7 21H14l-5-6H5l3 9-3 9h4l5-6h13l-7 21h6l14-21h16c2 0 4-1 4-3Z" fill="${c}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 function avion(ll, nombre, color) {
   return L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="avionM"><div class="giro">${AVION(color)}</div><div class="nom" style="background:${color}">${nombre}</div></div>`, iconSize: [0, 0] }), interactive: false, zIndexOffset: 1000 }).addTo(mapa);
@@ -151,7 +151,7 @@ let paso = 0, corazon, mA, mF;
 const ROSA = "#e0336f", AZUL = "#2f6fb0";
 function inicio() {
   corazon = L.marker(L_.cuba, { icon: L.divIcon({ className: "", html: `<div class="corazon">❤️</div>`, iconSize: [0, 0] }), interactive: false }).addTo(mapa);
-  lugar(L_.cuba, "Holguín, Cuba", "#c9a14f");
+  lugar(L_.cuba, "Holguín, Cuba", "#c9a14f", true);
   anio("2019", "Cuba");
   narrar("Todo empezó aquí… en Holguín, Cuba, en 2019. 🇨🇺<br>Dos chicos que todavía no sabían todo lo que vendría.");
 }
