@@ -48,7 +48,7 @@ body{font-family:var(--sans);background:#2a1418;color:var(--crema)}
 /* foto en grande */
 #grande{position:fixed;inset:0;z-index:25;display:none;place-items:center;background:#000c;cursor:zoom-out}
 #grande.ver{display:grid}
-#grande .marco{background:#fbf8f1;padding:14px 14px 70px;box-shadow:0 30px 70px #000;position:relative;transform:rotate(-1.5deg);max-width:92vw}
+#grande .marco{background:#fbf8f1;padding:14px 14px 50px;box-shadow:0 30px 70px #000;position:relative;transform:rotate(-1.5deg);max-width:92vw}
 #grande img{display:block;max-height:72vh;max-width:86vw;object-fit:contain}
 #grande .pie{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:700 32px var(--mano);color:#4b2f2a}
 /* final */
@@ -112,13 +112,13 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
 const FOTOS = [
-  { src: "assets/d19/f1.jpg", pie: "Besitos en el tren 😘" },
-  { src: "assets/d19/f2.jpg", pie: "Cena, vino y tú" },
-  { src: "assets/d19/f3.jpg", pie: "Gran Vía, guapísima" },
-  { src: "assets/d19/f4.jpg", pie: "Tú y yo en el espejo" },
-  { src: "assets/d19/f5.jpg", pie: "Mi momento favorito ☀️" },
+  { src: "assets/d19/f1.jpg", pie: "" },
+  { src: "assets/d19/f2.jpg", pie: "" },
+  { src: "assets/d19/f3.jpg", pie: "" },
+  { src: "assets/d19/f4.jpg", pie: "" },
+  { src: "assets/d19/f5.jpg", pie: "" },
 ];
-const FINAL = { titulo: "Nuestro carrete 📷", texto: "Cinco fotos, cinco momentos… y en todos estás tú.\n\nPodría llenar mil carretes contigo y todavía me faltarían fotos.\n\nPero si tengo que quedarme con una, siempre va a ser la última: el sol cayendo, tú y yo, y el mundo parado por un segundo.\n\nQue el próximo carrete lo hagamos juntos, muy pronto.\n\nForever yours," };
+const FINAL = { titulo: "Nuestro carrete 📷", texto: "Gracias a una personita muy especial, mi galería está llena de fotos hermosas como estas.\n\nEspero que nunca me falte mi fotógrafa favorita." };
 /* ================================ */
 const $ = (s) => document.querySelector(s);
 const CLAVE = "amanda-dia19", ABRE = Date.UTC(2026, 11, 19, 6, 0, 0);

@@ -55,7 +55,7 @@ window.CALENDARIO = {
       carta: { deseos: true, requiere: "amanda-dia17", titulo: "Nuestro futuro ⏳", texto: "Certificado oficial de la máquina del tiempo.\n\nLas 3 cosas que Amanda más quiere vivir con Francis:", cierre: "Firmado: Amanda & Francis ❤️", imagen: "assets/dia17-pasado.jpg" } },
     { dia: 18, tipo: "experiencia", titulo: "Día 18 ✈️", texto: "Hoy toca un viaje… el nuestro. ¿Te subes? 🌍", archivo: "dia18.html", boton: "Despegar ✈️" },
     { dia: 19, tipo: "experiencia", titulo: "Día 19 📷", texto: "Hay una cámara esperándote con un carrete de 5 fotos… ¿las revelamos? 📸", archivo: "dia19.html", boton: "Revelar el carrete 📷",
-      carta: { titulo: "Nuestro carrete 📷", texto: "Cinco fotos, cinco momentos… y en todos estás tú.\n\nPodría llenar mil carretes contigo y todavía me faltarían fotos.\n\nPero si tengo que quedarme con una, siempre va a ser la última: el sol cayendo, tú y yo, y el mundo parado por un segundo.\n\nQue el próximo carrete lo hagamos juntos, muy pronto.\n\nForever yours,\n\nFrancis", imagen: "assets/d19/f5.jpg", requiere: "amanda-dia19", campo: "final" } },
+      carta: { titulo: "Nuestro carrete 📷", texto: "Gracias a una personita muy especial, mi galería está llena de fotos hermosas como estas.\n\nEspero que nunca me falte mi fotógrafa favorita.\n\nFrancis", imagen: "assets/d19/f5.jpg", requiere: "amanda-dia19", campo: "final" } },
     { dia: 20, tipo: "foto",    titulo: "Nosotros, versión graciosa", texto: "No podía faltar.", archivo: "" },
     { dia: 21, tipo: "cancion", titulo: "Para bailar en la cocina", texto: "Ponla y ven.", enlace: "" },
     { dia: 22, tipo: "vale",    titulo: "Vale por un día sin celulares", texto: "Solo tú y yo, todo el día." },
