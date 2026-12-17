@@ -57,7 +57,7 @@ window.CALENDARIO = {
     { dia: 19, tipo: "experiencia", titulo: "Día 19 📷", texto: "Hay una cámara esperándote con un carrete de 5 fotos… ¿las revelamos? 📸", archivo: "dia19.html", boton: "Revelar el carrete 📷",
       carta: { titulo: "Nuestro carrete 📷", texto: "Gracias a una personita muy especial, mi galería está llena de fotos hermosas como estas.\n\nEspero que nunca me falte mi fotógrafa favorita.\n\nFrancis", imagen: "assets/d19/f5.jpg", requiere: "amanda-dia19", campo: "final" } },
     { dia: 20, tipo: "experiencia", titulo: "Día 20 🧳", texto: "En enero hay un viaje muy importante… y la maleta está sin hacer. ¿Me ayudas? 🧳", archivo: "dia20.html", boton: "Hacer la maleta 🧳",
-      carta: { titulo: "Todo listo para enero ✈️", texto: "¡Lo conseguiste! Todo cabe… como cuando estamos tú y yo juntos.\n\nAunque, si te soy sincero, hay algo muy importante que no cabe en ninguna maleta: las ganas que tengo de verte.\n\nNos vemos muy pronto, princesa.\n\nFrancis", requiere: "amanda-dia20", campo: "final" } },
+      carta: { titulo: "Todo listo para enero ✈️", texto: "Gracias por la ayuda, amor, todo cabe.\n\nAunque, si te soy sincero, hay algo muy importante que no cabe en ninguna maleta: las ganas que tengo de verte.\n\nNos vemos muy pronto, princesa.\n\nFrancis", requiere: "amanda-dia20", campo: "final" } },
     { dia: 21, tipo: "cancion", titulo: "Para bailar en la cocina", texto: "Ponla y ven.", enlace: "" },
     { dia: 22, tipo: "vale",    titulo: "Vale por un día sin celulares", texto: "Solo tú y yo, todo el día." },
     { dia: 23, tipo: "foto",    titulo: "Nuestra Navidad", texto: "Ya casi es Navidad.", archivo: "" },
