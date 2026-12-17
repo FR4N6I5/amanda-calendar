@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#1d1013">
+<title>Día 21 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* DÍA 21 — El tocadiscos 🎶 · localStorage "amanda-dia21" {final} */
+:root{--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);background:#1d1013;color:#fff4e0}
+#sala{position:fixed;inset:0;background:radial-gradient(60% 50% at 50% 30%,#4a2228 0%,#2a1418 55%,#140a0c 100%)}
+#mesa{position:fixed;left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(90deg,#0000 0 90px,#00000014 90px 92px),linear-gradient(#6b3f26,#4a2a18);box-shadow:inset 0 10px 30px #0006}
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:1}
+#escena{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:clamp(20px,4vw,60px);z-index:3}
+/* tocadiscos */
+#toca{position:relative;width:min(44vh,36vw);aspect-ratio:1.18;border-radius:18px;background:linear-gradient(145deg,#8a5a3a,#5e3a22);box-shadow:0 30px 50px #000a,inset 0 2px 0 #ffffff22,inset 0 0 0 6px #4a2a18}
+#toca::after{content:"";position:absolute;inset:6%;border-radius:12px;background:linear-gradient(145deg,#2a2020,#171112);box-shadow:inset 0 2px 8px #000}
+#plato{position:absolute;left:8%;top:10%;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#555 0 4%,#222 5% 100%);z-index:2;box-shadow:0 4px 10px #0008}
+#disco{position:absolute;left:8%;top:10%;width:62%;aspect-ratio:1;border-radius:50%;z-index:3;transform:translateX(-160%) rotate(0deg);opacity:0;transition:transform 1.3s cubic-bezier(.3,0,.2,1),opacity .4s}
+#disco.puesto{transform:none;opacity:1}
+#disco .vinilo{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1d1d1d 2px 3px);box-shadow:0 6px 14px #000a}
+#disco .vinilo::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#ffffff00 0deg,#ffffff1f 40deg,#ffffff00 80deg,#ffffff00 180deg,#ffffff1a 220deg,#ffffff00 260deg)}
+#disco .etiqueta{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#1d1013 0 5%,#0000 6%),linear-gradient(135deg,#a3182f,#7a0b1d);display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 2px var(--oro)}
+#disco .etiqueta div{font:700 clamp(10px,1.6vh,14px)/1.1 var(--mano);color:var(--oro);padding-bottom:30%}
+#disco .etiqueta small{display:block;font:700 clamp(6px,.9vh,8px) var(--sans);letter-spacing:.12em;color:#f7e2b0;margin-top:2px}
+#disco.gira .gira2{animation:gira 1.8s linear infinite}
+.gira2{position:absolute;inset:0}
+@keyframes gira{to{transform:rotate(360deg)}}
+#brazo{position:absolute;right:6%;top:9%;width:30%;height:78%;z-index:4;pointer-events:none}
+#brazo svg{width:100%;height:100%;overflow:visible}
+#brazoG{transform-origin:70px 40px;transform:rotate(0deg);transition:transform 1.6s cubic-bezier(.5,0,.3,1)}
+#toca.suena #brazoG{transform:rotate(24deg)}
+#aguja{position:absolute;right:4%;top:4%;width:34%;height:60%;z-index:6;cursor:pointer;border-radius:30px}
+.mando{position:absolute;bottom:9%;width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#eee,#999);z-index:2;box-shadow:0 2px 4px #000a}
+.luzOn{position:absolute;left:12%;bottom:6.5%;width:2%;aspect-ratio:1;border-radius:50%;background:#400;z-index:2}
+#toca.suena .luzOn{background:#ff3b3b;box-shadow:0 0 8px #f33}
+/* funda */
+#funda{position:absolute;left:-58%;top:6%;width:56%;aspect-ratio:1;border-radius:4px;background:url("assets/d19/f5.jpg") center/cover;box-shadow:0 14px 26px #000a;transform:rotate(-8deg);cursor:pointer;z-index:5;transition:transform .5s,opacity .8s}
+#funda::after{content:"Snowman";position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(#0000,#000a);font:700 clamp(16px,2.6vh,24px) var(--mano);color:#fff}
+#funda:hover{transform:rotate(-5deg) translateY(-4px)}
+#funda.usada{transform:rotate(-12deg) translate(-10%,10%);opacity:.75;cursor:default}
+#toca.suena #funda{opacity:0;pointer-events:none}
+/* pantalla del vídeo */
+#pantalla{position:relative;width:min(46vw,90vh);aspect-ratio:16/9;border-radius:18px;background:#0b0608;box-shadow:0 30px 60px #000c,0 0 0 8px #2a1a14,0 0 0 10px var(--oro);overflow:hidden;opacity:0;transform:scale(.85);transition:opacity 1s,transform 1s cubic-bezier(.3,1.2,.5,1);display:none}
+#pantalla.ver{opacity:1;transform:none}
+#pantalla video{width:100%;height:100%;object-fit:cover;display:block}
+#pantalla .vacio{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 22px var(--mano);color:#f7e2b0;padding:20px}
+#pista{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 3.5vh);text-align:center;font:700 clamp(22px,3.2vh,30px) var(--mano);color:#fff;text-shadow:0 2px 10px #000a;z-index:6;transition:opacity .5s}
+#titulo{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:0;right:0;text-align:center;z-index:6;pointer-events:none}
+#titulo small{font:700 10.5px var(--sans);letter-spacing:.3em;color:var(--rosa)}
+#titulo h1{font:500 clamp(22px,3.4vh,32px) var(--fr);font-style:italic}
+#spoti{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);width:min(92vw,420px);z-index:7;border-radius:12px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .8s}
+#spoti.ver{opacity:1;pointer-events:auto}
+header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12}
+.volver{display:inline-flex;align-items:center;gap:7px;color:#fff;background:#ffffff14;border:1px solid #fff5;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none;backdrop-filter:blur(6px)}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12;display:none;color:#fff;background:#ffffff14;border:1px solid #fff5;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer}
+@media (max-aspect-ratio:1/1){#escena{flex-direction:column;top:46%;gap:18px}#toca{width:min(70vw,330px)}#funda{left:auto;right:-6%;top:-38%;width:42%}#pantalla{width:92vw}}
+#bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#1d1013;color:#fff4e0;font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--oro);display:inline-block;margin-top:16px;font:600 14px var(--sans)}
+</style>
+</head>
+<body>
+<div id="sala"></div><div id="mesa"></div><canvas id="nieve"></canvas>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+<button id="otraVez">↺ desde el principio</button>
+<div id="titulo"><small>DÍA 21</small><h1>Nuestro disco</h1></div>
+<div id="escena">
+  <div id="toca">
+    <div id="funda" title="Saca el disco"></div>
+    <div id="plato"></div>
+    <div id="disco"><div class="gira2"><div class="vinilo"></div><div class="etiqueta"><div>Amanda &amp; Francis<small>SNOWMAN · SIA</small></div></div></div></div>
+    <div id="brazo"><svg viewBox="0 0 100 300"><g id="brazoG"><circle cx="70" cy="40" r="22" fill="#b9b9b9" stroke="#777" stroke-width="3"/><circle cx="70" cy="40" r="8" fill="#555"/>
+      <path d="M70 40 L62 230 L40 262" fill="none" stroke="#d8d8d8" stroke-width="7" stroke-linecap="round"/><rect x="26" y="252" width="26" height="30" rx="4" fill="#333" transform="rotate(30 39 267)"/></g></svg></div>
+    <div id="aguja" title="Baja la aguja"></div>
+    <div class="mando" style="right:22%"></div><div class="mando" style="right:12%"></div><div class="luzOn"></div>
+  </div>
+  <div id="pantalla"><div class="vacio">Aquí va el vídeo 🎬</div></div>
+</div>
+<div id="pista">Saca el disco de su funda 💿</div>
+<div id="spoti"><div id="spotiEmbed"></div></div>
+<div id="bloqueo"><div><div style="font-size:40px">🎶</div><h2>Aún no, amor</h2><p>El tocadiscos suena el 21 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script>
+(() => {
+/* ======== ✏️ EDITAR AQUÍ ======== */
+const CANCION = "spotify:track:7uoFMmxln0GPXQ0AcCBXRq";   // Snowman · Sia
+const VIDEO = "";   // p. ej. "media/dia21-video.mp4" (sin sonido: la canción suena por Spotify)
+/* ================================ */
+const $ = (s) => document.querySelector(s);
+const CLAVE = "amanda-dia21", ABRE = Date.UTC(2026, 11, 21, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// nieve
+const cv = $("#nieve"), cx = cv.getContext("2d"); let copos = [];
+function tam() { cv.width = innerWidth; cv.height = innerHeight; } tam(); addEventListener("resize", tam);
+copos = Array.from({ length: 90 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .8 + Math.random() * 2.4, v: .3 + Math.random() * .9, a: Math.random() * 6 }));
+(function nevar() { cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = "#ffffffcc";
+  copos.forEach((c) => { c.y += c.v; c.a += .01; c.x += Math.sin(c.a) * .4; if (c.y > cv.height) { c.y = -5; c.x = Math.random() * cv.width; } cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 7); cx.fill(); });
+  requestAnimationFrame(nevar); })();
+
+// Spotify (se carga al principio para que esté listo al bajar la aguja)
+let ctrl = null;
+window.onSpotifyIframeApiReady = (API) => { API.createController($("#spotiEmbed"), { uri: CANCION, width: "100%", height: 80 }, (c) => (ctrl = c)); };
+const s = document.createElement("script"); s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.async = true; document.body.appendChild(s);
+
+// vídeo
+if (VIDEO) { const v = document.createElement("video"); v.src = VIDEO; v.muted = true; v.playsInline = true; v.loop = true; v.preload = "auto"; $("#pantalla").innerHTML = ""; $("#pantalla").appendChild(v); }
+
+// sonido de vinilo (crujido)
+let ac; const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; };
+function crujido(seg = 2.5) { try { const a = audio(), n = a.sampleRate * seg, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() < .002 ? (Math.random() * 2 - 1) * .9 : (Math.random() * 2 - 1) * .02;
+  const src = a.createBufferSource(), g = a.createGain(), f = a.createBiquadFilter(); src.buffer = b; f.type = "highpass"; f.frequency.value = 900; g.gain.setValueAtTime(.5, a.currentTime); g.gain.linearRampToValueAtTime(0, a.currentTime + seg);
+  src.connect(f).connect(g).connect(a.destination); src.start(); } catch (e) {} }
+
+let paso = 0;
+$("#funda").onclick = async () => { if (paso !== 0) return; paso = -1; $("#funda").classList.add("usada"); $("#disco").classList.add("puesto"); $("#pista").textContent = "…";
+  await espera(1400); $("#pista").textContent = "Ahora baja la aguja 🎶"; paso = 1; };
+$("#aguja").onclick = async () => { if (paso !== 1) return; paso = -1; $("#aguja").style.cursor = "default";
+  $("#toca").classList.add("suena"); crujido(); await espera(1500); $("#disco").classList.add("gira");
+  try { ctrl && ctrl.play(); } catch (e) {}
+  $("#spoti").classList.add("ver"); $("#pista").style.opacity = 0; $("#titulo").style.opacity = 0;
+  const p = $("#pantalla"); p.style.display = "block"; requestAnimationFrame(() => p.classList.add("ver"));
+  const v = p.querySelector("video"); if (v) { try { v.currentTime = 0; v.play(); } catch (e) {} }
+  E.final = true; guardar(); $("#otraVez").style.display = "block"; };
+$("#otraVez").onclick = () => { localStorage.removeItem(CLAVE); location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+})();
+</script>
+</body>
+</html>
