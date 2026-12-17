@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#efe4d6">
+<title>Día 20 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* DÍA 20 — La maleta de enero 🧳 · localStorage "amanda-dia20" {final} */
+:root{--fr:"Fraunces",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad;--c:50px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;touch-action:none}
+body{font-family:var(--sans);background:#d9c9b4}
+/* la cama vista desde arriba */
+#cama{position:fixed;inset:0;background:
+  radial-gradient(120% 80% at 50% 0%,#0000 55%,#0000001a 100%),
+  repeating-linear-gradient(45deg,#ffffff00 0 22px,#ffffff55 22px 23px,#ffffff00 23px 46px),
+  repeating-linear-gradient(-45deg,#ffffff00 0 22px,#ffffff55 22px 23px,#ffffff00 23px 46px),
+  linear-gradient(#f7efe6,#efe2d3)}
+#cama::after{content:"";position:fixed;left:0;right:0;bottom:0;height:18%;background:linear-gradient(#0000,#8e0d2214 30%,#8e0d2226);border-top:3px solid #e0bb6c66}
+.almohada{position:fixed;top:-4vh;width:26vw;height:16vh;border-radius:40px;background:radial-gradient(60% 70% at 50% 40%,#fffdf9,#eee2d2);box-shadow:0 8px 20px #0002,inset 0 -6px 12px #0000000d}
+/* maleta */
+#maleta{position:fixed;z-index:2}
+#tapa,#base{position:absolute;left:0;width:100%;border-radius:calc(var(--c)*.35);background:linear-gradient(135deg,#a3182f,#7a0b1d);box-shadow:0 14px 30px #0005}
+#tapa{transform-origin:50% 100%;transition:transform 1.4s cubic-bezier(.6,0,.3,1);background:repeating-linear-gradient(90deg,#0000 0 calc(var(--c)*1.2),#ffffff12 calc(var(--c)*1.2) calc(var(--c)*1.3)),linear-gradient(135deg,#a3182f,#7a0b1d)}
+#tapa .forro{position:absolute;inset:calc(var(--c)*.28);border-radius:calc(var(--c)*.2);background:linear-gradient(#efe2c8,#e2d0ae);box-shadow:inset 0 0 0 2px #c9a56a}
+#tapa .red{position:absolute;inset:calc(var(--c)*.6);border-radius:8px;background:repeating-linear-gradient(45deg,#0000 0 8px,#b8955a55 8px 9px),repeating-linear-gradient(-45deg,#0000 0 8px,#b8955a55 8px 9px);border:2px solid #b8955a88}
+#tapa .etq{position:absolute;left:50%;bottom:calc(var(--c)*.9);transform:translateX(-50%) rotate(-3deg);background:#fff8ec;border-radius:6px;padding:4px 14px;font:700 calc(var(--c)*.42) var(--mano);color:var(--vino);box-shadow:0 3px 8px #0002;white-space:nowrap}
+#maleta.cerrada #tapa{transform:perspective(1400px) rotateX(-180deg)}
+#tapa .fuera{position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,#0000 0 calc(var(--c)*1.2),#00000018 calc(var(--c)*1.2) calc(var(--c)*1.3)),linear-gradient(135deg,#a3182f,#7a0b1d);transform:rotateX(180deg);backface-visibility:hidden;display:grid;place-items:center}
+#tapa .fuera b{font:700 calc(var(--c)*.6) var(--mano);color:#f7e2b0;text-shadow:0 2px 4px #0005}
+#tapa .forro,#tapa .red,#tapa .etq{backface-visibility:hidden}
+#tapa{transform-style:preserve-3d}
+#base .forro{position:absolute;inset:calc(var(--c)*.28);border-radius:calc(var(--c)*.2);background:linear-gradient(#f3e8d2,#e6d6b6);box-shadow:inset 0 4px 12px #0003}
+#rejilla{position:absolute;background-image:linear-gradient(#b8955a33 1px,#0000 1px),linear-gradient(90deg,#b8955a33 1px,#0000 1px);background-size:var(--c) var(--c);border:1.5px dashed #b8955a99}
+#rejilla.sobre{background-color:#e992ad22}
+.cierre{position:absolute;left:calc(var(--c)*.12);right:calc(var(--c)*.12);height:calc(var(--c)*.1);background:repeating-linear-gradient(90deg,#e0bb6c 0 4px,#9c7a3a 4px 6px);border-radius:3px}
+#bisagra{position:absolute;left:12%;right:12%;height:calc(var(--c)*.18);background:linear-gradient(#5e0816,#3a040d);border-radius:4px}
+/* piezas */
+.pieza{position:fixed;left:0;top:0;z-index:5;cursor:grab;pointer-events:none;touch-action:none;filter:drop-shadow(0 6px 6px #0003);transition:filter .2s}
+.pieza svg{display:block;overflow:visible}
+.pieza .hit{pointer-events:all;fill:transparent}
+.pieza.arrastrando{cursor:grabbing;z-index:20;filter:drop-shadow(0 16px 14px #0004)}
+.pieza.dentro{filter:drop-shadow(0 2px 2px #0003);z-index:4}
+.pieza.anima{transition:transform .35s cubic-bezier(.3,1.3,.5,1),filter .2s}
+.pieza.mal{animation:tiembla .4s}
+@keyframes tiembla{25%{margin-left:-7px}75%{margin-left:7px}}
+.pieza .nombre{position:absolute;left:50%;top:100%;transform:translate(-50%,4px);white-space:nowrap;font:800 11px var(--sans);color:#5a3a32;background:#fffdf8e6;border-radius:999px;padding:2px 8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.pieza:hover .nombre{opacity:1}
+.pieza.dentro .nombre{display:none}
+/* lista */
+#lista{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:8;background:#fffdf8;border-radius:12px;padding:12px 16px 10px;box-shadow:0 10px 26px #0002;transform:rotate(1.5deg);width:200px}
+#lista h3{font:700 22px var(--mano);color:var(--vino);margin-bottom:2px}
+#lista li{list-style:none;font:700 12.5px "Nunito",var(--sans);color:#6a4a3a;margin:2px 0;display:flex;gap:6px}
+#lista li::before{content:"☐"}
+#lista li.ok{color:#b8a08a;text-decoration:line-through}
+#lista li.ok::before{content:"☑";color:var(--vino)}
+#ayuda{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);z-index:8;font:700 clamp(18px,2.6vh,24px) var(--mano);color:#6a3a32;white-space:nowrap}
+#girar{display:none}
+@media (max-aspect-ratio:1/1){#lista{display:none}#ayuda{font-size:18px}}
+/* intro y final */
+.tarjeta{position:fixed;left:50%;top:50%;width:min(92vw,520px);transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;z-index:30;background:#fffaf2;color:#4b2f2a;border-radius:18px;padding:28px 28px 24px;box-shadow:0 30px 80px #0006,0 0 0 2px var(--oro);transition:.6s cubic-bezier(.3,1.2,.5,1);text-align:center;max-height:88vh;overflow:auto}
+.tarjeta.ver{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.tarjeta small{font:700 11px var(--sans);letter-spacing:.3em;color:var(--vino)}
+.tarjeta h2{font:500 clamp(26px,3.6vh,34px) var(--fr);font-style:italic;color:#3a1020;margin:4px 0 10px}
+.tarjeta p{font:600 16px/1.5 "Nunito",var(--sans);color:#6a4a3a;margin:6px 0}
+.tarjeta .tx{font:500 clamp(18px,2.4vh,21px)/1.5 var(--serif);white-space:pre-line;text-align:left;color:#4b2f2a}
+.tarjeta .firma{font:700 32px var(--mano);color:var(--vino);text-align:right}
+.tarjeta button{margin-top:14px;background:var(--vino);color:#fff;border:none;border-radius:999px;padding:12px 24px;font:800 15px var(--sans);cursor:pointer;box-shadow:0 8px 20px #8e0d2255}
+#cuenta{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
+#cuenta div{background:#3a1020;color:var(--oro);border-radius:10px;padding:8px 10px;min-width:62px}
+#cuenta b{display:block;font:600 26px var(--fr)}#cuenta span{font:700 9.5px var(--sans);letter-spacing:.15em;color:#f3dfc0}
+#velo{position:fixed;inset:0;z-index:29;background:#2a141866;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.5s}
+#velo.ver{opacity:1;pointer-events:auto}
+header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12}
+.volver{display:inline-flex;align-items:center;gap:7px;color:#5a2a22;background:#fffdf8cc;border:1px solid #e0bb6c;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none;backdrop-filter:blur(6px)}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez,#verCarta{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12;display:none;color:#5a2a22;background:#fffdf8cc;border:1px solid #e0bb6c;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer}
+#verCarta{right:150px}
+#bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#efe2d3;color:#4b2f2a;font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--vino);display:inline-block;margin-top:16px;font:600 14px var(--sans)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:31}
+</style>
+</head>
+<body>
+<div id="cama"></div><div class="almohada" style="left:4vw"></div><div class="almohada" style="right:4vw"></div>
+<div id="maleta">
+  <div id="tapa"><div class="forro"></div><div class="red"></div><div class="etq">Madrid · enero 2027 ✈️</div><div class="fuera"><b>A &amp; F</b></div></div>
+  <div id="bisagra"></div>
+  <div id="base"><div class="forro"></div><div id="rejilla"></div></div>
+</div>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+<button id="otraVez">↺ hacerla otra vez</button><button id="verCarta">💌 ver la nota</button>
+<div id="lista"><h3>Lista para enero</h3><ul id="ul"></ul></div>
+<div id="ayuda">Arrastra para meter · toca para girar ↻</div>
+<div id="velo"></div>
+<div class="tarjeta" id="intro"><small>DÍA 20</small><h2>La maleta de enero 🧳</h2>
+  <p>En enero hay un viaje muy importante… y la maleta está sin hacer.</p>
+  <p>Mete <b>todas las cosas</b> que hay sobre la cama. Ojo: tienen que caber <b>todas</b>, como en un Tetris.</p>
+  <p><b>Arrastra</b> cada cosa a la maleta y <b>tócala</b> para girarla ↻</p>
+  <button id="empezar">¡A hacer la maleta! 🧳</button></div>
+<div class="tarjeta" id="final"><small>¡MALETA LISTA!</small><h2 id="finalTit"></h2><div class="tx" id="finalTx"></div><div id="cuenta"></div><div class="firma">Francis</div><button id="cerrarFinal">Ver la maleta</button></div>
+<canvas id="confeti"></canvas>
+<div id="bloqueo"><div><div style="font-size:40px">🧳</div><h2>Aún no, amor</h2><p>La maleta se hace el 20 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script>
+(() => {
+/* ======== ✏️ EDITAR AQUÍ ======== */
+const FINAL = { titulo: "Todo listo para enero ✈️", texto: "¡Lo conseguiste! Todo cabe… como cuando estamos tú y yo juntos.\n\nAunque, si te soy sincero, hay algo muy importante que no cabe en ninguna maleta: las ganas que tengo de verte.\n\nNos vemos muy pronto, princesa." };
+const VUELO = new Date("2027-01-21T00:00:00+01:00");
+/* ================================ */
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const CLAVE = "amanda-dia20", ABRE = Date.UTC(2026, 11, 20, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+$("#finalTit").textContent = FINAL.titulo; $("#finalTx").textContent = FINAL.texto;
+
+/* ---------- las cosas (forma en celdas + dibujo; 1 celda = 100 unidades) ---------- */
+const T = [[0,0],[1,0],[2,0],[1,1],[1,2]], U = [[0,0],[1,0],[2,0],[0,1],[2,1],[0,2],[2,2]];
+const rect = (w, h) => { const o = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) o.push([x, y]); return o; };
+const camiseta = (c, c2) => `<path d="M8 20 Q8 6 22 6 H112 Q150 34 188 6 H278 Q292 6 292 20 V88 Q292 96 284 96 H200 V286 Q200 294 192 294 H108 Q100 294 100 286 V96 H16 Q8 96 8 88Z" fill="${c}" stroke="#0002" stroke-width="3"/>
+  <path d="M112 6 Q150 44 188 6" fill="none" stroke="${c2}" stroke-width="9"/><path d="M100 96 V60 M200 96 V60" stroke="#0002" stroke-width="3"/><path d="M40 84 H92 M208 84 H260 M108 270 H192" stroke="${c2}" stroke-width="5" opacity=".6"/>`;
+const pantalon = (c, c2) => `<path d="M8 16 Q8 6 18 6 H282 Q292 6 292 16 V284 Q292 294 282 294 H210 Q200 294 199 284 L192 104 Q150 92 108 104 L101 284 Q100 294 90 294 H18 Q8 294 8 284Z" fill="${c}" stroke="#0002" stroke-width="3"/>
+  <rect x="8" y="6" width="284" height="30" rx="8" fill="${c2}"/><path d="M60 6 V36 M150 6 V36 M240 6 V36" stroke="${c}" stroke-width="7"/><circle cx="150" cy="21" r="7" fill="#d8b36a"/>
+  <path d="M150 36 V92" stroke="${c2}" stroke-width="4"/><path d="M40 60 Q60 80 92 70 M260 60 Q240 80 208 70" fill="none" stroke="${c2}" stroke-width="4"/><path d="M54 250 V290 M246 250 V290" stroke="${c2}" stroke-width="3" opacity=".6"/>`;
+const COSAS = [
+  { id: "pantalon1", n: "Pantalón vaquero", f: U, svg: pantalon("#5b7fb3", "#3f5f8f"), r: 0 },
+  { id: "camiseta1", n: "Camiseta blanca", f: T, svg: camiseta("#fbfaf6", "#d9d2c4"), r: 1 },
+  { id: "pijama", n: "Pijama de Victoria's Secret", f: rect(3, 2), r: 1, svg: `<rect x="6" y="6" width="288" height="188" rx="22" fill="#f6b7c8" stroke="#0002" stroke-width="3"/><path d="M6 70 H294" stroke="#e992ad" stroke-width="5"/><path d="M20 20 Q150 50 280 20" stroke="#fff6" stroke-width="10" fill="none"/>
+    ${[[50,110],[110,150],[170,105],[235,150],[80,170],[210,170]].map(([x,y]) => `<path d="M${x} ${y} c-6 -10 -22 -6 -16 8 l16 14 l16 -14 c6 -14 -10 -18 -16 -8z" fill="#e2557e"/>`).join("")}
+    <rect x="96" y="24" width="108" height="34" rx="6" fill="#111"/><text x="150" y="47" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="17" font-style="italic" fill="#f6b7c8">Victoria's Secret</text>` },
+  { id: "stanley", n: "Botella Stanley", f: rect(1, 4), r: 1, svg: `<rect x="16" y="10" width="68" height="34" rx="10" fill="#2b2b2b"/><rect x="40" y="0" width="12" height="20" rx="4" fill="#2b2b2b"/><path d="M14 44 H86 L82 390 Q82 396 76 396 H24 Q18 396 18 390Z" fill="#9fb8a6" stroke="#0002" stroke-width="3"/>
+    <path d="M30 60 V380" stroke="#fff6" stroke-width="8"/><rect x="18" y="170" width="64" height="70" fill="#8aa592"/><text transform="translate(55 205) rotate(-90)" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#fff" letter-spacing="2">STANLEY</text>` },
+  { id: "perfume", n: "Perfume You · Emporio Armani", f: rect(1, 2), r: 0, svg: `<rect x="30" y="4" width="40" height="44" rx="6" fill="#1e1e1e"/><rect x="40" y="46" width="20" height="14" fill="#bbb"/><rect x="10" y="58" width="80" height="136" rx="14" fill="#f2d6c9" stroke="#c9a49a" stroke-width="3"/>
+    <rect x="18" y="66" width="18" height="118" rx="8" fill="#fff8"/><text x="50" y="118" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="30" font-weight="600" fill="#3a2a2a">YOU</text><text x="50" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#3a2a2a" letter-spacing="1">EMPORIO</text><text x="50" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#3a2a2a" letter-spacing="1">ARMANI</text>` },
+  { id: "galletas", n: "Galletas de chocolate", f: rect(2, 2), r: 0, svg: `<rect x="6" y="6" width="188" height="188" rx="20" fill="#f7e9d4" stroke="#0002" stroke-width="3"/>${[[55,55],[145,55],[55,145],[145,145],[100,100]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="40" fill="#c98a4b" stroke="#a96c33" stroke-width="3"/>${[[-14,-10],[12,-16],[-4,10],[16,12],[-18,16]].map(([a,b]) => `<circle cx="${x+a}" cy="${y+b}" r="5.5" fill="#4a2a1a"/>`).join("")}`).join("")}` },
+  { id: "pantalon2", n: "Pantalón negro", f: U, svg: pantalon("#2f2f35", "#1c1c20"), r: 2 },
+  { id: "camiseta2", n: "Camiseta verde", f: T, svg: camiseta("#7f9b86", "#5f7b66"), r: 0 },
+  { id: "gafas", n: "Gafas de esquiar", f: rect(3, 1), r: 0, svg: `<rect x="2" y="38" width="296" height="24" rx="10" fill="#2b2b2b"/><path d="M${"" }42 18 H258 Q286 18 286 46 V58 Q286 84 258 84 H182 Q166 84 158 70 Q150 60 142 70 Q134 84 118 84 H42 Q14 84 14 58 V46 Q14 18 42 18Z" fill="#111"/>
+    <defs><linearGradient id="espejo" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff7a59"/><stop offset="1" stop-color="#9a4fd1"/></linearGradient></defs>
+    <path d="M44 26 H256 Q276 26 276 48 V56 Q276 76 256 76 H184 Q172 76 164 64 Q150 50 136 64 Q128 76 116 76 H44 Q24 76 24 56 V48 Q24 26 44 26Z" fill="url(#espejo)"/><path d="M50 34 H120" stroke="#fff9" stroke-width="7" stroke-linecap="round"/>` },
+  { id: "velas", n: "Velas de Bath & Body Works", f: rect(2, 2), r: 0, svg: `<rect x="6" y="6" width="188" height="188" rx="20" fill="#efe6da"/>
+    <circle cx="70" cy="70" r="58" fill="#e8d3b0" stroke="#b8955a" stroke-width="5"/><circle cx="70" cy="70" r="46" fill="#f8efe0"/>${[[46,72],[70,72],[94,72]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#3a2a2a"/><path d="M${x} ${y-4} q6 -14 0 -22 q-6 8 0 22" fill="#ffb347"/>`).join("")}
+    <circle cx="140" cy="138" r="50" fill="#f4c6c6" stroke="#c98b8b" stroke-width="5"/><circle cx="140" cy="138" r="38" fill="#fde8e8"/><circle cx="140" cy="140" r="5" fill="#3a2a2a"/><path d="M140 136 q6 -14 0 -22 q-6 8 0 22" fill="#ffb347"/>
+    <rect x="18" y="150" width="86" height="34" rx="6" fill="#fff"/><text x="61" y="164" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="800" fill="#3a2a2a">BATH &amp; BODY</text><text x="61" y="177" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="800" fill="#3a2a2a">WORKS</text>` },
+  { id: "peter", n: "Peter de chocolate", f: rect(3, 1), r: 1, svg: `<rect x="4" y="12" width="292" height="76" rx="10" fill="#5a2e1a"/><path d="M4 30 L18 12 M4 88 L22 70 M296 30 L282 12 M296 88 L278 70" stroke="#3a1c10" stroke-width="3"/>
+    <rect x="60" y="12" width="180" height="76" fill="#c2384f"/><text x="150" y="60" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="600" fill="#fff4e0" font-style="italic">Peter</text><text x="150" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#f7d58a" letter-spacing="3">CHOCOLATE</text>` },
+];
+const W = 10, H = 5;
+
+/* ---------- geometría ---------- */
+function girar(f, r) { let c = f.map(([x, y]) => [x, y]); for (let i = 0; i < r; i++) c = c.map(([x, y]) => [-y, x]);
+  const mx = Math.min(...c.map((p) => p[0])), my = Math.min(...c.map((p) => p[1])); return c.map(([x, y]) => [x - mx, y - my]); }
+const caja = (cs) => [Math.max(...cs.map((p) => p[0])) + 1, Math.max(...cs.map((p) => p[1])) + 1];
+let C = 50, ESC = {}, movil = false;
+
+/* ---------- escena ---------- */
+function medir() {
+  movil = innerWidth < innerHeight;
+  C = movil ? Math.min(innerWidth / 11.7, innerHeight / 19) : Math.min(innerWidth / 25.5, innerHeight / 13.6);
+  document.documentElement.style.setProperty("--c", C + "px");
+  const pad = C * .55, bw = W * C + pad * 2, bh = H * C + pad * 2;
+  if (movil) { ESC = { ox: (innerWidth - 11 * C) / 2, oy: 64 }; ESC.bx = innerWidth / 2 - bw / 2; ESC.by = ESC.oy + 0; }
+  else { ESC = { ox: (innerWidth - 25 * C) / 2, oy: (innerHeight - 13.4 * C) / 2 }; ESC.bx = innerWidth / 2 - bw / 2; ESC.by = ESC.oy + 7.4 * C - pad; }
+  const m = $("#maleta"); Object.assign(m.style, { left: ESC.bx + "px", top: ESC.by + "px", width: bw + "px", height: bh + "px" });
+  Object.assign($("#base").style, { top: 0, height: bh + "px" });
+  Object.assign($("#tapa").style, { top: -bh - C * .2 + "px", height: bh + "px", display: movil ? "none" : "" });
+  Object.assign($("#bisagra").style, { top: -C * .2 + "px", display: movil ? "none" : "" });
+  Object.assign($("#rejilla").style, { left: pad + "px", top: pad + "px", width: W * C + "px", height: H * C + "px" });
+  ESC.gx = ESC.bx + pad; ESC.gy = ESC.by + pad;
+  $("#base").querySelectorAll(".cierre").forEach((e) => e.remove());
+}
+function zonas() { // dónde se reparten las cosas sobre la cama (en celdas)
+  if (movil) { const top = (ESC.by + H * C + C * 1.4 - ESC.oy) / C; return [[0, top, 11, 99]]; }
+  return [[0, .2, 7.1, 13.3], [17.9, .2, 25, 13.3]];
+}
+function repartir() { // estanterías sencillas, con un poco de desorden
+  const zs = zonas(); let zi = 0, x = zs[0][0], y = zs[0][1], fila = 0; const sueltas = P.filter((p) => !p.dentro);
+  const orden = movil ? sueltas : sueltas.slice().sort((a, b) => COSAS.indexOf(a.d) % 2 - COSAS.indexOf(b.d) % 2);
+  if (!movil) { const izq = [], der = []; sueltas.forEach((p, i) => (i % 2 ? der : izq).push(p));
+    [[izq, zs[0]], [der, zs[1]]].forEach(([lista, z]) => { let x = z[0], y = z[1], fila = 0;
+      lista.forEach((p) => { const [w, h] = caja(p.celdas); if (x + w > z[2] + .01) { x = z[0]; y += fila + .45; fila = 0; }
+        p.ux = x + Math.random() * .2; p.uy = y + Math.random() * .2; x += w + .45; fila = Math.max(fila, h); }); }); return; }
+  orden.forEach((p) => { const [w, h] = caja(p.celdas); if (x + w > zs[zi][2] + .01) { x = zs[zi][0]; y += fila + .35; fila = 0; } p.ux = x; p.uy = y; x += w + .3; fila = Math.max(fila, h); });
+}
+
+/* ---------- piezas ---------- */
+const P = COSAS.map((d) => ({ d, r: d.r, dentro: null, el: null, celdas: null }));
+function dibujar(p) {
+  p.celdas = girar(p.d.f, p.r); const [w, h] = caja(p.celdas), [bw, bh] = caja(p.d.f);
+  const rot = [`translate(0 0)`, `translate(${bh * 100} 0) rotate(90)`, `translate(${bw * 100} ${bh * 100}) rotate(180)`, `translate(0 ${bw * 100}) rotate(270)`][p.r];
+  if (!p.el) { p.el = document.createElement("div"); p.el.className = "pieza"; document.body.appendChild(p.el); eventos(p); }
+  p.el.innerHTML = `<svg width="${w * C}" height="${h * C}" viewBox="0 0 ${w * 100} ${h * 100}"><g transform="${rot}">${p.d.svg}${p.d.f.map(([x, y]) => `<rect class="hit" x="${x * 100}" y="${y * 100}" width="100" height="100"/>`).join("")}</g></svg><span class="nombre">${p.d.n}</span>`;
+}
+function situar(p) {
+  if (p.dentro) { p.el.style.transform = `translate(${ESC.gx + p.dentro[0] * C}px, ${ESC.gy + p.dentro[1] * C}px)`; }
+  else p.el.style.transform = `translate(${ESC.ox + p.ux * C}px, ${ESC.oy + p.uy * C}px)`;
+}
+function ocupado(excepto) { const g = new Set(); P.forEach((p) => { if (p.dentro && p !== excepto) p.celdas.forEach(([x, y]) => g.add((p.dentro[0] + x) + "," + (p.dentro[1] + y))); }); return g; }
+function cabe(p, gx, gy) { const o = ocupado(p); return p.celdas.every(([x, y]) => { const X = gx + x, Y = gy + y; return X >= 0 && Y >= 0 && X < W && Y < H && !o.has(X + "," + Y); }); }
+function lista() { $("#ul").innerHTML = COSAS.map((d) => `<li class="${P.find((p) => p.d === d).dentro ? "ok" : ""}">${d.n}</li>`).join(""); }
+
+// sonidos
+let ac; const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; };
+function tono(f, d = .12, tipo = "sine", v = .18, f2) { try { const a = audio(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02); } catch (e) {} }
+const encaja = () => { tono(520, .08); setTimeout(() => tono(780, .1), 70); };
+const nocabe = () => tono(170, .22, "square", .1, 120);
+const giro = () => tono(900, .05, "triangle", .1);
+function cremallera() { try { const a = audio(), t = a.currentTime, n = a.sampleRate * 1.2, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (Math.sin(i / a.sampleRate * 2 * Math.PI * 38) > .6 ? .8 : .1);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "highpass"; f.frequency.value = 1800; g.gain.value = .25; s.connect(f).connect(g).connect(a.destination); s.start(t); } catch (e) {} }
+
+function eventos(p) {
+  let ini = null;
+  p.el.onpointerdown = (e) => { if (hecho) return; e.preventDefault(); p.el.setPointerCapture(e.pointerId);
+    const r = p.el.getBoundingClientRect(); ini = { x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, movido: false }; p.el.classList.remove("anima"); };
+  p.el.onpointermove = (e) => { if (!ini) return; if (!ini.movido && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) < 6) return;
+    if (!ini.movido) { ini.movido = true; if (p.dentro) { p.dentro = null; lista(); } p.el.classList.add("arrastrando"); p.el.classList.remove("dentro"); }
+    const X = e.clientX - ini.dx, Y = e.clientY - ini.dy; p.el.style.transform = `translate(${X}px, ${Y}px)`; p.px = X; p.py = Y;
+    const gx = Math.round((X - ESC.gx) / C), gy = Math.round((Y - ESC.gy) / C); $("#rejilla").classList.toggle("sobre", cabe(p, gx, gy)); };
+  p.el.onpointerup = (e) => { if (!ini) return; const fue = ini; ini = null; p.el.classList.remove("arrastrando"); $("#rejilla").classList.remove("sobre");
+    if (!fue.movido) return tocar(p);
+    const gx = Math.round((p.px - ESC.gx) / C), gy = Math.round((p.py - ESC.gy) / C);
+    const [w, h] = caja(p.celdas), cx = p.px + w * C / 2, cy = p.py + h * C / 2, encima = cx > ESC.gx - C && cx < ESC.gx + (W + 1) * C && cy > ESC.gy - C && cy < ESC.gy + (H + 1) * C;
+    if (cabe(p, gx, gy)) { p.dentro = [gx, gy]; p.el.classList.add("anima", "dentro"); situar(p); encaja(); lista(); comprobar(); }
+    else if (encima) { nocabe(); p.el.classList.add("anima"); p.el.classList.remove("mal"); void p.el.offsetWidth; p.el.classList.add("mal"); situar(p); }
+    else { p.ux = (p.px - ESC.ox) / C; p.uy = (p.py - ESC.oy) / C; }
+  };
+  p.el.onpointercancel = () => { ini = null; p.el.classList.remove("arrastrando"); situar(p); };
+}
+function tocar(p) { // girar 90°
+  const antes = p.r, dentro = p.dentro; const [w0, h0] = caja(p.celdas);
+  p.r = (p.r + 1) % 4; const nuevas = girar(p.d.f, p.r);
+  if (dentro) { const viejas = p.celdas; p.celdas = nuevas; if (!cabe(p, dentro[0], dentro[1])) { p.celdas = viejas; p.r = antes; nocabe(); p.el.classList.remove("mal"); void p.el.offsetWidth; p.el.classList.add("mal"); return; } }
+  else { const [w1, h1] = caja(nuevas); p.ux += (w0 - w1) / 2; p.uy += (h0 - h1) / 2; }
+  giro(); dibujar(p); p.el.classList.remove("anima"); situar(p);
+}
+
+/* ---------- final ---------- */
+let hecho = false;
+async function comprobar() {
+  if (!P.every((p) => p.dentro) || hecho) return; hecho = true; E.final = true; guardar();
+  $("#ayuda").style.opacity = 0; await espera(500);
+  if (!movil) { $("#maleta").classList.add("cerrada"); P.forEach((p) => p.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 700, fill: "forwards" })); await espera(1500); }
+  cremallera(); await espera(1000); confeti(); mostrarFinal();
+}
+function mostrarFinal() { cuenta(); $("#velo").classList.add("ver"); $("#final").classList.add("ver"); $("#otraVez").style.display = "block"; $("#verCarta").style.display = "block"; }
+function cuenta() { const ms = Math.max(0, VUELO - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  $("#cuenta").innerHTML = `<div><b>${d}</b><span>DÍAS</span></div><div><b>${h}</b><span>HORAS</span></div><div><b>${m}</b><span>MIN</span></div>`; }
+setInterval(cuenta, 30000);
+$("#cerrarFinal").onclick = () => { $("#final").classList.remove("ver"); $("#velo").classList.remove("ver"); };
+$("#verCarta").onclick = mostrarFinal;
+$("#otraVez").onclick = () => { localStorage.removeItem(CLAVE); location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+$("#empezar").onclick = () => { $("#intro").classList.remove("ver"); $("#velo").classList.remove("ver"); };
+function confeti() { const cv = $("#confeti"), x = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const ps = Array.from({ length: 140 }, () => ({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, v: 2 + Math.random() * 3, a: Math.random() * 6, c: ["#8e0d22", "#e0bb6c", "#e992ad", "#fff"][Math.floor(Math.random() * 4)] }));
+  let n = 0; (function f() { x.clearRect(0, 0, cv.width, cv.height); ps.forEach((p) => { p.y += p.v; p.a += .1; x.fillStyle = p.c; x.save(); x.translate(p.x + Math.sin(p.a) * 8, p.y); x.rotate(p.a); x.fillRect(-4, -2, 8, 4); x.restore(); }); if (n++ < 260) requestAnimationFrame(f); else x.clearRect(0, 0, cv.width, cv.height); })(); }
+
+/* ---------- arranque ---------- */
+const SOL = { pantalon1: [6, 0, 0], camiseta1: [0, 0, 0], camiseta2: [3, 0, 0], pantalon2: [5, 1, 2], pijama: [1, 3, 0], stanley: [0, 1, 0], perfume: [4, 3, 0], galletas: [8, 3, 0], velas: [2, 1, 0], peter: [5, 4, 0], gafas: [9, 0, 1] };
+medir();
+if (E.final) { P.forEach((p) => { const s = SOL[p.d.id]; p.r = s[2]; p.dentro = [s[0], s[1]]; }); }
+P.forEach(dibujar);
+if (!E.final) repartir();
+P.forEach((p) => { if (p.dentro) p.el.classList.add("dentro"); situar(p); }); lista();
+addEventListener("resize", () => { medir(); P.forEach((p) => { dibujar(p); situar(p); }); });
+if (E.final) { hecho = true; $("#ayuda").style.opacity = 0; if (!movil) { $("#maleta").classList.add("cerrada"); P.forEach((p) => (p.el.style.opacity = 0)); } mostrarFinal(); $("#final").classList.remove("ver"); $("#velo").classList.remove("ver"); }
+else { $("#intro").classList.add("ver"); $("#velo").classList.add("ver"); }
+})();
+</script>
+</body>
+</html>
