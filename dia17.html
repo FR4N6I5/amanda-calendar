@@ -237,7 +237,7 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 const PASADO = { foto: "assets/dia17-pasado.jpg", pie: "16 · 12 · 2025 · Sierra Nevada",
   preguntas: [
     { p: "¿Qué día fue esto?", ph: "Día y mes…", vale: ["16"], r: "16 de diciembre de 2025" },
-    { p: "¿Qué pasó ese día?", ph: "Ese día…", vale: ["road", "trip", "viaje", "carretera", "roadtrip"], r: "Nuestro primer road trip 🚗" },
+    { p: "¿Qué pasó ese día?", ph: "Ese día…", vale: [], r: "Nuestro primer road trip 🚗" },
     { p: "¿A dónde íbamos?", ph: "Íbamos a…", vale: ["sierra", "nevada"], r: "Sierra Nevada ❄️" },
   ] };
 const PRESENTE = [
@@ -306,7 +306,7 @@ function opciones(caja, lista, alAcertar) {
     d.innerHTML = `<div class="preg">${P.p}</div><div class="fila"><input class="campo" placeholder="${P.ph}" maxlength="80" autocomplete="off"><button class="comprobar">✓</button></div><div class="res"></div>`; caja.appendChild(d);
     const inp = d.querySelector("input"), bt = d.querySelector("button"), res = d.querySelector(".res");
     const probar = () => { const v = norm(inp.value); if (!v || inp.disabled) return;
-      if (P.vale.some((w) => v.includes(norm(w)))) { bien(); inp.disabled = bt.disabled = true; inp.classList.remove("mal"); inp.classList.add("bien"); res.className = "res ok"; bt.textContent = "✔"; res.textContent = "¡Correcto! " + P.r; res.className = "res ok"; alAcertar(n); }
+      if (!P.vale.length || P.vale.some((w) => v.includes(norm(w)))) { bien(); inp.disabled = bt.disabled = true; inp.classList.remove("mal"); inp.classList.add("bien"); res.className = "res ok"; bt.textContent = "✔"; res.textContent = "¡Correcto! " + P.r; res.className = "res ok"; alAcertar(n); }
       else { mal(); inp.classList.remove("mal"); void inp.offsetWidth; inp.classList.add("mal"); res.textContent = "Mmm… la máquina no lo reconoce. Inténtalo otra vez ⚡"; res.className = "res no"; } };
     bt.onclick = probar; inp.onkeydown = (e) => { if (e.key === "Enter") probar(); };
   });
