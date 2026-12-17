@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#2a1418">
+<title>Día 19 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* DÍA 19 — El carrete 📷 · localStorage "amanda-dia19" {n, final} */
+:root{--fr:"Fraunces",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad;--crema:#fff8ec}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);background:#2a1418;color:var(--crema)}
+/* pared de corcho con luces */
+#pared{position:fixed;inset:0;background:radial-gradient(70% 60% at 50% 35%,#5a2e2a 0%,#3a1c1f 55%,#1f0d10 100%)}
+#corcho{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 62px);width:min(94vw,1100px);height:min(58vh,560px);transform:translateX(-50%);border-radius:14px;
+  background:radial-gradient(#00000014 1px,transparent 1.6px) 0 0/7px 7px,radial-gradient(#ffffff10 1px,transparent 1.6px) 3px 4px/9px 9px,linear-gradient(135deg,#c79a63,#b0814c 60%,#a5743f);
+  box-shadow:inset 0 0 0 10px #6b3f22,inset 0 0 0 13px #4a2a16,inset 0 0 40px #0006,0 20px 50px #0008}
+#luces{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 40px);height:60px;pointer-events:none;z-index:3}
+.bombilla{position:absolute;width:10px;height:14px;border-radius:50% 50% 45% 45%;background:#ffd98a;box-shadow:0 0 14px 5px #ffcf7a88;animation:parpadea 2.4s ease-in-out infinite}
+@keyframes parpadea{50%{opacity:.55;box-shadow:0 0 6px 2px #ffcf7a55}}
+/* fotos en el corcho */
+.polaroid{position:fixed;width:var(--w);background:#fbf8f1;padding:calc(var(--w)*.06) calc(var(--w)*.06) calc(var(--w)*.2);box-shadow:0 10px 22px #0006;z-index:6;cursor:pointer;transition:left 1.1s cubic-bezier(.5,0,.3,1),top 1.1s cubic-bezier(.5,0,.3,1),transform 1.1s cubic-bezier(.5,0,.3,1),width 1.1s,padding 1.1s}
+.polaroid .img{width:100%;aspect-ratio:4/5;background:#1a1410 center/cover no-repeat;position:relative;overflow:hidden}
+.polaroid .img::after{content:"";position:absolute;inset:0;background:#2a2218;transition:opacity 3.6s ease-in}
+.polaroid.revelada .img::after{opacity:0}
+.polaroid .img .foto{position:absolute;inset:0;background:inherit;background-size:cover;filter:sepia(.9) saturate(.3) brightness(.6) blur(3px);transition:filter 4s ease-out}
+.polaroid.revelada .img .foto{filter:none}
+.polaroid .pie{position:absolute;left:0;right:0;bottom:calc(var(--w)*.035);text-align:center;font:700 calc(var(--w)*.085) var(--mano);color:#4b2f2a;opacity:0;transition:opacity 1s 2.6s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.polaroid.revelada .pie{opacity:1}
+.polaroid .chincheta{position:absolute;left:50%;top:-7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8aa6,#b3123a 70%);box-shadow:0 3px 4px #0006;opacity:0;transition:opacity .3s}
+.polaroid.clavada .chincheta{opacity:1}
+.polaroid.clavada:hover{transform:var(--rot) scale(1.06)!important;z-index:8}
+/* cámara */
+#camara{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(40vh,300px);transform:translateX(-50%);z-index:9;cursor:pointer;filter:drop-shadow(0 16px 20px #000a);transition:transform .15s}
+#camara:active{transform:translateX(-50%) scale(.97)}
+#camara svg{width:100%;display:block;overflow:visible}
+#camara.dispara #boton{transform:translateY(3px)}
+#boton{transition:transform .1s}
+#camara.agotada{cursor:default;opacity:.85}
+#contador{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + min(40vh,300px)*.78 + 18px);transform:translateX(-50%);z-index:9;font:700 12px var(--sans);letter-spacing:.2em;color:var(--oro);text-transform:uppercase;white-space:nowrap}
+#pista{position:fixed;left:calc(50% + min(20vh,150px) + 20px);bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:9;font:700 clamp(22px,3vh,30px) var(--mano);color:#fff;text-shadow:0 2px 10px #0008;max-width:30vw;transition:opacity .5s}
+@media (max-width:700px){#pista{left:50%;transform:translateX(-50%);bottom:auto;top:calc(env(safe-area-inset-top) + 12px + min(58vh,560px) + 62px);max-width:90vw;text-align:center}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:30}
+/* foto en grande */
+#grande{position:fixed;inset:0;z-index:25;display:none;place-items:center;background:#000c;cursor:zoom-out}
+#grande.ver{display:grid}
+#grande .marco{background:#fbf8f1;padding:14px 14px 70px;box-shadow:0 30px 70px #000;position:relative;transform:rotate(-1.5deg);max-width:92vw}
+#grande img{display:block;max-height:72vh;max-width:86vw;object-fit:contain}
+#grande .pie{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:700 32px var(--mano);color:#4b2f2a}
+/* final */
+#final{position:fixed;left:50%;top:50%;width:min(92vw,560px);transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;z-index:20;background:#fbf3e4;color:#4b2f2a;border-radius:8px;padding:30px 30px 24px;box-shadow:0 30px 80px #000b;transition:.8s cubic-bezier(.3,1.2,.5,1);max-height:86vh;overflow:auto}
+#final.ver{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+#final h2{font:600 clamp(28px,3.6vh,36px) var(--mano);color:var(--vino);margin-bottom:8px}
+#final .tx{font:500 clamp(18px,2.4vh,21px)/1.5 var(--serif);white-space:pre-line}
+#final .firma{font:700 32px var(--mano);color:var(--vino);text-align:right;margin-top:8px}
+#final button{display:block;margin:16px auto 0;background:var(--vino);color:#fff;border:none;border-radius:999px;padding:11px 22px;font:800 14px var(--sans);cursor:pointer}
+header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12}
+.volver{display:inline-flex;align-items:center;gap:7px;color:#fff;background:#0004;border:1px solid #fff6;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none;backdrop-filter:blur(6px)}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez,#verCarta{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12;display:none;color:#fff;background:#0004;border:1px solid #fff6;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
+#verCarta{right:150px}
+#titulo{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:50%;transform:translateX(-50%);text-align:center;z-index:11;pointer-events:none}
+#titulo small{font:700 10.5px var(--sans);letter-spacing:.3em;color:var(--rosa)}
+#titulo h1{font:500 clamp(20px,3vh,28px) var(--fr);font-style:italic}
+@media (max-width:700px){#titulo{display:none}#verCarta{right:12px;top:calc(env(safe-area-inset-top) + 52px)}}
+#bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#2a1418;color:#fff4e0;font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--oro);display:inline-block;margin-top:16px;font:600 14px var(--sans)}
+</style>
+</head>
+<body>
+<div id="pared"></div><div id="corcho"></div><div id="luces"></div>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+<div id="titulo"><small>DÍA 19</small><h1>Nuestro carrete</h1></div>
+<button id="otraVez">↺ revelar otra vez</button><button id="verCarta">💌 ver la carta</button>
+
+<div id="contador"></div>
+<div id="camara" title="Haz una foto">
+  <svg viewBox="0 0 300 230">
+    <defs>
+      <linearGradient id="cuerpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3e2"/><stop offset="1" stop-color="#e3d2b4"/></linearGradient>
+      <radialGradient id="lente" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#6f7fa8"/><stop offset=".35" stop-color="#1b1d2e"/><stop offset="1" stop-color="#05060c"/></radialGradient>
+    </defs>
+    <rect x="30" y="18" width="240" height="14" rx="4" fill="#3a2a2a"/>
+    <rect x="70" y="21" width="160" height="5" rx="2" fill="#0d0a0a"/>
+    <rect x="10" y="28" width="280" height="196" rx="34" fill="url(#cuerpo)" stroke="#bfa47a" stroke-width="2"/>
+    <rect x="10" y="150" width="280" height="22" fill="#8e0d22"/>
+    <rect x="10" y="172" width="280" height="8" fill="#e0bb6c"/>
+    <rect x="24" y="44" width="54" height="40" rx="8" fill="#1c1a22" stroke="#bfa47a" stroke-width="2"/>
+    <rect x="30" y="50" width="42" height="28" rx="5" fill="#3d4a66"/><rect x="33" y="53" width="14" height="9" rx="2" fill="#ffffff55"/>
+    <rect x="222" y="44" width="52" height="30" rx="6" fill="#efe6d2" stroke="#bfa47a" stroke-width="2"/>
+    <path d="M226 48h44v22h-44z" fill="url(#cuerpo)"/><path d="M230 52h36M230 58h36M230 64h36" stroke="#d8c6a3" stroke-width="2"/>
+    <circle cx="150" cy="110" r="66" fill="#2a2222" stroke="#bfa47a" stroke-width="3"/>
+    <circle cx="150" cy="110" r="54" fill="#111" stroke="#444" stroke-width="2"/>
+    <circle cx="150" cy="110" r="40" fill="url(#lente)"/>
+    <circle cx="136" cy="96" r="9" fill="#ffffff55"/><circle cx="163" cy="124" r="4" fill="#ffffff33"/>
+    <text x="150" y="190" text-anchor="middle" font-family="Caveat,cursive" font-size="20" font-weight="700" fill="#4b2f2a">Amanda &amp; Francis</text>
+    <g id="boton"><rect x="240" y="6" width="34" height="16" rx="6" fill="#8e0d22" stroke="#5e0816" stroke-width="2"/></g>
+    <circle cx="34" cy="200" r="5" fill="#e992ad"/>
+  </svg>
+</div>
+<div id="pista">Toca la cámara para hacer una foto 📸</div>
+<div id="flash"></div>
+<div id="grande"><div class="marco"><img alt=""><div class="pie"></div></div></div>
+<div id="final"><h2 id="finalTit"></h2><div class="tx" id="finalTx"></div><div class="firma">Francis</div><button id="cerrarFinal">Ver nuestro carrete 📷</button></div>
+<div id="bloqueo"><div><div style="font-size:40px">📷</div><h2>Aún no, amor</h2><p>El carrete se revela el 19 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script>
+(() => {
+/* ======== ✏️ EDITAR AQUÍ ======== */
+const FOTOS = [
+  { src: "assets/d19/f1.jpg", pie: "Besitos en el tren 😘" },
+  { src: "assets/d19/f2.jpg", pie: "Cena, vino y tú" },
+  { src: "assets/d19/f3.jpg", pie: "Gran Vía, guapísima" },
+  { src: "assets/d19/f4.jpg", pie: "Tú y yo en el espejo" },
+  { src: "assets/d19/f5.jpg", pie: "Mi momento favorito ☀️" },
+];
+const FINAL = { titulo: "Nuestro carrete 📷", texto: "Cinco fotos, cinco momentos… y en todos estás tú.\n\nPodría llenar mil carretes contigo y todavía me faltarían fotos.\n\nPero si tengo que quedarme con una, siempre va a ser la última: el sol cayendo, tú y yo, y el mundo parado por un segundo.\n\nQue el próximo carrete lo hagamos juntos, muy pronto.\n\nForever yours," };
+/* ================================ */
+const $ = (s) => document.querySelector(s);
+const CLAVE = "amanda-dia19", ABRE = Date.UTC(2026, 11, 19, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
+E.n = E.n || 0;
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+FOTOS.forEach((f) => { const i = new Image(); i.src = f.src; });
+$("#finalTit").textContent = FINAL.titulo; $("#finalTx").textContent = FINAL.texto;
+
+// luces
+for (let i = 0; i < 22; i++) { const b = document.createElement("div"); b.className = "bombilla"; b.style.left = 3 + i * 4.5 + "%"; b.style.top = 8 + 10 * Math.sin(i * .55) ** 2 + "px"; b.style.animationDelay = -i * .3 + "s"; $("#luces").appendChild(b); }
+
+// sitios en el corcho (en % del corcho)
+const SITIOS = [[12, 50, -7], [31, 46, 4], [50, 51, -3], [69, 46, 5], [88, 50, -4]];
+const SITIOS_M = [[22, 27, -6], [52, 26, 4], [80, 28, -3], [35, 73, 5], [68, 72, -4]];
+function sitio(k) { const c = $("#corcho").getBoundingClientRect(), movil = c.width < 600, w = movil ? Math.min(c.width * .31, c.height * .44 / 1.42) : Math.min(c.width * .2, c.height * .84 / 1.42);
+  const [x, y, r] = (movil ? SITIOS_M : SITIOS)[k]; return { x: c.left + c.width * x / 100 - w / 2, y: c.top + c.height * y / 100 - w * 1.42 / 2, w, r }; }
+function crear(k) { const f = FOTOS[k], p = document.createElement("div"); p.className = "polaroid";
+  p.innerHTML = `<div class="chincheta"></div><div class="img" style="background-image:url('${f.src}')"><div class="foto"></div></div><div class="pie"></div>`;
+  p.querySelector(".pie").textContent = f.pie; p.onclick = () => { if (p.classList.contains("clavada")) ampliar(k); }; document.body.appendChild(p); return p; }
+function colocar(p, k) { const s = sitio(k); p.style.setProperty("--w", s.w + "px"); p.style.setProperty("--rot", `rotate(${s.r}deg)`); p.style.left = s.x + "px"; p.style.top = s.y + "px"; p.style.transform = `rotate(${s.r}deg)`; }
+const fotos = [];
+addEventListener("resize", () => fotos.forEach((p, k) => { p.style.transition = "none"; colocar(p, k); requestAnimationFrame(() => (p.style.transition = "")); }));
+function ampliar(k) { const g = $("#grande"); g.querySelector("img").src = FOTOS[k].src; g.querySelector(".pie").textContent = FOTOS[k].pie; g.classList.add("ver"); }
+$("#grande").onclick = () => $("#grande").classList.remove("ver");
+
+// sonidos
+let ac; const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; };
+function click() { try { const a = audio(), t = a.currentTime, b = a.createBuffer(1, a.sampleRate * .25, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) { const x = i / a.sampleRate; d[i] = (Math.random() * 2 - 1) * (x < .02 ? 1 : x > .09 && x < .12 ? .7 : 0) * Math.exp(-x * 18); }
+  const s = a.createBufferSource(), g = a.createGain(); s.buffer = b; g.gain.value = .5; s.connect(g).connect(a.destination); s.start(t); } catch (e) {} }
+function motor(ms) { try { const a = audio(), t = a.currentTime, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter(); o.type = "sawtooth"; o.frequency.value = 95; f.type = "bandpass"; f.frequency.value = 600;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.06, t + .05); g.gain.setValueAtTime(.06, t + ms / 1000 - .08); g.gain.exponentialRampToValueAtTime(.0001, t + ms / 1000); o.connect(f).connect(g).connect(a.destination); o.start(t); o.stop(t + ms / 1000 + .05); } catch (e) {} }
+
+function contador() { const r = FOTOS.length - E.n; $("#contador").textContent = r > 0 ? `${r} ${r === 1 ? "foto" : "fotos"} en el carrete` : "carrete completo ❤️"; }
+let ocupado = false;
+$("#camara").onclick = async () => {
+  if (ocupado || E.n >= FOTOS.length) return; ocupado = true; const k = E.n;
+  const cam = $("#camara"); cam.classList.add("dispara"); click(); setTimeout(() => cam.classList.remove("dispara"), 150);
+  $("#flash").animate([{ opacity: 0 }, { opacity: .95 }, { opacity: 0 }], { duration: 450, easing: "ease-out" });
+  $("#pista").style.opacity = 0;
+  // la foto sale por arriba de la cámara
+  const c = cam.getBoundingClientRect(), w = c.width * .5, p = crear(k); fotos[k] = p;
+  p.style.transition = "none"; p.style.setProperty("--w", w + "px"); p.style.left = c.left + c.width / 2 - w / 2 + "px"; p.style.top = c.top + c.height * .12 + "px"; p.style.zIndex = 7; p.style.clipPath = "inset(0 0 100% 0)"; p.style.transform = "rotate(0deg)";
+  await espera(250); motor(1400);
+  p.style.transition = "top 1.4s linear, clip-path 1.4s linear"; p.style.top = c.top + c.height * .12 - w * 1.32 + "px"; p.style.clipPath = "inset(0 0 0 0)";
+  await espera(1500); p.style.transition = ""; p.style.zIndex = 10; p.classList.add("revelada"); p.style.transform = "rotate(-3deg) scale(1.15)";
+  $("#pista").textContent = "Revelando… ✨"; $("#pista").style.opacity = 1;
+  await espera(4300);
+  p.style.zIndex = ""; colocar(p, k); await espera(1150); p.classList.add("clavada");
+  E.n = k + 1; guardar(); contador();
+  if (E.n < FOTOS.length) { $("#pista").textContent = E.n === 1 ? "¡Otra! 📸" : E.n === FOTOS.length - 1 ? "Queda la última… 🌅" : "Otra más 📸"; }
+  else { $("#pista").style.opacity = 0; $("#camara").classList.add("agotada"); await espera(900); terminar(); }
+  ocupado = false;
+};
+function terminar() { E.final = true; guardar(); $("#final").classList.add("ver"); $("#otraVez").style.display = "block"; $("#verCarta").style.display = "block"; }
+$("#cerrarFinal").onclick = () => $("#final").classList.remove("ver");
+$("#verCarta").onclick = () => $("#final").classList.add("ver");
+$("#otraVez").onclick = () => { localStorage.removeItem(CLAVE); location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+
+// estado guardado
+for (let k = 0; k < Math.min(E.n, FOTOS.length); k++) { const p = crear(k); fotos[k] = p; p.style.transition = "none"; colocar(p, k); p.classList.add("revelada", "clavada"); }
+contador();
+if (E.n >= FOTOS.length) { $("#camara").classList.add("agotada"); $("#pista").style.opacity = 0; $("#otraVez").style.display = "block"; $("#verCarta").style.display = "block"; if (!E.final) terminar(); }
+})();
+</script>
+</body>
+</html>
