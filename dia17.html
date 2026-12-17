@@ -143,7 +143,7 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 <section class="etapa" id="e0">
   <div class="cab">PRIMERA PARADA · EL PASADO</div>
   <h2>¿Te acuerdas de este día?</h2>
-  <div class="polaroid"><img id="fotoPasado" alt=""><span>📸 ???</span></div>
+  <div class="polaroid"><img id="fotoPasado" alt=""><span>📸</span></div>
   <div id="pregPasado"></div>
   <button class="listo" id="listo0" disabled>Siguiente parada ⏩</button>
 </section>
@@ -236,14 +236,14 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 // ella escribe la respuesta; se acepta si contiene alguna de las palabras de "vale" (sin importar mayúsculas ni tildes)
 const PASADO = { foto: "assets/dia17-pasado.jpg", pie: "16 · 12 · 2025 · Sierra Nevada",
   preguntas: [
-    { p: "¿Qué día fue esto?", ph: "Día y mes…", vale: ["16"], r: "16 de diciembre de 2025" },
+    { p: "¿Qué día fue esto?", ph: "Día y mes…", vale: [], r: "16 de diciembre de 2025" },
     { p: "¿Qué pasó ese día?", ph: "Ese día…", vale: [], r: "Nuestro primer road trip 🚗" },
-    { p: "¿A dónde íbamos?", ph: "Íbamos a…", vale: ["sierra", "nevada"], r: "Sierra Nevada ❄️" },
+    { p: "¿A dónde íbamos?", ph: "Íbamos a…", vale: [], r: "Sierra Nevada ❄️" },
   ] };
 const PRESENTE = [
-  { p: "¿Cuál es nuestro plan favorito?", ph: "Nuestro plan favorito es…", vale: ["bolo", "bolera", "bowling"], r: "Jugar bolos 🎳" },
-  { p: "¿Cuál es nuestra comida favorita?", ph: "Nuestra comida favorita es…", vale: ["sushi", "susi", "suchi"], r: "Sushi 🍣" },
-  { p: "¿Cuál es nuestra serie preferida?", ph: "Nuestra serie preferida es…", vale: ["friend", "frend", "frien"], r: "Friends ☕" },
+  { p: "¿Cuál es nuestro plan favorito?", ph: "Nuestro plan favorito es…", vale: [], r: "Jugar bolos 🎳" },
+  { p: "¿Cuál es nuestra comida favorita?", ph: "Nuestra comida favorita es…", vale: [], r: "Sushi 🍣" },
+  { p: "¿Cuál es nuestra serie preferida?", ph: "Nuestra serie preferida es…", vale: [], r: "Friends ☕" },
 ];
 /* ================================ */
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -273,7 +273,7 @@ function hablar(lineas, boton, fin) { guion = lineas; paso = -1; alTerminar = fi
 function decir() {
   paso++; const [cara, t] = guion[paso]; const capi = $("#capi"), tx = $("#texto");
   capi.dataset.cara = cara; capi.classList.remove("salta"); void capi.offsetWidth; capi.classList.add("salta");
-  const plano = t.replace(/<br>/g, "\n").replace(/<[^>]+>/g, ""); let i = 0; clearInterval(escribiendo);
+  const tmp = document.createElement("div"); tmp.innerHTML = t.replace(/<br>/g, "\n"); const plano = tmp.textContent; let i = 0; clearInterval(escribiendo);
   tx.style.whiteSpace = "pre-line"; tx.textContent = "";
   escribiendo = setInterval(() => { i += 2; tx.textContent = plano.slice(0, i); if (i >= plano.length) { clearInterval(escribiendo); escribiendo = null; tx.innerHTML = t; } }, 22);
   const ultimo = paso === guion.length - 1; $("#sigue").style.display = ultimo ? "none" : ""; $("#aJugar").style.display = ultimo ? "inline-block" : "none";
@@ -300,33 +300,34 @@ $("#palanca").onclick = async () => {
 
 // PASADO
 $("#fotoPasado").src = PASADO.foto;
+const esc = (t) => String(t || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
 function opciones(caja, lista, alAcertar) {
   lista.forEach((P, n) => { const d = document.createElement("div");
     d.innerHTML = `<div class="preg">${P.p}</div><div class="fila"><input class="campo" placeholder="${P.ph}" maxlength="80" autocomplete="off"><button class="comprobar">✓</button></div><div class="res"></div>`; caja.appendChild(d);
     const inp = d.querySelector("input"), bt = d.querySelector("button"), res = d.querySelector(".res");
     const probar = () => { const v = norm(inp.value); if (!v || inp.disabled) return;
-      if (!P.vale.length || P.vale.some((w) => v.includes(norm(w)))) { bien(); inp.disabled = bt.disabled = true; inp.classList.remove("mal"); inp.classList.add("bien"); res.className = "res ok"; bt.textContent = "✔"; res.textContent = "¡Correcto! " + P.r; res.className = "res ok"; alAcertar(n); }
+      if (!P.vale.length || P.vale.some((w) => v.includes(norm(w)))) { bien(); inp.disabled = bt.disabled = true; inp.classList.remove("mal"); inp.classList.add("bien"); res.className = "res ok"; bt.textContent = "✔"; res.textContent = "¡Guardado en la máquina! ⚡"; res.className = "res ok"; alAcertar(n, inp.value.trim()); }
       else { mal(); inp.classList.remove("mal"); void inp.offsetWidth; inp.classList.add("mal"); res.textContent = "Mmm… la máquina no lo reconoce. Inténtalo otra vez ⚡"; res.className = "res no"; } };
     bt.onclick = probar; inp.onkeydown = (e) => { if (e.key === "Enter") probar(); };
   });
 }
 let acPasado = new Set(), acPresente = new Set();
-opciones($("#pregPasado"), PASADO.preguntas, (n) => { acPasado.add(n); if (acPasado.size === PASADO.preguntas.length) { $(".polaroid span").textContent = PASADO.pie; $("#listo0").disabled = false; } });
-opciones($("#pregPresente"), PRESENTE, (n) => { acPresente.add(n); if (acPresente.size === PRESENTE.length) $("#listo1").disabled = false; });
+opciones($("#pregPasado"), PASADO.preguntas, (n, v) => { acPasado.add(n); (E.pasado = E.pasado || [])[n] = v; if (acPasado.size === PASADO.preguntas.length) { $(".polaroid span").textContent = PASADO.pie; $("#listo0").disabled = false; } });
+opciones($("#pregPresente"), PRESENTE, (n, v) => { acPresente.add(n); (E.presente = E.presente || [])[n] = v; if (acPresente.size === PRESENTE.length) $("#listo1").disabled = false; });
 
 $("#listo0").onclick = () => { $("#e0").classList.remove("ver"); E.etapa = 1; guardar();
-  hablar([["feliz", "¡Sí! Nuestro primer road trip a Sierra Nevada 🚗💨❄️ ¡La máquina lo ha confirmado!"], ["picara", "Ahora volvamos al presente… allí hay tres preguntas esperándote. ¡A ver si conoces bien a vuestro <b>yo</b> de hoy!"]], "¡Al presente! ⚡", () => prepararMaquina(1)); };
+  const A = (E.pasado || []).map(esc); hablar([["feliz", `¡Lo tengo! Fecha: <b>${A[0]}</b>. Lo que pasó: <b>${A[1]}</b>. Destino: <b>${A[2]}</b>. ¡Vuestro primer road trip! 🚗 La máquina lo ha guardado.`], ["picara", "Ahora volvamos al presente… allí hay tres preguntas esperándote. ¡A ver si conoces bien a vuestro <b>yo</b> de hoy!"]], "¡Al presente! ⚡", () => prepararMaquina(1)); };
 $("#listo1").onclick = () => { $("#e1").classList.remove("ver"); E.etapa = 2; guardar();
-  hablar([["sorpresa", "¡Tres de tres! Bolos, sushi y Friends… ¡qué pareja tan bonita! 🎳🍣☕"], ["normal", "Ahora viene lo más importante: <b>el futuro</b>. Allí todavía no hay nada escrito…"], ["feliz", "Así que tú vas a escribirlo. Piensa bien qué es lo que <b>más</b> quieres vivir con Francis. 💕"]], "¡Al futuro! ⚡", () => prepararMaquina(2)); };
+  const B = (E.presente || []).map(esc); hablar([["sorpresa", `Así que vuestro plan favorito es <b>${B[0]}</b>, vuestra comida favorita es <b>${B[1]}</b> y vuestra serie preferida es <b>${B[2]}</b>… ¡qué pareja tan bonita! 💕`], ["normal", "Ahora viene lo más importante: <b>el futuro</b>. Allí todavía no hay nada escrito…"], ["feliz", "Así que tú vas a escribirlo. Piensa bien qué es lo que <b>más</b> quieres vivir con Francis. 💕"]], "¡Al futuro! ⚡", () => prepararMaquina(2)); };
 const campos = $$("#e2 .campo");
 campos.forEach((c) => (c.oninput = () => ($("#listo2").disabled = !campos.every((x) => x.value.trim().length > 1))));
 $("#listo2").onclick = () => { E.futuro = campos.map((c) => c.value.trim()); E.final = true; E.etapa = 3; guardar(); $("#e2").classList.remove("ver");
   hablar([["sorpresa", "¡Guardado en la máquina! ⚡ Tus deseos ya viajan hacia el futuro…"], ["picara", "Pero ojo… hay una regla muy importante de los viajes en el tiempo:"], ["normal", "Tienes que hacerle una <b>foto a tu certificado</b> y enviársela a Francis. Si no… ¡los deseos <b>no se cumplen</b>! 📸"], ["feliz", "¡Gracias por ayudarme a viajar, Amanda! Ha sido el mejor viaje de mi vida 💕"]], "Ver mi certificado 📜", certificado); };
 
 function certificado() { marcar(3); $("#maquina").classList.add("fuera");
-  $("#cPasado").innerHTML = `<li>16 de diciembre de 2025: nuestro primer road trip a Sierra Nevada 🚗❄️</li>`;
-  $("#cPresente").innerHTML = PRESENTE.map((P) => `<li>${(t => t[0].toUpperCase() + t.slice(1))(P.p.replace("¿Cuál es ", "").replace("?", ""))}: ${P.r}</li>`).join("");
+  const pa = E.pasado || []; $("#cPasado").innerHTML = PASADO.preguntas.map((P, k) => `<li>${esc(P.p.replace(/[¿?]/g, ""))}: ${esc(pa[k] || "")}</li>`).join("");
+  $("#cPresente").innerHTML = PRESENTE.map((P) => `<li>${(t => t[0].toUpperCase() + t.slice(1))(P.p.replace("¿Cuál es ", "").replace("?", ""))}: ${esc((E.presente || [])[PRESENTE.indexOf(P)] || "")}</li>`).join("");
   const ul = $("#cFuturo"); ul.innerHTML = ""; (E.futuro || []).forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
   $("#cert").classList.add("ver"); $("#otraVez").style.display = "block"; }
 $("#otraVez").onclick = () => { localStorage.removeItem(CLAVE); location.href = location.pathname + (previa ? "?vista=todo" : ""); };
@@ -337,7 +338,7 @@ else { marcar(0); hablar([
   ["picara", "Esta mañana estaba buscando bellotas en el sótano del castillo… y debajo de una manta llena de polvo me encontré… <b>¡una máquina del tiempo!</b> ⏳"],
   ["normal", "Ya me he puesto las gafas de viajera y todo 🤓. Pero hay un problema: la máquina solo funciona con <b>recuerdos</b>… y yo no tengo los vuestros."],
   ["feliz", "Por eso necesito tu ayuda. Vamos a viajar a <b>3 momentos</b> de vuestra historia: <b>el pasado</b>, <b>el presente</b> y <b>el futuro</b>."],
-  ["picara", "En cada parada tendrás que escribir las respuestas correctas para que la máquina pueda seguir. ¿Lista? ¡Abróchate el cinturón! 🚀"],
+  ["picara", "En cada parada tendrás que escribir tus respuestas para que la máquina pueda seguir. ¿Lista? ¡Abróchate el cinturón! 🚀"],
 ], "¡Encender la máquina! ⚡", () => prepararMaquina(0)); }
 })();
 </script>
