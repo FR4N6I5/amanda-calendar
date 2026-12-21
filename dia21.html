@@ -111,7 +111,7 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
 const CANCION = "spotify:track:7uoFMmxln0GPXQ0AcCBXRq";   // Snowman · Sia
-const VIDEO = "";   // p. ej. "media/dia21-video.mp4" (sin sonido: la canción suena por Spotify). Vacío = la foto del muñeco con nieve
+const VIDEO = "media/dia21-video.mp4";   // p. ej. "media/dia21-video.mp4" (sin sonido: la canción suena por Spotify). Vacío = la foto del muñeco con nieve
 const FINAL = { titulo: "Para ti ⛄", texto: "¿Te acuerdas de este muñeco de nieve?\n\nNo era el más bonito del mundo, pero era nuestro… y esa noche, para mí, fue perfecto.\n\nDicen que los muñecos de nieve se derriten en cuanto sale el sol. Lo que siento por ti no funciona así: no hay calor, ni distancia, ni tiempo que lo pueda derretir.\n\nAsí que cada vez que haga frío y escuches esta canción, acuérdate de que hay alguien, muy lejos, pensando en ti y contando los días para volver a abrazarte." };
 /* ================================ */
 const $ = (s) => document.querySelector(s);
@@ -147,7 +147,10 @@ const s = document.createElement("script"); s.src = "https://open.spotify.com/em
 
 $("#finalTit").textContent = FINAL.titulo; $("#finalTx").textContent = FINAL.texto;
 // vídeo
-if (VIDEO) { const v = document.createElement("video"); v.src = VIDEO; v.muted = true; v.playsInline = true; v.loop = true; v.preload = "auto"; $("#pantalla").innerHTML = ""; $("#pantalla").appendChild(v); }
+// el vídeo va encima de la foto (si no carga, se queda la foto); la nieve sigue cayendo por encima
+if (VIDEO) { const v = document.createElement("video"); v.src = VIDEO; v.muted = true; v.defaultMuted = true; v.setAttribute("muted", ""); v.playsInline = true; v.setAttribute("playsinline", ""); v.loop = true; v.preload = "auto";
+  v.style.cssText = "position:absolute;inset:0"; $("#pantalla .foto").after(v); $("#pantalla .pie").style.display = "none"; }
+const verVideo = () => { const v = $("#pantalla video"); if (v) { try { v.play().catch(() => {}); } catch (e) {} } };
 
 // sonido de vinilo (crujido)
 let ac; const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; };
@@ -161,7 +164,7 @@ function abrirCarta() { clearTimeout(tCarta); E.carta = true; guardar(); $("#ver
 function cerrarCarta() { $("#velo").classList.remove("ver"); $("#final").classList.remove("ver"); }
 $("#cerrarFinal").onclick = cerrarCarta; $("#velo").onclick = cerrarCarta;
 $("#verCarta").onclick = () => { E.carta = true; guardar(); $("#velo").classList.add("ver"); $("#final").classList.add("ver"); };
-function mostrarPantalla() { const p = $("#pantalla"); p.style.display = "block"; requestAnimationFrame(() => { p.classList.add("ver"); tam2(); }); }
+function mostrarPantalla() { const p = $("#pantalla"); p.style.display = "block"; requestAnimationFrame(() => { p.classList.add("ver"); tam2(); }); verVideo(); }
 $("#funda").onclick = async () => { if (paso !== 0) return; paso = -1; $("#funda").classList.add("usada"); $("#disco").classList.add("puesto"); $("#pista").textContent = "…";
   await espera(1400); $("#pista").textContent = "Ahora baja la aguja 🎶"; paso = 1; };
 $("#aguja").onclick = async () => { if (paso !== 1) return; paso = -1; $("#aguja").style.cursor = "default";
