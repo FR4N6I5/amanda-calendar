@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* DÍA 21 — El tocadiscos 🎶 · localStorage "amanda-dia21" {final} */
+/* DÍA 21 — El tocadiscos 🎶 · localStorage "amanda-dia21" {final, carta} */
 :root{--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{height:100%;overflow:hidden}
@@ -50,7 +50,22 @@ body{font-family:var(--sans);background:#1d1013;color:#fff4e0}
 #pantalla{position:relative;width:min(46vw,90vh);aspect-ratio:16/9;border-radius:18px;background:#0b0608;box-shadow:0 30px 60px #000c,0 0 0 8px #2a1a14,0 0 0 10px var(--oro);overflow:hidden;opacity:0;transform:scale(.85);transition:opacity 1s,transform 1s cubic-bezier(.3,1.2,.5,1);display:none}
 #pantalla.ver{opacity:1;transform:none}
 #pantalla video{width:100%;height:100%;object-fit:cover;display:block}
-#pantalla .vacio{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 22px var(--mano);color:#f7e2b0;padding:20px}
+#pantalla .foto{position:absolute;inset:-2%;background:url("assets/dia21-portada.jpg") center 40%/cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.22) translateY(-3%)}}
+#pantalla .velo2{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 45%,#0000 55%,#0009),linear-gradient(#0000 65%,#000a)}
+#pantalla canvas{position:absolute;inset:0;width:100%;height:100%}
+#pantalla .pie{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:700 clamp(22px,3.4vh,34px) var(--mano);color:#fff;text-shadow:0 2px 10px #000;opacity:0;transition:opacity 2s 1.5s}
+#pantalla.ver .pie{opacity:1}
+/* carta final */
+#velo{position:fixed;inset:0;background:#0008;z-index:19;opacity:0;pointer-events:none;transition:opacity .6s}
+#velo.ver{opacity:1;pointer-events:auto}
+#final{position:fixed;left:50%;top:50%;width:min(92vw,540px);transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;z-index:20;background:#fbf3e4;color:#4b2f2a;border-radius:8px;padding:30px 30px 24px;box-shadow:0 30px 80px #000b;transition:.8s cubic-bezier(.3,1.2,.5,1);max-height:86vh;overflow:auto;-webkit-user-select:text;user-select:text}
+#final.ver{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+#final small{font:700 10.5px var(--sans);letter-spacing:.3em;color:var(--rosa)}
+#final h2{font:600 clamp(30px,3.8vh,38px) var(--mano);color:var(--vino);margin:4px 0 8px}
+#final .tx{font:400 clamp(17px,2.3vh,20px)/1.5 var(--fr);white-space:pre-line}
+#final .firma{font:700 32px var(--mano);color:var(--vino);text-align:right;margin-top:8px}
+#final button{display:block;margin:16px auto 0;background:var(--vino);color:#fff;border:none;border-radius:999px;padding:11px 22px;font:800 14px var(--sans);cursor:pointer}
 #pista{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 3.5vh);text-align:center;font:700 clamp(22px,3.2vh,30px) var(--mano);color:#fff;text-shadow:0 2px 10px #000a;z-index:6;transition:opacity .5s}
 #titulo{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:0;right:0;text-align:center;z-index:6;pointer-events:none}
 #titulo small{font:700 10.5px var(--sans);letter-spacing:.3em;color:var(--rosa)}
@@ -60,7 +75,10 @@ body{font-family:var(--sans);background:#1d1013;color:#fff4e0}
 header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12}
 .volver{display:inline-flex;align-items:center;gap:7px;color:#fff;background:#ffffff14;border:1px solid #fff5;border-radius:999px;padding:7px 13px 7px 9px;font:600 12.5px var(--sans);text-decoration:none;backdrop-filter:blur(6px)}
 .volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
-#otraVez{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12;display:none;color:#fff;background:#ffffff14;border:1px solid #fff5;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer}
+#otraVez,#verCarta{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:12;display:none;color:#fff;background:#ffffff14;border:1px solid #fff5;border-radius:999px;padding:8px 14px;font:600 12.5px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
+#verCarta{right:180px;background:#8e0d22cc;opacity:0;transition:opacity .8s}
+#verCarta.ver{opacity:1}
+@media (max-width:700px){#titulo{display:none}#verCarta{right:12px;top:calc(env(safe-area-inset-top) + 52px)}}
 @media (max-aspect-ratio:1/1){#escena{flex-direction:column;top:46%;gap:18px}#toca{width:min(70vw,330px)}#funda{left:auto;right:-6%;top:-38%;width:42%}#pantalla{width:92vw}}
 #bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#1d1013;color:#fff4e0;font-family:Georgia,serif}
 #bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
@@ -70,7 +88,7 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 <body>
 <div id="sala"></div><div id="mesa"></div><canvas id="nieve"></canvas>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
-<button id="otraVez">↺ desde el principio</button>
+<button id="otraVez">↺ desde el principio</button><button id="verCarta">💌 ver la carta</button>
 <div id="titulo"><small>DÍA 21</small><h1>Nuestro disco</h1></div>
 <div id="escena">
   <div id="toca">
@@ -82,16 +100,19 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
     <div id="aguja" title="Baja la aguja"></div>
     <div class="mando" style="right:22%"></div><div class="mando" style="right:12%"></div><div class="luzOn"></div>
   </div>
-  <div id="pantalla"><div class="vacio">Aquí va el vídeo 🎬</div></div>
+  <div id="pantalla"><div class="foto"></div><div class="velo2"></div><canvas id="nieve2"></canvas><div class="pie">Nuestro muñeco de nieve ⛄</div></div>
 </div>
 <div id="pista">Saca el disco de su funda 💿</div>
 <div id="spoti"><div id="spotiEmbed"></div></div>
+<div id="velo"></div>
+<div id="final"><small>CARA B</small><h2 id="finalTit"></h2><div class="tx" id="finalTx"></div><div class="firma">Francis</div><button id="cerrarFinal">Seguir escuchando 🎶</button></div>
 <div id="bloqueo"><div><div style="font-size:40px">🎶</div><h2>Aún no, amor</h2><p>El tocadiscos suena el 21 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
 <script>
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
 const CANCION = "spotify:track:7uoFMmxln0GPXQ0AcCBXRq";   // Snowman · Sia
-const VIDEO = "";   // p. ej. "media/dia21-video.mp4" (sin sonido: la canción suena por Spotify)
+const VIDEO = "";   // p. ej. "media/dia21-video.mp4" (sin sonido: la canción suena por Spotify). Vacío = la foto del muñeco con nieve
+const FINAL = { titulo: "Para ti ⛄", texto: "¿Te acuerdas de este muñeco de nieve?\n\nNo era el más bonito del mundo, pero era nuestro… y esa noche, para mí, fue perfecto.\n\nDicen que los muñecos de nieve se derriten en cuanto sale el sol. Lo que siento por ti no funciona así: no hay calor, ni distancia, ni tiempo que lo pueda derretir.\n\nAsí que cada vez que haga frío y escuches esta canción, acuérdate de que hay alguien, muy lejos, pensando en ti y contando los días para volver a abrazarte." };
 /* ================================ */
 const $ = (s) => document.querySelector(s);
 const CLAVE = "amanda-dia21", ABRE = Date.UTC(2026, 11, 21, 6, 0, 0);
@@ -109,11 +130,22 @@ copos = Array.from({ length: 90 }, () => ({ x: Math.random() * innerWidth, y: Ma
   copos.forEach((c) => { c.y += c.v; c.a += .01; c.x += Math.sin(c.a) * .4; if (c.y > cv.height) { c.y = -5; c.x = Math.random() * cv.width; } cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 7); cx.fill(); });
   requestAnimationFrame(nevar); })();
 
+// nieve dentro de la pantalla
+const c2 = $("#nieve2"), x2 = c2.getContext("2d"); let c2c = [];
+function tam2() { const r = c2.getBoundingClientRect(); c2.width = r.width || 640; c2.height = r.height || 360; c2c = Array.from({ length: 70 }, () => ({ x: Math.random() * c2.width, y: Math.random() * c2.height, r: .7 + Math.random() * 2.2, v: .25 + Math.random() * .7, a: Math.random() * 6 })); }
+(function nevar2() { if ($("#pantalla").classList.contains("ver")) { if (!c2c.length || c2.width < 10) tam2(); x2.clearRect(0, 0, c2.width, c2.height); x2.fillStyle = "#ffffffd9";
+  c2c.forEach((c) => { c.y += c.v; c.a += .012; c.x += Math.sin(c.a) * .35; if (c.y > c2.height) { c.y = -4; c.x = Math.random() * c2.width; } x2.beginPath(); x2.arc(c.x, c.y, c.r, 0, 7); x2.fill(); }); }
+  requestAnimationFrame(nevar2); })();
+addEventListener("resize", () => { if ($("#pantalla").classList.contains("ver")) tam2(); });
+
 // Spotify (se carga al principio para que esté listo al bajar la aguja)
 let ctrl = null;
-window.onSpotifyIframeApiReady = (API) => { API.createController($("#spotiEmbed"), { uri: CANCION, width: "100%", height: 80 }, (c) => (ctrl = c)); };
+window.onSpotifyIframeApiReady = (API) => { API.createController($("#spotiEmbed"), { uri: CANCION, width: "100%", height: 80 }, (c) => { ctrl = c;
+  // cuando termina la canción, aparece la carta
+  c.addListener("playback_update", (e) => { const d = e && e.data; if (d && d.duration > 0 && d.position >= d.duration - 1500 && sonando) { sonando = false; abrirCarta(); } }); }); };
 const s = document.createElement("script"); s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.async = true; document.body.appendChild(s);
 
+$("#finalTit").textContent = FINAL.titulo; $("#finalTx").textContent = FINAL.texto;
 // vídeo
 if (VIDEO) { const v = document.createElement("video"); v.src = VIDEO; v.muted = true; v.playsInline = true; v.loop = true; v.preload = "auto"; $("#pantalla").innerHTML = ""; $("#pantalla").appendChild(v); }
 
@@ -124,16 +156,27 @@ function crujido(seg = 2.5) { try { const a = audio(), n = a.sampleRate * seg, b
   const src = a.createBufferSource(), g = a.createGain(), f = a.createBiquadFilter(); src.buffer = b; f.type = "highpass"; f.frequency.value = 900; g.gain.setValueAtTime(.5, a.currentTime); g.gain.linearRampToValueAtTime(0, a.currentTime + seg);
   src.connect(f).connect(g).connect(a.destination); src.start(); } catch (e) {} }
 
-let paso = 0;
+let paso = 0, sonando = false, tCarta = null;
+function abrirCarta() { clearTimeout(tCarta); E.carta = true; guardar(); $("#verCarta").style.display = "block"; requestAnimationFrame(() => $("#verCarta").classList.add("ver")); $("#velo").classList.add("ver"); $("#final").classList.add("ver"); }
+function cerrarCarta() { $("#velo").classList.remove("ver"); $("#final").classList.remove("ver"); }
+$("#cerrarFinal").onclick = cerrarCarta; $("#velo").onclick = cerrarCarta;
+$("#verCarta").onclick = () => { E.carta = true; guardar(); $("#velo").classList.add("ver"); $("#final").classList.add("ver"); };
+function mostrarPantalla() { const p = $("#pantalla"); p.style.display = "block"; requestAnimationFrame(() => { p.classList.add("ver"); tam2(); }); }
 $("#funda").onclick = async () => { if (paso !== 0) return; paso = -1; $("#funda").classList.add("usada"); $("#disco").classList.add("puesto"); $("#pista").textContent = "…";
   await espera(1400); $("#pista").textContent = "Ahora baja la aguja 🎶"; paso = 1; };
 $("#aguja").onclick = async () => { if (paso !== 1) return; paso = -1; $("#aguja").style.cursor = "default";
   $("#toca").classList.add("suena"); crujido(); await espera(1500); $("#disco").classList.add("gira");
   try { ctrl && ctrl.play(); } catch (e) {}
-  $("#spoti").classList.add("ver"); $("#pista").style.opacity = 0; $("#titulo").style.opacity = 0;
-  const p = $("#pantalla"); p.style.display = "block"; requestAnimationFrame(() => p.classList.add("ver"));
+  sonando = true; $("#spoti").classList.add("ver"); $("#pista").style.opacity = 0; $("#titulo").style.opacity = 0;
+  mostrarPantalla(); const p = $("#pantalla");
+  // el botón de la carta aparece a los 20 s (por si no quiere esperar al final de la canción)
+  tCarta = setTimeout(() => { $("#verCarta").style.display = "block"; requestAnimationFrame(() => $("#verCarta").classList.add("ver")); }, E.carta ? 0 : 20000);
   const v = p.querySelector("video"); if (v) { try { v.currentTime = 0; v.play(); } catch (e) {} }
   E.final = true; guardar(); $("#otraVez").style.display = "block"; };
+// si ya lo había puesto antes: el disco queda en el plato, listo para sonar otra vez
+if (E.final) { $("#funda").classList.add("usada"); $("#disco").classList.add("puesto"); paso = 1; mostrarPantalla();
+  $("#pista").textContent = "Baja la aguja para escucharla otra vez 🎶"; $("#otraVez").style.display = "block";
+  if (E.carta) { $("#verCarta").style.display = "block"; $("#verCarta").classList.add("ver"); } }
 $("#otraVez").onclick = () => { localStorage.removeItem(CLAVE); location.href = location.pathname + (previa ? "?vista=todo" : ""); };
 })();
 </script>
