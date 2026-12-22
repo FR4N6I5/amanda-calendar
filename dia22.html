@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Inter:wght@500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-/* DÍA 22 — La caja fuerte 🔐 · localStorage "amanda-dia22" {abierta, intentos} */
+/* DÍA 22 — La caja fuerte 🔐 · localStorage "amanda-dia22" {abierta, intentos, foto} */
 :root{--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--sans:"Inter",system-ui,sans-serif;--mono:"Share Tech Mono",ui-monospace,monospace;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad;--s:min(78vw,46vh,420px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{height:100%;overflow:hidden;touch-action:manipulation}
@@ -87,23 +87,34 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 @keyframes tiembla{20%{transform:translate(calc(-50% - 10px),-50%)}40%{transform:translate(calc(-50% + 9px),-50%)}60%{transform:translate(calc(-50% - 6px),-50%)}80%{transform:translate(calc(-50% + 4px),-50%)}}
 #pista{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 6vh);text-align:center;z-index:5;font:700 clamp(21px,2.9vh,27px) var(--mano);color:#f7e2b0;text-shadow:0 2px 6px #000a;padding:0 20px;transition:opacity .6s}
 #pista small{display:block;font:600 13px var(--sans);color:#ffffffa8;margin-top:2px}
-/* el vale */
-#velo{position:fixed;inset:0;background:#000a;z-index:19;opacity:0;pointer-events:none;transition:opacity .6s}
+/* la carta con la foto */
+#velo{position:fixed;inset:0;background:#000b;z-index:19;opacity:0;pointer-events:none;transition:opacity .6s}
 #velo.ver{opacity:1;pointer-events:auto}
-#vale{position:fixed;left:50%;top:50%;width:min(92vw,520px);transform:translate(-50%,-44%) scale(.9) rotate(-2deg);opacity:0;pointer-events:none;z-index:21;transition:.9s cubic-bezier(.3,1.3,.5,1)}
-#vale.ver{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) rotate(-1.5deg)}
-#vale .tk{position:relative;background:linear-gradient(135deg,#fff8ec,#f4e3c4);color:#4b2f2a;border-radius:10px;padding:26px 28px 22px;box-shadow:0 30px 80px #000c;
-  -webkit-mask:radial-gradient(circle 13px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat;
-  mask:radial-gradient(circle 13px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat}
-#vale .tk::before{content:"";position:absolute;inset:9px;border:2px dashed #c9a56a;border-radius:6px;pointer-events:none}
-#vale .tk::after{content:"";position:absolute;left:22px;right:22px;top:58%;border-top:2px dashed #c9a56a88}
-#vale small{display:block;text-align:center;font:800 11px var(--sans);letter-spacing:.32em;color:var(--rosa)}
-#vale .fecha{text-align:center;font:400 15px var(--mono);letter-spacing:.3em;color:#9c7a3a;margin-top:6px}
-#vale h2{text-align:center;font:600 clamp(28px,4vh,36px)/1.12 var(--fr);color:var(--vino);margin:10px 0 6px}
-#vale .tx{text-align:center;font:600 clamp(24px,3.2vh,29px) var(--mano);color:#6b4430;margin-top:26px}
-#vale .pie{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font:600 12px var(--sans);color:#9c7a3a}
-#vale .firma{font:700 30px var(--mano);color:var(--vino)}
-#vale button{display:block;margin:18px auto 0;background:var(--vino);color:#fff;border:none;border-radius:999px;padding:11px 22px;font:800 14px var(--sans);cursor:pointer;box-shadow:0 8px 20px #0007}
+#carta{position:fixed;inset:0;z-index:21;pointer-events:none;opacity:0;transition:opacity .5s;--W:min(84vw,400px);--H:calc(var(--W)*.667);--F:min(80vw,46vh,400px)}
+#carta.ver{opacity:1;pointer-events:auto}
+#frase{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 9vh);text-align:center;padding:0 22px;font:700 clamp(30px,4.6vh,44px)/1.15 var(--mano);color:#f7e2b0;text-shadow:0 3px 12px #000;opacity:0;transform:translateY(10px);transition:opacity 1.2s .4s,transform 1.2s .4s}
+#carta.ver #frase{opacity:1;transform:none}
+#carta.foto #frase{opacity:0;transition:opacity .6s}
+#toca2{position:absolute;left:0;right:0;top:calc(62% + var(--H)/2 + 26px);text-align:center;font:600 13px var(--sans);color:#ffffffb0;opacity:0;transition:opacity .8s 1.6s}
+#carta.ver #toca2{opacity:1}#carta.abre #toca2{opacity:0;transition:opacity .3s}
+.e{position:absolute;left:calc(50% - var(--W)/2);top:calc(62% - var(--H)/2);width:var(--W);height:var(--H);transition:transform 1s cubic-bezier(.5,0,.6,1),opacity .8s}
+#eBack{z-index:1;border-radius:8px;background:linear-gradient(#d9c19c,#ead6b4);box-shadow:0 30px 60px #000b}
+#eFront{z-index:3;border-radius:8px;cursor:pointer;background:linear-gradient(160deg,#fff7ea,#f0dfc3);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+#eFront::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#0000 49.7%,#d9c19c 50%,#0000 50.3%) left bottom/50% 100% no-repeat,linear-gradient(to top left,#0000 49.7%,#d9c19c 50%,#0000 50.3%) right bottom/50% 100% no-repeat}
+#eFront b{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:700 calc(var(--W)*.085) var(--mano);color:var(--vino)}
+#eFlap{z-index:4;transform-origin:50% 0;cursor:pointer;transition:transform .8s cubic-bezier(.5,0,.3,1),z-index 0s .4s}
+#eFlap i{position:absolute;inset:0;border-radius:8px;background:linear-gradient(#f6e8d0,#e8d3ae);clip-path:polygon(0 0,100% 0,50% 58%);filter:drop-shadow(0 2px 2px #0003)}
+#eFlap .lacre{position:absolute;left:50%;top:58%;width:calc(var(--W)*.15);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8324c,#8e0d22 60%,#5e0715);box-shadow:0 3px 6px #0006;display:grid;place-items:center;font-size:calc(var(--W)*.06);transition:opacity .3s}
+#carta.abre #eFlap{transform:rotateX(180deg);z-index:0}
+#carta.abre #eFlap .lacre{opacity:0}
+#carta.foto .e{transform:translateY(70vh);opacity:0}
+#polar{position:absolute;z-index:2;left:calc(50% - var(--F)/2);top:calc(50% - var(--F)*.7);width:var(--F);background:#fffdf8;padding:calc(var(--F)*.045) calc(var(--F)*.045) 0;border-radius:3px;box-shadow:0 20px 50px #000c;transform-origin:50% 50%;transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+#polar img{display:block;width:100%;aspect-ratio:1086/1448;object-fit:cover;border-radius:2px}
+#polar p{text-align:center;font:700 calc(var(--F)*.085) var(--mano);color:var(--vino);padding:calc(var(--F)*.025) 0 calc(var(--F)*.035)}
+#carta.foto #polar{z-index:5;transform:rotate(-2deg)!important}
+#cerrarCarta{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 3vh);transform:translateX(-50%);background:var(--vino);color:#fff;border:none;border-radius:999px;padding:11px 22px;font:800 14px var(--sans);cursor:pointer;box-shadow:0 8px 20px #0007;opacity:0;pointer-events:none;transition:opacity .8s 1.2s;z-index:6}
+#carta.foto #cerrarCarta{opacity:1;pointer-events:auto}
+@media (max-height:700px){#carta{--F:min(80vw,42vh,400px)}#frase{top:calc(env(safe-area-inset-top) + 5vh)}}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:20}
 #bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#16110f;color:#fff4e0;font-family:Georgia,serif}
 #bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
@@ -139,20 +150,23 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 </div>
 <div id="pista">Escribe la fecha: día y mes 🔐</div>
 <div id="velo"></div>
-<div id="vale"><div class="tk">
-  <small>VALE ESPECIAL</small>
-  <div class="fecha">07 · 09 · 2026</div>
-  <h2 id="valeTit"></h2>
-  <div class="tx" id="valeTx"></div>
-  <div class="pie"><span>Canjeable cuando tú quieras ❤️</span><span class="firma">Francis</span></div>
-</div><button id="cerrarVale">Guardar mi vale 💌</button></div>
+<div id="carta">
+  <div id="frase"></div>
+  <div class="e" id="eBack"></div>
+  <div id="polar"><img src="assets/dia22-foto.jpg" alt=""><p id="pie"></p></div>
+  <div class="e" id="eFront"><b>Para Amanda</b></div>
+  <div class="e" id="eFlap"><i></i><div class="lacre">❤️</div></div>
+  <div id="toca2">Toca el sobre para abrirlo</div>
+  <button id="cerrarCarta">Cerrar 💌</button>
+</div>
 <canvas id="confeti"></canvas>
 <div id="bloqueo"><div><div style="font-size:40px">🔐</div><h2>Aún no, amor</h2><p>La caja fuerte se abre el 22 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
 <script>
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
 const CLAVE_CAJA = "0709";                      // 7 de septiembre de 2026 (día + mes)
-const VALE = { titulo: "Vale por un día sin celulares", texto: "Solo tú y yo, todo el día." };
+const FRASE = "Aquí guardo lo más bonito que tengo…";
+const PIE = "07 · 09 · 2026 ❤️";   // texto debajo de la foto
 const PISTAS = { 3: "Pista: fue en septiembre 🍂" };   // tras X intentos fallidos
 /* ================================ */
 const $ = (s) => document.querySelector(s);
@@ -162,7 +176,7 @@ if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return
 let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-$("#valeTit").textContent = VALE.titulo; $("#valeTx").textContent = VALE.texto;
+$("#frase").textContent = FRASE; $("#pie").textContent = PIE;
 
 // sonidos (WebAudio, sin archivos)
 let ac; const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {} return ac; };
@@ -206,10 +220,22 @@ async function abrir(animado) { E.abierta = true; guardar(); $("#otraVez").style
   $("#pista").style.opacity = 0; await espera(700); clac(); $("#caja").classList.add("girando"); await espera(1500); clac(); await espera(250);
   chirrido(); $("#caja").classList.add("abierta"); $("#titulo").style.opacity = 0; await espera(2400); quedaAbierta(); }
 function quedaAbierta() { $("#titulo").style.opacity = 0; $("#pista").innerHTML = "Hay algo para ti dentro… 💌<small>Toca el sobre</small>"; $("#pista").style.opacity = 1; }
-// el sobre → el vale
-$("#sobre").onclick = () => { if (!E.abierta) return; audio(); tono(1568, 0, .12, "sine", .07); tono(2093, .1, .2, "sine", .06); $("#velo").classList.add("ver"); $("#vale").classList.add("ver"); confeti(); E.vale = true; guardar(); };
-const cerrar = () => { $("#velo").classList.remove("ver"); $("#vale").classList.remove("ver"); };
-$("#cerrarVale").onclick = cerrar; $("#velo").onclick = cerrar;
+// el sobre → la carta (primero la frase; al tocarla se abre y sale la foto)
+const C = $("#carta"), pol = $("#polar"); let fase = 0;
+function dentroDelSobre(subir) { const e = $("#eBack").getBoundingClientRect(), w = pol.offsetWidth, h = pol.offsetHeight;
+  const sc = Math.min((e.height * .9) / h, (e.width * .8) / w), cx = pol.offsetLeft + w / 2, cy = pol.offsetTop + h / 2;
+  const dx = e.left + e.width / 2 - cx, dy = e.bottom - e.height * .05 - h * sc / 2 - cy - (subir ? e.height * 1.05 : 0);
+  pol.style.transform = `translate(${dx}px,${dy}px) scale(${sc})`; }
+$("#sobre").onclick = () => { if (!E.abierta || fase) return; audio(); tono(1568, 0, .12, "sine", .07); fase = 1;
+  C.classList.remove("abre", "foto"); pol.style.transition = "none"; dentroDelSobre(false); pol.offsetWidth; pol.style.transition = "";
+  $("#pista").style.opacity = 0; $("#velo").classList.add("ver"); C.classList.add("ver"); };
+async function abrirSobre() { if (fase !== 1) return; fase = 2; audio(); tono(1175, 0, .1, "sine", .06); tono(1568, .08, .14, "sine", .06);
+  C.classList.add("abre"); await espera(750); dentroDelSobre(true); await espera(1000);
+  C.classList.add("foto"); pol.style.transform = ""; confeti(); [1047, 1319, 1568, 2093].forEach((f, i) => tono(f, i * .1, .25, "sine", .05)); E.foto = true; guardar(); fase = 3; }
+$("#eFront").onclick = abrirSobre; $("#eFlap").onclick = abrirSobre;
+const cerrar = () => { if (fase === 2) return; $("#pista").style.opacity = 1; $("#velo").classList.remove("ver"); C.classList.remove("ver"); setTimeout(() => { C.classList.remove("abre", "foto"); fase = 0; }, 500); };
+$("#cerrarCarta").onclick = cerrar; $("#velo").onclick = cerrar;
+addEventListener("resize", () => { if (fase === 1) dentroDelSobre(false); });
 
 // confeti de corazones
 const cv = $("#confeti"), cx = cv.getContext("2d");

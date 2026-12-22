@@ -61,7 +61,7 @@ window.CALENDARIO = {
     { dia: 21, tipo: "experiencia", titulo: "Día 21 🎶", texto: "Hay un disco esperándote en el tocadiscos del castillo… ¿lo ponemos? 💿", archivo: "dia21.html", boton: "Poner el disco 🎶",
       carta: { titulo: "Para ti ⛄", texto: "Creo que del snowman que era antes de este vídeo ya no queda mucho…\n\nGracias por demostrarme lo que es AMOR, y por ser tú…\n\nTan linda, tan amorosa, tan mía, tan Amanda…\n\nForever yours,\n\nFrancis", imagen: "assets/dia21-portada.jpg", requiere: "amanda-dia21", campo: "final" } },
     { dia: 22, tipo: "experiencia", titulo: "Día 22 🔐", texto: "Hay una caja fuerte en el castillo… y la clave solo la sabemos tú y yo 🔐", archivo: "dia22.html", boton: "Abrir la caja fuerte 🔐",
-      carta: { titulo: "Vale por un día sin celulares", texto: "Solo tú y yo, todo el día.\n\nCanjeable cuando tú quieras ❤️\n\nFrancis", requiere: "amanda-dia22", campo: "abierta" } },
+      carta: { titulo: "Lo más bonito que tengo ❤️", texto: "Aquí guardo lo más bonito que tengo…\n\nFrancis", imagen: "assets/dia22-foto.jpg", requiere: "amanda-dia22", campo: "abierta" } },
     { dia: 23, tipo: "foto",    titulo: "Nuestra Navidad", texto: "Ya casi es Navidad.", archivo: "" },
     { dia: 24, tipo: "carta",   titulo: "Feliz Nochebuena", texto: "Feliz Nochebuena, Amanda.\n\nGracias por abrir cada puertita conmigo. Todavía quedan unas cuantas… ❤️" },
     { dia: 25, tipo: "carta",   titulo: "Feliz Navidad", texto: "Mi regalo favorito de este año eres tú.\n\nFeliz Navidad, mi amor." },
