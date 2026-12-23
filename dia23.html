@@ -264,7 +264,7 @@ const $ = (s) => document.querySelector(s);
 const CLAVE = "amanda-dia23", ABRE = Date.UTC(2026, 11, 23, 6, 0, 0);
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
 if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
-const DURA = (q.has("rapido") ? 0.25 : MINUTOS) * 60000;     // ?rapido = 15 segundos (solo para probar)
+const DURA = MINUTOS * 60000;     // siempre minutos reales
 let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -487,7 +487,7 @@ function horneando() { return new Promise((res) => {
     ponerRot(Math.max(0, resta) / 60000 * 6); digital(resta);
     const seg = Math.ceil(resta / 1000); if (seg !== ultSeg) { ultSeg = seg; if (vista === "timer" && !document.hidden && resta > 0) tic(); }
     if (Math.abs(cocc - ultCocc) > .004) { ultCocc = cocc; pintarHorno(cocc); }
-    const min = Math.ceil(resta / 60000); Object.keys(FRASES).forEach((m) => { if (!dichas.has(m) && min <= +m && resta > 0 && !q.has("rapido")) { dichas.add(m); decir(FRASES[m], { c: "feliz", a: "salta" }); } });
+    const min = Math.ceil(resta / 60000); Object.keys(FRASES).forEach((m) => { if (!dichas.has(m) && min <= +m && resta > 0) { dichas.add(m); decir(FRASES[m], { c: "feliz", a: "salta" }); } });
     if (resta <= 0) { clearInterval(iv); document.removeEventListener("visibilitychange", paso); res(); } };
   const iv = setInterval(paso, 250); document.addEventListener("visibilitychange", paso); paso();
 }); }
@@ -583,7 +583,7 @@ async function sacar() {
   await decir("¡¡Te quedaron preciosas!! 🥹🍪", { c: "sonrojada", a: "baila" }); mostrarFinal();
   const b = document.createElement("button"); b.className = "boton suave"; b.textContent = "🍪 Ver mis galletas"; b.onclick = () => mostrarFinal(); $("#accion").appendChild(b);
 }
-$("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + "?" + [previa ? "vista=todo" : "", q.has("rapido") ? "rapido" : ""].filter(Boolean).join("&"); };
+$("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + (previa ? "?vista=todo" : ""); };
 historia();
 })();
 </script>
