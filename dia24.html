@@ -93,7 +93,7 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 #sigue{position:absolute;right:12px;bottom:3px;font-size:11.5px;color:var(--rubor2);opacity:0}
 #sigue.ver{opacity:1;animation:bota 1s ease-in-out infinite}
 @keyframes bota{50%{transform:translateY(3px)}}
-#accion{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:22;display:flex;justify-content:center;pointer-events:none}
+#accion{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:22;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 12px;pointer-events:none}
 #accion>*{pointer-events:auto}
 .boton{font:900 16px var(--redonda);color:#fff;background:linear-gradient(#e0566f,#b8243f);border:none;border-radius:16px;padding:14px 22px;cursor:pointer;box-shadow:0 4px 0 #861a2e,0 10px 20px #0005;animation:aparece .4s cubic-bezier(.3,1.6,.5,1)}
 .boton:active{transform:translateY(3px);box-shadow:0 1px 0 #861a2e}
@@ -213,7 +213,7 @@ const REGALOS = [
   { color: "#3f6ea8", lazo: "#e992ad", dice: ["Este tiene muchísimo amor dentro… se nota hasta en el lazo 🎀"] },
   { color: "#e0bb6c", lazo: "#d7263d", dice: ["¡Y otro más! Ese chico está loquito por ti, ¿eh? 😂❤️"] },
 ];
-const CARTA = { titulo: "Lo único que le pido a Santa", texto: "(Aquí va la carta de Francis ✍️)", foto: "" };   // foto: p. ej. "assets/dia24-foto.jpg"
+const CARTA = { titulo: "Mi carta para Santa 🎅", texto: "(Aquí va la carta de Francis ✍️)", foto: "" };   // foto: p. ej. "assets/dia24-foto.jpg"
 /* ================================ */
 const $ = (s) => document.querySelector(s);
 const CLAVE = "amanda-dia24", ABRE = Date.UTC(2026, 11, 24, 6, 0, 0);
@@ -347,11 +347,14 @@ async function historia() {
   ruido(.3, .4, 200); R.forEach((el) => (el.style.opacity = .3));
   await caminar(4, 1400);
   await decir("¡Uf! 😮‍💨 Este es el último…", { c: "sorpresa", a: "salta" });
-  await decir("De todos, este es el más especial para Francis…", { c: "sonrojada" });
-  await decir("…porque es todo lo que le pide a Santa 🎅❤️", { c: "sonrojada", a: "baila", esperar: false });
-  G.classList.add("toca"); await new Promise((r) => (G.onclick = () => { G.onclick = null; r(); }));
-  G.classList.remove("toca"); papel(); G.classList.add("abierto"); magia(); brillos(G, 26); E.gigante = true; guardar(); await espera(1100); abrirCarta(); reabrir();
+  await decir("Aquí dentro hay una carta… y de todas las cartas, esta es la más especial 💌", { c: "sonrojada" });
+  await decir("…porque es la que Francis le manda a Santa 🎅❤️", { c: "sonrojada", a: "baila" });
+  decir("¿Quieres darle un vistazo? 👀", { c: "picara", esperar: false });
+  await elegir(["Sí, por supuesto", "Me encantaría"]);
+  decir("¡Aaay! 🥹 Aquí la tienes…", { c: "sonrojada", esperar: false, a: "salta" }); papel(); G.classList.add("abierto"); magia(); brillos(G, 26); E.gigante = true; guardar(); await espera(1100); abrirCarta(); reabrir();
 }
+function elegir(ops) { return new Promise((r) => { const acc = $("#accion"); acc.innerHTML = ""; acc.style.gap = "12px";
+  ops.forEach((t) => { const b = document.createElement("button"); b.className = "boton"; b.textContent = t; b.onclick = (e) => { e.stopPropagation(); tono(880, .08, .03); acc.innerHTML = ""; r(t); }; acc.appendChild(b); }); }); }
 function reabrir() { G.onclick = () => abrirCarta(); $("#accion").innerHTML = ""; const b = document.createElement("button"); b.className = "boton"; b.textContent = "💌 Leer la carta"; b.onclick = (e) => { e.stopPropagation(); tono(880, .08, .03); abrirCarta(); }; $("#accion").appendChild(b); }
 $("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + (previa ? "?vista=todo" : ""); };
 historia();
