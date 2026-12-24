@@ -208,13 +208,19 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 <script>
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
-// Un regalo por cada uno que hay bajo su árbol, en orden. "dice" = lo que Alma dice al abrirlo (puede ser una o varias frases).
-const REGALOS = [
-  { color: "#d7263d", lazo: "#e0bb6c", dice: ["¡El primero! 🎁 Francis lo escogió pensando en ti… ¿a que es bonito?"] },
-  { color: "#2f7a4a", lazo: "#fff4e0", dice: ["¡Ooooh! 😍 Este me lo enseñó antes de envolverlo y casi no puedo guardar el secreto 🤭"] },
-  { color: "#3f6ea8", lazo: "#e992ad", dice: ["Este tiene muchísimo amor dentro… se nota hasta en el lazo 🎀"] },
-  { color: "#e0bb6c", lazo: "#d7263d", dice: ["¡Y otro más! Ese chico está loquito por ti, ¿eh? 😂❤️"] },
+// No sabemos cuántos regalos hay bajo su árbol: después de cada uno, ella elige "Abrí otro" o "Ya los abrí todos".
+// Lo que dice Alma al abrir cada regalo (en orden; si hay más regalos que frases, se repite la última).
+const FRASES_REGALO = [
+  "¡El primero! 🎁 ¿A que es bonito? Francis lo escogió pensando en ti 🥰",
+  "¡Ooooh! 😍 Este me lo enseñó antes de envolverlo y casi no puedo guardar el secreto 🤭",
+  "Este tiene muchísimo amor dentro… se nota hasta en el lazo 🎀",
+  "¡Y otro más! Ese chico está loquito por ti, ¿eh? 😂❤️",
+  "¡No me lo puedo creer! ¿Cuántos regalos te ha comprado? 🙈",
+  "Este me encanta… tiene muy buen gusto (bueno, eso ya lo sabíamos: te eligió a ti 😏)",
+  "¡Uno más! A este paso no vas a tener sitio en casa 😂🎁",
+  "¡Otro! 🥳 Qué suerte tienes… y qué suerte tiene él de tenerte ❤️",
 ];
+const COLORES = [["#d7263d", "#e0bb6c"], ["#2f7a4a", "#fff4e0"], ["#3f6ea8", "#e992ad"], ["#e0bb6c", "#d7263d"], ["#7b4fa8", "#fff4e0"], ["#e992ad", "#8e0d22"], ["#1f6b6b", "#e0bb6c"], ["#c86b2a", "#fff4e0"]];
 const CARTA = { titulo: "", cabecera: "24 de diciembre de 2026\nHouston, TX → Polo Norte 🎅", foto: "assets/dia24-foto.jpg",   // foto: p. ej. "assets/dia24-foto.jpg"
   texto: "Querido Santa:\n\nHola, es Francis otra vez, aunque esta vez es un Francis diferente al que conocías antes, muchas cosas han cambiado…\n\nEste año no quisiera pedirte mucho, al menos no para mi, solo quiero pedirte una cosa y estoy seguro que esta petición te va a parecer un poquito diferente a las demás…\n\nQuisiera pedirte que cuides a una persona que es muy especial para mí.\n\nQuizás te acuerdes de ella, es la chica tierna y súper maravillosa de la que te hablé el año pasado, su nombre es Amanda.\n\nQuiero pedirte que la cuides cuando yo no esté cerca. Que la acompañes en los días que se sienta sola. Que le des esperanza cuando las cosas no salgan como ella espera. Que le des fuerzas cuando se sienta cansada.\n\nQue nunca deje de sentir el amor que siento por ella.\n\nSi no es mucho pedir, quiero pedirte que si algún día llora, puedas recordarle que no tiene que ser fuerte todo el tiempo. Si alguna vez duda de sí misma, puedas recordarle todo lo que ha conseguido y todo de lo que es capaz. Y por favor, si algún día siente que el mundo pesa demasiado, hazle recordar que siempre voy a estar ahí para ayudarle a aguantarlo…\n\nOh mi querido amigo santa…\n\nDesde que llegó a mi vida he aprendido tantas cosas, aprendí lo que es querer que una conversación nunca termine. Lo que es compartir un silencio sin la necesidad de que parezca incómodo. A saber cómo se siente solo por la forma de su mirada, aprendí a encontrar felicidad en algo tan sencillo como saber que ella está bien.\n\nEs por eso amigo, sin que suene egoísta de mi parte, que quiero pedirte que le regales experiencias que nunca olvide, lugares que todavía no conoce, motivos para reír hasta que se quede sin aire y muchísimos momentos bonitos que cuando los recuerde, le formen una sonrisa…\n\nQuisiera pedirte que le regales tiempo, tiempo para seguir siendo nosotros, para vivir nuestra vida juntos, para celebrar nuestros logros y también nuestras derrotas, para poder abrazarnos después de un día difícil, para podernos decirnos TE AMO! justo después de darnos un beso de buenas noches…\n\nNo sé qué nos tendrá preparado la vida querido amigo.\n\nY es que aunque quisiera, no quiero prometerle una vida sin dificultades o un mundo en el que no existan días grises…\n\nPorque aunque ella los merezca, sé que no va a pasar, sé que va a haber días grises, días en los que hayan dudas o solamente no se sienta bien…\n\nPor esta razón precisamente lo que más quisiera pedirte es…\n\nQue cuando lleguen esos días, nunca se sienta sola. Que encuentre motivos para volver a sonreír, que nunca pierda esa luz tan bonita que tiene y que, incluso cuando no pueda ver lo maravillosa que es, siempre tenga presente que puede venir hacia mí.\n\nNo te voy a prometer que siempre tendré las palabras adecuadas, que sabré solucionar todos sus problemas o que podré evitarle cada lágrima. Pero sí quisiera prometerle que, mientras esté en mis manos, nunca tendrá que enfrentarse a todo ella sola.\n\nQue voy a ser ese abrazo al que pueda correr sin pensarlo dos veces, la persona con la que pueda hablar de cualquier cosa y también con la que pueda quedarse en silencio sin necesitar decir absolutamente nada.\n\nPorque si algo he aprendido de quererla es que el amor no consiste solamente en compartir los días bonitos, sino también en quedarse cuando las cosas se ponen difíciles.\n\nOh, querido Santa…\n\nNo sé cuántas páginas nos quedan por escribir, ni cuántos capítulos tendrá nuestra historia. Tampoco sé qué lugares conoceremos, cuántos recuerdos tendremos o cuántas Navidades nos quedan por compartir.\n\nPero, si pudiera pedirte algo más, sería que nos regalaras la oportunidad de descubrirlo juntos.\n\nQue algún día podamos mirar atrás, recordar todo lo que hemos vivido y sonreír al darnos cuenta de que, entre tantas cosas que pudieron pasar, tuvimos la suerte de vivir nuestra vida juntos.\n\nQue tengamos 80 años y ella aún me siga preguntando qué tiene de especial, que si todavía la quiero.. que todavía le queden dudas Santa, para que pueda verse por un instante a través de mis ojos y se dé cuenta que entre todos los lugares maravillosos que conocimos juntos: al que siempre regresaría sería: ELLA.\n\nAsí que, querido amigo, cuídala mucho por mí.\n\nQue aún tenemos una vida entera por pasar juntos.. una en la que vamos a estar tú y yo. Y que es una persona extraordinaria, que merece todas las cosas bonitas que existen y que, aunque quizás no pueda darle todo lo que hay en este mundo, hay algo que siempre voy a tener para ella: mis ganas de seguir eligiéndola.\n\nGracias por escucharme una vez más, Santa.\n\nEste año no necesito que dejes nada debajo de mi árbol. Creo que la vida ya me ha regalado algo que difícilmente podría encontrar envuelto en papel de regalo.\n\nMe ha regalado mi propia Amanda.\n\nMe ha regalado el amor de mi vida.\n\nCon cariño,\n\nFrancis." };
 /* ================================ */
@@ -291,12 +297,12 @@ function regaloSVG(color, lazo, n, grande) {
   </svg>`; }
 let R = [];
 const vertical = () => sala.clientWidth / sala.clientHeight < .75; const BASE = () => (vertical() ? .8 : .76);
-function colocarRegalos() { document.documentElement.style.setProperty("--base", BASE() * 100); const W = sala.clientWidth, H = sala.clientHeight, suelo = H * BASE(), N = REGALOS.length;
+function colocarRegalos() { document.documentElement.style.setProperty("--base", BASE() * 100); const W = sala.clientWidth, H = sala.clientHeight, suelo = H * BASE(), N = Math.max(R.length, 4);
   const x0 = W * (W < 600 ? .27 : .38), x1 = W * (W < 600 ? .99 : .82), filas = N > 5 ? 2 : 1, porFila = Math.ceil(N / filas);
   const s = Math.min(W < 600 ? 92 : 100, (x1 - x0) / porFila * .98);
   R.forEach((el, i) => { const f = Math.floor(i / porFila), c = i % porFila, enFila = Math.min(porFila, N - f * porFila), off = ((x1 - x0) - enFila * s) / 2;
     el.style.width = el.style.height = s * (1 - f * .1) + "px"; el.style.left = x0 + off + c * s + (f ? s * .5 : 0) + "px"; el.style.top = suelo - s * .92 + f * s * .38 + "px"; el.style.zIndex = 6 + f; }); }
-function crearRegalos() { R = REGALOS.map((g, i) => { const d = document.createElement("div"); d.className = "regalo"; d.innerHTML = regaloSVG(g.color, g.lazo, i + 1) + `<span class="pista">toca ✨</span>`; sala.appendChild(d); return d; }); colocarRegalos(); }
+function nuevoRegalo() { const i = R.length, [c, l] = COLORES[i % COLORES.length]; const d = document.createElement("div"); d.className = "regalo"; d.innerHTML = regaloSVG(c, l, i + 1) + `<span class="pista">toca ✨</span>`; sala.appendChild(d); R.push(d); colocarRegalos(); return d; }
 function brillos(el, n = 16, emo = ["✨", "⭐", "❤️", "🎉"]) { const r = el.getBoundingClientRect(), b = document.createElement("div"); b.className = "brillos"; b.style.left = r.left + r.width / 2 + "px"; b.style.top = r.top + r.height * .35 + "px";
   for (let i = 0; i < n; i++) { const s = document.createElement("i"); s.textContent = emo[i % emo.length]; const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90; s.style.setProperty("--x", Math.cos(a) * d + "px"); s.style.setProperty("--y", Math.sin(a) * d - 40 + "px"); s.style.animationDelay = Math.random() * .2 + "s"; b.appendChild(s); }
   document.body.appendChild(b); setTimeout(() => b.remove(), 1600); }
@@ -313,12 +319,12 @@ $("#cerrarCarta").onclick = () => { $("#velo").classList.remove("ver"); $("#cart
 
 /* ---------- la historia ---------- */
 async function historia() {
-  crearRegalos(); addEventListener("resize", () => { colocarRegalos(); if (G.style.display === "block") { const s = tamGigante(); G.style.left = (sala.clientWidth - s) / 2 + "px"; } });
+  addEventListener("resize", () => { colocarRegalos(); if (G.style.display === "block") { const s = tamGigante(); G.style.left = (sala.clientWidth - s) / 2 + "px"; } });
   G.innerHTML = regaloSVG("#8e0d22", "#e0bb6c", 0, true);
   const W = () => sala.clientWidth;
   // Alma ya está ahí al abrir la puerta
   alma.style.transition = "none"; alma.style.left = (W() < 600 ? W() * .12 : W() * .3) + "px";
-  const abiertos = E.abiertos || 0; R.forEach((el, i) => i < abiertos && el.classList.add("abierto"));
+  const abiertos = E.abiertos || 0; for (let i = 0; i < abiertos; i++) nuevoRegalo().classList.add("abierto");
   $("#otraVez").style.display = "block";
   await espera(350); $("#puertas").classList.add("abiertas"); cascabeles(); await espera(500); jingle(); await espera(1100); $("#puertas").style.display = "none";
 
@@ -330,17 +336,23 @@ async function historia() {
     await decir("Francis y yo te deseamos una Nochebuena preciosa…", { c: "sonrojada" });
     await decir("Que la disfrutes muchísimo con las personas que más quieres ❤️", { c: "feliz" });
     await decir("Y estoy segurísima de que la próxima la van a pasar juntos… y va a ser muy, muy linda 🥹✨", { c: "sonrojada", a: "baila" });
-    await decir("Ahora… ¡acompáñame al arbolito! Ya puedes abrir los regalos 🎁", { esperar: false, a: "salta" });
+    await decir("Ahora… ¡acompáñame al arbolito! Ya puedes abrir los regalos 🎁", { a: "salta" });
   } else await decir("¡Seguimos con los regalos! 🎁", { esperar: false, a: "salta" });
+  if (!E.todos) {
 
-  for (let i = abiertos; i < R.length; i++) {
-    await caminar(xJuntoA(R[i]));
-    decir(i === 0 ? "Toca el regalo número 1 🎁" : `¡Ahora el regalo número ${i + 1}! 🎁`, { esperar: false, c: "feliz" });
-    await tocarRegalo(i); papel(); R[i].classList.add("abierto"); brillos(R[i]); campanita(); E.abiertos = i + 1; guardar(); animar("salta");
-    const frases = REGALOS[i].dice || []; for (const f of frases) await decir(f, { c: "feliz", a: "baila" });
+  // los regalos van saliendo uno a uno hasta que ella diga que ya terminó
+  for (let i = abiertos; ; i++) {
+    if (i > 0 && !E.otro) { decir("¿Te queda algún regalo más debajo de tu árbol? 🎄", { c: "picara", esperar: false });
+      const r = await elegir(["🎁 Sí, me queda otro", "✨ ¡Ya los abrí todos!"]); if (r.includes("todos")) break; }
+    E.otro = false; guardar();
+    const el = nuevoRegalo(); el.style.animation = "aparece .5s cubic-bezier(.3,1.6,.5,1)"; ruido(.15, .1, 4000, "highpass"); await espera(550); el.style.animation = "";
+    await caminar(xJuntoA(el));
+    decir(`Abre el regalo número ${i + 1} de tu árbol… ¡y luego toca este! 🎁`, { esperar: false, c: "feliz" });
+    await tocarRegalo(i); papel(); el.classList.add("abierto"); brillos(el); campanita(); E.abiertos = i + 1; guardar(); animar("salta");
+    await decir(FRASES_REGALO[Math.min(i, FRASES_REGALO.length - 1)], { c: "feliz", a: "baila" });
   }
-  // el último… y el más especial
-  await decir("¡Ya los abriste todos! 🥰 …Bueno, casi. Espérame un segundito…", { c: "picara" });
+  }
+  await decir("¡Ya los abriste todos! 🥰 …Bueno, casi. Espérame un segundito…", { c: "picara" }); E.todos = true; guardar();
   await caminar(W() + 30, 1800);
   globo.classList.remove("ver"); await espera(1400); cascabeles(); await espera(700);
   const s = tamGigante(); G.style.display = "block"; G.style.transition = "none"; G.style.left = W() + 20 + "px"; alma.style.transition = "none"; alma.style.left = W() + 20 + s - anchoAlma() * .3 + "px"; await espera(50);
