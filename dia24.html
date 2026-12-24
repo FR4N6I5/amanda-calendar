@@ -15,10 +15,15 @@
 html,body{height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none}
 body{font-family:var(--redonda);color:var(--tinta);background:#2a1520}
 /* el salón de noche */
-#sala{position:fixed;inset:0;overflow:hidden;background:
+#sala{position:fixed;inset:0;overflow:hidden;background:#2a1520;}
+#salaVieja{background:
   radial-gradient(60% 45% at 62% 55%,#ffcf8a33,#0000 70%),
   repeating-linear-gradient(90deg,#0000 0 26px,#ffffff06 26px 52px),
   linear-gradient(#3a1d2a,#4a2433 60%,#3a1d2a)}
+#foto{position:absolute;left:50%;bottom:0;height:max(100%,calc(100vw * 1536 / 2752));aspect-ratio:2752/1536;transform:translateX(-50%)}
+#foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+#foto .parche{-webkit-mask-image:linear-gradient(to right,#000 0 9%,#0000 11% 89%,#000 91%),linear-gradient(#000 0 27%,#0000 31%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 0 9%,#0000 11% 89%,#000 91%),linear-gradient(#000 0 27%,#0000 31%);mask-composite:intersect}
+#foto .vin{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 55%,#0000 55%,#0008),linear-gradient(#0006,#0000 22%)}
 #zocalo{position:absolute;left:0;right:0;top:calc(var(--suelo) - 3%);height:3%;background:linear-gradient(#5c2f3d,#40202b);box-shadow:0 -2px 0 #ffffff10}
 #suelo{position:absolute;left:0;right:0;top:var(--suelo);bottom:0;background:repeating-linear-gradient(90deg,#00000014 0 2px,#0000 2px 120px),linear-gradient(#7a4a32,#5e3624 50%,#4a2a1c)}
 #alfombra{position:absolute;left:50%;top:calc(var(--suelo) + 4%);width:min(110vw,820px);height:16%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(#b8243f 0 52%,#8e0d22 53% 60%,#e0bb6c 61% 63%,#8e0d22 64%);opacity:.85;box-shadow:0 8px 20px #0005}
@@ -125,24 +130,12 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 #bloqueo{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:#2a1520;color:#fff4e0;font-family:Georgia,serif}
 #bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
 #bloqueo a{color:var(--oro);display:inline-block;margin-top:16px;font:600 14px var(--sans)}
-@media (max-aspect-ratio:3/4){:root{--suelo:64%}#arbol{left:58%;width:min(86vw,50vh)}#ventana{width:24vw}#alma{bottom:calc(100% - var(--base) * 1%)}#alfombra{top:calc(var(--suelo) + 8%);height:24%}}
+#alma{bottom:calc(100% - var(--base) * 1%)}
 </style>
 </head>
 <body>
 <div id="sala">
-  <div id="ventana"><div class="luna"></div><canvas id="nieveV"></canvas><div class="tejado"></div></div>
-  <div id="zocalo"></div><div id="suelo"></div><div id="alfombra"></div>
-  <div id="guirnalda"></div>
-  <div id="arbol"><svg viewBox="0 0 200 250">
-    <rect x="88" y="214" width="24" height="26" rx="3" fill="#6b3a22"/>
-    <path d="M100 36 L148 104 L128 104 L168 162 L144 162 L188 222 L12 222 L56 162 L32 162 L72 104 L52 104 Z" fill="#1f6b3f"/>
-    <path d="M100 36 L148 104 L128 104 L168 162 L144 162 L188 222 L100 222 Z" fill="#185934"/>
-    <path d="M60 100 Q100 118 142 98" stroke="#e0bb6c" stroke-width="3" fill="none" opacity=".85"/>
-    <path d="M46 158 Q100 182 156 156" stroke="#e0bb6c" stroke-width="3" fill="none" opacity=".85"/>
-    <path d="M30 216 Q100 240 176 214" stroke="#e0bb6c" stroke-width="3" fill="none" opacity=".85"/>
-    <g id="bolas"></g>
-    <path id="estrella" d="M100 12 L106 28 L123 28 L109 38 L114 55 L100 45 L86 55 L91 38 L77 28 L94 28 Z" fill="#ffd86b" stroke="#e0a630" stroke-width="2" stroke-linejoin="round"/>
-  </svg></div>
+  <div id="foto"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_072017_ea4a265f-12e2-4f09-b10e-e63022875681.png" alt="" decoding="async" fetchpriority="high"><img class="parche" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_074049_9edf47e1-b282-4c8e-ad30-42f29e9cb805.png" alt="" decoding="async"><div class="vin"></div></div>
   <div id="alma"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
       <g class="resp">
         <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
@@ -196,12 +189,10 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
     </svg></div></div>
   <div id="gigante"></div>
 </div>
-<canvas id="nieve"></canvas>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
 <button id="otraVez">↺ desde el principio</button>
 <div id="globo"><span class="nombre">Alma</span><div id="texto"></div><span id="sigue">toca ▾</span></div>
 <div id="accion"></div>
-<div id="puertas"><div></div><div></div><span class="lazo">🎀</span></div>
 <div id="velo"></div>
 <div id="carta"><small>NOCHEBUENA · 2026</small><div id="cartaCab"></div><h2 id="cartaTit"></h2><div class="foto" id="cartaFoto" style="display:none"><img alt=""></div><div class="tx" id="cartaTx"></div><button class="boton" id="cerrarCarta">Cerrar ❤️</button></div>
 <div id="bloqueo"><div><div style="font-size:40px">🎄</div><h2>Aún no, amor</h2><p>Esta puertita se abre en Nochebuena.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
@@ -227,7 +218,7 @@ const CARTA = { titulo: "", cabecera: "24 de diciembre de 2026\nHouston, TX → 
 const $ = (s) => document.querySelector(s);
 const CLAVE = "amanda-dia24", ABRE = Date.UTC(2026, 11, 24, 6, 0, 0);
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
-if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; $("#puertas").style.display = "none"; return; }
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
 let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -268,18 +259,13 @@ async function caminar(xPx, ms) { const desde = alma.offsetLeft; if (Math.abs(de
   capi.classList.remove("anda", "izq"); }
 
 /* ---------- decorado ---------- */
-(function guirnalda() { const g = $("#guirnalda"), C = ["#e34b5f", "#f2c14e", "#3e9b5c", "#4f8de0", "#e992ad"]; const n = Math.ceil(innerWidth / 34);
-  for (let i = 0; i < n; i++) { const b = document.createElement("i"); b.style.left = i * 34 + 10 + "px"; b.style.top = 8 + Math.sin(i * 1.3) * 4 + "px"; b.style.background = b.style.color = C[i % C.length]; b.style.animationDelay = -Math.random() * 2 + "s"; g.appendChild(b); } })();
-(function bolas() { const g = $("#bolas"), C = ["#e34b5f", "#f2c14e", "#e992ad", "#4f8de0", "#fff4e0"]; let s = "";
-  const P = [[84, 86], [116, 92], [100, 72], [70, 128], [132, 132], [100, 140], [58, 186], [86, 196], [118, 192], [148, 186], [40, 206], [168, 206], [100, 176], [76, 160], [126, 158]];
-  P.forEach(([x, y], i) => { s += `<circle cx="${x}" cy="${y}" r="${i % 3 ? 5.5 : 7}" fill="${C[i % C.length]}" class="foco" style="animation-delay:${-Math.random() * 2}s;color:${C[i % C.length]}"/><circle cx="${x - 2}" cy="${y - 2}" r="1.8" fill="#fff" opacity=".7"/>`; });
-  for (let i = 0; i < 26; i++) { const t = i / 26, y = 70 + t * 150, w = 30 + t * 80, x = 100 + Math.sin(i * 2.4) * w * .8; s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#fff3b0" class="foco" style="animation-delay:${-Math.random() * 1.5}s;color:#ffe680"/>`; }
-  g.innerHTML = s; })();
+
+
 function nieve(cv, n, vel) { const x = cv.getContext("2d"); let P = [];
   const tam = () => { cv.width = cv.clientWidth; cv.height = cv.clientHeight; P = Array.from({ length: n }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: .6 + Math.random() * 2, v: (.3 + Math.random() * .8) * vel, a: Math.random() * 6 })); };
   tam(); addEventListener("resize", tam);
   (function f() { x.clearRect(0, 0, cv.width, cv.height); x.fillStyle = "#ffffffcc"; P.forEach((p) => { p.y += p.v; p.a += .01; p.x += Math.sin(p.a) * .3; if (p.y > cv.height) { p.y = -3; p.x = Math.random() * cv.width; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }); requestAnimationFrame(f); })(); }
-nieve($("#nieveV"), 40, .8); nieve($("#nieve"), 26, .5);
+
 
 /* ---------- regalos ---------- */
 function regaloSVG(color, lazo, n, grande) {
@@ -296,10 +282,12 @@ function regaloSVG(color, lazo, n, grande) {
     ${n ? `<g><circle cx="78" cy="58" r="10" fill="#fff8ec" stroke="${osc(lazo, .7)}" stroke-width="1.5"/><text x="78" y="62.5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#8e0d22">${n}</text></g>` : ""}
   </svg>`; }
 let R = [];
-const vertical = () => sala.clientWidth / sala.clientHeight < .75; const BASE = () => (vertical() ? .8 : .76);
+const vertical = () => sala.clientWidth / sala.clientHeight < .75;
+const fotoR = () => { const f = $("#foto").getBoundingClientRect(), s = sala.getBoundingClientRect(); return { l: f.left - s.left, t: f.top - s.top, w: f.width, h: f.height }; };
+const BASE = () => { const f = fotoR(); return Math.min(.94, (f.t + f.h * .915) / sala.clientHeight); };   // sobre la alfombra, delante del árbol
 function colocarRegalos() { document.documentElement.style.setProperty("--base", BASE() * 100); const W = sala.clientWidth, H = sala.clientHeight, suelo = H * BASE(), N = Math.max(R.length, 4);
-  const x0 = W * (W < 600 ? .27 : .38), x1 = W * (W < 600 ? .99 : .82), filas = N > 5 ? 2 : 1, porFila = Math.ceil(N / filas);
-  const s = Math.min(W < 600 ? 92 : 100, (x1 - x0) / porFila * .98);
+  const F = fotoR(), x0 = vertical() ? W * .27 : Math.max(W * .3, F.l + F.w * .395), x1 = vertical() ? W * .99 : Math.min(W * .95, F.l + F.w * .64), filas = N > 5 ? 2 : 1, porFila = Math.ceil(N / filas);
+  const s = Math.min(vertical() ? 92 : Math.max(70, H * .12), (x1 - x0) / porFila * .98);
   R.forEach((el, i) => { const f = Math.floor(i / porFila), c = i % porFila, enFila = Math.min(porFila, N - f * porFila), off = ((x1 - x0) - enFila * s) / 2;
     el.style.width = el.style.height = s * (1 - f * .1) + "px"; el.style.left = x0 + off + c * s + (f ? s * .5 : 0) + "px"; el.style.top = suelo - s * .92 + f * s * .38 + "px"; el.style.zIndex = 6 + f; }); }
 function nuevoRegalo() { const i = R.length, [c, l] = COLORES[i % COLORES.length]; const d = document.createElement("div"); d.className = "regalo"; d.innerHTML = regaloSVG(c, l, i + 1) + `<span class="pista">toca ✨</span>`; sala.appendChild(d); R.push(d); colocarRegalos(); return d; }
@@ -311,7 +299,7 @@ const xJuntoA = (el) => Math.max(4, el.offsetLeft - anchoAlma() * .95);
 
 /* ---------- el regalo gigante ---------- */
 const G = $("#gigante");
-function tamGigante() { const W = sala.clientWidth, H = sala.clientHeight, s = Math.min(W * .74, H * .42, 380); G.style.width = G.style.height = s + "px"; G.style.top = H * BASE() - s * .95 + "px"; return s; }
+function tamGigante() { const W = sala.clientWidth, H = sala.clientHeight, s = Math.min(W * .74, H * .45, 400); G.style.width = G.style.height = s + "px"; G.style.top = H * BASE() - s * .95 + "px"; return s; }
 function abrirCarta() { $("#cartaCab").textContent = CARTA.cabecera || ""; $("#cartaTit").textContent = CARTA.titulo; $("#cartaTit").style.display = CARTA.titulo ? "" : "none"; $("#cartaTx").textContent = CARTA.texto;
   if (CARTA.foto) { $("#cartaFoto").style.display = "block"; $("#cartaFoto img").src = CARTA.foto; }
   $("#velo").classList.add("ver"); $("#carta").classList.add("ver"); $("#carta").scrollTop = 0; }
@@ -323,16 +311,16 @@ async function historia() {
   G.innerHTML = regaloSVG("#8e0d22", "#e0bb6c", 0, true);
   const W = () => sala.clientWidth;
   // Alma ya está ahí al abrir la puerta
-  alma.style.transition = "none"; alma.style.left = (W() < 600 ? W() * .12 : W() * .3) + "px";
+  alma.style.transition = "none"; alma.style.left = (vertical() ? W() * .12 : fotoR().l + fotoR().w * .32) + "px";
   const abiertos = E.abiertos || 0; for (let i = 0; i < abiertos; i++) nuevoRegalo().classList.add("abierto");
   $("#otraVez").style.display = "block";
-  await espera(350); $("#puertas").classList.add("abiertas"); cascabeles(); await espera(500); jingle(); await espera(1100); $("#puertas").style.display = "none";
+  colocarRegalos(); await espera(400);
 
   if (E.gigante) { R.forEach((el) => el.classList.add("abierto")); const s = tamGigante(); G.style.display = "block"; G.style.left = (W() - s) / 2 + "px"; G.classList.add("abierto");
     alma.style.left = "4px"; await decir("¡Feliz Nochebuena otra vez, Amanda! 🎄❤️", { esperar: false, a: "salta" }); await boton("💌 Leer otra vez la carta"); abrirCarta(); return reabrir(); }
 
   if (!abiertos) {
-    await decir("¡Feliz Nochebuena, Amanda! 🎄✨", { a: "salta" });
+    await decir("¡Feliz Nochebuena, Amanda! 🎄✨", { a: "salta" }); cascabeles();
     await decir("Francis y yo te deseamos una Nochebuena preciosa…", { c: "sonrojada" });
     await decir("Que la disfrutes muchísimo con las personas que más quieres ❤️", { c: "feliz" });
     await decir("Y estoy segurísima de que la próxima la van a pasar juntos… y va a ser muy, muy linda 🥹✨", { c: "sonrojada", a: "baila" });
