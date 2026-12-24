@@ -20,7 +20,7 @@ body{font-family:var(--redonda);color:var(--tinta);background:#2a1520}
   radial-gradient(60% 45% at 62% 55%,#ffcf8a33,#0000 70%),
   repeating-linear-gradient(90deg,#0000 0 26px,#ffffff06 26px 52px),
   linear-gradient(#3a1d2a,#4a2433 60%,#3a1d2a)}
-#foto{position:absolute;left:50%;bottom:0;height:max(100%,calc(100vw * 1536 / 2752));aspect-ratio:2752/1536;transform:translateX(-50%)}
+#foto{position:absolute;left:50%;bottom:0;pointer-events:none;container-type:inline-size;height:max(100%,calc(100vw * 1536 / 2752));aspect-ratio:2752/1536;transform:translateX(-50%)}
 #foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
 #foto .parche{-webkit-mask-image:linear-gradient(to right,#000 0 9%,#0000 11% 89%,#000 91%),linear-gradient(#000 0 27%,#0000 31%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,#000 0 9%,#0000 11% 89%,#000 91%),linear-gradient(#000 0 27%,#0000 31%);mask-composite:intersect}
 #foto .vin{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 55%,#0000 55%,#0008),linear-gradient(#0006,#0000 22%)}
@@ -43,6 +43,21 @@ body{font-family:var(--redonda);color:var(--tinta);background:#2a1520}
 .foco{animation:brilla 1.3s ease-in-out infinite alternate}
 #estrella{transform-box:fill-box;transform-origin:center;animation:estrella 3s ease-in-out infinite}
 @keyframes estrella{50%{transform:scale(1.12) rotate(8deg);filter:drop-shadow(0 0 10px #ffd86b)}}
+/* regalos del castillo (los de Higgsfield), en los mismos huecos que bajo el árbol del Gran Salón */
+.regaloF{position:absolute;pointer-events:auto;cursor:pointer;touch-action:manipulation;padding:0;border:none;background:none;transform-origin:50% 100%;transition:opacity .6s,filter .4s}
+.regaloF.toca::before{content:"";position:absolute;inset:-45%}
+.regaloF.toca{z-index:999!important}
+.regaloF img,.regaloF svg{position:relative;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 .15cqw .25cqw #0007) brightness(.95)}
+.regaloF .sombra{position:absolute;left:4%;right:4%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(closest-side,#2a0a06aa,#2a0a0600);transform:translateY(40%);pointer-events:none}
+.regaloF .etq{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font:800 .8cqw var(--sans);color:#fff;background:#8e0d22d9;border-radius:999px;padding:.1cqw .5cqw;pointer-events:none}
+.regaloF.toca{animation:invita 1.4s ease-in-out infinite;filter:drop-shadow(0 0 1.2cqw #ffe08a)}
+.regaloF.toca .etq{background:#e0bb6c;color:#4b2f12}
+.regaloF.abierto{opacity:.45;filter:saturate(.6);cursor:default}
+.regaloF .pista{position:absolute;left:50%;bottom:120%;transform:translateX(-50%);white-space:nowrap;font:700 22px var(--mano);color:#ffe9b0;text-shadow:0 2px 6px #000a;opacity:0;transition:opacity .4s;pointer-events:none}
+.regaloF.toca .pista{opacity:1}
+#gigante img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 18px #0007)}
+#gigante.abierto img{animation:abreG 1.2s ease-out forwards}
+@keyframes abreG{30%{transform:scale(1.08) rotate(-3deg);filter:drop-shadow(0 0 40px #fff3c0) brightness(1.4)}100%{transform:scale(1);filter:drop-shadow(0 0 30px #fff3c0) brightness(1.15);opacity:.85}}
 /* regalos */
 .regalo{position:absolute;z-index:10;cursor:pointer;touch-action:manipulation;transform-origin:50% 100%;transition:filter .4s,opacity .6s}
 .regalo::before{content:"";position:absolute;inset:-22%}
@@ -124,7 +139,7 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 #carta .foto{display:block;width:86%;margin:4px auto 16px;background:#fff;padding:10px 10px 34px;box-shadow:0 10px 24px #0003;transform:rotate(-2deg)}
 #carta .foto img{display:block;width:100%;border-radius:2px}
 #carta .tx{font:400 clamp(17px,2.3vh,20px)/1.55 var(--fr);white-space:pre-line;color:var(--tinta);margin-top:12px}
-#carta .tx::first-line{font:600 clamp(28px,3.8vh,36px) var(--mano);color:var(--vino)}
+#carta.santa .tx::first-line{font:600 clamp(28px,3.8vh,36px) var(--mano);color:var(--vino)}
 #cartaCab{text-align:right;font:600 13px/1.5 var(--sans);color:#9c7a5a;white-space:pre-line;margin-top:6px}
 #carta .firma{font:700 32px var(--mano);color:var(--vino);text-align:right;margin-top:8px}
 #carta button{display:block;margin:16px auto 0}
@@ -197,21 +212,28 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 <div id="velo"></div>
 <div id="carta"><small>NOCHEBUENA · 2026</small><div id="cartaCab"></div><h2 id="cartaTit"></h2><div class="foto" id="cartaFoto" style="display:none"><img alt=""></div><div class="tx" id="cartaTx"></div><button class="boton" id="cerrarCarta">Cerrar ❤️</button></div>
 <div id="bloqueo"><div><div style="font-size:40px">🎄</div><h2>Aún no, amor</h2><p>Esta puertita se abre en Nochebuena.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script src="data/dias.js?v=24b"></script>
 <script>
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
-// No sabemos cuántos regalos hay bajo su árbol: después de cada uno, ella elige "Abrí otro" o "Ya los abrí todos".
-// Lo que dice Alma al abrir cada regalo (en orden; si hay más regalos que frases, se repite la última).
-const FRASES_REGALO = [
-  "¡El primero! 🎁 ¿A que es bonito? Francis lo escogió pensando en ti 🥰",
-  "¡Ooooh! 😍 Este me lo enseñó antes de envolverlo y casi no puedo guardar el secreto 🤭",
-  "Este tiene muchísimo amor dentro… se nota hasta en el lazo 🎀",
-  "¡Y otro más! Ese chico está loquito por ti, ¿eh? 😂❤️",
-  "¡No me lo puedo creer! ¿Cuántos regalos te ha comprado? 🙈",
-  "Este me encanta… tiene muy buen gusto (bueno, eso ya lo sabíamos: te eligió a ti 😏)",
-  "¡Uno más! A este paso no vas a tener sitio en casa 😂🎁",
-  "¡Otro! 🥳 Qué suerte tienes… y qué suerte tiene él de tenerte ❤️",
-];
+// Los regalos son las cartas que dejaron los días bajo el árbol del castillo (se leen de data/dias.js).
+// Lo que dice Alma antes de enseñar cada una:
+const FRASE_DIA = {
+  3: "¡Este es del día del puzzle! 🧩 Francis te escribió algo cuando lo terminaste…",
+  4: "Este es del día 4… una cartita sobre lo mucho que le gusta sorprenderte 🥰",
+  5: "¡El jardín de Madeira! 🌷 Mira lo que te escribió sobre las flores…",
+  8: "¡Vales! 🎟️ Skincare, cita sorpresa y domingo de Netflix… ¡úsalos bien!",
+  10: "¡El cupón más poderoso del castillo! 👑 Un día entero de lo que tú quieras…",
+  11: "Este viene con una foto preciosa… 📸",
+  15: "¡Tu cuadro! 🖼️ Pintado por la artista más bonita del castillo 🎨",
+  16: "¡La carta que trajo el mar! 🌊 Es preciosa, léela otra vez…",
+  17: "¡El certificado de la máquina del tiempo! ⏳ Las 3 cosas que quieres vivir con Francis…",
+  19: "¡Nuestro carrete! 📷 La fotógrafa favorita de Francis eres tú…",
+  20: "¡La maleta para enero! ✈️ Ya queda poquito…",
+  21: "¡El snowman! ⛄ Ya sabes lo que pasó con él…",
+  22: "¡La caja fuerte! 🔐 Lo más bonito que tiene Francis…",
+  23: "¡Las galletas! 🍪 Espero que le hayas guardado una…",
+};
 const COLORES = [["#d7263d", "#e0bb6c"], ["#2f7a4a", "#fff4e0"], ["#3f6ea8", "#e992ad"], ["#e0bb6c", "#d7263d"], ["#7b4fa8", "#fff4e0"], ["#e992ad", "#8e0d22"], ["#1f6b6b", "#e0bb6c"], ["#c86b2a", "#fff4e0"]];
 const CARTA = { titulo: "", cabecera: "24 de diciembre de 2026\nHouston, TX → Polo Norte 🎅", foto: "assets/dia24-foto.jpg",   // foto: p. ej. "assets/dia24-foto.jpg"
   texto: "Querido Santa:\n\nHola, es Francis otra vez, aunque esta vez es un Francis diferente al que conocías antes, muchas cosas han cambiado…\n\nEste año no quisiera pedirte mucho, al menos no para mi, solo quiero pedirte una cosa y estoy seguro que esta petición te va a parecer un poquito diferente a las demás…\n\nQuisiera pedirte que cuides a una persona que es muy especial para mí.\n\nQuizás te acuerdes de ella, es la chica tierna y súper maravillosa de la que te hablé el año pasado, su nombre es Amanda.\n\nQuiero pedirte que la cuides cuando yo no esté cerca. Que la acompañes en los días que se sienta sola. Que le des esperanza cuando las cosas no salgan como ella espera. Que le des fuerzas cuando se sienta cansada.\n\nQue nunca deje de sentir el amor que siento por ella.\n\nSi no es mucho pedir, quiero pedirte que si algún día llora, puedas recordarle que no tiene que ser fuerte todo el tiempo. Si alguna vez duda de sí misma, puedas recordarle todo lo que ha conseguido y todo de lo que es capaz. Y por favor, si algún día siente que el mundo pesa demasiado, hazle recordar que siempre voy a estar ahí para ayudarle a aguantarlo…\n\nOh mi querido amigo santa…\n\nDesde que llegó a mi vida he aprendido tantas cosas, aprendí lo que es querer que una conversación nunca termine. Lo que es compartir un silencio sin la necesidad de que parezca incómodo. A saber cómo se siente solo por la forma de su mirada, aprendí a encontrar felicidad en algo tan sencillo como saber que ella está bien.\n\nEs por eso amigo, sin que suene egoísta de mi parte, que quiero pedirte que le regales experiencias que nunca olvide, lugares que todavía no conoce, motivos para reír hasta que se quede sin aire y muchísimos momentos bonitos que cuando los recuerde, le formen una sonrisa…\n\nQuisiera pedirte que le regales tiempo, tiempo para seguir siendo nosotros, para vivir nuestra vida juntos, para celebrar nuestros logros y también nuestras derrotas, para poder abrazarnos después de un día difícil, para podernos decirnos TE AMO! justo después de darnos un beso de buenas noches…\n\nNo sé qué nos tendrá preparado la vida querido amigo.\n\nY es que aunque quisiera, no quiero prometerle una vida sin dificultades o un mundo en el que no existan días grises…\n\nPorque aunque ella los merezca, sé que no va a pasar, sé que va a haber días grises, días en los que hayan dudas o solamente no se sienta bien…\n\nPor esta razón precisamente lo que más quisiera pedirte es…\n\nQue cuando lleguen esos días, nunca se sienta sola. Que encuentre motivos para volver a sonreír, que nunca pierda esa luz tan bonita que tiene y que, incluso cuando no pueda ver lo maravillosa que es, siempre tenga presente que puede venir hacia mí.\n\nNo te voy a prometer que siempre tendré las palabras adecuadas, que sabré solucionar todos sus problemas o que podré evitarle cada lágrima. Pero sí quisiera prometerle que, mientras esté en mis manos, nunca tendrá que enfrentarse a todo ella sola.\n\nQue voy a ser ese abrazo al que pueda correr sin pensarlo dos veces, la persona con la que pueda hablar de cualquier cosa y también con la que pueda quedarse en silencio sin necesitar decir absolutamente nada.\n\nPorque si algo he aprendido de quererla es que el amor no consiste solamente en compartir los días bonitos, sino también en quedarse cuando las cosas se ponen difíciles.\n\nOh, querido Santa…\n\nNo sé cuántas páginas nos quedan por escribir, ni cuántos capítulos tendrá nuestra historia. Tampoco sé qué lugares conoceremos, cuántos recuerdos tendremos o cuántas Navidades nos quedan por compartir.\n\nPero, si pudiera pedirte algo más, sería que nos regalaras la oportunidad de descubrirlo juntos.\n\nQue algún día podamos mirar atrás, recordar todo lo que hemos vivido y sonreír al darnos cuenta de que, entre tantas cosas que pudieron pasar, tuvimos la suerte de vivir nuestra vida juntos.\n\nQue tengamos 80 años y ella aún me siga preguntando qué tiene de especial, que si todavía la quiero.. que todavía le queden dudas Santa, para que pueda verse por un instante a través de mis ojos y se dé cuenta que entre todos los lugares maravillosos que conocimos juntos: al que siempre regresaría sería: ELLA.\n\nAsí que, querido amigo, cuídala mucho por mí.\n\nQue aún tenemos una vida entera por pasar juntos.. una en la que vamos a estar tú y yo. Y que es una persona extraordinaria, que merece todas las cosas bonitas que existen y que, aunque quizás no pueda darle todo lo que hay en este mundo, hay algo que siempre voy a tener para ella: mis ganas de seguir eligiéndola.\n\nGracias por escucharme una vez más, Santa.\n\nEste año no necesito que dejes nada debajo de mi árbol. Creo que la vida ya me ha regalado algo que difícilmente podría encontrar envuelto en papel de regalo.\n\nMe ha regalado mi propia Amanda.\n\nMe ha regalado el amor de mi vida.\n\nCon cariño,\n\nFrancis." };
@@ -282,45 +304,99 @@ function regaloSVG(color, lazo, n, grande) {
       <circle cx="50" cy="25" r="4.5" fill="${osc(lazo, .85)}"/></g>
     ${n ? `<g><circle cx="78" cy="58" r="10" fill="#fff8ec" stroke="${osc(lazo, .7)}" stroke-width="1.5"/><text x="78" y="62.5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#8e0d22">${n}</text></g>` : ""}
   </svg>`; }
+const HF = "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/";
+  const FOTO_REGALOS = HF + "hf_20261205_065714_13852727-61b0-418f-ba5c-72c77b7f6641.png";
+  let SPRITES = null;
+  const spritesListos = (async () => {
+    try {
+      const im = new Image(); im.crossOrigin = "anonymous"; im.src = FOTO_REGALOS; await im.decode();
+      const W = 1376, H = Math.round(im.naturalHeight * W / im.naturalWidth);
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
+      const d = x.getImageData(0, 0, W, H), px = d.data;
+      for (let i = 0; i < px.length; i += 4) {
+        const r = px[i], g = px[i + 1], b = px[i + 2], m = Math.max(r, b);
+        const verde = g - m;                                   // cuánto "verde de fondo" tiene
+        if (g > 150 && verde > 90) px[i + 3] = 0;
+        else if (g > 110 && verde > 45) { px[i + 3] = Math.max(0, 255 - (verde - 45) * 5); px[i + 1] = m + 10; }  // borde suave
+        else if (verde > 20 && g > 120) px[i + 1] = m + 12;                                                  // quita el reflejo verde
+      }
+      x.putImageData(d, 0, 0);
+      // separa las 8 cajas: 4 columnas x 2 filas, ajustando cada una a su contenido
+      const out = [];
+      for (let fila = 0; fila < 2; fila++) for (let col = 0; col < 4; col++) {
+        const cx0 = Math.round(col * W / 4), cy0 = Math.round(fila * H / 2), cw = Math.round(W / 4), ch = Math.round(H / 2);
+        let minX = cw, minY = ch, maxX = 0, maxY = 0;
+        for (let y = 0; y < ch; y += 2) for (let xx = 0; xx < cw; xx += 2) {
+          if (px[((cy0 + y) * W + cx0 + xx) * 4 + 3] > 40) { if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+        }
+        if (maxX <= minX) continue;
+        const w = maxX - minX + 4, h = maxY - minY + 4, k = document.createElement("canvas"); k.width = w; k.height = h;
+        k.getContext("2d").drawImage(c, cx0 + minX - 2, cy0 + minY - 2, w, h, 0, 0, w, h);
+        out.push({ url: k.toDataURL("image/webp", .9), ar: h / w });
+      }
+      SPRITES = out;
+    } catch (e) { SPRITES = null; }
+  })();
+  const HUECOS = [{ x: 763.4, y: 792.3, t: 2.2 }, { x: 701.5, y: 792.3, t: 2.2 }, { x: 825.3, y: 792.3, t: 2.2 }, { x: 732.4, y: 815.0, t: 2.5 }, { x: 794.3, y: 815.0, t: 2.5 }, { x: 670.5, y: 769.6, t: 2.0 }, { x: 835.6, y: 769.6, t: 2.0 }, { x: 639.6, y: 794.3, t: 2.2 }, { x: 887.2, y: 794.3, t: 2.2 }, { x: 670.5, y: 817.0, t: 2.5 }, { x: 856.2, y: 817.0, t: 2.5 }, { x: 784.0, y: 833.5, t: 2.7 }, { x: 680.9, y: 833.5, t: 2.7 }, { x: 577.7, y: 796.4, t: 2.2 }, { x: 949.1, y: 796.4, t: 2.2 }, { x: 608.6, y: 819.1, t: 2.4 }, { x: 918.1, y: 819.1, t: 2.4 }, { x: 608.6, y: 773.7, t: 2.0 }, { x: 897.5, y: 773.7, t: 2.0 }, { x: 887.2, y: 833.5, t: 2.7 }, { x: 577.7, y: 831.5, t: 2.6 }, { x: 515.8, y: 799.5, t: 2.1 }, { x: 1000.6, y: 799.5, t: 2.1 }, { x: 546.7, y: 820.1, t: 2.4 }, { x: 980.0, y: 820.1, t: 2.4 }, { x: 484.8, y: 817.0, t: 2.3 }, { x: 1031.6, y: 817.0, t: 2.3 }, { x: 433.3, y: 821.1, t: 2.3 }, { x: 1072.9, y: 821.1, t: 2.3 }, { x: 392.0, y: 827.3, t: 2.4 }, { x: 1119.3, y: 827.3, t: 2.4 }];
 let R = [];
+const lee = (k) => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } };
+const REGALOS = ((window.CALENDARIO && window.CALENDARIO.dias) || []).filter((d) => d.carta && d.dia < 24).map((d) => { const c = d.carta;
+  if (c.pintura) { const v = lee(c.requiere); return v.pintura ? { dia: d.dia, titulo: c.titulo, texto: c.texto, imagen: v.pintura } : null; }
+  if (c.deseos) { const v = lee(c.requiere); if (!(v.futuro && v.futuro.length)) return null; return { dia: d.dia, titulo: c.titulo, texto: c.texto + "\n\n" + v.futuro.map((t, k) => (k + 1) + ". " + t).join("\n") + (c.cierre ? "\n\n" + c.cierre : ""), imagen: c.imagen }; }
+  if (c.vale) { const v = lee(c.requiere); const L = c.fijos || (v.ganados && v.ganados.length ? v.ganados : v.tit ? [v] : []); if (!L.length) return null;
+    return { dia: d.dia, titulo: L.length > 1 ? "Tus vales 🎟️" : "Vale", texto: L.map((x) => (x.emo ? x.emo + " " : "") + "Vale por " + (x.tit || "").replace(/^./, (m) => m.toLowerCase()) + (x.txt ? "\n" + x.txt : "")).join("\n\n") }; }
+  return { dia: d.dia, titulo: c.titulo, texto: c.texto, imagen: c.imagen }; }).filter(Boolean);
 const vertical = () => sala.clientWidth / sala.clientHeight < .75;
 const fotoR = () => { const f = $("#foto").getBoundingClientRect(), s = sala.getBoundingClientRect(); return { l: f.left - s.left, t: f.top - s.top, w: f.width, h: f.height }; };
-const BASE = () => { const f = fotoR(); return Math.min(.94, (f.t + f.h * .915) / sala.clientHeight); };   // sobre la alfombra, delante del árbol
-function colocarRegalos() { document.documentElement.style.setProperty("--base", BASE() * 100); const W = sala.clientWidth, H = sala.clientHeight, suelo = H * BASE(), N = Math.max(R.length, 4);
-  const F = fotoR(), x0 = vertical() ? W * .27 : Math.max(W * .3, F.l + F.w * .395), x1 = vertical() ? W * .99 : Math.min(W * .95, F.l + F.w * .64), filas = N > 5 ? 2 : 1, porFila = Math.ceil(N / filas);
-  const s = Math.min(vertical() ? 92 : Math.max(70, H * .12), (x1 - x0) / porFila * .98);
-  R.forEach((el, i) => { const f = Math.floor(i / porFila), c = i % porFila, enFila = Math.min(porFila, N - f * porFila), off = ((x1 - x0) - enFila * s) / 2;
-    el.style.width = el.style.height = s * (1 - f * .1) + "px"; el.style.left = x0 + off + c * s + (f ? s * .5 : 0) + "px"; el.style.top = suelo - s * .92 + f * s * .38 + "px"; el.style.zIndex = 10 + f; }); }
-function nuevoRegalo() { const i = R.length, [c, l] = COLORES[i % COLORES.length]; const d = document.createElement("div"); d.className = "regalo"; d.innerHTML = regaloSVG(c, l, i + 1) + `<span class="pista">toca ✨</span>`; sala.appendChild(d); R.push(d); colocarRegalos(); return d; }
+const BASE = () => { const f = fotoR(); return Math.min(.97, (f.t + f.h * .955) / sala.clientHeight); };   // sobre la alfombra, delante del árbol
+function colocarRegalos() { document.documentElement.style.setProperty("--base", BASE() * 100); }
+function nuevoRegalo(dia) { const i = R.length, s = HUECOS[i % HUECOS.length], w = s.t * 1.45 * 1.25;
+  const d = document.createElement("button"); d.className = "regaloF"; d.setAttribute("aria-label", "Regalo del día " + dia);
+  d.style.cssText = `left:calc(${s.x / 15.02}% - ${w / 2}cqw);top:calc(${s.y / 8.383}% - ${w * .92}cqw);width:${w}cqw;height:${w}cqw;z-index:${Math.round(s.y)}`;
+  d.innerHTML = `<span class="sombra"></span>${svgRegalo(dia)}<span class="etq">Día ${dia}</span><span class="pista">toca ✨</span>`;
+  spritesListos.then(() => { const sp = SPRITES && SPRITES[(dia * 5 + 3) % SPRITES.length]; if (sp) { d.style.height = w * sp.ar + "cqw"; d.style.top = `calc(${s.y / 8.383}% - ${w * sp.ar * .92}cqw)`; d.querySelector("svg").outerHTML = `<img src="${sp.url}" alt="">`; } });
+  $("#foto").appendChild(d); R.push(d); return d; }
+const PAPELES = [["#c3142f", "#f6c443"], ["#fbf3e2", "#c3142f"], ["#f2b8c8", "#d4a650"], ["#2f6a45", "#f6c443"], ["#d4a650", "#8e0d22"], ["#8e0d22", "#f6dfa4"], ["#ffffff", "#2f6a45"]];
+function svgRegalo(n) { const [c, l] = PAPELES[n % PAPELES.length];
+  return `<svg viewBox="0 0 40 40"><rect x="3" y="15" width="34" height="23" rx="2.5" fill="${c}"/><rect x="2" y="10" width="36" height="7" rx="2" fill="${c}" style="filter:brightness(1.08)"/><rect x="17" y="10" width="6" height="28" fill="${l}"/><path d="M20 10 Q11 1 10 7 Q11 11 20 10 Q29 1 30 7 Q29 11 20 10Z" fill="${l}"/><rect x="3" y="17" width="34" height="2" fill="#0002"/></svg>`; }
+function nuevoRegaloViejo(dia) { const i = R.length, [c, l] = COLORES[i % COLORES.length]; const d = document.createElement("div"); d.className = "regalo"; d.innerHTML = regaloSVG(c, l, dia || i + 1) + `<span class="pista">toca ✨</span>`; sala.appendChild(d); R.push(d); colocarRegalos(); return d; }
 function brillos(el, n = 16, emo = ["✨", "⭐", "❤️", "🎉"]) { const r = el.getBoundingClientRect(), b = document.createElement("div"); b.className = "brillos"; b.style.left = r.left + r.width / 2 + "px"; b.style.top = r.top + r.height * .35 + "px";
   for (let i = 0; i < n; i++) { const s = document.createElement("i"); s.textContent = emo[i % emo.length]; const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90; s.style.setProperty("--x", Math.cos(a) * d + "px"); s.style.setProperty("--y", Math.sin(a) * d - 40 + "px"); s.style.animationDelay = Math.random() * .2 + "s"; b.appendChild(s); }
   document.body.appendChild(b); setTimeout(() => b.remove(), 1600); }
 function tocarRegalo(i) { return new Promise((r) => { const el = R[i]; el.classList.add("toca"); let hecho = false;
   const ok = (e) => { if (hecho) return; hecho = true; e && e.stopPropagation(); el.removeEventListener("pointerup", ok); el.removeEventListener("click", ok); el.classList.remove("toca"); r(); };
   el.addEventListener("pointerup", ok); el.addEventListener("click", ok); }); }
-const xJuntoA = (el) => Math.max(4, el.offsetLeft - anchoAlma() * .95);
+const xJuntoA = (el) => { const r = el.getBoundingClientRect(), sr = sala.getBoundingClientRect(); return Math.max(4, Math.min(sala.clientWidth - anchoAlma(), r.left - sr.left - anchoAlma() * .9)); };
 
 /* ---------- el regalo gigante ---------- */
 const G = $("#gigante");
-function tamGigante() { const W = sala.clientWidth, H = sala.clientHeight, s = Math.min(W * .74, H * .45, 400); G.style.width = G.style.height = s + "px"; G.style.top = H * BASE() - s * .95 + "px"; return s; }
-function abrirCarta() { $("#cartaCab").textContent = CARTA.cabecera || ""; $("#cartaTit").textContent = CARTA.titulo; $("#cartaTit").style.display = CARTA.titulo ? "" : "none"; $("#cartaTx").textContent = CARTA.texto;
+function tamGigante() { const W = sala.clientWidth, H = sala.clientHeight, ar = +G.dataset.ar || 1, s = Math.min(W * .74, H * .45 / ar, 400); G.style.width = s + "px"; G.style.height = s * ar + "px"; G.style.top = H * BASE() - s * ar * .95 + "px"; return s; }
+function verCarta(x, boton) { return new Promise((res) => { $("#carta").classList.remove("santa"); $("#cartaCab").textContent = x.cabecera || ""; $("#carta small").textContent = x.dia ? "DÍA " + x.dia : "NOCHEBUENA · 2026";
+  $("#cartaTit").textContent = x.titulo || ""; $("#cartaTit").style.display = x.titulo ? "" : "none"; $("#cartaTx").textContent = x.texto || "";
+  if (x.imagen) { $("#cartaFoto").style.display = "block"; $("#cartaFoto img").src = x.imagen; } else $("#cartaFoto").style.display = "none";
+  $("#cerrarCarta").textContent = boton || "Cerrar ❤️"; $("#velo").classList.add("ver"); $("#carta").classList.add("ver"); $("#carta").scrollTop = 0; cerrarCb = res; }); }
+let cerrarCb = null;
+function abrirCarta() { setTimeout(() => $("#carta").classList.add("santa")); return verCarta({ cabecera: CARTA.cabecera, titulo: CARTA.titulo, texto: CARTA.texto, imagen: CARTA.foto }); }
+function abrirCartaVieja() { $("#cartaCab").textContent = CARTA.cabecera || ""; $("#cartaTit").textContent = CARTA.titulo; $("#cartaTit").style.display = CARTA.titulo ? "" : "none"; $("#cartaTx").textContent = CARTA.texto;
   if (CARTA.foto) { $("#cartaFoto").style.display = "block"; $("#cartaFoto img").src = CARTA.foto; }
   $("#velo").classList.add("ver"); $("#carta").classList.add("ver"); $("#carta").scrollTop = 0; }
-$("#cerrarCarta").onclick = () => { $("#velo").classList.remove("ver"); $("#carta").classList.remove("ver"); };
+const cerrarLaCarta = () => { $("#velo").classList.remove("ver"); $("#carta").classList.remove("ver"); const f = cerrarCb; cerrarCb = null; f && f(); };
+$("#cerrarCarta").onclick = cerrarLaCarta; $("#velo").onclick = cerrarLaCarta;
 
 /* ---------- la historia ---------- */
 async function historia() {
   addEventListener("resize", () => { colocarRegalos(); if (G.style.display === "block") { const s = tamGigante(); G.style.left = (sala.clientWidth - s) / 2 + "px"; } });
-  G.innerHTML = regaloSVG("#8e0d22", "#e0bb6c", 0, true);
+  G.innerHTML = regaloSVG("#8e0d22", "#e0bb6c", 0, true); spritesListos.then(() => { if (SPRITES && SPRITES.length) { const sp = SPRITES[3 % SPRITES.length]; G.innerHTML = `<img src="${sp.url}" alt="">`; G.dataset.ar = sp.ar; tamGigante(); } });
   const W = () => sala.clientWidth;
   // Alma ya está ahí al abrir la puerta
   alma.style.transition = "none"; alma.style.left = (vertical() ? W() * .12 : fotoR().l + fotoR().w * .32) + "px";
-  const abiertos = E.abiertos || 0; for (let i = 0; i < abiertos; i++) nuevoRegalo().classList.add("abierto");
+  const abiertos = Math.min(E.abiertos || 0, REGALOS.length); REGALOS.forEach((g, i) => { const el = nuevoRegalo(g.dia); if (i < abiertos) el.classList.add("abierto"); });
   $("#otraVez").style.display = "block";
   colocarRegalos(); await espera(400);
 
   if (E.gigante) { R.forEach((el) => el.classList.add("abierto")); const s = tamGigante(); G.style.display = "block"; G.style.left = (W() - s) / 2 + "px"; G.classList.add("abierto");
-    alma.style.left = "4px"; await decir("¡Feliz Nochebuena otra vez, Amanda! 🎄❤️", { esperar: false, a: "salta" }); await boton("💌 Leer otra vez la carta"); abrirCarta(); return reabrir(); }
+    alma.style.left = "4px"; await decir("¡Feliz Nochebuena otra vez, Amanda! 🎄❤️", { esperar: false, a: "salta" }); reabrir(); return; }
 
   if (!abiertos) {
     await decir("¡Feliz Nochebuena, Amanda! 🎄✨", { a: "salta" }); cascabeles();
@@ -329,18 +405,17 @@ async function historia() {
     await decir("Y estoy segurísima de que la próxima la van a pasar juntos… y va a ser muy, muy linda 🥹✨", { c: "sonrojada", a: "baila" });
     await decir("Ahora… ¡acompáñame al arbolito! Ya puedes abrir los regalos 🎁", { a: "salta" });
   } else await decir("¡Seguimos con los regalos! 🎁", { esperar: false, a: "salta" });
-  if (!E.todos) {
+  {
 
-  // los regalos van saliendo uno a uno hasta que ella diga que ya terminó
-  for (let i = abiertos; ; i++) {
-    if (i > 0 && !E.otro) { decir("¿Te queda algún regalo más debajo de tu árbol? 🎄", { c: "picara", esperar: false });
-      const r = await elegir(["🎁 Sí, me queda otro", "✨ ¡Ya los abrí todos!"]); if (r.includes("todos")) break; }
-    E.otro = false; guardar();
-    const el = nuevoRegalo(); el.style.animation = "aparece .5s cubic-bezier(.3,1.6,.5,1)"; ruido(.15, .1, 4000, "highpass"); await espera(550); el.style.animation = "";
+  // los regalos: las cartas de los días, en orden
+  if (abiertos === 0 && REGALOS.length) await decir(`Mira… debajo del árbol están todas las cartas que te fueron dejando los días 🎁 ¡Vamos a abrirlas una a una!`, { a: "baila" });
+  for (let i = abiertos; i < REGALOS.length; i++) {
+    const g = REGALOS[i], el = R[i];
     const toque = tocarRegalo(i); caminar(xJuntoA(el));
-    decir(`Abre el regalo número ${i + 1} de tu árbol… ¡y luego toca este! 🎁`, { esperar: false, c: "feliz" });
-    await toque; papel(); el.classList.add("abierto"); brillos(el); campanita(); E.abiertos = i + 1; guardar(); animar("salta");
-    await decir(FRASES_REGALO[Math.min(i, FRASES_REGALO.length - 1)], { c: "feliz", a: "baila" });
+    decir(i === 0 ? `Toca el regalo del día ${g.dia} 🎁` : `¡Ahora el del día ${g.dia}! 🎁`, { esperar: false, c: "feliz" });
+    await toque; papel(); el.classList.add("abierto"); brillos(el); campanita(); animar("salta");
+    await decir(FRASE_DIA[g.dia] || "¡Mira lo que hay dentro! 🥰", { c: "feliz", a: "baila" });
+    await verCarta(g, i < REGALOS.length - 1 ? "Siguiente regalo 🎁" : "Cerrar ❤️"); E.abiertos = i + 1; guardar();
   }
   }
   await decir("¡Ya los abriste todos! 🥰 …Bueno, casi. Espérame un segundito…", { c: "picara" }); E.todos = true; guardar();
@@ -357,7 +432,7 @@ async function historia() {
   await decir("…porque es la que Francis le manda a Santa 🎅❤️", { c: "sonrojada", a: "baila" });
   decir("¿Quieres darle un vistazo? 👀", { c: "picara", esperar: false });
   await elegir(["Sí, por supuesto", "Me encantaría"]);
-  decir("¡Aaay! 🥹 Aquí la tienes…", { c: "sonrojada", esperar: false, a: "salta" }); papel(); G.classList.add("abierto"); magia(); brillos(G, 26); E.gigante = true; guardar(); await espera(1100); abrirCarta(); reabrir();
+  decir("¡Aaay! 🥹 Aquí la tienes…", { c: "sonrojada", esperar: false, a: "salta" }); papel(); G.classList.add("abierto"); magia(); brillos(G, 26); E.gigante = true; guardar(); await espera(1100); reabrir(); abrirCarta();
 }
 function elegir(ops) { return new Promise((r) => { const acc = $("#accion"); acc.innerHTML = ""; acc.style.gap = "12px";
   ops.forEach((t) => { const b = document.createElement("button"); b.className = "boton"; b.textContent = t; b.onclick = (e) => { e.stopPropagation(); tono(880, .08, .03); acc.innerHTML = ""; r(t); }; acc.appendChild(b); }); }); }
