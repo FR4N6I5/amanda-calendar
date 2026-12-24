@@ -118,7 +118,7 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 #accion>*{pointer-events:auto}
 .boton{font:900 16px var(--redonda);color:#fff;background:linear-gradient(#e0566f,#b8243f);border:none;border-radius:16px;padding:14px 22px;cursor:pointer;box-shadow:0 4px 0 #861a2e,0 10px 20px #0005;animation:aparece .4s cubic-bezier(.3,1.6,.5,1)}
 .boton:active{transform:translateY(3px);box-shadow:0 1px 0 #861a2e}
-@keyframes aparece{from{transform:scale(.6);opacity:0}}
+@keyframes aparece{from{transform:scale(.4);opacity:0}}
 /* la puerta del día (entrada) */
 #puertas{position:fixed;inset:0;z-index:40;display:flex;pointer-events:none}
 #puertas div{flex:1;background:linear-gradient(90deg,#6b1222,#8e0d22 50%,#6b1222);box-shadow:inset 0 0 0 10px #e0bb6c33;transition:transform 1.6s cubic-bezier(.6,0,.3,1)}
@@ -395,8 +395,8 @@ async function historia() {
   $("#otraVez").style.display = "block";
   colocarRegalos(); await espera(400);
 
-  if (E.gigante) { R.forEach((el) => el.classList.add("abierto")); const s = tamGigante(); G.style.display = "block"; G.style.left = (W() - s) / 2 + "px"; G.classList.add("abierto");
-    alma.style.left = "4px"; await decir("¡Feliz Nochebuena otra vez, Amanda! 🎄❤️", { esperar: false, a: "salta" }); reabrir(); return; }
+  if (E.gigante) { R.forEach((el) => el.classList.add("abierto")); const cp = nuevoRegalo(24); cp.addEventListener("click", () => abrirCarta());
+    alma.style.left = "4px"; await decir("¡Feliz Nochebuena otra vez, Amanda! 🎄❤️ Tu carta a Santa está debajo del árbol 💌", { esperar: false, a: "salta" }); reabrir(); return; }
 
   if (!abiertos) {
     await decir("¡Feliz Nochebuena, Amanda! 🎄✨", { a: "salta" }); cascabeles();
@@ -432,10 +432,32 @@ async function historia() {
   await decir("…porque es la que Francis le manda a Santa 🎅❤️", { c: "sonrojada", a: "baila" });
   decir("¿Quieres darle un vistazo? 👀", { c: "picara", esperar: false });
   await elegir(["Sí, por supuesto", "Me encantaría"]);
-  decir("¡Aaay! 🥹 Aquí la tienes…", { c: "sonrojada", esperar: false, a: "salta" }); papel(); G.classList.add("abierto"); magia(); brillos(G, 26); E.gigante = true; guardar(); await espera(1100); reabrir(); abrirCarta();
+  decir("¡Aaay! 🥹 Aquí la tienes…", { c: "sonrojada", esperar: false, a: "salta" }); papel(); G.classList.add("abierto"); magia(); brillos(G, 26); E.gigante = true; guardar(); await espera(1100); await abrirCarta(); await despedida();
 }
 function elegir(ops) { return new Promise((r) => { const acc = $("#accion"); acc.innerHTML = ""; acc.style.gap = "12px";
   ops.forEach((t) => { const b = document.createElement("button"); b.className = "boton"; b.textContent = t; b.onclick = (e) => { e.stopPropagation(); tono(880, .08, .03); acc.innerHTML = ""; r(t); }; acc.appendChild(b); }); }); }
+// al cerrar la carta: Alma se despide, se lleva el regalo gigante a Santa y deja una copia bajo el árbol
+async function despedida() {
+  $("#accion").innerHTML = ""; G.onclick = null;
+  await decir("¡Ay! Tengo que irme… ¡hay que llevarle esta carta a Santa antes de que salga con el trineo! 🎅✉️", { c: "sorpresa", a: "salta" });
+  await decir("Que pases una Nochebuena preciosa, Amanda 🥹❤️", { c: "sonrojada" });
+  await decir("Ah, y no dejes que la suegrix coma mucho… ¡que después se está quejando! 😂", { c: "picara", a: "baila" });
+  await decir("Bueno, ya me voy… pero te dejo una copia debajo del árbol 🎄💌 ¡Adiós! 👋", { c: "feliz", a: "salta" });
+  globo.classList.remove("ver");
+  // Alma se pone delante del regalo y tira de él hacia la izquierda
+  await caminar(Math.max(4, G.offsetLeft - anchoAlma() * .7), 900);
+  const s = G.offsetWidth; capi.classList.add("izq", "anda"); cascabeles();
+  G.classList.remove("abierto"); G.style.transition = alma.style.transition = "left 2.8s cubic-bezier(.5,0,.6,1)";
+  G.style.left = -s - 40 + "px"; alma.style.left = -s - anchoAlma() - 60 + "px";
+  for (let t = 0; t < 2800; t += 300) { ruido(.18, .05, 300); await espera(300); }
+  capi.classList.remove("anda", "izq"); G.style.display = "none";
+  // la copia aparece bajo el árbol
+  await espera(500); const el = nuevoRegalo(24); el.style.animation = "aparece .7s cubic-bezier(.3,1.6,.5,1)"; el.style.cursor = "default"; magia(); brillos(el, 22);
+  await espera(3200);
+  document.body.style.transition = "opacity 1.2s"; document.body.style.opacity = 0; await espera(1300);
+  try { const C = window.CALENDARIO; sessionStorage.setItem("adviento-" + C.para + "-" + C.anio + "-sala", "1"); } catch (e) {}   // el castillo abre en el Gran Salón
+  location.href = "index.html";
+}
 function reabrir() { G.onclick = () => abrirCarta(); $("#accion").innerHTML = ""; const b = document.createElement("button"); b.className = "boton"; b.textContent = "💌 Leer la carta"; b.onclick = (e) => { e.stopPropagation(); tono(880, .08, .03); abrirCarta(); }; $("#accion").appendChild(b); }
 $("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + (previa ? "?vista=todo" : ""); };
 historia();
