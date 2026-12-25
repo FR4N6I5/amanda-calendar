@@ -101,6 +101,27 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 .dest.visto{background:#22313a}
 .dest.toca{animation:invita 1.6s ease-in-out infinite}
 @keyframes invita{0%,100%{box-shadow:inset 0 -3px 0 #0003,0 0 0 0 #ffd16600}50%{box-shadow:inset 0 -3px 0 #0003,0 0 0 4px #ffd16699}}
+/* el día soñado en Viena */
+#viaje{display:none;width:min(94vw,520px);height:100%;flex-direction:column;gap:10px;animation:aparece .5s}
+#mapa{position:relative;flex:none;border-radius:18px;overflow:hidden;background:#f6efe1;box-shadow:0 16px 34px #0f224433,0 0 0 1.5px #e0bb6c;aspect-ratio:400/250;max-height:38vh;align-self:center;width:100%}
+#mapa svg{width:100%;height:100%;display:block}
+#mapa .tit{position:absolute;left:12px;top:10px;font:900 10px var(--sans);letter-spacing:.22em;color:var(--azul);background:#fffaf2d9;padding:4px 9px;border-radius:999px}
+.pin{transition:opacity .4s}.pin circle.c{fill:#fff;stroke:#c8324c;stroke-width:2.5}
+.pin.hecho circle.c{fill:#c8324c}.pin.ahora circle.c{fill:#ffd66b;stroke:#8e0d22}
+.pin .onda{fill:none;stroke:#c8324c;stroke-width:2;opacity:0}
+.pin.ahora .onda{animation:onda 1.6s ease-out infinite}
+@keyframes onda{from{r:6;opacity:.9}to{r:20;opacity:0}}
+#ruta{fill:none;stroke:#c8324c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6}
+#parada{flex:1;min-height:0;overflow:auto;background:#fffaf2;border-radius:18px;box-shadow:0 16px 34px #0f224433;padding:14px 16px 12px;overscroll-behavior:contain;touch-action:pan-y}
+#parada.nueva{animation:aparece .45s cubic-bezier(.3,1.4,.5,1)}
+#parada .cab{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#parada .emo{font-size:40px;line-height:1;filter:drop-shadow(0 3px 3px #0002)}
+#parada .hora{font:800 11px var(--sans);letter-spacing:.2em;color:var(--rubor2)}
+#parada h2{font:600 clamp(21px,3vh,26px)/1.1 var(--fr);color:var(--azul)}
+#parada h5{font:900 10px var(--sans);letter-spacing:.2em;color:#9a8f80;margin:9px 0 2px}
+#parada p{font:600 14.5px/1.4 var(--redonda)}
+#parada .nos{font:700 clamp(19px,2.7vh,22px)/1.2 var(--mano);color:var(--vino)}
+#parada .num{margin-left:auto;font:800 11px var(--sans);color:#a89c8a;letter-spacing:.1em}
 /* destino */
 #destino{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#0b1424cc;padding:14px;backdrop-filter:blur(3px)}
 #destino.ver{display:grid}
@@ -233,6 +254,7 @@ body.conPase #letrero{opacity:0}
     <div class="tapa"><small>AGENCIA ALMA</small><b>PASAPORTE</b><i>🌍</i><span class="nom">Amanda</span><small>toca para abrir</small></div>
   </div>
   <div id="tablero"><h3>✈ SALIDAS ✈<small>DESTINOS QUE AÚN NO CONOCEMOS</small></h3><div class="destinos" id="destinos"></div></div>
+  <div id="viaje"><div id="mapa"><span class="tit">NUESTRO DÍA EN VIENA 🇦🇹</span><svg viewBox="0 0 400 250" id="mapaSvg"></svg></div><div id="parada"></div></div>
   <div id="pase"></div>
 </div>
 <div id="accion"></div>
@@ -263,6 +285,35 @@ const DESTINOS = [
   { k: "viena", ciudad: "Viena", pais: "Austria", bandera: "🇦🇹", cod: "VIE", color: "#c8324c",
     exp: "Pasear por los mercadillos de Navidad con un vino caliente entre las manos, ver la ciudad desde la noria del Prater, comer Sachertorte en un café de toda la vida… y bailar un vals.",
     sor: "Te debo un vals… y en Viena pienso cobrármelo 💃🕺" },
+];
+// El día soñado en Viena: los lugares de "Antes del amanecer" (en el orden de la peli). x,y = posición en el mapa.
+const DIA_VIENA = [
+  { h: "10:00", emo: "🚂", lugar: "Estación Westbahnhof", x: 52, y: 150,
+    peli: "Bajan del tren sin saber que ese día les va a cambiar la vida.", nos: "Te bajo la maleta, te tomo de la mano y te digo: bienvenida a nuestro día ❤️" },
+  { h: "10:30", emo: "🌉", lugar: "Puente Zollamtssteg", x: 262, y: 138,
+    peli: "En este puentecito verde sobre el río se cruzan con dos actores que los invitan a su obra.", nos: "Nuestra primera foto del día, con el río debajo… y tú riéndote de cómo sostengo el móvil 📸" },
+  { h: "11:00", emo: "🚋", lugar: "Tranvía desde Schottentor", x: 168, y: 86,
+    peli: "Recorren la ciudad en tranvía hablando como si se conocieran de toda la vida.", nos: "Ventanilla para ti. Yo miro Viena… de reojo, porque te miro más a ti 🥹" },
+  { h: "12:00", emo: "🎧", lugar: "Tienda de discos Teuchtler", x: 132, y: 172,
+    peli: "Se meten en una cabina a escuchar un disco y se miran sin atreverse a mirarse.", nos: "Te pongo nuestra canción… y esta vez sí me atrevo a mirarte todo el rato 🎶" },
+  { h: "13:00", emo: "🏛️", lugar: "Maria-Theresien-Platz", x: 160, y: 140,
+    peli: "Pasean entre los dos grandes museos y sus estatuas.", nos: "Paseíto lento, un bretzel para compartir y tú contándome tus sueños 🥨" },
+  { h: "15:00", emo: "🎡", lugar: "La noria del Prater", x: 330, y: 98,
+    peli: "En lo alto de la noria se dan su primer beso.", nos: "Subimos al atardecer… y en lo más alto te doy el beso más bonito de toda Viena 💋" },
+  { h: "16:30", emo: "☕", lugar: "Kleines Café", x: 210, y: 130,
+    peli: "Toman algo y una adivina les lee la mano.", nos: "Que nos lean la mano… aunque yo ya sé que en mi futuro sales tú 🔮" },
+  { h: "17:30", emo: "⛪", lugar: "Iglesia Maria am Gestade", x: 196, y: 104,
+    peli: "Suben unas escaleras empinadas hasta una iglesia preciosa.", nos: "Un momento en silencio, tu cabeza en mi hombro, dando gracias por habernos encontrado 🙏" },
+  { h: "18:30", emo: "📝", lugar: "Canal del Danubio", x: 222, y: 78,
+    peli: "Un poeta junto al canal les escribe un poema a cambio de lo que quieran darle.", nos: "Le pedimos un poema sobre nosotros… y lo leemos en cada aniversario 💌" },
+  { h: "19:30", emo: "🍰", lugar: "Café Sperl", x: 148, y: 192,
+    peli: "Fingen una llamada de teléfono para decirse todo lo que sienten.", nos: "Jugamos a lo mismo… y por “teléfono” te digo todo lo que me haces sentir 📞" },
+  { h: "21:00", emo: "🎭", lugar: "La Albertina, frente a la Ópera", x: 192, y: 160,
+    peli: "Se sientan frente a la Ópera iluminada, en plena noche.", nos: "Miramos la Ópera de noche y apuntamos todas las ciudades que nos faltan ✨" },
+  { h: "23:00", emo: "🍷", lugar: "Un jardín escondido", x: 230, y: 186,
+    peli: "Consiguen una botella de vino y pasan la noche tumbados en la hierba.", nos: "Vino, una mantita y las estrellas… hablando hasta que se nos haga de día 🌙" },
+  { h: "05:30", emo: "🌅", lugar: "Amanecer en Preßgasse", x: 204, y: 214,
+    peli: "Bailan al son de un clavecín que suena desde una ventana… y luego llega la despedida.", nos: "Bailamos en la calle vacía… pero a diferencia de la peli, nosotros no nos despedimos: nos vamos juntos 🥹❤️" },
 ];
 /* ================================ */
 const $ = (s) => document.querySelector(s);
@@ -371,6 +422,26 @@ function verDestino(d) { return new Promise((res) => {
   so.onclick = () => { if (so.classList.contains("abierto")) return; so.classList.add("abierto"); campanita(); se.style.display = "inline-block"; setTimeout(() => se.scrollIntoView({ behavior: "smooth", block: "nearest" }), 300); };
   se.onclick = async (e) => { e.stopPropagation(); $("#destino").classList.remove("ver"); res(ya ? null : d); }; }); }
 
+/* ---------- mapa de Viena ---------- */
+function pintarMapa(hasta) { const m = $("#mapaSvg");
+  const pts = DIA_VIENA.slice(0, hasta + 1).map((p) => p.x + "," + p.y).join(" ");
+  m.innerHTML = `<defs><pattern id="pp" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#e8dcc6" stroke-width="1"/></pattern></defs>
+    <rect width="400" height="250" fill="url(#pp)"/>
+    <path d="M250 0 C300 40 360 60 400 70 L400 0Z" fill="#bcdcec"/><path d="M262 0 C300 36 360 56 400 64" stroke="#8cc3de" stroke-width="3" fill="none"/>
+    <path d="M150 40 C190 60 215 75 240 105 C262 130 300 140 330 160" stroke="#8cc3de" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M40 230 C110 200 180 170 262 138 C290 128 320 130 360 140" stroke="#a9d3e8" stroke-width="4" fill="none"/>
+    <rect x="290" y="70" width="110" height="80" rx="18" fill="#cfe6c2"/><text x="355" y="140" font-family="Inter,sans-serif" font-weight="800" font-size="9" fill="#5f8a4f" text-anchor="middle">PRATER</text>
+    <g transform="translate(330 98)"><circle r="11" fill="none" stroke="#8a6248" stroke-width="1.6"/>${[0, 1, 2, 3, 4, 5].map((i) => `<line x1="0" y1="0" x2="${(Math.cos(i * 1.047) * 11).toFixed(1)}" y2="${(Math.sin(i * 1.047) * 11).toFixed(1)}" stroke="#8a6248" stroke-width="1"/>`).join("")}</g>
+    <circle cx="196" cy="140" r="62" fill="none" stroke="#e0bb6c" stroke-width="7" opacity=".55"/><text x="196" y="208" font-family="Inter,sans-serif" font-weight="800" font-size="8" fill="#b08a4a" text-anchor="middle" opacity=".8">RING</text>
+    <path d="M203 118 L206 104 L209 118 Z" fill="#8a6248"/><rect x="200" y="118" width="12" height="9" fill="#8a6248"/>
+    <rect x="34" y="140" width="38" height="18" rx="3" fill="#e3d6c2"/>
+    <polyline id="ruta" points="${pts}"/>
+    ${DIA_VIENA.map((p, i) => `<g class="pin${i < hasta ? " hecho" : i === hasta ? " ahora" : ""}" ${i > hasta ? 'opacity=".35"' : ""}><circle class="onda" cx="${p.x}" cy="${p.y}" r="6"/><circle class="c" cx="${p.x}" cy="${p.y}" r="6"/><text x="${p.x}" y="${p.y + 3}" font-family="Inter,sans-serif" font-weight="900" font-size="7" fill="${i <= hasta ? (i === hasta ? "#8e0d22" : "#fff") : "#c8324c"}" text-anchor="middle">${i + 1}</text></g>`).join("")}`; }
+function pintarParada(i) { const p = DIA_VIENA[i], el = $("#parada");
+  el.innerHTML = `<div class="cab"><span class="emo">${p.emo}</span><div><div class="hora">${p.h}</div><h2>${p.lugar}</h2></div><span class="num">${i + 1}/${DIA_VIENA.length}</span></div>
+    <h5>🎬 EN LA PELI</h5><p>${p.peli}</p><h5>❤️ NOSOTROS</h5><div class="nos">${p.nos}</div>`;
+  el.classList.remove("nueva"); void el.offsetWidth; el.classList.add("nueva"); el.scrollTop = 0; }
+
 /* ---------- boarding pass ---------- */
 function pintarPase(d) { $("#pase").innerHTML = `
   <div class="bp">
@@ -399,7 +470,10 @@ async function historia() {
   $("#otraVez").style.display = "block";
   if (E.eleccion) { const d = DESTINOS.find((x) => x.k === E.eleccion) || DESTINOS[0]; verPase(d, false);
     decir(`Tu boarding pass sigue aquí, guardadito ✈️ Próximo destino: ${d.ciudad} ${d.bandera}`, { esperar: false, a: "salta" });
-    const b = document.createElement("button"); b.className = "boton suave"; b.textContent = "🛂 Ver mi pasaporte"; b.onclick = () => { $("#pase").style.display = "none"; mostrarPasaporte(true); b.remove(); }; $("#accion").appendChild(b); return; }
+    const b = document.createElement("button"); b.className = "boton suave"; b.textContent = "🗺️ Ver nuestro día en Viena";
+    let i = 0; b.onclick = () => { tono(880, .06, .03);
+      if (i >= DIA_VIENA.length) { $("#viaje").style.display = "none"; $("#pase").style.display = "block"; i = 0; b.textContent = "🗺️ Ver nuestro día en Viena"; return; }
+      $("#pase").style.display = "none"; $("#viaje").style.display = "flex"; pintarMapa(i); pintarParada(i); b.textContent = i < DIA_VIENA.length - 1 ? "Siguiente parada →" : "✈️ Ver mi boarding pass"; i++; }; $("#accion").appendChild(b); return; }
 
   if (!E.pasaporte) {
     await decir("¡Feliz Navidad, Amanda! 🎄✨", { a: "salta" });
@@ -410,30 +484,21 @@ async function historia() {
     decir("¡Ábrelo! 👀", { esperar: false, c: "picara" }); await abrirPasaporte();
     await decir("¡Mira qué foto tan bonita! 😍 Ahora solo le faltan los sellos…", { c: "feliz" });
   } else mostrarPasaporte(true);
-  await decir("Tenemos varios destinos que ustedes todavía no conocen… cada uno tiene una sorpresa de Francis 🎁 ¡Visítalos todos y sella tu pasaporte!", { a: "salta" });
-
-  // tablero de salidas
-  pas.style.display = "none"; pintarTablero(); $("#tablero").style.display = "block"; dingdong();
-  while (E.sellos.length < DESTINOS.length) {
-    if (E.sellos.length) decir(E.sellos.length === DESTINOS.length - 1 ? "¡Solo te queda uno! ✈️" : `¡Llevas ${E.sellos.length} de ${DESTINOS.length}! Elige el siguiente destino ✈️`, { esperar: false });
-    else decir("Elige un destino del tablero de salidas ✈️", { esperar: false });
-    const k = await new Promise((r) => ($("#destinos").onclick = (e) => { const b = e.target.closest(".dest"); if (b) r(b.dataset.k); }));
-    $("#destinos").onclick = null; tono(880, .08, .03);
-    const d = DESTINOS.find((x) => x.k === k);
-    decir(`¡${d.ciudad}! ${d.bandera} Buena elección… abre la sorpresa 💌`, { esperar: false, c: "feliz", a: "salta" });
-    const r = await verDestino(d);
-    if (r) { E.sellos.push(d.k); guardar(); $("#tablero").style.display = "none"; mostrarPasaporte(true); pintarSellos(d.k); await espera(250); sello(); animar("salta");
-      await decir(`¡Sellado! 🛂 ${d.ciudad} ya está en tu pasaporte`, { c: "feliz" }); pas.style.display = "none"; pintarTablero(); $("#tablero").style.display = "block"; }
+  await decir("Francis me pidió que te contara cómo va a ser su día soñado contigo… en Viena 🇦🇹", { c: "sonrojada" });
+  await decir("Igualito que en “Antes del amanecer”… pero esta vez los protagonistas son ustedes 🎬❤️", { a: "baila" });
+  pas.style.display = "none"; const V = $("#viaje"); V.style.display = "flex";
+  for (let i = E.parada || 0; i < DIA_VIENA.length; i++) {
+    pintarMapa(i); pintarParada(i); tono(660 + i * 30, .15, .03); E.parada = i; guardar();
+    decir(i === 0 ? "Empezamos aquí… toca “Siguiente” cuando quieras seguir ✨" : i === DIA_VIENA.length - 1 ? "Y la última parada… 🥹" : ["¿Te imaginas? 🥰", "Y luego… 👀", "¡Esta es de mis favoritas! 😍", "Ay, qué bonito… 🥹", "Y después…", "Mmm… ✨"][i % 6], { esperar: false, c: i % 3 ? "feliz" : "sonrojada", a: i % 2 ? "salta" : undefined });
+    await boton(i < DIA_VIENA.length - 1 ? "Siguiente parada →" : "❤️ Fin del día", "rojo");
   }
-  // elegir el próximo viaje
-  $("#tablero").style.display = "none"; mostrarPasaporte(true); confeti(); campanita();
-  await decir("¡Pasaporte completo! 🥳 Ya conoces todos los destinos…", { a: "baila" });
-  await decir("Ahora la pregunta más importante de todas… ¿cuál quieres que sea nuestra próxima aventura? ✈️❤️", { c: "sonrojada" });
-  pas.style.display = "none"; pintarTablero(); $("#tablero").querySelector("h3").innerHTML = "✈ ELIGE ✈<small>¿NUESTRA PRÓXIMA AVENTURA?</small>"; $("#tablero").style.display = "block";
-  decir("Toca el destino que más te guste 👇", { esperar: false, c: "picara" });
-  const k = await new Promise((r) => ($("#destinos").onclick = (e) => { const b = e.target.closest(".dest"); if (b) r(b.dataset.k); }));
-  const d = DESTINOS.find((x) => x.k === k); E.eleccion = k; guardar(); tono(880, .08, .03);
-  decir(`¡${d.ciudad}! ${d.bandera} Imprimiendo tu boarding pass…`, { esperar: false, a: "salta" }); impresora(); await espera(400);
+  E.parada = DIA_VIENA.length; guardar(); pintarMapa(DIA_VIENA.length);
+  await decir("Ese es su día soñado contigo, Amanda… de la mañana hasta el amanecer 🥹", { c: "sonrojada", a: "baila" });
+  await decir("Y como esto no es una peli… vamos a sellarlo para que sea de verdad 🛂", { c: "picara" });
+  V.style.display = "none"; E.sellos = ["viena"]; mostrarPasaporte(true); pintarSellos("viena"); await espera(250); sello(); animar("salta");
+  await decir("¡Sellado! Viena ya está en tu pasaporte 🇦🇹", { c: "feliz" });
+  const d = DESTINOS.find((x) => x.k === "viena"); E.eleccion = "viena"; guardar();
+  decir("Imprimiendo tu boarding pass… ✈️", { esperar: false, a: "salta" }); impresora(); await espera(400);
   verPase(d, true); await espera(1700); dingdong(); confeti();
   await decir("¡Aquí lo tienes! ✈️ Francis dice que guardes muy bien este boarding pass… porque piensa cumplirlo 🥹❤️", { c: "sonrojada", a: "baila" });
   await decir("¡Feliz Navidad, Amanda! 🎄 Que sea la primera de muchas aventuras juntos ✨", { c: "feliz", esperar: false });
