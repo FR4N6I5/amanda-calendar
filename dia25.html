@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#bfe3f6">
+<title>Día 25 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&family=Inter:wght@500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* DÍA 25 — La agencia de viajes de Alma ✈️ · localStorage "amanda-dia25" {pasaporte, sellos[], eleccion} */
+:root{--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--redonda:"Nunito",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"Share Tech Mono",ui-monospace,monospace;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad;--rubor2:#e57f9f;--tinta:#3a2a2a;--azul:#1f3a6b;--top:calc(env(safe-area-inset-top) + 56px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;touch-action:manipulation;overscroll-behavior:none}
+body{font-family:var(--redonda);color:var(--tinta);background:#bfe3f6}
+#cielo{position:fixed;inset:0;background:linear-gradient(#8fcdf0,#cfeaf8 55%,#fdf3e6);overflow:hidden}
+.nube{position:absolute;height:34px;border-radius:40px;background:#fff;opacity:.85;filter:blur(.3px);animation:nube linear infinite}
+.nube::before,.nube::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.nube::before{width:46%;height:150%;left:14%;top:-60%}.nube::after{width:34%;height:120%;left:48%;top:-40%}
+@keyframes nube{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+#avion{position:absolute;top:16%;font-size:34px;animation:vuela 22s linear infinite;filter:drop-shadow(0 4px 4px #0002)}
+@keyframes vuela{0%{transform:translateX(-15vw) translateY(10px) rotate(4deg)}100%{transform:translateX(115vw) translateY(-30px) rotate(-2deg)}}
+#mostrador{position:fixed;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#c9915c,#a8723f 30%,#8a5a30);box-shadow:0 -8px 20px #0002;z-index:1}
+#mostrador::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(#e4b17a,#b5804c)}
+#letrero{position:absolute;left:50%;top:34%;transform:translateX(-50%);font:900 clamp(11px,1.6vh,15px) var(--sans);letter-spacing:.3em;color:#fff4dc;background:var(--azul);padding:6px 16px;border-radius:6px;white-space:nowrap;box-shadow:0 3px 0 #0f2244}
+header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:40}
+.volver{display:inline-flex;align-items:center;gap:7px;color:var(--tinta);background:#fffaf2e0;border:1px solid #e7cfb4;border-radius:999px;padding:7px 13px 7px 9px;font:700 12.5px var(--sans);text-decoration:none;box-shadow:0 4px 12px #0001}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:40;display:none;color:var(--tinta);background:#fffaf2e0;border:1px solid #e7cfb4;border-radius:999px;padding:8px 14px;font:700 12.5px var(--sans);cursor:pointer}
+/* Alma + globo */
+#zonaGlobo{position:fixed;left:50%;top:var(--top);transform:translateX(-50%);width:min(96vw,540px);z-index:30;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+#alma{flex:none;width:80px;height:90px}
+#capi{position:relative;width:100%;height:100%;transform-origin:50% 100%}
+#capi svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px #0003)}
+#capi .resp{transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.015,.985)}}
+#capi.salta{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes salta{35%{transform:translateY(-22px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.07,.93)}}
+#capi.baila{animation:baila .5s ease-in-out 4 alternate}
+@keyframes baila{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-6px)}}
+.cara{display:none}
+#capi[data-cara="normal"] .c-normal,#capi[data-cara="feliz"] .c-feliz,#capi[data-cara="sorpresa"] .c-sorpresa,#capi[data-cara="sonrojada"] .c-sonrojada,#capi[data-cara="triste"] .c-triste,#capi[data-cara="picara"] .c-picara{display:inline}
+#capi[data-cara="sonrojada"] .mejillas ellipse{fill:#ef7f9c;opacity:1}
+.ojos-n{transform-box:fill-box;transform-origin:center;animation:parpadea 4.5s infinite}
+@keyframes parpadea{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.patas{transform-box:fill-box;transform-origin:50% 90%}
+#globo{position:relative;flex:1;min-height:70px;background:#fffdf8;border-radius:18px 18px 18px 6px;padding:13px 16px 12px;box-shadow:0 10px 26px #0002,0 0 0 1.5px #dbe7f3;font:700 15.5px/1.36 var(--redonda);color:var(--tinta);transform-origin:0 100%;opacity:0;transform:scale(.8) translateY(8px);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:auto}
+#globo.ver{opacity:1;transform:none}
+#globo .nombre{position:absolute;left:14px;top:-10px;background:var(--azul);color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;padding:2px 9px;border-radius:999px}
+#texto{white-space:pre-line;min-height:20px}
+#texto .ch{opacity:0}#texto .ch.on{opacity:1}
+#sigue{position:absolute;right:12px;bottom:4px;font-size:11.5px;color:var(--azul);opacity:0}
+#sigue.ver{opacity:1;animation:bota 1s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(3px)}}
+/* escenario */
+#escena{position:fixed;left:0;right:0;top:calc(var(--top) + 104px);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:10;display:grid;place-items:center;padding:0 12px}
+#accion{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:35;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px;pointer-events:none}
+#accion>*{pointer-events:auto}
+.boton{font:900 15.5px var(--redonda);color:#fff;background:linear-gradient(#3c6bb5,#1f3a6b);border:none;border-radius:16px;padding:13px 20px;cursor:pointer;box-shadow:0 4px 0 #0f2244,0 10px 20px #0003;white-space:nowrap;animation:aparece .4s cubic-bezier(.3,1.6,.5,1);text-decoration:none;display:inline-block}
+.boton:active{transform:translateY(3px);box-shadow:0 1px 0 #0f2244}
+.boton.rojo{background:linear-gradient(#e0566f,#b8243f);box-shadow:0 4px 0 #861a2e,0 10px 20px #0003}
+.boton.suave{background:#fffaf2;color:var(--tinta);box-shadow:0 4px 0 #d9bfa0,0 10px 20px #0002}
+@keyframes aparece{from{transform:scale(.6);opacity:0}}
+/* pasaporte */
+#pasaporte{position:relative;width:min(70vw,38vh,300px);aspect-ratio:.7;perspective:1400px;display:none;cursor:pointer;animation:entra .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes entra{from{transform:translateY(60vh) rotate(-12deg)}}
+#pasaporte .hoja{position:absolute;inset:0;border-radius:6px 12px 12px 6px;background:#fbf6ec;box-shadow:0 20px 40px #0004;overflow:hidden;
+  background-image:repeating-linear-gradient(135deg,#e9eef7 0 2px,#0000 2px 9px),radial-gradient(circle at 70% 30%,#e7eef9,#0000 60%)}
+#pasaporte .tapa{position:absolute;inset:0;border-radius:6px 12px 12px 6px;background:linear-gradient(135deg,#7a1023,#8e0d22 50%,#5e0715);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.5,0,.3,1);backface-visibility:hidden;box-shadow:0 20px 40px #0005,inset 0 0 0 6px #ffffff10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e9cd8c;text-align:center;z-index:2}
+#pasaporte.abierto .tapa{transform:rotateY(-170deg)}
+#pasaporte .tapa b{font:700 clamp(15px,2.4vh,20px) var(--fr);letter-spacing:.18em}
+#pasaporte .tapa i{font-style:normal;font-size:clamp(46px,8vh,70px);filter:sepia(1) saturate(3) hue-rotate(5deg) brightness(.95);opacity:.9}
+#pasaporte .tapa small{font:700 11px var(--sans);letter-spacing:.3em;opacity:.85}
+#pasaporte .tapa .nom{font:700 clamp(26px,4vh,34px) var(--mano);letter-spacing:0;color:#f5dfa8}
+.datos{position:absolute;inset:0;padding:9% 9% 7%;display:flex;flex-direction:column;gap:6px;font-family:var(--sans)}
+.datos h4{font:800 10px var(--sans);letter-spacing:.25em;color:var(--azul);opacity:.8}
+.datos .fila{display:flex;gap:10px;align-items:flex-start}
+.datos .foto{width:40%;aspect-ratio:.78;border-radius:3px;background:#ddd center/cover;box-shadow:0 0 0 2px #fff,0 2px 6px #0003;flex:none;filter:saturate(.85) contrast(1.05)}
+.datos dl{font-size:9.5px;line-height:1.25;color:#6b6f78;display:grid;gap:5px}
+.datos dt{font-weight:800;letter-spacing:.1em;font-size:8px}
+.datos dd{font:700 13px var(--redonda);color:var(--tinta);margin-bottom:1px}
+.datos .mrz{margin-top:auto;font:400 9.5px/1.35 var(--mono);color:#5a6070;letter-spacing:.08em;word-break:break-all}
+.datos .visas{flex:1;position:relative;border-top:1.5px dashed #c9d3e3;margin-top:4px;padding-top:4px}
+.sello{position:absolute;width:31%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font:900 8.5px/1.1 var(--sans);letter-spacing:.06em;border:2.5px solid currentColor;box-shadow:inset 0 0 0 3px #fbf6ec,inset 0 0 0 4.5px currentColor;opacity:.88;mix-blend-mode:multiply}
+.sello span{display:block;font-size:15px;margin-bottom:1px}
+.sello.nuevo{animation:sella .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes sella{from{transform:scale(2.4) rotate(0);opacity:0}}
+/* tablero de salidas */
+#tablero{display:none;width:min(96vw,620px);max-height:100%;overflow:auto;background:#1b1f27;border-radius:16px;padding:14px 12px 12px;box-shadow:0 20px 40px #0004,inset 0 0 0 2px #2f3542;animation:aparece .5s}
+#tablero h3{font:400 clamp(17px,2.6vh,22px) var(--mono);color:#ffd166;letter-spacing:.18em;text-align:center;margin-bottom:10px}
+#tablero h3 small{display:block;font-size:11px;color:#9aa3b5;letter-spacing:.2em;margin-top:2px}
+.destinos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.dest{position:relative;display:flex;align-items:center;gap:10px;background:#262c37;border-radius:10px;padding:11px 12px;cursor:pointer;border:none;text-align:left;color:#fff;box-shadow:inset 0 -3px 0 #0003;transition:transform .15s}
+.dest:active{transform:scale(.97)}
+.dest .bandera{font-size:28px;line-height:1}
+.dest b{display:block;font:800 15px var(--redonda)}
+.dest small{display:block;font:400 11.5px var(--mono);color:#9aa3b5;letter-spacing:.1em}
+.dest .ok{position:absolute;right:8px;top:6px;font:900 9px var(--sans);letter-spacing:.12em;color:#66e08a;opacity:0}
+.dest.visto .ok{opacity:1}
+.dest.visto{background:#22313a}
+.dest.toca{animation:invita 1.6s ease-in-out infinite}
+@keyframes invita{0%,100%{box-shadow:inset 0 -3px 0 #0003,0 0 0 0 #ffd16600}50%{box-shadow:inset 0 -3px 0 #0003,0 0 0 4px #ffd16699}}
+/* destino */
+#destino{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#0b1424cc;padding:14px;backdrop-filter:blur(3px)}
+#destino.ver{display:grid}
+#destino .tarjeta{width:min(94vw,520px);max-height:90vh;overflow:auto;background:#fffaf2;border-radius:20px;box-shadow:0 30px 70px #0007;animation:aparece .55s cubic-bezier(.3,1.3,.5,1);overscroll-behavior:contain;touch-action:pan-y}
+#destino .ilus{position:relative;aspect-ratio:400/240;border-radius:20px 20px 0 0;overflow:hidden}
+#destino .ilus svg{width:100%;height:100%;display:block}
+#destino .ilus .cartel{position:absolute;left:14px;bottom:12px;background:#fffaf2e8;border-radius:999px;padding:5px 12px;font:800 13px var(--redonda);box-shadow:0 4px 10px #0003}
+#destino .cuerpo{padding:16px 18px 18px}
+#destino h2{font:600 clamp(26px,3.6vh,32px) var(--fr);color:var(--azul);margin-bottom:8px}
+#destino h5{font:900 11px var(--sans);letter-spacing:.22em;color:var(--rubor2);margin:12px 0 4px}
+#destino p{font:600 15.5px/1.45 var(--redonda)}
+#sobreF{margin-top:8px;border-radius:14px;padding:14px;background:linear-gradient(135deg,#fff0f4,#ffe3ea);border:2px dashed #e992ad;cursor:pointer;text-align:center;font:800 14px var(--redonda);color:var(--vino);transition:transform .2s}
+#sobreF:active{transform:scale(.98)}
+#sobreF .txt{display:none;font:700 clamp(21px,3vh,25px)/1.2 var(--mano);color:var(--vino);text-align:left}
+#sobreF.abierto{cursor:default;border-style:solid}
+#sobreF.abierto .txt{display:block;animation:aparece .5s}
+#sobreF.abierto .cerrado{display:none}
+#destino .pie{display:flex;justify-content:center;margin-top:16px}
+/* boarding pass */
+#pase{display:none;width:min(96vw,600px);animation:imprime 1.6s cubic-bezier(.3,0,.3,1)}
+@keyframes imprime{from{clip-path:inset(0 0 100% 0);transform:translateY(-40px)}to{clip-path:inset(0 0 0 0);transform:none}}
+#pase .bp{display:flex;background:#fffdf8;border-radius:16px;box-shadow:0 24px 50px #0004;overflow:hidden;position:relative}
+#pase .main{flex:1;padding:14px 16px 14px}
+#pase .stub{width:31%;padding:14px 12px;border-left:2.5px dashed #d8cfc2;background:#f7f1e6;position:relative}
+#pase .stub::before,#pase .stub::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:#bfe3f6}
+#pase .stub::before{top:-11px}#pase .stub::after{bottom:-11px}
+#pase .cab{display:flex;justify-content:space-between;align-items:center;background:var(--azul);color:#fff;margin:-14px -16px 12px;padding:10px 16px;font:900 12px var(--sans);letter-spacing:.2em}
+#pase .stub .cab{margin:-14px -12px 12px;padding:10px 12px}
+#pase .titulo{font:700 clamp(28px,4vh,40px)/1 var(--mano);color:var(--vino);margin-bottom:8px}
+#pase .ruta{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+#pase .ruta b{font:800 clamp(30px,4.6vh,42px) var(--sans);color:var(--tinta);letter-spacing:.02em}
+#pase .ruta small{display:block;font:700 10px var(--sans);color:#8a8f99;letter-spacing:.12em}
+#pase .ruta i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#c9b9a2 0 6px,#0000 6px 11px);position:relative;font-style:normal}
+#pase .ruta i::after{content:"✈️";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:18px}
+#pase .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
+#pase .grid div{font:700 9px var(--sans);letter-spacing:.14em;color:#8a8f99}
+#pase .grid b{display:block;font:800 14px var(--redonda);color:var(--tinta);letter-spacing:0;margin-top:1px}
+#pase .codigo{height:34px;margin-top:12px;background:repeating-linear-gradient(90deg,#222 0 2px,#0000 2px 4px,#222 4px 5px,#0000 5px 8px,#222 8px 11px,#0000 11px 12px)}
+#pase .stub .grid{grid-template-columns:1fr}
+#pase .stub .titulo{font-size:clamp(20px,2.8vh,26px)}
+#pase .pieP{text-align:center;font:700 clamp(21px,3vh,26px) var(--mano);color:var(--vino);margin-top:12px;text-shadow:0 2px 0 #fff}
+@media (max-width:520px){#pase .bp{flex-direction:column}#pase .stub{width:auto;border-left:none;border-top:2.5px dashed #d8cfc2}#pase .stub::before{left:-11px;top:-12px}#pase .stub::after{left:auto;right:-11px;top:-12px;bottom:auto}#pase .stub .grid{grid-template-columns:repeat(3,1fr)}}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:60}
+#bloqueo{position:fixed;inset:0;z-index:80;display:none;place-items:center;text-align:center;background:#bfe3f6;color:var(--tinta);font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--vino);display:inline-block;margin-top:16px;font:700 14px var(--sans)}
+</style>
+</head>
+<body>
+<div id="cielo"><div id="avion">✈️</div></div>
+<div id="mostrador"><div id="letrero">AGENCIA DE VIAJES ALMA ✈️</div></div>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+<button id="otraVez">↺ desde el principio</button>
+<div id="zonaGlobo">
+  <div id="alma"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
+        
+        <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
+        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
+        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+        <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
+        <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
+        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
+        <!-- ojos y boca según la cara -->
+        <g class="cara c-normal c-sonrojada">
+          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
+        </g>
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- pañuelo de azafata -->
+        <g id="panuelo"><path d="M27 55 Q40 62 53 55 L52 60 Q40 67 28 60 Z" fill="#d7263d"/><path d="M47 60 L55 68 L50 69 L46 62 Z" fill="#b81d33"/><path d="M48 60 L45 69 L41 67 Z" fill="#d7263d"/><circle cx="47.5" cy="60.5" r="2" fill="#b81d33"/></g>
+        <!-- gorrito de agente de viajes -->
+        <g id="gorraViaje"><path d="M24 14 C25 4 55 4 56 14 Z" fill="#1f3a6b"/><rect x="21" y="11.5" width="38" height="5" rx="2.5" fill="#16294d"/>
+        <path d="M33 8.5 L40 6.5 L47 8.5 L40 10.5 Z" fill="#e0bb6c"/><circle cx="40" cy="8.5" r="1.6" fill="#fff4d6"/></g>
+      </g>
+    </svg></div></div>
+  <div id="globo"><span class="nombre">Alma · Agente de viajes</span><div id="texto"></div><span id="sigue">toca ▾</span></div>
+</div>
+<div id="escena">
+  <div id="pasaporte">
+    <div class="hoja"><div class="datos">
+      <h4>PASAPORTE · PASSPORT</h4>
+      <div class="fila"><div class="foto" id="fotoPas"></div>
+        <dl><dt>NOMBRE</dt><dd>Amanda</dd><dt>NACIONALIDAD</dt><dd>Del corazón de Francis</dd><dt>EXPEDIDO</dt><dd>25 · 12 · 2026</dd><dt>VÁLIDO</dt><dd>Para toda la vida</dd></dl></div>
+      <h4 style="margin-top:4px">VISADOS · VISAS</h4>
+      <div class="visas" id="visas"></div>
+      <div class="mrz">P&lt;AMANDA&lt;&lt;Y&lt;FRANCIS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>NEXT&lt;ADVENTURE&lt;&lt;2027&lt;&lt;&lt;&lt;❤</div>
+    </div></div>
+    <div class="tapa"><small>AGENCIA ALMA</small><b>PASAPORTE</b><i>🌍</i><span class="nom">Amanda</span><small>toca para abrir</small></div>
+  </div>
+  <div id="tablero"><h3>✈ SALIDAS ✈<small>DESTINOS QUE AÚN NO CONOCEMOS</small></h3><div class="destinos" id="destinos"></div></div>
+  <div id="pase"></div>
+</div>
+<div id="accion"></div>
+<div id="destino"><div class="tarjeta"><div class="ilus" id="dIlus"></div><div class="cuerpo">
+  <h2 id="dTit"></h2>
+  <h5>✈️ LO QUE PODRÍAMOS VIVIR ALLÍ</h5><p id="dExp"></p>
+  <h5>💌 UNA SORPRESA DE FRANCIS</h5>
+  <div id="sobreF"><div class="cerrado">💌 Toca para abrir la sorpresa</div><div class="txt" id="dSor"></div></div>
+  <div class="pie"><button class="boton rojo" id="sellar" style="display:none">🛂 Sellar mi pasaporte</button></div>
+</div></div></div>
+<canvas id="confeti"></canvas>
+<div id="bloqueo"><div><div style="font-size:40px">✈️</div><h2>Aún no, amor</h2><p>La agencia de viajes abre el 25 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script>
+(() => {
+/* ======== ✏️ EDITAR AQUÍ ======== */
+const FOTO_PASAPORTE = "assets/dia22-foto.jpg";
+// destinos que todavía no han visitado: ilustración (ilus), experiencia (exp) y sorpresa de Francis (sor)
+const DESTINOS = [
+  { k: "japon", ciudad: "Kioto", pais: "Japón", bandera: "🇯🇵", cod: "KIX", color: "#d7263d",
+    exp: "Pasear bajo los cerezos en flor de Kioto, perdernos por los callejones de Tokio comiendo ramen y ver el monte Fuji desde unas aguas termales.",
+    sor: "Ya tengo apuntado el sitio exacto donde quiero darte un beso bajo los cerezos 🌸" },
+  { k: "santorini", ciudad: "Santorini", pais: "Grecia", bandera: "🇬🇷", cod: "JTR", color: "#2f63b5",
+    exp: "Ver el atardecer más bonito del mundo en Oia, con una copa de vino y los pies colgando sobre el mar.",
+    sor: "Te prometo que esa foto al atardecer te la hago yo… y esta vez salgo bien en la nuestra 😂📸" },
+  { k: "islandia", ciudad: "Reikiavik", pais: "Islandia", bandera: "🇮🇸", cod: "KEF", color: "#1f8a6b",
+    exp: "Buscar auroras boreales en mitad de la noche, abrazados bajo una manta, y bañarnos en aguas termales rodeados de nieve.",
+    sor: "Y si una noche no salen las auroras… me quedo mirándote a ti, que brillas igual 💚" },
+  { k: "amalfi", ciudad: "Amalfi", pais: "Italia", bandera: "🇮🇹", cod: "NAP", color: "#e0a21a",
+    exp: "Recorrer la costa en Vespa, parar en cada pueblito, comer pasta frente al mar y probar el limoncello de verdad.",
+    sor: "Yo manejo la Vespa… tú solo abrázame fuerte y canta 🛵🍋" },
+  { k: "maldivas", ciudad: "Malé", pais: "Maldivas", bandera: "🇲🇻", cod: "MLE", color: "#1fa3b5",
+    exp: "Despertar en una cabaña sobre el agua, desayunar flotando y nadar con tortugas en el mar más azul que existe.",
+    sor: "Este lo guardo para un momento muy, muy especial… ya te imaginarás cuál 💍🐢" },
+];
+/* ================================ */
+const $ = (s) => document.querySelector(s);
+const CLAVE = "amanda-dia25", ABRE = Date.UTC(2026, 11, 25, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
+E.sellos = E.sellos || [];
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const capi = $("#capi"), globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue");
+
+/* ---------- sonidos ---------- */
+let ac; const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume(); } catch (e) {} return ac; };
+addEventListener("pointerdown", audio, { capture: true });
+function tono(f = 660, d = .08, v = .03, tipo = "sine", t0 = 0) { const a = audio(); if (!a) return; try {
+  const o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.value = f; const t = a.currentTime + t0;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02); } catch (e) {} }
+function ruido(d = .15, v = .2, f = 900, t0 = 0) { const a = audio(); if (!a) return; try { const n = a.sampleRate * d, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0);
+  for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = b; fl.type = "lowpass"; fl.frequency.value = f; g.gain.value = v; s.connect(fl).connect(g).connect(a.destination); s.start(a.currentTime + t0); } catch (e) {} }
+const dingdong = () => { tono(880, .6, .05, "sine"); tono(698, .9, .05, "sine", .45); };     // aviso de aeropuerto
+const sello = () => { ruido(.12, .9, 500); tono(90, .15, .08, "sine"); };
+const campanita = () => [784, 988, 1175, 1568].forEach((f, i) => tono(f, .6, .035, "sine", i * .09));
+const impresora = () => { for (let i = 0; i < 14; i++) ruido(.06, .12, 3000, i * .1); };
+
+/* ---------- Alma ---------- */
+function animar(a) { capi.classList.remove(a); void capi.offsetWidth; capi.classList.add(a); setTimeout(() => capi.classList.remove(a), 2200); }
+let tok = 0;
+async function decir(t, { c = "feliz", esperar = true, a } = {}) {
+  const yo = ++tok; capi.dataset.cara = c; if (a) animar(a); globo.classList.add("ver"); sigue.classList.remove("ver");
+  texto.innerHTML = [...t].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join("");
+  const chs = texto.querySelectorAll(".ch");
+  for (let i = 0; i < chs.length; i++) { if (yo !== tok) return; chs[i].classList.add("on"); if (i % 3 === 0) tono(560 + Math.random() * 120, .03, .012); await espera(16); }
+  if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = () => { document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); }
+}
+function boton(txt, cls = "") { return new Promise((r) => { const b = document.createElement("button"); b.className = "boton " + cls; b.textContent = txt; b.onclick = (e) => { e.stopPropagation(); tono(880, .08, .03); b.remove(); r(); }; $("#accion").appendChild(b); }); }
+
+/* ---------- cielo ---------- */
+for (let i = 0; i < 6; i++) { const n = document.createElement("div"); n.className = "nube"; const w = 80 + Math.random() * 120; n.style.width = w + "px"; n.style.height = w * .32 + "px"; n.style.top = 6 + Math.random() * 55 + "%"; n.style.animationDuration = 40 + Math.random() * 50 + "s"; n.style.animationDelay = -Math.random() * 80 + "s"; n.style.opacity = .5 + Math.random() * .4; $("#cielo").appendChild(n); }
+
+/* ---------- ilustraciones de cada destino ---------- */
+const ILUS = {
+  japon: `<svg viewBox="0 0 400 240"><defs><linearGradient id="jc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6dd"/><stop offset="1" stop-color="#fff1e3"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#jc)"/><circle cx="300" cy="70" r="34" fill="#ff7a6b" opacity=".85"/>
+    <path d="M70 190 L180 60 L290 190 Z" fill="#6f8fb8"/><path d="M155 90 L180 60 L205 90 L194 98 L180 88 L167 98 Z" fill="#fff"/>
+    <rect y="185" width="400" height="55" fill="#a9d3e8"/><path d="M0 190 Q100 178 200 190 T400 190 L400 240 L0 240Z" fill="#8cc3de"/>
+    <g fill="#c8303a"><rect x="306" y="120" width="40" height="6"/><rect x="300" y="117" width="52" height="4"/><rect x="312" y="126" width="28" height="18"/><rect x="302" y="144" width="48" height="5"/><rect x="314" y="149" width="24" height="16"/><rect x="304" y="165" width="44" height="5"/><rect x="316" y="170" width="20" height="18"/></g>
+    <path d="M326 105 L326 117" stroke="#c8303a" stroke-width="3"/>
+    <path d="M0 40 Q60 60 110 50 T190 70" stroke="#6b4a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M80 52 Q90 80 120 92" stroke="#6b4a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#f7a8c0">${Array.from({ length: 34 }, (_, i) => { const x = 10 + (i * 37) % 190, y = 30 + (i * 23) % 70; return `<circle cx="${x}" cy="${y}" r="${5 + (i % 3) * 2}" opacity=".9"/>`; }).join("")}</g>
+    <g fill="#f7a8c0" opacity=".8">${Array.from({ length: 10 }, (_, i) => `<ellipse cx="${30 + i * 37}" cy="${110 + (i * 29) % 70}" rx="3" ry="2" transform="rotate(${i * 30} ${30 + i * 37} ${110 + (i * 29) % 70})"/>`).join("")}</g></svg>`,
+  santorini: `<svg viewBox="0 0 400 240"><defs><linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset=".6" stop-color="#ffd9a8"/><stop offset="1" stop-color="#ffe9cc"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#sc)"/><circle cx="90" cy="118" r="30" fill="#ff8a4a"/>
+    <rect y="120" width="400" height="120" fill="#2f63b5"/><path d="M0 130 Q60 125 120 132" stroke="#ffb36b" stroke-width="3" opacity=".7" fill="none"/>
+    <path d="M170 240 L170 150 Q230 120 400 105 L400 240 Z" fill="#e7d5bf"/>
+    <g fill="#fff" stroke="#e4e9f0" stroke-width="1">
+      <rect x="190" y="150" width="40" height="34" rx="2"/><rect x="236" y="138" width="34" height="46" rx="2"/><rect x="276" y="128" width="44" height="56" rx="2"/><rect x="326" y="118" width="36" height="66" rx="2"/><rect x="366" y="112" width="34" height="72" rx="2"/>
+      <rect x="200" y="188" width="50" height="30" rx="2"/><rect x="256" y="190" width="40" height="30" rx="2"/><rect x="302" y="188" width="56" height="34" rx="2"/><rect x="362" y="186" width="38" height="36" rx="2"/></g>
+    <path d="M276 128 A22 22 0 0 1 320 128 Z" fill="#1f56c2"/><path d="M326 118 A18 18 0 0 1 362 118 Z" fill="#1f56c2"/><path d="M302 188 A16 16 0 0 1 334 188 Z" fill="#1f56c2"/>
+    <rect x="296" y="96" width="3" height="16" fill="#fff"/><rect x="291" y="101" width="13" height="3" fill="#fff"/>
+    <g fill="#1f56c2"><rect x="200" y="160" width="8" height="12"/><rect x="246" y="152" width="8" height="14"/><rect x="290" y="150" width="8" height="14"/><rect x="336" y="140" width="8" height="14"/><rect x="214" y="198" width="8" height="12"/><rect x="270" y="200" width="8" height="12"/><rect x="376" y="196" width="8" height="12"/></g>
+    <path d="M30 175 l14 -10 l14 10" stroke="#fff" stroke-width="2" fill="none"/><path d="M20 182 h46 l-6 6 h-34z" fill="#fff"/></svg>`,
+  islandia: `<svg viewBox="0 0 400 240"><defs><linearGradient id="ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1633"/><stop offset="1" stop-color="#1d3a63"/></linearGradient>
+    <filter id="bl"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <rect width="400" height="240" fill="url(#ic)"/>
+    <g fill="#fff">${Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 53) % 400}" cy="${(i * 31) % 120}" r="${.6 + (i % 3) * .5}" opacity="${.4 + (i % 4) * .15}"/>`).join("")}</g>
+    <g filter="url(#bl)" opacity=".85"><path d="M-20 90 Q60 30 140 80 T300 60 T420 70" stroke="#3dffb0" stroke-width="22" fill="none"><animate attributeName="d" dur="6s" repeatCount="indefinite" values="M-20 90 Q60 30 140 80 T300 60 T420 70;M-20 80 Q70 50 150 70 T300 40 T420 80;M-20 90 Q60 30 140 80 T300 60 T420 70"/></path>
+      <path d="M-20 60 Q90 10 180 55 T420 40" stroke="#a66bff" stroke-width="14" fill="none" opacity=".7"><animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-20 60 Q90 10 180 55 T420 40;M-20 50 Q100 30 190 40 T420 55;M-20 60 Q90 10 180 55 T420 40"/></path></g>
+    <path d="M0 200 L70 130 L120 170 L190 110 L260 175 L320 135 L400 190 L400 240 L0 240 Z" fill="#2c4466"/>
+    <path d="M70 130 L85 145 L60 150 Z M190 110 L210 130 L175 132 Z M320 135 L338 150 L305 152Z" fill="#e8f1ff"/>
+    <path d="M0 210 Q200 190 400 210 L400 240 L0 240Z" fill="#e8f1ff"/>
+    <g><rect x="260" y="188" width="44" height="26" fill="#b5332e"/><path d="M254 190 L282 170 L310 190 Z" fill="#f2f5fa"/><rect x="276" y="196" width="10" height="10" fill="#ffd66b"/><rect x="292" y="200" width="8" height="14" fill="#6b1f1c"/></g>
+    <circle cx="281" cy="201" r="14" fill="#ffd66b" opacity=".18"/></svg>`,
+  amalfi: `<svg viewBox="0 0 400 240"><defs><linearGradient id="ac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#d9f1fb"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#ac)"/><circle cx="340" cy="45" r="22" fill="#fff3b0"/>
+    <rect y="165" width="400" height="75" fill="#1fa0b8"/><path d="M0 172 Q50 168 100 172 T200 172 T300 172 T400 172" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/>
+    <path d="M0 240 L0 60 Q60 40 120 80 Q170 110 230 150 L260 175 L0 175 Z" fill="#6f9a52"/>
+    <g>${[["#f6c1a0", 20, 70], ["#f7e08a", 54, 82], ["#e98a7a", 88, 96], ["#fff3dc", 120, 108], ["#f6c1a0", 150, 124], ["#f7e08a", 10, 112], ["#e98a7a", 44, 122], ["#fff3dc", 78, 132], ["#f6c1a0", 112, 142], ["#f7e08a", 146, 152], ["#e98a7a", 180, 156], ["#fff3dc", 24, 148]].map(([c, x, y]) => `<rect x="${x}" y="${y}" width="30" height="26" fill="${c}" stroke="#0001"/><rect x="${x + 6}" y="${y + 7}" width="6" height="8" fill="#5a7fa8"/><rect x="${x + 18}" y="${y + 7}" width="6" height="8" fill="#5a7fa8"/><path d="M${x - 2} ${y} h34 l-4 -6 h-26z" fill="#c8664a"/>`).join("")}</g>
+    <path d="M240 188 q20 10 50 0 l-6 10 h-38z" fill="#fff"/><path d="M262 186 v-22 l14 18z" fill="#f2f5fa"/><rect x="262" y="164" width="1.5" height="24" fill="#6b4a3a"/>
+    <g><path d="M350 240 C352 200 356 180 360 160" stroke="#6b4a3a" stroke-width="6" fill="none"/><circle cx="345" cy="150" r="26" fill="#3f7a3a"/><circle cx="372" cy="160" r="22" fill="#4f8a44"/>
+    ${[[336, 140], [352, 158], [366, 148], [378, 166], [344, 166]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="4" fill="#ffd93b"/>`).join("")}</g></svg>`,
+  maldivas: `<svg viewBox="0 0 400 240"><defs><linearGradient id="mc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3f2"/><stop offset="1" stop-color="#d6f4fb"/></linearGradient>
+    <linearGradient id="mm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc9d6"/><stop offset="1" stop-color="#9ff0e6"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#mc)"/><circle cx="80" cy="50" r="24" fill="#fff6b8"/>
+    <rect y="120" width="400" height="120" fill="url(#mm)"/>
+    <path d="M0 150 Q100 140 200 152 T400 148" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/>
+    <path d="M40 132 h340" stroke="#a8763f" stroke-width="4"/>
+    ${[70, 150, 230, 310].map((x) => `<g><rect x="${x}" y="110" width="50" height="22" fill="#f6e3c2"/><path d="M${x - 8} 112 L${x + 25} 88 L${x + 58} 112 Z" fill="#c9925a"/><rect x="${x + 20}" y="116" width="10" height="16" fill="#6b4a3a"/>
+      ${[0, 16, 34, 50].map((d) => `<rect x="${x + d - 1}" y="132" width="2.5" height="22" fill="#8a5a30"/>`).join("")}</g>`).join("")}
+    <path d="M370 240 C368 200 360 170 345 150" stroke="#8a5a30" stroke-width="6" fill="none"/>
+    <g fill="#2f9a4f"><path d="M345 150 q-30 -10 -50 10 q25 -4 50 -10z"/><path d="M345 150 q-10 -30 -40 -35 q20 15 40 35z"/><path d="M345 150 q20 -28 50 -24 q-28 6 -50 24z"/><path d="M345 150 q30 2 45 24 q-22 -14 -45 -24z"/></g>
+    <g fill="#2a7a5a" opacity=".7"><ellipse cx="120" cy="200" rx="10" ry="7"/><circle cx="131" cy="198" r="3.5"/></g></svg>`,
+};
+
+/* ---------- pasaporte ---------- */
+const pas = $("#pasaporte"); $("#fotoPas").style.backgroundImage = `url(${FOTO_PASAPORTE})`;
+const POS_SELLOS = [[4, 6, -12], [36, 2, 8], [68, 8, -6], [12, 50, 10], [50, 46, -14]];
+function pintarSellos(nuevo) { const v = $("#visas"); v.innerHTML = "";
+  E.sellos.forEach((k, i) => { const d = DESTINOS.find((x) => x.k === k); if (!d) return; const [x, y, r] = POS_SELLOS[i % POS_SELLOS.length]; const s = document.createElement("div");
+    s.className = "sello" + (k === nuevo ? " nuevo" : ""); s.style.cssText = `left:${x}%;top:${y}%;transform:rotate(${r}deg);color:${d.color}`; s.innerHTML = `<div><span>${d.bandera}</span>${d.ciudad.toUpperCase()}<br>${d.cod}</div>`; v.appendChild(s); }); }
+function mostrarPasaporte(abierto) { pas.style.display = "block"; pas.classList.toggle("abierto", !!abierto); pintarSellos(); }
+function abrirPasaporte() { return new Promise((r) => { pas.onclick = () => { pas.onclick = null; ruido(.2, .2, 1500); pas.classList.add("abierto"); E.pasaporte = true; guardar(); setTimeout(r, 1200); }; }); }
+
+/* ---------- tablero y destinos ---------- */
+function pintarTablero() { const c = $("#destinos"); c.innerHTML = "";
+  DESTINOS.forEach((d) => { const b = document.createElement("button"); b.className = "dest" + (E.sellos.includes(d.k) ? " visto" : " toca"); b.dataset.k = d.k;
+    b.innerHTML = `<span class="bandera">${d.bandera}</span><span><b>${d.ciudad}</b><small>${d.pais.toUpperCase()} · ${d.cod}</small></span><span class="ok">✓ SELLADO</span>`; c.appendChild(b); }); }
+function verDestino(d) { return new Promise((res) => {
+  $("#dIlus").innerHTML = ILUS[d.k] + `<span class="cartel">${d.bandera} ${d.ciudad}, ${d.pais}</span>`; $("#dTit").textContent = d.ciudad; $("#dExp").textContent = d.exp; $("#dSor").textContent = d.sor;
+  const so = $("#sobreF"), se = $("#sellar"), ya = E.sellos.includes(d.k); so.classList.toggle("abierto", ya); se.style.display = ya ? "inline-block" : "none"; se.textContent = ya ? "← Volver a las salidas" : "🛂 Sellar mi pasaporte";
+  $("#destino").classList.add("ver"); $("#destino .tarjeta").scrollTop = 0; dingdong();
+  so.onclick = () => { if (so.classList.contains("abierto")) return; so.classList.add("abierto"); campanita(); se.style.display = "inline-block"; setTimeout(() => se.scrollIntoView({ behavior: "smooth", block: "nearest" }), 300); };
+  se.onclick = async (e) => { e.stopPropagation(); $("#destino").classList.remove("ver"); res(ya ? null : d); }; }); }
+
+/* ---------- boarding pass ---------- */
+function pintarPase(d) { $("#pase").innerHTML = `
+  <div class="bp"><div class="main"><div class="cab"><span>ALMA AIRLINES ✈</span><span>BOARDING PASS</span></div>
+    <div class="titulo">Our next adventure</div>
+    <div class="ruta"><div><b>❤️</b><small>AQUÍ, CONTIGO</small></div><i></i><div style="text-align:right"><b>${d.cod}</b><small>${d.ciudad.toUpperCase()} ${d.bandera}</small></div></div>
+    <div class="grid"><div>PASAJERA<b>Amanda</b></div><div>ACOMPAÑANTE<b>Francis</b></div><div>VUELO<b>AF 2027</b></div>
+      <div>FECHA<b>Muy pronto ✨</b></div><div>ASIENTO<b>Juntitos</b></div><div>EMBARQUE<b>Siempre</b></div></div>
+    <div class="codigo"></div></div>
+  <div class="stub"><div class="cab"><span>✈ ${d.cod}</span></div><div class="titulo">Our next adventure</div>
+    <div class="grid"><div>PASAJEROS<b>Amanda & Francis</b></div><div>DESTINO<b>${d.ciudad}, ${d.pais}</b></div><div>CLASE<b>Primera (en el amor)</b></div></div></div></div>
+  <div class="pieP">Our next adventure ❤️</div>`; }
+function verPase(d, animar) { $("#tablero").style.display = "none"; pas.style.display = "none"; pintarPase(d); const p = $("#pase"); p.style.display = "block"; if (!animar) p.style.animation = "none"; }
+
+/* ---------- confeti ---------- */
+function confeti() { const cv = $("#confeti"), cx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight; const C = ["#e992ad", "#1f3a6b", "#e0bb6c", "#fff4e0", "#d7263d", "#3cc9d6"];
+  const P = Array.from({ length: 130 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .55, vx: (Math.random() - .5) * 15, vy: -6 - Math.random() * 12, r: 5 + Math.random() * 7, c: C[(Math.random() * C.length) | 0], a: Math.random() * 6, va: (Math.random() - .5) * .3, k: Math.random() }));
+  let t = 0; (function f() { cx.clearRect(0, 0, cv.width, cv.height); P.forEach((p) => { p.vy += .3; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c;
+    if (p.k < .25) { cx.font = `${p.r * 2.6}px serif`; cx.fillText("✈️", -p.r, p.r); } else if (p.k < .5) { cx.font = `${p.r * 2.4}px serif`; cx.fillText("❤", -p.r, p.r); } else cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore(); });
+    if (++t < 210) requestAnimationFrame(f); else cx.clearRect(0, 0, cv.width, cv.height); })(); }
+
+/* ---------- la historia ---------- */
+async function historia() {
+  $("#otraVez").style.display = "block";
+  if (E.eleccion) { const d = DESTINOS.find((x) => x.k === E.eleccion) || DESTINOS[0]; verPase(d, false);
+    decir(`Tu boarding pass sigue aquí, guardadito ✈️ Próximo destino: ${d.ciudad} ${d.bandera}`, { esperar: false, a: "salta" });
+    const b = document.createElement("button"); b.className = "boton suave"; b.textContent = "🛂 Ver mi pasaporte"; b.onclick = () => { $("#pase").style.display = "none"; mostrarPasaporte(true); b.remove(); }; $("#accion").appendChild(b); return; }
+
+  if (!E.pasaporte) {
+    await decir("¡Feliz Navidad, Amanda! 🎄✨", { a: "salta" });
+    await decir("Francis me dijo que su regalo favorito de este año eres tú… 🥹❤️", { c: "sonrojada" });
+    await decir("Pero hoy no soy Alma la del castillo… ¡soy Alma, tu agente de viajes! ✈️👩‍✈️", { a: "baila" });
+    await decir("Antes de nada… aquí tienes tu pasaporte 🛂", { esperar: false, c: "feliz" });
+    mostrarPasaporte(false); ruido(.25, .15, 800); await espera(900);
+    decir("¡Ábrelo! 👀", { esperar: false, c: "picara" }); await abrirPasaporte();
+    await decir("¡Mira qué foto tan bonita! 😍 Ahora solo le faltan los sellos…", { c: "feliz" });
+  } else mostrarPasaporte(true);
+  await decir("Tenemos varios destinos que ustedes todavía no conocen… cada uno tiene una sorpresa de Francis 🎁 ¡Visítalos todos y sella tu pasaporte!", { a: "salta" });
+
+  // tablero de salidas
+  pas.style.display = "none"; pintarTablero(); $("#tablero").style.display = "block"; dingdong();
+  while (E.sellos.length < DESTINOS.length) {
+    if (E.sellos.length) decir(E.sellos.length === DESTINOS.length - 1 ? "¡Solo te queda uno! ✈️" : `¡Llevas ${E.sellos.length} de ${DESTINOS.length}! Elige el siguiente destino ✈️`, { esperar: false });
+    else decir("Elige un destino del tablero de salidas ✈️", { esperar: false });
+    const k = await new Promise((r) => ($("#destinos").onclick = (e) => { const b = e.target.closest(".dest"); if (b) r(b.dataset.k); }));
+    $("#destinos").onclick = null; tono(880, .08, .03);
+    const d = DESTINOS.find((x) => x.k === k);
+    decir(`¡${d.ciudad}! ${d.bandera} Buena elección… abre la sorpresa 💌`, { esperar: false, c: "feliz", a: "salta" });
+    const r = await verDestino(d);
+    if (r) { E.sellos.push(d.k); guardar(); $("#tablero").style.display = "none"; mostrarPasaporte(true); pintarSellos(d.k); await espera(250); sello(); animar("salta");
+      await decir(`¡Sellado! 🛂 ${d.ciudad} ya está en tu pasaporte`, { c: "feliz" }); pas.style.display = "none"; pintarTablero(); $("#tablero").style.display = "block"; }
+  }
+  // elegir el próximo viaje
+  $("#tablero").style.display = "none"; mostrarPasaporte(true); confeti(); campanita();
+  await decir("¡Pasaporte completo! 🥳 Ya conoces todos los destinos…", { a: "baila" });
+  await decir("Ahora la pregunta más importante de todas… ¿cuál quieres que sea nuestra próxima aventura? ✈️❤️", { c: "sonrojada" });
+  pas.style.display = "none"; pintarTablero(); $("#tablero").querySelector("h3").innerHTML = "✈ ELIGE ✈<small>¿NUESTRA PRÓXIMA AVENTURA?</small>"; $("#tablero").style.display = "block";
+  decir("Toca el destino que más te guste 👇", { esperar: false, c: "picara" });
+  const k = await new Promise((r) => ($("#destinos").onclick = (e) => { const b = e.target.closest(".dest"); if (b) r(b.dataset.k); }));
+  const d = DESTINOS.find((x) => x.k === k); E.eleccion = k; guardar(); tono(880, .08, .03);
+  decir(`¡${d.ciudad}! ${d.bandera} Imprimiendo tu boarding pass…`, { esperar: false, a: "salta" }); impresora(); await espera(400);
+  verPase(d, true); await espera(1700); dingdong(); confeti();
+  await decir("¡Aquí lo tienes! ✈️ Francis dice que guardes muy bien este boarding pass… porque piensa cumplirlo 🥹❤️", { c: "sonrojada", a: "baila" });
+  await decir("¡Feliz Navidad, Amanda! 🎄 Que sea la primera de muchas aventuras juntos ✨", { c: "feliz", esperar: false });
+}
+$("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+historia();
+})();
+</script>
+</body>
+</html>
