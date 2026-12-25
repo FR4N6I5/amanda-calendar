@@ -260,9 +260,9 @@ const DESTINOS = [
   { k: "amalfi", ciudad: "Amalfi", pais: "Italia", bandera: "🇮🇹", cod: "NAP", color: "#e0a21a",
     exp: "Recorrer la costa en Vespa, parar en cada pueblito, comer pasta frente al mar y probar el limoncello de verdad.",
     sor: "Yo manejo la Vespa… tú solo abrázame fuerte y canta 🛵🍋" },
-  { k: "venecia", ciudad: "Venecia", pais: "Italia", bandera: "🇮🇹", cod: "VCE", color: "#7b4fa8",
-    exp: "Perdernos por sus canales y puentecitos, pasear en góndola al atardecer y tomarnos un café en la plaza de San Marcos.",
-    sor: "En la góndola te voy a cantar… aunque desafine un poquito 🎶😂" },
+  { k: "viena", ciudad: "Viena", pais: "Austria", bandera: "🇦🇹", cod: "VIE", color: "#c8324c",
+    exp: "Pasear por los mercadillos de Navidad con un vino caliente entre las manos, ver la ciudad desde la noria del Prater, comer Sachertorte en un café de toda la vida… y bailar un vals.",
+    sor: "Te debo un vals… y en Viena pienso cobrármelo 💃🕺" },
 ];
 /* ================================ */
 const $ = (s) => document.querySelector(s);
@@ -337,17 +337,18 @@ const ILUS = {
     <path d="M240 188 q20 10 50 0 l-6 10 h-38z" fill="#fff"/><path d="M262 186 v-22 l14 18z" fill="#f2f5fa"/><rect x="262" y="164" width="1.5" height="24" fill="#6b4a3a"/>
     <g><path d="M350 240 C352 200 356 180 360 160" stroke="#6b4a3a" stroke-width="6" fill="none"/><circle cx="345" cy="150" r="26" fill="#3f7a3a"/><circle cx="372" cy="160" r="22" fill="#4f8a44"/>
     ${[[336, 140], [352, 158], [366, 148], [378, 166], [344, 166]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="4" fill="#ffd93b"/>`).join("")}</g></svg>`,
-  venecia: `<svg viewBox="0 0 400 240"><defs><linearGradient id="vc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc49a"/><stop offset="1" stop-color="#ffe7cf"/></linearGradient>
-    <linearGradient id="vw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8f9a"/><stop offset="1" stop-color="#2c6a7a"/></linearGradient></defs>
-    <rect width="400" height="240" fill="url(#vc)"/><circle cx="200" cy="70" r="26" fill="#ff9a6b" opacity=".8"/>
-    <g>${[["#e3a35a", 0, 60, 70], ["#c9604a", 70, 40, 90], ["#f2d39b", 110, 70, 60], ["#d98b6a", 290, 72, 58], ["#f0c27a", 330, 50, 80], ["#c2584a", 370, 64, 66]].map(([c, x, w, y]) => `<rect x="${x}" y="${y}" width="${w}" height="${190 - y}" fill="${c}"/>${[0, 1, 2].map((r) => [0, 1].map((k) => `<path d="M${x + 10 + k * (w / 2 - 4)} ${y + 18 + r * 28} v-8 a5 5 0 0 1 10 0 v8z" fill="#5a3a2a" opacity=".75"/>`).join("")).join("")}`).join("")}</g>
-    <path d="M150 128 Q200 92 250 128" stroke="#e9dccb" stroke-width="16" fill="none"/><path d="M150 128 Q200 102 250 128" stroke="#cbb89f" stroke-width="2" fill="none"/>
-    <rect x="148" y="128" width="10" height="62" fill="#e9dccb"/><rect x="242" y="128" width="10" height="62" fill="#e9dccb"/>
-    <rect y="185" width="400" height="55" fill="url(#vw)"/><path d="M0 196 Q50 192 100 196 T200 196 T300 196 T400 196" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>
-    <g><path d="M120 205 Q200 222 290 200 Q285 214 200 216 Q140 216 120 205Z" fill="#1d1d24"/><path d="M286 200 q10 -10 6 -22" stroke="#1d1d24" stroke-width="3" fill="none"/><path d="M122 205 q-8 -8 -4 -16" stroke="#1d1d24" stroke-width="3" fill="none"/>
-      <rect x="250" y="168" width="3" height="40" fill="#5a3a2a" transform="rotate(14 250 168)"/><circle cx="246" cy="164" r="5" fill="#f2d3b6"/><path d="M240 168 h12 l-2 20 h-8z" fill="#fff"/><path d="M241 172 h10 M241 177 h10 M242 182 h8" stroke="#d7263d" stroke-width="2"/><path d="M239 160 h14 l-2 -3 h-10z" fill="#e0bb6c"/>
-      <path d="M180 206 q12 -14 24 0" fill="#d7263d"/></g>
-    <g fill="#fff" opacity=".7"><rect x="20" y="212" width="30" height="2"/><rect x="330" y="220" width="40" height="2"/></g></svg>`,
+  viena: `<svg viewBox="0 0 400 240"><defs><linearGradient id="wc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a5e"/><stop offset=".6" stop-color="#b65b7e"/><stop offset="1" stop-color="#f2a98a"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#wc)"/>
+    <g fill="#fff">${Array.from({ length: 18 }, (_, i) => `<circle cx="${(i * 61) % 400}" cy="${(i * 17) % 70}" r="${.7 + (i % 3) * .4}" opacity=".7"/>`).join("")}</g>
+    <g transform="translate(300 105)"><circle r="62" fill="none" stroke="#f7e2c4" stroke-width="3"/><circle r="8" fill="#f7e2c4"/>
+      ${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, x = Math.cos(a) * 62, y = Math.sin(a) * 62; return `<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#f7e2c4" stroke-width="1.4"/><rect x="${(x - 6).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="12" height="10" rx="2" fill="${i % 2 ? "#d7263d" : "#ffd66b"}"/>`; }).join("")}
+      <path d="M-30 110 L0 0 L30 110" stroke="#f7e2c4" stroke-width="4" fill="none"/></g>
+    <g fill="#4a3046"><path d="M120 200 L120 120 L130 120 L136 40 L142 120 L152 120 L152 200 Z"/><path d="M60 200 L60 140 Q106 110 152 140 L152 200 Z"/><rect x="96" y="150" width="10" height="20" fill="#ffd66b" opacity=".8"/><rect x="72" y="156" width="8" height="14" fill="#ffd66b" opacity=".7"/></g>
+    <path d="M62 140 L80 128 L98 140 L116 128 L134 140 L152 128" stroke="#e0bb6c" stroke-width="2" fill="none" opacity=".7"/>
+    <rect y="196" width="400" height="44" fill="#f4f1f6"/>
+    ${[10, 92, 174, 256, 338].map((x, i) => `<g><rect x="${x}" y="176" width="58" height="28" fill="${["#8e0d22", "#2f6a45", "#8a5a30", "#8e0d22", "#2f6a45"][i]}"/><path d="M${x - 6} 178 L${x + 29} 160 L${x + 64} 178 Z" fill="#fff"/><rect x="${x + 6}" y="184" width="46" height="12" fill="#ffd66b" opacity=".85"/>
+      ${[0, 1, 2, 3, 4, 5].map((k) => `<circle cx="${x + 4 + k * 10}" cy="174" r="2" fill="#ffe680"/>`).join("")}</g>`).join("")}
+    <g fill="#fff" opacity=".8">${Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 47) % 400}" cy="${(i * 37) % 190}" r="${1 + (i % 3) * .6}"/>`).join("")}</g></svg>`,
 };
 
 /* ---------- pasaporte ---------- */
