@@ -103,15 +103,15 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 @keyframes invita{0%,100%{box-shadow:inset 0 -3px 0 #0003,0 0 0 0 #ffd16600}50%{box-shadow:inset 0 -3px 0 #0003,0 0 0 4px #ffd16699}}
 /* el día soñado en Viena */
 #viaje{display:none;width:min(94vw,520px);height:100%;flex-direction:column;gap:10px;animation:aparece .5s}
-#mapa{position:relative;flex:none;border-radius:18px;overflow:hidden;background:#f6efe1;box-shadow:0 16px 34px #0f224433,0 0 0 1.5px #e0bb6c;aspect-ratio:400/250;max-height:38vh;align-self:center;width:100%}
+#mapa{position:relative;flex:none;border-radius:18px;overflow:hidden;background:#f6efe1;box-shadow:0 16px 34px #0f224433,0 0 0 1.5px #e0bb6c;aspect-ratio:350/282;max-height:40vh;width:auto;align-self:center;width:100%}
 #mapa svg{width:100%;height:100%;display:block}
-#mapa .tit{position:absolute;left:12px;top:10px;font:900 10px var(--sans);letter-spacing:.22em;color:var(--azul);background:#fffaf2d9;padding:4px 9px;border-radius:999px}
+#mapa .tit{position:absolute;left:12px;top:10px;z-index:2;font:900 10px var(--sans);letter-spacing:.22em;color:var(--azul);background:#fffaf2e8;padding:4px 9px;border-radius:999px}
 .pin{transition:opacity .4s}.pin circle.c{fill:#fff;stroke:#c8324c;stroke-width:2.5}
 .pin.hecho circle.c{fill:#c8324c}.pin.ahora circle.c{fill:#ffd66b;stroke:#8e0d22}
 .pin .onda{fill:none;stroke:#c8324c;stroke-width:2;opacity:0}
 .pin.ahora .onda{animation:onda 1.6s ease-out infinite}
 @keyframes onda{from{r:6;opacity:.9}to{r:20;opacity:0}}
-#ruta{fill:none;stroke:#c8324c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6}
+#ruta{fill:none;stroke:#ff5a77;stroke-width:3;filter:drop-shadow(0 0 3px #ff5a7799);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6}
 #parada{flex:1;min-height:0;overflow:auto;background:#fffaf2;border-radius:18px;box-shadow:0 16px 34px #0f224433;padding:14px 16px 12px;overscroll-behavior:contain;touch-action:pan-y}
 #parada.nueva{animation:aparece .45s cubic-bezier(.3,1.4,.5,1)}
 #parada .cab{display:flex;align-items:center;gap:12px;margin-bottom:6px}
@@ -154,7 +154,7 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 #pase .destP b{font:800 clamp(44px,7.5vh,64px)/.9 var(--sans);letter-spacing:.02em;text-shadow:0 3px 14px #0007}
 #pase .destP small{font:800 11px var(--sans);letter-spacing:.22em;text-align:right;text-shadow:0 1px 4px #0008}
 #pase .destP small span{display:block;font:700 clamp(20px,3vh,24px) var(--mano);letter-spacing:0;color:#ffe6a6}
-#pase .cuerpoP{padding:14px 18px 6px}
+#pase .cuerpoP{padding:16px 18px 6px}
 #pase .titulo{text-align:center;font:700 clamp(36px,5.6vh,48px)/1 var(--mano);background:linear-gradient(90deg,#8e0d22,#c8324c,#8e0d22);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 10px}
 #pase .ruta{display:flex;align-items:center;gap:10px;margin:0 2px 14px}
 #pase .ruta .p{text-align:center;min-width:70px}
@@ -254,7 +254,7 @@ body.conPase #letrero{opacity:0}
     <div class="tapa"><small>AGENCIA ALMA</small><b>PASAPORTE</b><i>🌍</i><span class="nom">Amanda</span><small>toca para abrir</small></div>
   </div>
   <div id="tablero"><h3>✈ SALIDAS ✈<small>DESTINOS QUE AÚN NO CONOCEMOS</small></h3><div class="destinos" id="destinos"></div></div>
-  <div id="viaje"><div id="mapa"><span class="tit">NUESTRO DÍA EN VIENA 🇦🇹</span><svg viewBox="0 0 400 250" id="mapaSvg"></svg></div><div id="parada"></div></div>
+  <div id="viaje"><div id="mapa"><span class="tit">NUESTRO DÍA EN VIENA 🇦🇹</span><svg viewBox="0 0 350 282" id="mapaSvg"></svg></div><div id="parada"></div></div>
   <div id="pase"></div>
 </div>
 <div id="accion"></div>
@@ -288,31 +288,31 @@ const DESTINOS = [
 ];
 // El día soñado en Viena: los lugares de "Antes del amanecer" (en el orden de la peli). x,y = posición en el mapa.
 const DIA_VIENA = [
-  { h: "10:00", emo: "🚂", lugar: "Estación Westbahnhof", x: 52, y: 150,
+  { h: "10:00", emo: "🚂", lugar: "Estación Westbahnhof", x: 96, y: 38,
     peli: "Bajan del tren sin saber que ese día les va a cambiar la vida.", nos: "Te bajo la maleta, te tomo de la mano y te digo: bienvenida a nuestro día ❤️" },
-  { h: "10:30", emo: "🌉", lugar: "Puente Zollamtssteg", x: 262, y: 138,
+  { h: "10:30", emo: "🌉", lugar: "Puente Zollamtssteg", x: 193, y: 215,
     peli: "En este puentecito verde sobre el río se cruzan con dos actores que los invitan a su obra.", nos: "Nuestra primera foto del día, con el río debajo… y tú riéndote de cómo sostengo el móvil 📸" },
-  { h: "11:00", emo: "🚋", lugar: "Tranvía desde Schottentor", x: 168, y: 86,
+  { h: "11:00", emo: "🚋", lugar: "Tranvía desde Schottentor", x: 218, y: 116,
     peli: "Recorren la ciudad en tranvía hablando como si se conocieran de toda la vida.", nos: "Ventanilla para ti. Yo miro Viena… de reojo, porque te miro más a ti 🥹" },
-  { h: "12:00", emo: "🎧", lugar: "Tienda de discos Teuchtler", x: 132, y: 172,
+  { h: "12:00", emo: "🎧", lugar: "Tienda de discos Teuchtler", x: 123, y: 104,
     peli: "Se meten en una cabina a escuchar un disco y se miran sin atreverse a mirarse.", nos: "Te pongo nuestra canción… y esta vez sí me atrevo a mirarte todo el rato 🎶" },
-  { h: "13:00", emo: "🏛️", lugar: "Maria-Theresien-Platz", x: 160, y: 140,
+  { h: "13:00", emo: "🏛️", lugar: "Maria-Theresien-Platz", x: 161, y: 122,
     peli: "Pasean entre los dos grandes museos y sus estatuas.", nos: "Paseíto lento, un bretzel para compartir y tú contándome tus sueños 🥨" },
-  { h: "15:00", emo: "🎡", lugar: "La noria del Prater", x: 330, y: 98,
+  { h: "15:00", emo: "🎡", lugar: "La noria del Prater", x: 254, y: 243,
     peli: "En lo alto de la noria se dan su primer beso.", nos: "Subimos al atardecer… y en lo más alto te doy el beso más bonito de toda Viena 💋" },
-  { h: "16:30", emo: "☕", lugar: "Kleines Café", x: 210, y: 130,
+  { h: "16:30", emo: "☕", lugar: "Kleines Café", x: 179, y: 170,
     peli: "Toman algo y una adivina les lee la mano.", nos: "Que nos lean la mano… aunque yo ya sé que en mi futuro sales tú 🔮" },
-  { h: "17:30", emo: "⛪", lugar: "Iglesia Maria am Gestade", x: 196, y: 104,
+  { h: "17:30", emo: "⛪", lugar: "Iglesia Maria am Gestade", x: 211, y: 150,
     peli: "Suben unas escaleras empinadas hasta una iglesia preciosa.", nos: "Un momento en silencio, tu cabeza en mi hombro, dando gracias por habernos encontrado 🙏" },
-  { h: "18:30", emo: "📝", lugar: "Canal del Danubio", x: 222, y: 78,
+  { h: "18:30", emo: "📝", lugar: "Canal del Danubio", x: 233, y: 153,
     peli: "Un poeta junto al canal les escribe un poema a cambio de lo que quieran darle.", nos: "Le pedimos un poema sobre nosotros… y lo leemos en cada aniversario 💌" },
-  { h: "19:30", emo: "🍰", lugar: "Café Sperl", x: 148, y: 192,
+  { h: "19:30", emo: "🍰", lugar: "Café Sperl", x: 132, y: 127,
     peli: "Fingen una llamada de teléfono para decirse todo lo que sienten.", nos: "Jugamos a lo mismo… y por “teléfono” te digo todo lo que me haces sentir 📞" },
-  { h: "21:00", emo: "🎭", lugar: "La Albertina, frente a la Ópera", x: 192, y: 160,
+  { h: "21:00", emo: "🎭", lugar: "La Albertina, frente a la Ópera", x: 164, y: 149,
     peli: "Se sientan frente a la Ópera iluminada, en plena noche.", nos: "Miramos la Ópera de noche y apuntamos todas las ciudades que nos faltan ✨" },
-  { h: "23:00", emo: "🍷", lugar: "Un jardín escondido", x: 230, y: 186,
+  { h: "23:00", emo: "🍷", lugar: "Un jardín escondido", x: 136, y: 185,
     peli: "Consiguen una botella de vino y pasan la noche tumbados en la hierba.", nos: "Vino, una mantita y las estrellas… hablando hasta que se nos haga de día 🌙" },
-  { h: "05:30", emo: "🌅", lugar: "Amanecer en Preßgasse", x: 204, y: 214,
+  { h: "05:30", emo: "🌅", lugar: "Amanecer en Preßgasse", x: 112, y: 143,
     peli: "Bailan al son de un clavecín que suena desde una ventana… y luego llega la despedida.", nos: "Bailamos en la calle vacía… pero a diferencia de la peli, nosotros no nos despedimos: nos vamos juntos 🥹❤️" },
 ];
 /* ================================ */
@@ -425,18 +425,9 @@ function verDestino(d) { return new Promise((res) => {
 /* ---------- mapa de Viena ---------- */
 function pintarMapa(hasta) { const m = $("#mapaSvg");
   const pts = DIA_VIENA.slice(0, hasta + 1).map((p) => p.x + "," + p.y).join(" ");
-  m.innerHTML = `<defs><pattern id="pp" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#e8dcc6" stroke-width="1"/></pattern></defs>
-    <rect width="400" height="250" fill="url(#pp)"/>
-    <path d="M250 0 C300 40 360 60 400 70 L400 0Z" fill="#bcdcec"/><path d="M262 0 C300 36 360 56 400 64" stroke="#8cc3de" stroke-width="3" fill="none"/>
-    <path d="M150 40 C190 60 215 75 240 105 C262 130 300 140 330 160" stroke="#8cc3de" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <path d="M40 230 C110 200 180 170 262 138 C290 128 320 130 360 140" stroke="#a9d3e8" stroke-width="4" fill="none"/>
-    <rect x="290" y="70" width="110" height="80" rx="18" fill="#cfe6c2"/><text x="355" y="140" font-family="Inter,sans-serif" font-weight="800" font-size="9" fill="#5f8a4f" text-anchor="middle">PRATER</text>
-    <g transform="translate(330 98)"><circle r="11" fill="none" stroke="#8a6248" stroke-width="1.6"/>${[0, 1, 2, 3, 4, 5].map((i) => `<line x1="0" y1="0" x2="${(Math.cos(i * 1.047) * 11).toFixed(1)}" y2="${(Math.sin(i * 1.047) * 11).toFixed(1)}" stroke="#8a6248" stroke-width="1"/>`).join("")}</g>
-    <circle cx="196" cy="140" r="62" fill="none" stroke="#e0bb6c" stroke-width="7" opacity=".55"/><text x="196" y="208" font-family="Inter,sans-serif" font-weight="800" font-size="8" fill="#b08a4a" text-anchor="middle" opacity=".8">RING</text>
-    <path d="M203 118 L206 104 L209 118 Z" fill="#8a6248"/><rect x="200" y="118" width="12" height="9" fill="#8a6248"/>
-    <rect x="34" y="140" width="38" height="18" rx="3" fill="#e3d6c2"/>
+  m.innerHTML = `<image href="assets/dia25-mapa.jpg" x="0" y="0" width="350" height="282" preserveAspectRatio="none"/><rect width="350" height="282" fill="#0f1a2b" opacity=".12"/>
     <polyline id="ruta" points="${pts}"/>
-    ${DIA_VIENA.map((p, i) => `<g class="pin${i < hasta ? " hecho" : i === hasta ? " ahora" : ""}" ${i > hasta ? 'opacity=".35"' : ""}><circle class="onda" cx="${p.x}" cy="${p.y}" r="6"/><circle class="c" cx="${p.x}" cy="${p.y}" r="6"/><text x="${p.x}" y="${p.y + 3}" font-family="Inter,sans-serif" font-weight="900" font-size="7" fill="${i <= hasta ? (i === hasta ? "#8e0d22" : "#fff") : "#c8324c"}" text-anchor="middle">${i + 1}</text></g>`).join("")}`; }
+    ${DIA_VIENA.map((p, i) => `<g class="pin${i < hasta ? " hecho" : i === hasta ? " ahora" : ""}" ${i > hasta ? 'opacity=".55"' : ""}><circle class="onda" cx="${p.x}" cy="${p.y}" r="6"/><circle class="c" cx="${p.x}" cy="${p.y}" r="6.5"/><text x="${p.x}" y="${p.y + 3}" font-family="Inter,sans-serif" font-weight="900" font-size="7" fill="${i <= hasta ? (i === hasta ? "#8e0d22" : "#fff") : "#c8324c"}" text-anchor="middle">${i + 1}</text></g>`).join("")}`; }
 function pintarParada(i) { const p = DIA_VIENA[i], el = $("#parada");
   el.innerHTML = `<div class="cab"><span class="emo">${p.emo}</span><div><div class="hora">${p.h}</div><h2>${p.lugar}</h2></div><span class="num">${i + 1}/${DIA_VIENA.length}</span></div>
     <h5>🎬 EN LA PELI</h5><p>${p.peli}</p><h5>❤️ NOSOTROS</h5><div class="nos">${p.nos}</div>`;
@@ -448,7 +439,6 @@ function pintarPase(d) { $("#pase").innerHTML = `
     <div class="portada">${ILUS[d.k]}<div class="marca"><span>ALMA AIRLINES ✈</span><span>BOARDING PASS</span></div>
       <div class="destP"><b>${d.cod}</b><small>${d.pais.toUpperCase()} ${d.bandera}<span>${d.ciudad}</span></small></div></div>
     <div class="cuerpoP">
-      <div class="titulo">Our next adventure</div>
       <div class="ruta"><div class="p"><b>TÚ & YO</b><small>AQUÍ, CONTIGO</small></div><i></i><div class="p"><b>${d.cod}</b><small>${d.ciudad.toUpperCase()}</small></div></div>
       <div class="grid"><div>PASAJERA<b>Amanda</b></div><div>ACOMPAÑANTE<b>Francis</b></div><div>VUELO<b>AF 2027</b></div>
         <div>FECHA<b>Pronto ✨</b></div><div>ASIENTO<b>Juntitos</b></div><div>CLASE<b>Primera ❤️</b></div></div>
