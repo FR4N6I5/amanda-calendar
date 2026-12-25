@@ -120,29 +120,41 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 #sobreF.abierto .cerrado{display:none}
 #destino .pie{display:flex;justify-content:center;margin-top:16px}
 /* boarding pass */
-#pase{display:none;width:min(96vw,600px);animation:imprime 1.6s cubic-bezier(.3,0,.3,1)}
-@keyframes imprime{from{clip-path:inset(0 0 100% 0);transform:translateY(-40px)}to{clip-path:inset(0 0 0 0);transform:none}}
-#pase .bp{display:flex;background:#fffdf8;border-radius:16px;box-shadow:0 24px 50px #0004;overflow:hidden;position:relative}
-#pase .main{flex:1;padding:14px 16px 14px}
-#pase .stub{width:31%;padding:14px 12px;border-left:2.5px dashed #d8cfc2;background:#f7f1e6;position:relative}
-#pase .stub::before,#pase .stub::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:#bfe3f6}
-#pase .stub::before{top:-11px}#pase .stub::after{bottom:-11px}
-#pase .cab{display:flex;justify-content:space-between;align-items:center;background:var(--azul);color:#fff;margin:-14px -16px 12px;padding:10px 16px;font:900 12px var(--sans);letter-spacing:.2em}
-#pase .stub .cab{margin:-14px -12px 12px;padding:10px 12px}
-#pase .titulo{font:700 clamp(28px,4vh,40px)/1 var(--mano);color:var(--vino);margin-bottom:8px}
-#pase .ruta{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
-#pase .ruta b{font:800 clamp(30px,4.6vh,42px) var(--sans);color:var(--tinta);letter-spacing:.02em}
-#pase .ruta small{display:block;font:700 10px var(--sans);color:#8a8f99;letter-spacing:.12em}
-#pase .ruta i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#c9b9a2 0 6px,#0000 6px 11px);position:relative;font-style:normal}
-#pase .ruta i::after{content:"✈️";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:18px}
-#pase .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
-#pase .grid div{font:700 9px var(--sans);letter-spacing:.14em;color:#8a8f99}
-#pase .grid b{display:block;font:800 14px var(--redonda);color:var(--tinta);letter-spacing:0;margin-top:1px}
-#pase .codigo{height:34px;margin-top:12px;background:repeating-linear-gradient(90deg,#222 0 2px,#0000 2px 4px,#222 4px 5px,#0000 5px 8px,#222 8px 11px,#0000 11px 12px)}
-#pase .stub .grid{grid-template-columns:1fr}
-#pase .stub .titulo{font-size:clamp(20px,2.8vh,26px)}
-#pase .pieP{text-align:center;font:700 clamp(21px,3vh,26px) var(--mano);color:var(--vino);margin-top:12px;text-shadow:0 2px 0 #fff}
-@media (max-width:520px){#pase .bp{flex-direction:column}#pase .stub{width:auto;border-left:none;border-top:2.5px dashed #d8cfc2}#pase .stub::before{left:-11px;top:-12px}#pase .stub::after{left:auto;right:-11px;top:-12px;bottom:auto}#pase .stub .grid{grid-template-columns:repeat(3,1fr)}}
+#pase{display:none;width:min(92vw,420px,calc((100vh - 270px) / 1.62));margin-bottom:56px;animation:imprime 1.8s cubic-bezier(.3,0,.3,1)}
+@keyframes imprime{from{clip-path:inset(0 0 100% 0);transform:translateY(-50px)}to{clip-path:inset(0 0 -10% 0);transform:none}}
+#pase .bp{position:relative;border-radius:22px;background:#fffaf0;box-shadow:0 30px 60px #0f224455,0 0 0 1.5px #e0bb6c;overflow:hidden;transform:rotate(-1.2deg)}
+#pase .bp::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 30%,#ffffff70 45%,#0000 60%);transform:translateX(-120%);animation:brillo 5s 2s ease-in-out infinite;pointer-events:none}
+@keyframes brillo{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+#pase .portada{position:relative;aspect-ratio:400/200;overflow:hidden}
+#pase .portada svg{position:absolute;left:0;top:-10%;width:100%;height:120%}
+#pase .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f224466,#0000 40%,#0000 55%,#0f2244cc)}
+#pase .marca{position:absolute;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;z-index:2;font:900 10.5px var(--sans);letter-spacing:.28em;color:#fff;text-shadow:0 1px 4px #0006}
+#pase .destP{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;color:#fff}
+#pase .destP b{font:800 clamp(44px,7.5vh,64px)/.9 var(--sans);letter-spacing:.02em;text-shadow:0 3px 14px #0007}
+#pase .destP small{font:800 11px var(--sans);letter-spacing:.22em;text-align:right;text-shadow:0 1px 4px #0008}
+#pase .destP small span{display:block;font:700 clamp(20px,3vh,24px) var(--mano);letter-spacing:0;color:#ffe6a6}
+#pase .cuerpoP{padding:14px 18px 6px}
+#pase .titulo{text-align:center;font:700 clamp(36px,5.6vh,48px)/1 var(--mano);background:linear-gradient(90deg,#8e0d22,#c8324c,#8e0d22);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 10px}
+#pase .ruta{display:flex;align-items:center;gap:10px;margin:0 2px 14px}
+#pase .ruta .p{text-align:center;min-width:70px}
+#pase .ruta .p b{display:block;font:800 22px var(--sans);color:var(--azul)}
+#pase .ruta .p small{display:block;font:800 9px var(--sans);letter-spacing:.16em;color:#9a8f80;margin-top:2px}
+#pase .ruta i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#e0bb6c 0 7px,#0000 7px 13px);position:relative;font-style:normal}
+#pase .ruta i::after{content:"✈";position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);font-size:20px;color:var(--azul);background:#fffaf0;padding:0 6px}
+#pase .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px;padding:12px 0;border-top:1px solid #efe4d2;border-bottom:1px solid #efe4d2}
+#pase .grid div{font:800 8.5px var(--sans);letter-spacing:.18em;color:#a89c8a;text-align:center}
+#pase .grid b{display:block;font:800 15px var(--redonda);color:var(--tinta);letter-spacing:0;margin-top:3px}
+#pase .corte{position:relative;height:22px;margin:4px 0}
+#pase .corte::before{content:"";position:absolute;left:14px;right:14px;top:50%;border-top:2.5px dashed #e3d6c2}
+#pase .corte i,#pase .corte em{position:absolute;top:0;width:22px;height:22px;border-radius:50%;background:#cfeaf8;box-shadow:inset 0 0 0 1.5px #e0bb6c}
+#pase .corte i{left:-11px}#pase .corte em{right:-11px}
+#pase .talon{display:flex;align-items:center;gap:14px;padding:4px 18px 16px}
+#pase .codigo{flex:1;height:44px;background:repeating-linear-gradient(90deg,#2a2230 0 2px,#0000 2px 4px,#2a2230 4px 5px,#0000 5px 8px,#2a2230 8px 11px,#0000 11px 12px,#2a2230 12px 13px,#0000 13px 16px);border-radius:2px}
+#pase .talon .q{text-align:right;font:800 8.5px var(--sans);letter-spacing:.18em;color:#a89c8a}
+#pase .talon .q b{display:block;font:700 clamp(22px,3vh,26px) var(--mano);color:var(--vino);letter-spacing:0}
+#pase .pieP{display:none}
+body.conPase #letrero{opacity:0}
+@media (max-height:720px){#pase{width:min(92vw,360px)}#pase .portada{aspect-ratio:400/150}#pase .titulo{font-size:30px;margin-bottom:6px}#pase .ruta{margin-bottom:8px}#pase .grid{gap:6px;padding:8px 0}#pase .grid b{font-size:13px}#pase .talon{padding-bottom:10px}#pase .codigo{height:32px}#pase .corte{margin:0}}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:60}
 #bloqueo{position:fixed;inset:0;z-index:80;display:none;place-items:center;text-align:center;background:#bfe3f6;color:var(--tinta);font-family:Georgia,serif}
 #bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
@@ -239,21 +251,18 @@ header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-inde
 const FOTO_PASAPORTE = "assets/dia22-foto.jpg";
 // destinos que todavía no han visitado: ilustración (ilus), experiencia (exp) y sorpresa de Francis (sor)
 const DESTINOS = [
-  { k: "japon", ciudad: "Kioto", pais: "Japón", bandera: "🇯🇵", cod: "KIX", color: "#d7263d",
-    exp: "Pasear bajo los cerezos en flor de Kioto, perdernos por los callejones de Tokio comiendo ramen y ver el monte Fuji desde unas aguas termales.",
+  { k: "japon", ciudad: "Tokio", pais: "Japón", bandera: "🇯🇵", cod: "HND", color: "#d7263d",
+    exp: "Cruzar juntos el paso de Shibuya, comer ramen y sushi en callejoncitos escondidos, pasear bajo los cerezos en flor y escaparnos un día a ver el monte Fuji.",
     sor: "Ya tengo apuntado el sitio exacto donde quiero darte un beso bajo los cerezos 🌸" },
   { k: "santorini", ciudad: "Santorini", pais: "Grecia", bandera: "🇬🇷", cod: "JTR", color: "#2f63b5",
     exp: "Ver el atardecer más bonito del mundo en Oia, con una copa de vino y los pies colgando sobre el mar.",
     sor: "Te prometo que esa foto al atardecer te la hago yo… y esta vez salgo bien en la nuestra 😂📸" },
-  { k: "islandia", ciudad: "Reikiavik", pais: "Islandia", bandera: "🇮🇸", cod: "KEF", color: "#1f8a6b",
-    exp: "Buscar auroras boreales en mitad de la noche, abrazados bajo una manta, y bañarnos en aguas termales rodeados de nieve.",
-    sor: "Y si una noche no salen las auroras… me quedo mirándote a ti, que brillas igual 💚" },
   { k: "amalfi", ciudad: "Amalfi", pais: "Italia", bandera: "🇮🇹", cod: "NAP", color: "#e0a21a",
     exp: "Recorrer la costa en Vespa, parar en cada pueblito, comer pasta frente al mar y probar el limoncello de verdad.",
     sor: "Yo manejo la Vespa… tú solo abrázame fuerte y canta 🛵🍋" },
-  { k: "maldivas", ciudad: "Malé", pais: "Maldivas", bandera: "🇲🇻", cod: "MLE", color: "#1fa3b5",
-    exp: "Despertar en una cabaña sobre el agua, desayunar flotando y nadar con tortugas en el mar más azul que existe.",
-    sor: "Este lo guardo para un momento muy, muy especial… ya te imaginarás cuál 💍🐢" },
+  { k: "venecia", ciudad: "Venecia", pais: "Italia", bandera: "🇮🇹", cod: "VCE", color: "#7b4fa8",
+    exp: "Perdernos por sus canales y puentecitos, pasear en góndola al atardecer y tomarnos un café en la plaza de San Marcos.",
+    sor: "En la góndola te voy a cantar… aunque desafine un poquito 🎶😂" },
 ];
 /* ================================ */
 const $ = (s) => document.querySelector(s);
@@ -301,8 +310,11 @@ const ILUS = {
     <rect width="400" height="240" fill="url(#jc)"/><circle cx="300" cy="70" r="34" fill="#ff7a6b" opacity=".85"/>
     <path d="M70 190 L180 60 L290 190 Z" fill="#6f8fb8"/><path d="M155 90 L180 60 L205 90 L194 98 L180 88 L167 98 Z" fill="#fff"/>
     <rect y="185" width="400" height="55" fill="#a9d3e8"/><path d="M0 190 Q100 178 200 190 T400 190 L400 240 L0 240Z" fill="#8cc3de"/>
-    <g fill="#c8303a"><rect x="306" y="120" width="40" height="6"/><rect x="300" y="117" width="52" height="4"/><rect x="312" y="126" width="28" height="18"/><rect x="302" y="144" width="48" height="5"/><rect x="314" y="149" width="24" height="16"/><rect x="304" y="165" width="44" height="5"/><rect x="316" y="170" width="20" height="18"/></g>
-    <path d="M326 105 L326 117" stroke="#c8303a" stroke-width="3"/>
+    <g fill="#5d6f8f" opacity=".55"><rect x="225" y="150" width="22" height="40"/><rect x="250" y="138" width="16" height="52"/><rect x="360" y="145" width="24" height="45"/><rect x="384" y="160" width="16" height="30"/></g>
+    <g stroke="#e8432f" stroke-width="2.4" fill="none"><path d="M296 190 L318 70 L340 190"/><path d="M302 160 L334 160 M306 140 L330 140 M310 120 L326 120 M313 100 L323 100"/><path d="M299 175 L337 175"/>
+      <path d="M298 190 L338 160 M338 190 L298 160 M304 160 L332 140 M332 160 L304 140"/></g>
+    <rect x="306" y="125" width="24" height="6" fill="#fff4e8"/><rect x="309" y="148" width="18" height="5" fill="#fff4e8"/><path d="M318 70 L318 52" stroke="#e8432f" stroke-width="2"/>
+    <g fill="#ffd66b">${[[230,160],[238,172],[254,148],[258,168],[366,156],[374,170],[388,168]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="3"/>`).join("")}</g>
     <path d="M0 40 Q60 60 110 50 T190 70" stroke="#6b4a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M80 52 Q90 80 120 92" stroke="#6b4a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
     <g fill="#f7a8c0">${Array.from({ length: 34 }, (_, i) => { const x = 10 + (i * 37) % 190, y = 30 + (i * 23) % 70; return `<circle cx="${x}" cy="${y}" r="${5 + (i % 3) * 2}" opacity=".9"/>`; }).join("")}</g>
     <g fill="#f7a8c0" opacity=".8">${Array.from({ length: 10 }, (_, i) => `<ellipse cx="${30 + i * 37}" cy="${110 + (i * 29) % 70}" rx="3" ry="2" transform="rotate(${i * 30} ${30 + i * 37} ${110 + (i * 29) % 70})"/>`).join("")}</g></svg>`,
@@ -317,17 +329,6 @@ const ILUS = {
     <rect x="296" y="96" width="3" height="16" fill="#fff"/><rect x="291" y="101" width="13" height="3" fill="#fff"/>
     <g fill="#1f56c2"><rect x="200" y="160" width="8" height="12"/><rect x="246" y="152" width="8" height="14"/><rect x="290" y="150" width="8" height="14"/><rect x="336" y="140" width="8" height="14"/><rect x="214" y="198" width="8" height="12"/><rect x="270" y="200" width="8" height="12"/><rect x="376" y="196" width="8" height="12"/></g>
     <path d="M30 175 l14 -10 l14 10" stroke="#fff" stroke-width="2" fill="none"/><path d="M20 182 h46 l-6 6 h-34z" fill="#fff"/></svg>`,
-  islandia: `<svg viewBox="0 0 400 240"><defs><linearGradient id="ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1633"/><stop offset="1" stop-color="#1d3a63"/></linearGradient>
-    <filter id="bl"><feGaussianBlur stdDeviation="6"/></filter></defs>
-    <rect width="400" height="240" fill="url(#ic)"/>
-    <g fill="#fff">${Array.from({ length: 40 }, (_, i) => `<circle cx="${(i * 53) % 400}" cy="${(i * 31) % 120}" r="${.6 + (i % 3) * .5}" opacity="${.4 + (i % 4) * .15}"/>`).join("")}</g>
-    <g filter="url(#bl)" opacity=".85"><path d="M-20 90 Q60 30 140 80 T300 60 T420 70" stroke="#3dffb0" stroke-width="22" fill="none"><animate attributeName="d" dur="6s" repeatCount="indefinite" values="M-20 90 Q60 30 140 80 T300 60 T420 70;M-20 80 Q70 50 150 70 T300 40 T420 80;M-20 90 Q60 30 140 80 T300 60 T420 70"/></path>
-      <path d="M-20 60 Q90 10 180 55 T420 40" stroke="#a66bff" stroke-width="14" fill="none" opacity=".7"><animate attributeName="d" dur="8s" repeatCount="indefinite" values="M-20 60 Q90 10 180 55 T420 40;M-20 50 Q100 30 190 40 T420 55;M-20 60 Q90 10 180 55 T420 40"/></path></g>
-    <path d="M0 200 L70 130 L120 170 L190 110 L260 175 L320 135 L400 190 L400 240 L0 240 Z" fill="#2c4466"/>
-    <path d="M70 130 L85 145 L60 150 Z M190 110 L210 130 L175 132 Z M320 135 L338 150 L305 152Z" fill="#e8f1ff"/>
-    <path d="M0 210 Q200 190 400 210 L400 240 L0 240Z" fill="#e8f1ff"/>
-    <g><rect x="260" y="188" width="44" height="26" fill="#b5332e"/><path d="M254 190 L282 170 L310 190 Z" fill="#f2f5fa"/><rect x="276" y="196" width="10" height="10" fill="#ffd66b"/><rect x="292" y="200" width="8" height="14" fill="#6b1f1c"/></g>
-    <circle cx="281" cy="201" r="14" fill="#ffd66b" opacity=".18"/></svg>`,
   amalfi: `<svg viewBox="0 0 400 240"><defs><linearGradient id="ac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#d9f1fb"/></linearGradient></defs>
     <rect width="400" height="240" fill="url(#ac)"/><circle cx="340" cy="45" r="22" fill="#fff3b0"/>
     <rect y="165" width="400" height="75" fill="#1fa0b8"/><path d="M0 172 Q50 168 100 172 T200 172 T300 172 T400 172" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/>
@@ -336,22 +337,22 @@ const ILUS = {
     <path d="M240 188 q20 10 50 0 l-6 10 h-38z" fill="#fff"/><path d="M262 186 v-22 l14 18z" fill="#f2f5fa"/><rect x="262" y="164" width="1.5" height="24" fill="#6b4a3a"/>
     <g><path d="M350 240 C352 200 356 180 360 160" stroke="#6b4a3a" stroke-width="6" fill="none"/><circle cx="345" cy="150" r="26" fill="#3f7a3a"/><circle cx="372" cy="160" r="22" fill="#4f8a44"/>
     ${[[336, 140], [352, 158], [366, 148], [378, 166], [344, 166]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="4" fill="#ffd93b"/>`).join("")}</g></svg>`,
-  maldivas: `<svg viewBox="0 0 400 240"><defs><linearGradient id="mc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3f2"/><stop offset="1" stop-color="#d6f4fb"/></linearGradient>
-    <linearGradient id="mm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc9d6"/><stop offset="1" stop-color="#9ff0e6"/></linearGradient></defs>
-    <rect width="400" height="240" fill="url(#mc)"/><circle cx="80" cy="50" r="24" fill="#fff6b8"/>
-    <rect y="120" width="400" height="120" fill="url(#mm)"/>
-    <path d="M0 150 Q100 140 200 152 T400 148" stroke="#fff" stroke-width="2" opacity=".5" fill="none"/>
-    <path d="M40 132 h340" stroke="#a8763f" stroke-width="4"/>
-    ${[70, 150, 230, 310].map((x) => `<g><rect x="${x}" y="110" width="50" height="22" fill="#f6e3c2"/><path d="M${x - 8} 112 L${x + 25} 88 L${x + 58} 112 Z" fill="#c9925a"/><rect x="${x + 20}" y="116" width="10" height="16" fill="#6b4a3a"/>
-      ${[0, 16, 34, 50].map((d) => `<rect x="${x + d - 1}" y="132" width="2.5" height="22" fill="#8a5a30"/>`).join("")}</g>`).join("")}
-    <path d="M370 240 C368 200 360 170 345 150" stroke="#8a5a30" stroke-width="6" fill="none"/>
-    <g fill="#2f9a4f"><path d="M345 150 q-30 -10 -50 10 q25 -4 50 -10z"/><path d="M345 150 q-10 -30 -40 -35 q20 15 40 35z"/><path d="M345 150 q20 -28 50 -24 q-28 6 -50 24z"/><path d="M345 150 q30 2 45 24 q-22 -14 -45 -24z"/></g>
-    <g fill="#2a7a5a" opacity=".7"><ellipse cx="120" cy="200" rx="10" ry="7"/><circle cx="131" cy="198" r="3.5"/></g></svg>`,
+  venecia: `<svg viewBox="0 0 400 240"><defs><linearGradient id="vc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc49a"/><stop offset="1" stop-color="#ffe7cf"/></linearGradient>
+    <linearGradient id="vw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8f9a"/><stop offset="1" stop-color="#2c6a7a"/></linearGradient></defs>
+    <rect width="400" height="240" fill="url(#vc)"/><circle cx="200" cy="70" r="26" fill="#ff9a6b" opacity=".8"/>
+    <g>${[["#e3a35a", 0, 60, 70], ["#c9604a", 70, 40, 90], ["#f2d39b", 110, 70, 60], ["#d98b6a", 290, 72, 58], ["#f0c27a", 330, 50, 80], ["#c2584a", 370, 64, 66]].map(([c, x, w, y]) => `<rect x="${x}" y="${y}" width="${w}" height="${190 - y}" fill="${c}"/>${[0, 1, 2].map((r) => [0, 1].map((k) => `<path d="M${x + 10 + k * (w / 2 - 4)} ${y + 18 + r * 28} v-8 a5 5 0 0 1 10 0 v8z" fill="#5a3a2a" opacity=".75"/>`).join("")).join("")}`).join("")}</g>
+    <path d="M150 128 Q200 92 250 128" stroke="#e9dccb" stroke-width="16" fill="none"/><path d="M150 128 Q200 102 250 128" stroke="#cbb89f" stroke-width="2" fill="none"/>
+    <rect x="148" y="128" width="10" height="62" fill="#e9dccb"/><rect x="242" y="128" width="10" height="62" fill="#e9dccb"/>
+    <rect y="185" width="400" height="55" fill="url(#vw)"/><path d="M0 196 Q50 192 100 196 T200 196 T300 196 T400 196" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/>
+    <g><path d="M120 205 Q200 222 290 200 Q285 214 200 216 Q140 216 120 205Z" fill="#1d1d24"/><path d="M286 200 q10 -10 6 -22" stroke="#1d1d24" stroke-width="3" fill="none"/><path d="M122 205 q-8 -8 -4 -16" stroke="#1d1d24" stroke-width="3" fill="none"/>
+      <rect x="250" y="168" width="3" height="40" fill="#5a3a2a" transform="rotate(14 250 168)"/><circle cx="246" cy="164" r="5" fill="#f2d3b6"/><path d="M240 168 h12 l-2 20 h-8z" fill="#fff"/><path d="M241 172 h10 M241 177 h10 M242 182 h8" stroke="#d7263d" stroke-width="2"/><path d="M239 160 h14 l-2 -3 h-10z" fill="#e0bb6c"/>
+      <path d="M180 206 q12 -14 24 0" fill="#d7263d"/></g>
+    <g fill="#fff" opacity=".7"><rect x="20" y="212" width="30" height="2"/><rect x="330" y="220" width="40" height="2"/></g></svg>`,
 };
 
 /* ---------- pasaporte ---------- */
 const pas = $("#pasaporte"); $("#fotoPas").style.backgroundImage = `url(${FOTO_PASAPORTE})`;
-const POS_SELLOS = [[4, 6, -12], [36, 2, 8], [68, 8, -6], [12, 50, 10], [50, 46, -14]];
+const POS_SELLOS = [[6, 6, -12], [44, 2, 8], [14, 50, 10], [54, 46, -14]];
 function pintarSellos(nuevo) { const v = $("#visas"); v.innerHTML = "";
   E.sellos.forEach((k, i) => { const d = DESTINOS.find((x) => x.k === k); if (!d) return; const [x, y, r] = POS_SELLOS[i % POS_SELLOS.length]; const s = document.createElement("div");
     s.className = "sello" + (k === nuevo ? " nuevo" : ""); s.style.cssText = `left:${x}%;top:${y}%;transform:rotate(${r}deg);color:${d.color}`; s.innerHTML = `<div><span>${d.bandera}</span>${d.ciudad.toUpperCase()}<br>${d.cod}</div>`; v.appendChild(s); }); }
@@ -371,16 +372,19 @@ function verDestino(d) { return new Promise((res) => {
 
 /* ---------- boarding pass ---------- */
 function pintarPase(d) { $("#pase").innerHTML = `
-  <div class="bp"><div class="main"><div class="cab"><span>ALMA AIRLINES ✈</span><span>BOARDING PASS</span></div>
-    <div class="titulo">Our next adventure</div>
-    <div class="ruta"><div><b>❤️</b><small>AQUÍ, CONTIGO</small></div><i></i><div style="text-align:right"><b>${d.cod}</b><small>${d.ciudad.toUpperCase()} ${d.bandera}</small></div></div>
-    <div class="grid"><div>PASAJERA<b>Amanda</b></div><div>ACOMPAÑANTE<b>Francis</b></div><div>VUELO<b>AF 2027</b></div>
-      <div>FECHA<b>Muy pronto ✨</b></div><div>ASIENTO<b>Juntitos</b></div><div>EMBARQUE<b>Siempre</b></div></div>
-    <div class="codigo"></div></div>
-  <div class="stub"><div class="cab"><span>✈ ${d.cod}</span></div><div class="titulo">Our next adventure</div>
-    <div class="grid"><div>PASAJEROS<b>Amanda & Francis</b></div><div>DESTINO<b>${d.ciudad}, ${d.pais}</b></div><div>CLASE<b>Primera (en el amor)</b></div></div></div></div>
-  <div class="pieP">Our next adventure ❤️</div>`; }
-function verPase(d, animar) { $("#tablero").style.display = "none"; pas.style.display = "none"; pintarPase(d); const p = $("#pase"); p.style.display = "block"; if (!animar) p.style.animation = "none"; }
+  <div class="bp">
+    <div class="portada">${ILUS[d.k]}<div class="marca"><span>ALMA AIRLINES ✈</span><span>BOARDING PASS</span></div>
+      <div class="destP"><b>${d.cod}</b><small>${d.pais.toUpperCase()} ${d.bandera}<span>${d.ciudad}</span></small></div></div>
+    <div class="cuerpoP">
+      <div class="titulo">Our next adventure</div>
+      <div class="ruta"><div class="p"><b>TÚ & YO</b><small>AQUÍ, CONTIGO</small></div><i></i><div class="p"><b>${d.cod}</b><small>${d.ciudad.toUpperCase()}</small></div></div>
+      <div class="grid"><div>PASAJERA<b>Amanda</b></div><div>ACOMPAÑANTE<b>Francis</b></div><div>VUELO<b>AF 2027</b></div>
+        <div>FECHA<b>Pronto ✨</b></div><div>ASIENTO<b>Juntitos</b></div><div>CLASE<b>Primera ❤️</b></div></div>
+    </div>
+    <div class="corte"><i></i><em></em></div>
+    <div class="talon"><div class="codigo"></div><div class="q">EMBARQUE<b>Siempre</b></div></div>
+  </div>`; }
+function verPase(d, animar) { document.body.classList.add("conPase"); $("#tablero").style.display = "none"; pas.style.display = "none"; pintarPase(d); const p = $("#pase"); p.style.display = "block"; if (!animar) p.style.animation = "none"; }
 
 /* ---------- confeti ---------- */
 function confeti() { const cv = $("#confeti"), cx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight; const C = ["#e992ad", "#1f3a6b", "#e0bb6c", "#fff4e0", "#d7263d", "#3cc9d6"];
