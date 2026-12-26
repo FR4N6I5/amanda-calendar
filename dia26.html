@@ -324,8 +324,7 @@ canvas.pieza.destello{animation:destello .7s ease-out}
   <div id="sig"><small>SIGUIENTE FECHA IMPORTANTE</small>
     <div class="fecha" id="fechaMist"><b>?</b><b>?</b><i>·</i><b>?</b><b>?</b><i>·</i><b>?</b><b>?</b><b>?</b><b>?</b></div>
     <div class="foto3"><img src="assets/dia26-foto3.jpg" alt=""></div>
-    <div class="fila"><div class="alma" id="almaSig"></div><div class="globo"><span class="nom">ALMA</span><span id="almaTx"></span></div></div>
-    <button class="seguir2" id="seguir2">💌 Abrir tu carta</button></div></div></div>
+    <div class="fila"><div class="alma" id="almaSig"></div><div class="globo"><span class="nom">ALMA</span><span id="almaTx"></span></div></div></div></div></div>
 <div id="velo"></div>
 <div class="sobre" id="sobreGrande">
   <div class="cuerpo"></div><div class="papelito"></div><div class="solapa"></div>
@@ -708,12 +707,14 @@ function iniciar() {
     const cifras = [...document.querySelectorAll("#fechaMist b")]; const gira = setInterval(() => cifras.forEach((b) => (b.textContent = Math.random() < .25 ? "?" : (Math.random() * 10) | 0)), 90);
     await espera(1000); const frase = "Francis no sabe qué día será exactamente… pero tiene muchísimas ganas de vivir estas cosas con ustedes 3 ❤️";
     for (const ch of Array.from(frase)) { $("#almaTx").textContent += ch; if (ch !== " ") tono(560 + Math.random() * 120, 0, .03, .015); await espera(38); }
-    await espera(500); $("#seguir2").classList.add("ver");
-    await new Promise((r) => ($("#seguir2").onclick = r)); clearInterval(gira); cifras.forEach((b) => (b.textContent = "?"));
-    F.classList.remove("ver", "tiempo", "siguiente"); estado.fuegos = true; guardar(); }
+    estado.fuegos = true; guardar(); }   // y aquí termina el día: la foto y la fecha dando vueltas
+  // al volver a entrar después de terminar: directo al final, con unos fuegos más cortos
+  function finalDirecto() { const F = $("#fuegos"); F.classList.add("ver", "tiempo", "siguiente"); $("#almaSig").innerHTML = $("#pinguino svg").outerHTML;
+    $("#almaTx").textContent = "Francis no sabe qué día será exactamente… pero tiene muchísimas ganas de vivir estas cosas con ustedes 3 ❤️";
+    const cifras = [...document.querySelectorAll("#fechaMist b")]; setInterval(() => cifras.forEach((b) => (b.textContent = Math.random() < .25 ? "?" : (Math.random() * 10) | 0)), 90); fuegos(12000); }
   $("#son").addEventListener("click", (e) => { e.stopPropagation(); const v = $("#vid"); v.muted = !v.muted; $("#son").textContent = v.muted ? "🔇" : "🔊"; if (v.paused) v.play().catch(() => {}); });
   $("#regalo").addEventListener("click", async (e) => { const rg = $("#regalo"); if (rg.dataset.vuela || rg.parentNode !== escena || rg.dataset.ocupado) return;
-    rg.dataset.ocupado = 1; if (!estado.fuegos) await verFuegos(); delete rg.dataset.ocupado; abrirCarta(rg); });
+    rg.dataset.ocupado = 1; await verFuegos(); });
   function chispasEn(r) {
     const er = escena.getBoundingClientRect();
     for (let k = 0; k < 14; k++) {
@@ -729,6 +730,7 @@ function iniciar() {
   /* ---------- arranque ---------- */
   const arrancar = () => {
     colocarTodas();
+    if (estado.completo && estado.fuegos) { tablero.classList.add("completo"); $("#progreso").classList.add("fuera"); $("#bandeja").classList.add("fuera"); finalDirecto(); return; }
     if (estado.completo) {
       tablero.classList.add("completo"); $("#progreso").classList.add("fuera"); $("#bandeja").classList.add("fuera");
       document.querySelectorAll("#mensaje .ch").forEach((c) => c.classList.add("on")); medir();
