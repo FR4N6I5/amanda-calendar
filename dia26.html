@@ -56,6 +56,29 @@ h1{color:#4a0a17;font-family:var(--serif);font-weight:500;font-size:30px;line-he
 .ficha.vacia{opacity:0;transition:opacity .9s}
 .ficha.vacia.llena{opacity:1}
 #tablero.mirar .final{opacity:1;z-index:50;transition:opacity .25s}
+/* fuegos artificiales + vídeo + cuenta atrás */
+#fuegos{position:fixed;inset:0;z-index:90;display:none;background:radial-gradient(120% 90% at 50% 40%,#1b0d2e,#07040f);overflow:hidden}
+#fuegos.ver{display:block;animation:aparece .8s ease both}
+#fuegos canvas{position:absolute;inset:0;width:100%;height:100%}
+#fuegos .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;pointer-events:none}
+.polar{background:#fff;padding:8px 8px 26px;border-radius:3px;box-shadow:0 20px 50px #000a;transform:rotate(-2deg);pointer-events:auto;position:relative}
+.polar video{display:block;height:min(46vh,560px);max-width:78vw;object-fit:cover;border-radius:2px;background:#000}
+.polar .son{position:absolute;right:14px;bottom:34px;border:none;border-radius:999px;background:#000a;color:#fff;font-size:15px;padding:6px 9px;cursor:pointer}
+.actriz{font:700 clamp(28px,4.4vh,40px)/1.1 var(--mano);color:#ffe9b8;text-align:center;text-shadow:0 2px 12px #000;opacity:0;transform:translateY(10px);transition:1s}
+.reloj{display:flex;gap:8px;justify-content:center;opacity:0;transform:translateY(10px);transition:1s .3s}
+.reloj div{min-width:62px;text-align:center;background:#ffffff14;border:1px solid #ffe9b855;border-radius:12px;padding:8px 6px;color:#fff;backdrop-filter:blur(4px)}
+.reloj b{display:block;font:600 clamp(24px,3.6vh,32px) var(--serif);font-variant-numeric:tabular-nums}
+.reloj span{font:700 9px var(--sans);letter-spacing:.18em;color:#ffe9b8}
+#fuegos.tiempo .actriz,#fuegos.tiempo .reloj{opacity:1;transform:none}
+#fuegos .seguir{pointer-events:auto;opacity:0;transition:opacity .8s 1.2s;padding:12px 22px;border-radius:999px;border:none;background:linear-gradient(#e3a3a8,#c7747c);color:#fff;font:700 14px var(--sans);box-shadow:0 8px 20px #0007;cursor:pointer}
+#fuegos.tiempo .seguir{opacity:1}
+/* el bloque en la carta */
+#carta .extra{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:18px}
+#carta .extra .polar video{height:min(40vh,420px)}
+#carta .extra .actriz{opacity:1;transform:none;color:#8e0d22;text-shadow:none;font-size:27px}
+#carta .extra .reloj{opacity:1;transform:none}
+#carta .extra .reloj div{background:#f4ece1;border-color:#e3d3bd;color:#4b2f2a;backdrop-filter:none}
+#carta .extra .reloj span{color:#b8893a}
 #bandeja{position:absolute;border-radius:16px;background:#efe3d2;box-shadow:inset 0 2px 8px #8a6e6226,inset 0 0 0 1px #d9c4a8aa;transition:opacity .6s}
 #bandeja.fuera{opacity:0}
 .ficha.agarrada{transition:none;z-index:9999!important;box-shadow:0 8px 14px #5a3e3655,inset 0 0 0 .5px #fff8;transform-origin:center}
@@ -274,6 +297,10 @@ canvas.pieza.destello{animation:destello .7s ease-out}
   </div>
 </div>
 
+<div id="fuegos"><canvas id="fuegosC"></canvas><div class="centro">
+  <div class="polar"><video id="vid" src="media/dia26-video.mp4#t=0.1" playsinline loop preload="auto"></video><button class="son" id="son">🔊</button></div>
+  <div class="reloj" id="relojF"></div><div class="actriz">Ya no falta nada para ver a mi actriz favorita ❤️</div>
+  <button class="seguir" id="seguir">💌 Abrir tu carta</button></div></div>
 <div id="velo"></div>
 <div class="sobre" id="sobreGrande">
   <div class="cuerpo"></div><div class="papelito"></div><div class="solapa"></div>
@@ -282,6 +309,8 @@ canvas.pieza.destello{animation:destello .7s ease-out}
 <div id="carta" role="dialog" aria-modal="true">
   <div class="hoja">
     <svg class="flor" viewBox="0 0 24 24" fill="#d9959a"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.5 1.2 5.5 3.3C14 6.2 15.5 5 17.5 5 21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>
+    <div class="extra"><div class="polar"><video id="vid2" src="media/dia26-video.mp4#t=0.1" playsinline loop muted preload="metadata" controls></video></div>
+      <div class="reloj" id="relojC"></div><div class="actriz">Ya no falta nada para ver a mi actriz favorita ❤️</div></div>
     <div class="texto" id="cartaTexto"></div>
     <div class="firma" id="cartaFirma"></div>
     <button id="guardar"><span>✉</span><span id="guardarTxt"></span></button>
@@ -614,7 +643,44 @@ function iniciar() {
     ocupado = false;
   }
 
-  $("#regalo").addEventListener("click", (e) => { const rg = $("#regalo"); if (!rg.dataset.vuela && rg.parentNode === escena) abrirCarta(rg); });
+  /* ---------- fuegos artificiales (30 s) + cuenta atrás ---------- */
+  const NOS_VEMOS = new Date("2027-01-21T00:00:00+01:00");   // mismo día que la maleta del día 20
+  function reloj(el) { const ms = Math.max(0, NOS_VEMOS - Date.now()), d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sg = Math.floor(ms / 1e3) % 60;
+    el.innerHTML = [[d, "DÍAS"], [h, "HORAS"], [m, "MIN"], [sg, "SEG"]].map(([v, t]) => `<div><b>${String(v).padStart(2, "0")}</b><span>${t}</span></div>`).join(""); }
+  setInterval(() => { reloj($("#relojF")); reloj($("#relojC")); }, 1000); reloj($("#relojF")); reloj($("#relojC"));
+  function pum() { const a = audio(); if (!a) return; try { const n = a.sampleRate * .5, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0);
+    for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4); const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = b; f.type = "lowpass"; f.frequency.value = 600 + Math.random() * 900; g.gain.value = .25; src.connect(f).connect(g).connect(a.destination); src.start(); } catch (e) {} }
+  function fuegos(ms) { return new Promise((res) => {
+    const cv = $("#fuegosC"), cx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2); let W, H;
+    const tam = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }; tam(); addEventListener("resize", tam);
+    const C = ["#ff4d6d", "#ffd166", "#06d6a0", "#4cc9f0", "#f72585", "#ffffff", "#ff9e00", "#b5179e", "#e0bb6c"];
+    const cohetes = [], chispas = []; const t0 = performance.now(); let ultimo = 0;
+    function lanzar() { cohetes.push({ x: W * (.08 + Math.random() * .84), y: H + 10, vx: (Math.random() - .5) * 1.5, vy: -(H * .011 + Math.random() * H * .006), c: C[(Math.random() * C.length) | 0], meta: H * (.08 + Math.random() * .45) }); }
+    function explotar(k) { const n = 70 + (Math.random() * 60 | 0), forma = Math.random(); pum();
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = (forma < .25 ? 3.2 : 1.2 + Math.random() * 3.4) * (H / 800 + .4);
+        let vx = Math.cos(a) * v, vy = Math.sin(a) * v;
+        if (forma < .25) { const t = a; vx = 16 * Math.pow(Math.sin(t), 3) * .22 * (H / 800 + .4); vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * .22 * (H / 800 + .4); }   // corazón
+        chispas.push({ x: k.x, y: k.y, vx, vy, vida: 1, c: Math.random() < .2 ? "#fff" : k.c, r: 1.4 + Math.random() * 1.6 }); } }
+    (function f(t) {
+      const dt = t - t0; cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.22)"; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = "lighter";
+      if (dt < ms && t - ultimo > (dt < 2000 ? 160 : 260)) { ultimo = t; lanzar(); if (Math.random() < .45) lanzar(); }
+      for (let i = cohetes.length - 1; i >= 0; i--) { const k = cohetes[i]; k.x += k.vx; k.y += k.vy; k.vy += .05; cx.fillStyle = k.c; cx.beginPath(); cx.arc(k.x, k.y, 2.2, 0, 7); cx.fill();
+        if (k.y <= k.meta || k.vy >= 0) { explotar(k); cohetes.splice(i, 1); } }
+      for (let i = chispas.length - 1; i >= 0; i--) { const p = chispas[i]; p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.vy *= .985; p.vida -= .011;
+        if (p.vida <= 0) { chispas.splice(i, 1); continue; } cx.globalAlpha = Math.min(1, p.vida * 1.4); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+      cx.globalAlpha = 1;
+      if (dt < ms || cohetes.length || chispas.length) requestAnimationFrame(f); else res();
+      if (dt >= ms && !f.hecho) { f.hecho = true; res(); }
+    })(t0); }); }
+  async function verFuegos() {
+    const F = $("#fuegos"), v = $("#vid"); F.classList.add("ver");
+    try { v.muted = false; v.currentTime = 0; const pr = v.play(); pr && pr.catch(() => { v.muted = true; v.play().catch(() => {}); $("#son").textContent = "🔇"; }); } catch (e) {}
+    await fuegos(30000); F.classList.add("tiempo"); tono(784, 0, .5, .05); tono(1175, .12, .7, .04);
+    await new Promise((r) => ($("#seguir").onclick = r)); v.pause(); F.classList.remove("ver", "tiempo"); estado.fuegos = true; guardar(); }
+  $("#son").addEventListener("click", (e) => { e.stopPropagation(); const v = $("#vid"); v.muted = !v.muted; $("#son").textContent = v.muted ? "🔇" : "🔊"; if (v.paused) v.play().catch(() => {}); });
+  $("#regalo").addEventListener("click", async (e) => { const rg = $("#regalo"); if (rg.dataset.vuela || rg.parentNode !== escena || rg.dataset.ocupado) return;
+    rg.dataset.ocupado = 1; if (!estado.fuegos) await verFuegos(); delete rg.dataset.ocupado; abrirCarta(rg); });
   function chispasEn(r) {
     const er = escena.getBoundingClientRect();
     for (let k = 0; k < 14; k++) {
