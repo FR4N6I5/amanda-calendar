@@ -56,6 +56,11 @@ h1{color:#4a0a17;font-family:var(--serif);font-weight:500;font-size:30px;line-he
 .ficha.vacia{opacity:0;transition:opacity .9s}
 .ficha.vacia.llena{opacity:1}
 #tablero.mirar .final{opacity:1;z-index:50;transition:opacity .25s}
+#bandeja{position:absolute;border-radius:16px;background:#efe3d2;box-shadow:inset 0 2px 8px #8a6e6226,inset 0 0 0 1px #d9c4a8aa;transition:opacity .6s}
+#bandeja.fuera{opacity:0}
+.ficha.agarrada{transition:none;z-index:9999!important;box-shadow:0 8px 14px #5a3e3655,inset 0 0 0 .5px #fff8;transform-origin:center}
+.ficha.puesta{pointer-events:none;box-shadow:none;transition:transform .15s cubic-bezier(.3,1.5,.5,1)}
+.ficha.destello{animation:destello .7s ease-out}
 #ayudas{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:10px;transition:opacity .6s}
 #ayudas button{display:flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1px solid var(--beige2);background:#fff;color:var(--tinta);font:600 12.5px var(--sans);cursor:pointer;box-shadow:0 4px 12px #5a3e3614;-webkit-user-select:none;user-select:none;touch-action:none}
 #ayudas button.on{background:#fff0f1;border-color:var(--rubor2);color:var(--rosa)}
@@ -222,7 +227,7 @@ canvas.pieza.destello{animation:destello .7s ease-out}
     <div class="bolsillo"><span id="estucheTxt"></span></div>
   </div>
   <div id="tablero"><div class="fantasma"></div><div class="final"></div><div class="brillo"></div></div>
-  <div id="ayudas"><button id="mirar">👀 Mantén para ver la foto</button><button id="numeros">🔢 Números</button></div>
+  <div id="bandeja"></div>
   <div id="mensaje"></div>
   <div id="regalo" role="button" aria-label="Abrir el regalo">
     <svg viewBox="0 0 64 64">
@@ -292,14 +297,14 @@ canvas.pieza.destello{animation:destello .7s ease-out}
    ============================================================ */
 const TEXTOS = {
   kicker: "Día 26",
-  titulo: "Un recuerdo, 120 piezas",
+  titulo: "Un recuerdo, 300 piezas",
   completado1: "Good job! 🫶🏻",
   completado2: "Aquí tienes un pequeño regalo 🎁",
   pistaRegalo: "tócalo ✨",
   estuche: "tu carta",
   botonGuardar: "Guardar la carta",
   carta:
-`¡120 piezas, princesa! 🥹
+`¡300 piezas, princesa! 🥹
 
 Sabía que ibas a conseguirlo… eres la persona más paciente y más bonita que conozco.
 
@@ -315,8 +320,7 @@ Canjeable conmigo, cuando tú quieras ❤️`,
   bloqueadoTitulo: "Aún no, amor",
   bloqueadoTexto: "Esta sorpresa se abre el 26 de diciembre. Un poquito más de paciencia, princesa ❤️"
 };
-const COLUMNAS = 12, FILAS = 10;                // 120 piezas (la última es el hueco)
-const MOVIDAS = 340;                            // cuánto se desordena (más = más difícil)
+const COLUMNAS = 20, FILAS = 15;                // 300 piezas
 const ABRE = Date.UTC(2026, 11, 26, 6, 0, 0);    // 26 dic, 12:00 AM hora del Centro
 const CLAVE = "amanda-dia26";
 const FOTO = "assets/dia26-foto.jpg";
@@ -367,27 +371,20 @@ function mostrarSala3() {
 
 function iniciar() {
   /* ---------- estado guardado ---------- */
-  let estado = { celdas: null, movs: 0, completo: false, guardada: false };
+  let estado = { puestas: [], completo: false, guardada: false };
   try { const g = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (g) estado = Object.assign(estado, g); } catch (e) {}
   /* Pasado el día 3 (o si ya lo terminó con otra versión), el rompecabezas se muestra siempre completo, con la carta guardada */
-  if (q.has("repetir")) estado = { celdas: null, movs: 0, completo: false, guardada: false };
+  if (q.has("repetir")) estado = { puestas: [], completo: false, guardada: false };
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch (e) {} };
 
   const escena = $("#escena"), tablero = $("#tablero");
   const img = new Image();
   img.src = FOTO;
   ["#tablero .fantasma", "#tablero .final"].forEach((s) => ($(s).style.backgroundImage = `url(${FOTO})`));
-  const RATIO = 1440 / 1200;
+  const RATIO = 1600 / 1200;
 
-  /* ---------- fichas deslizantes ---------- */
-  const N = COLUMNAS * FILAS, VACIA = N - 1;
-  function mezclar() { const a = [...Array(N).keys()]; let b = VACIA, prev = -1;
-    for (let k = 0; k < MOVIDAS; k++) { const r = Math.floor(b / COLUMNAS), c = b % COLUMNAS, op = [];
-      if (r > 0) op.push(b - COLUMNAS); if (r < FILAS - 1) op.push(b + COLUMNAS); if (c > 0) op.push(b - 1); if (c < COLUMNAS - 1) op.push(b + 1);
-      const f = op.filter((x) => x !== prev), n = f[Math.floor(Math.random() * f.length)]; a[b] = a[n]; a[n] = VACIA; prev = b; b = n; }
-    return a; }
-  if (!estado.celdas || estado.celdas.length !== N) { estado.celdas = mezclar(); estado.movs = 0; guardar(); }
-  const celdas = estado.celdas, fichas = [];
+  /* ---------- piezas: en la bandeja de abajo, se arrastran a su sitio ---------- */
+  const N = COLUMNAS * FILAS, puestas = new Set(estado.puestas || []), fichas = [], suelta = {};
 
   /* ---------- medidas ---------- */
   let L = {};
@@ -395,54 +392,61 @@ function iniciar() {
     const top = $("header").getBoundingClientRect().bottom;
     escena.style.top = top + "px";
     const W = escena.clientWidth, Ht = window.innerHeight - top;
-    const huecoArriba = 76, huecoAbajo = 70;
-    let bw = Math.min(W * 0.95, 640, (Ht - huecoArriba - huecoAbajo) * RATIO);
+    const huecoArriba = 76;
+    let bw = Math.min(W * 0.95, 700, (Ht - huecoArriba) * 0.52 * RATIO);
     bw = Math.floor(bw / COLUMNAS) * COLUMNAS;
     const bh = Math.round(bw / RATIO);
     const bx = Math.round((W - bw) / 2), by = huecoArriba;
-    L = { W, H: Ht, bw, bh, bx, by, pw: bw / COLUMNAS, ph: bh / FILAS };
+    const tx = Math.max(6, Math.round((W - Math.min(W - 12, 760)) / 2)), ty = by + bh + 14, tw = W - 2 * tx, th = Math.max(80, Ht - ty - 10);
+    L = { W, H: Ht, bw, bh, bx, by, pw: bw / COLUMNAS, ph: bh / FILAS, tx, ty, tw, th };
     Object.assign(tablero.style, { left: bx + "px", top: by + "px", width: bw + "px", height: bh + "px" });
+    Object.assign($("#bandeja").style, { left: tx + "px", top: ty + "px", width: tw + "px", height: th + "px" });
     const est = $("#estuche"); est.style.left = (W - 118) / 2 + "px"; est.style.top = (by - 66) + "px";
-    $("#ayudas").style.top = (by + bh + 14) + "px";
     $("#mensaje").style.top = (by + bh + 22) + "px";
     L.suelo = Math.min(by + bh + 22 + $("#mensaje").offsetHeight + 120, Ht - 34);
     const rg = $("#regalo"); if (rg.parentNode === escena && !rg.dataset.vuela) { rg.style.left = (W - 64) / 2 + "px"; rg.style.top = (L.suelo - 64) + "px"; }
   }
   function crearFichas() {
-    for (let id = 0; id < N; id++) { const d = document.createElement("div"); d.className = "ficha" + (id === VACIA ? " vacia" : ""); d.dataset.id = id;
-      d.innerHTML = `<span class="n">${id + 1}</span>`; d.style.backgroundImage = `url(${FOTO})`; escena.appendChild(d); fichas[id] = d; } }
+    for (let id = 0; id < N; id++) { const d = document.createElement("div"); d.className = "ficha"; d.dataset.id = id; d.style.backgroundImage = `url(${FOTO})`; escena.appendChild(d); fichas[id] = d; } }
+  const destino = (id) => [L.bx + (id % COLUMNAS) * L.pw, L.by + Math.floor(id / COLUMNAS) * L.ph];
+  const poner = (d, x, y) => { d._x = x; d._y = y; d.style.transform = `translate3d(${x}px,${y}px,0)`; };
+  let z = 10;
   function colocarTodas() {
     medir(); if (estado.completo) { fichas.forEach((f) => f && f.remove()); return; }
     if (!fichas.length) crearFichas();
-    const { pw, ph, bw, bh, bx, by } = L;
-    fichas.forEach((d, id) => { Object.assign(d.style, { width: pw + "px", height: ph + "px", backgroundSize: `${bw}px ${bh}px`, backgroundPosition: `${-(id % COLUMNAS) * pw}px ${-Math.floor(id / COLUMNAS) * ph}px`, zIndex: 5 }); });
-    celdas.forEach((id, pos) => situar(id, pos, true));
+    const { pw, ph, bw, bh, tx, ty, tw, th } = L;
+    // orden de la pila al azar
+    const orden = [...Array(N).keys()].sort(() => Math.random() - .5);
+    orden.forEach((id) => { const d = fichas[id];
+      Object.assign(d.style, { width: pw + "px", height: ph + "px", backgroundSize: `${bw}px ${bh}px`, backgroundPosition: `${-(id % COLUMNAS) * pw}px ${-Math.floor(id / COLUMNAS) * ph}px` });
+      if (puestas.has(id)) { d.classList.add("puesta"); d.style.zIndex = 1; poner(d, ...destino(id)); return; }
+      if (!suelta[id]) suelta[id] = [Math.random(), Math.random()];
+      poner(d, tx + 4 + suelta[id][0] * (tw - pw - 8), ty + 4 + suelta[id][1] * (th - ph - 8)); d.style.zIndex = ++z; });
     progreso();
   }
-  function situar(id, pos, sinAnim) { const d = fichas[id], r = Math.floor(pos / COLUMNAS), c = pos % COLUMNAS;
-    if (sinAnim) d.style.transition = "none"; d.style.transform = `translate3d(${L.bx + c * L.pw}px,${L.by + r * L.ph}px,0)`; d.classList.toggle("ok", id === pos);
-    if (sinAnim) { void d.offsetWidth; d.style.transition = ""; } }
-  function tocar(id) {
-    if (estado.completo || id === VACIA) return; const p = celdas.indexOf(id), b = celdas.indexOf(VACIA);
-    const pr = Math.floor(p / COLUMNAS), pc = p % COLUMNAS, br = Math.floor(b / COLUMNAS), bc = b % COLUMNAS; let paso = 0;
-    if (pr === br) paso = pc < bc ? -1 : 1; else if (pc === bc) paso = pr < br ? -COLUMNAS : COLUMNAS; else { tono(220, 0, .08, .04, "triangle"); return; }
-    // desliza toda la fila/columna hasta el hueco
-    let h = b; while (h !== p) { const n = h + paso; celdas[h] = celdas[n]; situar(celdas[h], h); h = n; estado.movs++; }
-    celdas[p] = VACIA; situar(VACIA, p, true);
-    tono(700 + Math.random() * 80, 0, .05, .05, "triangle"); if (navigator.vibrate) navigator.vibrate(6);
-    guardar(); progreso();
-    if (celdas.every((x, i) => x === i)) { fichas[VACIA].classList.add("llena"); setTimeout(completar, 700); }
-  }
-  escena.addEventListener("pointerdown", (e) => { const f = e.target.closest(".ficha"); if (!f) return; e.preventDefault(); audio(); tocar(+f.dataset.id); });
-  // ayudas: ver la foto (mantener pulsado) y números
-  const mirar = $("#mirar"), on = (v) => { tablero.classList.toggle("mirar", v); tablero.style.zIndex = v ? 60 : ""; };
-  mirar.addEventListener("pointerdown", (e) => { e.preventDefault(); on(true); }); ["pointerup", "pointerleave", "pointercancel"].forEach((t) => mirar.addEventListener(t, () => on(false)));
-  $("#numeros").addEventListener("click", () => { escena.classList.toggle("conNumeros"); $("#numeros").classList.toggle("on"); });
+  // arrastrar
+  let activa = null, ox = 0, oy = 0;
+  const local = (e) => { const r = escena.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  escena.addEventListener("pointerdown", (e) => {
+    const d = e.target.closest(".ficha"); if (!d || d.classList.contains("puesta") || estado.completo) return;
+    e.preventDefault(); audio(); const [x, y] = local(e); activa = d; ox = x - d._x; oy = y - d._y;
+    d.classList.add("agarrada"); d.style.zIndex = ++z; escena.setPointerCapture(e.pointerId); });
+  escena.addEventListener("pointermove", (e) => { if (!activa) return; e.preventDefault(); const [x, y] = local(e);
+    poner(activa, Math.max(0, Math.min(L.W - L.pw, x - ox)), Math.max(0, Math.min(L.H - L.ph, y - oy))); });
+  const soltar = () => { if (!activa) return; const d = activa, id = +d.dataset.id; activa = null; d.classList.remove("agarrada");
+    const [dx, dy] = destino(id);
+    if (Math.hypot(d._x - dx, d._y - dy) < Math.max(L.pw, 8) * 0.5) {
+      d.classList.add("puesta"); d.style.zIndex = 1; requestAnimationFrame(() => poner(d, dx, dy)); setTimeout(() => d.classList.add("destello"), 100);
+      sonidoEncaje(); if (navigator.vibrate) navigator.vibrate(10);
+      puestas.add(id); estado.puestas = [...puestas]; guardar(); progreso();
+      if (puestas.size === N) setTimeout(completar, 450);
+    } else { suelta[id] = [(d._x - L.tx - 4) / Math.max(1, L.tw - L.pw - 8), (d._y - L.ty - 4) / Math.max(1, L.th - L.ph - 8)]; } };
+  escena.addEventListener("pointerup", soltar); escena.addEventListener("pointercancel", soltar);
 
   function progreso() {
-    const n = estado.completo ? N : celdas.filter((x, i) => x === i).length;
+    const n = estado.completo ? N : puestas.size;
     $("#barra").style.width = (n / N * 100) + "%";
-    $("#cuenta").textContent = `${n} / ${N} piezas en su sitio · ${estado.movs} movimientos`;
+    $("#cuenta").textContent = `${n} / ${N} piezas`;
   }
 
   /* ---------- sonido ---------- */
@@ -472,7 +476,7 @@ function iniciar() {
     }
   }
   function completar() {
-    estado.completo = true; guardar(); $("#ayudas").classList.add("fuera");
+    estado.completo = true; guardar(); $("#bandeja").classList.add("fuera");
     sonidoFinal(); if (navigator.vibrate) navigator.vibrate([20, 60, 20]);
     tablero.classList.add("completo"); chispas(34);
     $("#progreso").classList.add("fuera");
@@ -627,7 +631,7 @@ function iniciar() {
   const arrancar = () => {
     colocarTodas();
     if (estado.completo) {
-      tablero.classList.add("completo"); $("#progreso").classList.add("fuera"); $("#ayudas").classList.add("fuera");
+      tablero.classList.add("completo"); $("#progreso").classList.add("fuera"); $("#bandeja").classList.add("fuera");
       document.querySelectorAll("#mensaje .ch").forEach((c) => c.classList.add("on")); medir();
       if (estado.guardada) { $("#estuche").classList.add("ver", "lleno"); $("#mensaje .l2").classList.add("fuera"); }
       else { const rg = $("#regalo"); rg.style.display = "block"; rg.classList.add("esperando"); }
