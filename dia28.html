@@ -157,6 +157,7 @@ const PREGUNTAS = [
   { p: "¿Qué quieres que cambie en 2027?", nota: "Esta la vamos a apuntar juntos y pegarla en el refri, para leerla cada mañana 📝" },
   { p: "¿Qué te dolió este año y no me dijiste?", nota: "Esta es la que da un poquito de miedo… pero te prometo que no me voy a defender. Solo quiero escucharte y, si hace falta, pedirte perdón ❤️" },
 ];
+const WHATSAPP = "17138704644";   // el WhatsApp de Francis (sin + ni espacios)
 const FINAL = "Ya tengo tus tres cartas. Gracias por abrirme tu corazón… prometo cuidarlo mucho. Antes del 31 las hablamos juntos ❤️";
 /* ================================ */
 const $ = (s) => document.querySelector(s);
@@ -213,7 +214,7 @@ function confeti() { const cv = $("#confeti"), cx = cv.getContext("2d"); cv.widt
 async function terminar(animado) {
   $("#finalTx").textContent = FINAL; $("#final").classList.add("ver");
   const msg = "💌 Mis tres cartas antes del 31\n\n" + PREGUNTAS.map((x, i) => `${i + 1}. ${x.p}\n${E.resp[i] || ""}`).join("\n\n");
-  $("#enviar").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  $("#enviar").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
   if (animado) { confeti(); [784, 988, 1175, 1568].forEach((f, i) => tono(f, .6, .035, "sine", i * .09)); setTimeout(() => $("#final").scrollIntoView({ behavior: "smooth", block: "center" }), 300);
     await decir("¡Las tres cartas selladas! 🥹 Ahora mándaselas a Francis… él te va a contestar también ❤️", { c: "sonrojada", a: "baila" }); }
 }
