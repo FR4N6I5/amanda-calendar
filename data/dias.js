@@ -72,7 +72,8 @@ window.CALENDARIO = {
       carta: { titulo: "Siguiente fecha importante 📅", texto: "Ya no falta nada para ver a mi actriz favorita ❤️\n\nFrancis no sabe qué día será exactamente… pero tiene muchísimas ganas de vivir estas cosas con ustedes 3.\n\nFrancis", imagen: "assets/dia26-foto3.jpg", requiere: "amanda-dia26", campo: "fuegos" } },
     { dia: 27, tipo: "experiencia", titulo: "Día 27 🌍", texto: "Alma ha colgado un mapa de Europa en el castillo… y tiene 5 chinchetas para ti 📍", archivo: "dia27.html", boton: "Hacer mi vision board ✨",
       carta: { deseos: true, requiere: "amanda-dia27", titulo: "Vision board 2027 ✈️", texto: "Los 5 lugares de Europa a los que Amanda quiere ir en 2027:", cierre: "Apuntado, mi amor. Vamos a por ellos ❤️\n\nFrancis", imagen: "assets/dia27-europa.jpg" } },
-    { dia: 28, tipo: "foto",    titulo: "Un momento que no quiero olvidar", texto: "", archivo: "" },
+    { dia: 28, tipo: "experiencia", titulo: "Día 28 💌", texto: "Hay tres cartas esperándote… y esta vez la que escribe eres tú 💌", archivo: "dia28.html", boton: "Abrir las cartas 💌",
+      carta: { deseos: true, requiere: "amanda-dia28", titulo: "Tres cartas antes del 31 💌", texto: "Lo que Amanda me contestó:", cierre: "Gracias por abrirme tu corazón. Prometo cuidarlo mucho ❤️\n\nFrancis" } },
     { dia: 29, tipo: "plan",    titulo: "Cita sorpresa", texto: "Antes de que acabe el año, una cita más. Yo invito." },
     { dia: 30, tipo: "carta",   titulo: "Lo mejor de este año", texto: "Lo mejor de este año fue…\n\n(escríbelo tú)" },
     { dia: 31, tipo: "carta",   titulo: "El gran día", texto: "Último día del año y última puertita.\n\n31 días, 31 sorpresas… y todas para decirte lo mismo: te quiero.\n\nFeliz Año Nuevo, Amanda. Que el próximo también sea nuestro. ❤️" }

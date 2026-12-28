@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#efe7da">
+<title>Día 28 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* DÍA 28 — Tres cartas antes del 31 💌 · localStorage "amanda-dia28" {resp[], futuro[], final} */
+:root{--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--redonda:"Nunito",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad;--rubor2:#e57f9f;--tinta:#4b2f2a;--top:calc(env(safe-area-inset-top) + 56px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{min-height:100%;overscroll-behavior:none}
+body{font-family:var(--redonda);color:var(--tinta);background:#efe7da;background-image:radial-gradient(#d9c9ae55 1px,transparent 1px);background-size:16px 16px}
+header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:40}
+.volver{display:inline-flex;align-items:center;gap:7px;color:var(--tinta);background:#fffaf2e8;border:1px solid #e7cfb4;border-radius:999px;padding:7px 13px 7px 9px;font:700 12.5px var(--sans);text-decoration:none;box-shadow:0 4px 12px #0001}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:40;display:none;color:var(--tinta);background:#fffaf2e8;border:1px solid #e7cfb4;border-radius:999px;padding:8px 14px;font:700 12.5px var(--sans);cursor:pointer}
+main{max-width:620px;margin:0 auto;padding:var(--top) 12px calc(env(safe-area-inset-bottom) + 40px)}
+#zonaGlobo{position:sticky;top:calc(env(safe-area-inset-top) + 52px);z-index:30;display:flex;align-items:flex-end;gap:6px;margin:6px 0 12px;pointer-events:none}
+#alma{flex:none;width:72px;height:82px}
+#capi{position:relative;width:100%;height:100%;transform-origin:50% 100%}
+#capi svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px #0003)}
+#capi .resp{transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.015,.985)}}
+#capi.salta{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes salta{35%{transform:translateY(-20px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.07,.93)}}
+#capi.baila{animation:baila .5s ease-in-out 4 alternate}
+@keyframes baila{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-6px)}}
+.cara{display:none}
+#capi[data-cara="normal"] .c-normal,#capi[data-cara="feliz"] .c-feliz,#capi[data-cara="sorpresa"] .c-sorpresa,#capi[data-cara="sonrojada"] .c-sonrojada,#capi[data-cara="triste"] .c-triste,#capi[data-cara="picara"] .c-picara{display:inline}
+#capi[data-cara="sonrojada"] .mejillas ellipse{fill:#ef7f9c;opacity:1}
+.ojos-n{transform-box:fill-box;transform-origin:center;animation:parpadea 4.5s infinite}
+@keyframes parpadea{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.patas{transform-box:fill-box;transform-origin:50% 90%}
+#globo{position:relative;flex:1;min-height:64px;background:#fffdf8;border-radius:18px 18px 18px 6px;padding:12px 15px 11px;box-shadow:0 10px 26px #0002,0 0 0 1.5px #f1dfe4;font:700 15px/1.36 var(--redonda);opacity:0;transform:scale(.85) translateY(6px);transform-origin:0 100%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:auto}
+#globo.ver{opacity:1;transform:none}
+#globo .nombre{position:absolute;left:14px;top:-10px;background:var(--rubor2);color:#fff;font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px}
+#texto{white-space:pre-line}
+#texto .ch{opacity:0}#texto .ch.on{opacity:1}
+#sigue{position:absolute;right:12px;bottom:3px;font-size:11px;color:var(--rubor2);opacity:0}
+#sigue.ver{opacity:1;animation:bota 1s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(3px)}}
+h1{text-align:center;font:600 clamp(26px,4vh,34px) var(--fr);color:var(--vino);margin:4px 0 2px}
+.sub{text-align:center;font:700 22px var(--mano);color:#9c7a5a;margin-bottom:10px}
+/* las tres cartas */
+.intro{background:#fffdf8;border-radius:16px;padding:14px 16px;box-shadow:0 6px 16px #5a3e3614,0 0 0 1px #eadcc6;font:600 15px/1.45 var(--redonda);margin-bottom:14px}
+.intro b{color:var(--vino)}
+#cartas{display:grid;gap:16px}
+.carta{position:relative;perspective:1400px}
+.carta .cara{display:block}
+.sobre{position:relative;border-radius:14px;background:linear-gradient(160deg,#fff7ea,#f0dfc3);box-shadow:0 10px 24px #5a3e3633;padding:20px 18px 18px;cursor:pointer;overflow:hidden;transition:transform .3s}
+.sobre:active{transform:scale(.98)}
+.sobre::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(to bottom right,#0000 49.5%,#e2c9a3 50%,#0000 51%) left/50% 100% no-repeat,linear-gradient(to bottom left,#0000 49.5%,#e2c9a3 50%,#0000 51%) right/50% 100% no-repeat;opacity:.7}
+.sobre .n{font:800 11px var(--sans);letter-spacing:.25em;color:#b8893a}
+.sobre h2{font:600 clamp(21px,3vh,25px)/1.2 var(--fr);color:var(--vino);margin:8px 0 4px;padding-right:50px}
+.sobre .estado{font:700 13px var(--redonda);color:#9c7a5a}
+.sobre .lacre{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8324c,#8e0d22 60%,#5e0715);box-shadow:0 3px 6px #0005;display:grid;place-items:center;font-size:18px;opacity:0;transform:scale(2.2) rotate(-20deg);transition:.5s cubic-bezier(.3,1.7,.5,1)}
+.carta.sellada .lacre{opacity:1;transform:none}
+.carta.sellada .sobre{background:linear-gradient(160deg,#fbefe0,#ead3b1)}
+.carta.bloq .sobre{opacity:.55;cursor:default;filter:grayscale(.3)}
+.abierta{display:none;background:#fffdf8;border-radius:14px;box-shadow:0 14px 30px #5a3e3644,0 0 0 1px #eadcc6;padding:18px;margin-top:-6px;animation:abre .5s cubic-bezier(.3,1.3,.5,1)}
+@keyframes abre{from{transform:translateY(-14px) scaleY(.85);opacity:0}}
+.carta.leyendo .abierta{display:block}
+.abierta p.nota{font:700 20px/1.2 var(--mano);color:#9c7a5a;margin-bottom:10px}
+.abierta textarea{width:100%;min-height:150px;border:none;border-radius:10px;padding:12px 12px;font:700 21px/1.35 var(--mano);color:var(--tinta);resize:vertical;outline:none;-webkit-user-select:text;user-select:text;
+  background:repeating-linear-gradient(#fffdf8 0 27px,#ead9c2 27px 28px);background-attachment:local;line-height:28px;box-shadow:inset 0 0 0 1.5px #ead9c2}
+.abierta .fila{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.abierta .cuenta{font:700 12px var(--sans);color:#b8a58a}
+.leido{display:none;font:700 20px/1.3 var(--mano);color:var(--tinta);white-space:pre-wrap;margin-top:8px;border-top:1.5px dashed #e2c9a3;padding-top:8px}
+.carta.sellada .leido{display:block}
+.boton{display:inline-block;font:900 15.5px var(--redonda);color:#fff;background:linear-gradient(#e0566f,#b8243f);border:none;border-radius:16px;padding:13px 20px;cursor:pointer;box-shadow:0 4px 0 #861a2e,0 10px 20px #0003;text-decoration:none}
+.boton:disabled{opacity:.4;cursor:default}
+.boton.suave{background:#fffaf2;color:var(--tinta);box-shadow:0 4px 0 #d9bfa0,0 10px 20px #0002}
+.boton:active{transform:translateY(3px)}
+#final{display:none;text-align:center;background:#fffdf8;border-radius:18px;padding:20px 16px;margin-top:18px;box-shadow:0 14px 30px #5a3e3633,0 0 0 1.5px #e0bb6c;animation:abre .6s}
+#final.ver{display:block}
+#final h2{font:600 26px var(--fr);color:var(--vino)}
+#final p{font:700 21px/1.3 var(--mano);margin:8px 0 14px}
+#final .botones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#bloqueo{position:fixed;inset:0;z-index:80;display:none;place-items:center;text-align:center;background:#efe7da;font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--vino);display:inline-block;margin-top:16px;font:700 14px var(--sans)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:60}
+</style>
+</head><body>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+<button id="otraVez">↺ desde el principio</button>
+<main>
+  <div id="zonaGlobo"><div id="alma"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
+        
+        <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
+        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
+        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+        <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
+        <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
+        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
+        <!-- ojos y boca según la cara -->
+        <g class="cara c-normal c-sonrojada">
+          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
+        </g>
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- lacito -->
+        <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
+        <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
+        <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
+      </g>
+    </svg></div></div>
+    <div id="globo"><span class="nombre">Alma</span><div id="texto"></div><span id="sigue">toca ▾</span></div></div>
+  <h1>Tres cartas antes del 31</h1><div class="sub">para cerrar el año juntos 💌</div>
+  <div class="intro" id="intro"></div>
+  <div id="cartas"></div>
+  <section id="final"><h2>Gracias, mi amor 🥹</h2><p id="finalTx"></p>
+    <div class="botones"><a class="boton" id="enviar" target="_blank" rel="noopener">📩 Enviarle tus cartas a Francis</a></div></section>
+</main>
+<canvas id="confeti"></canvas>
+<div id="bloqueo"><div><div style="font-size:40px">💌</div><h2>Aún no, amor</h2><p>Estas cartas se abren el 28 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script>
+(() => {
+/* ======== ✏️ EDITAR AQUÍ ======== */
+const INTRO = "Antes de que se acabe el año, quiero hacerte <b>tres preguntas</b>. Contéstalas con calma y con toda la sinceridad del mundo… aquí no hay respuestas malas. Yo solo quiero escucharte ❤️";
+const PREGUNTAS = [
+  { p: "¿Qué te gustó que hiciera este año?", nota: "Cuéntamelo todo… y luego yo te contesto lo mismo a ti 😊" },
+  { p: "¿Qué quieres que cambie en 2027?", nota: "Esta la vamos a apuntar juntos y pegarla en el refri, para leerla cada mañana 📝" },
+  { p: "¿Qué te dolió este año y no me dijiste?", nota: "Esta es la que da un poquito de miedo… pero te prometo que no me voy a defender. Solo quiero escucharte y, si hace falta, pedirte perdón ❤️" },
+];
+const FINAL = "Ya tengo tus tres cartas. Gracias por abrirme tu corazón… prometo cuidarlo mucho. Antes del 31 las hablamos juntos ❤️";
+/* ================================ */
+const $ = (s) => document.querySelector(s);
+const CLAVE = "amanda-dia28", ABRE = Date.UTC(2026, 11, 28, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
+E.resp = E.resp || []; E.selladas = E.selladas || [];
+const guardar = () => { E.futuro = PREGUNTAS.map((x, i) => `${x.p}\n${E.resp[i] || ""}`); try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const capi = $("#capi"), globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue");
+let ac; const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume(); } catch (e) {} return ac; };
+addEventListener("pointerdown", audio, { capture: true });
+function tono(f = 660, d = .08, v = .03, tipo = "sine", t0 = 0) { const a = audio(); if (!a) return; try { const o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.value = f; const t = a.currentTime + t0;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02); } catch (e) {} }
+function papel() { const a = audio(); if (!a) return; try { const n = a.sampleRate * .3, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n) * .6;
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "bandpass"; f.frequency.value = 2400; g.gain.value = .3; s.connect(f).connect(g).connect(a.destination); s.start(); } catch (e) {} }
+const sello = () => { tono(110, .2, .07, "sine"); papel(); };
+function animar(a) { capi.classList.remove(a); void capi.offsetWidth; capi.classList.add(a); setTimeout(() => capi.classList.remove(a), 2200); }
+let tok = 0;
+async function decir(t, { c = "feliz", esperar = false, a } = {}) { const yo = ++tok; capi.dataset.cara = c; if (a) animar(a); globo.classList.add("ver"); sigue.classList.remove("ver");
+  texto.innerHTML = [...t].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join(""); const chs = texto.querySelectorAll(".ch");
+  for (let i = 0; i < chs.length; i++) { if (yo !== tok) return; chs[i].classList.add("on"); if (i % 3 === 0) tono(560 + Math.random() * 120, .03, .012); await espera(16); }
+  if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = () => { document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); } }
+
+$("#intro").innerHTML = INTRO;
+const esc = (t) => (t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function pintar() {
+  const C = $("#cartas"); C.innerHTML = PREGUNTAS.map((x, i) => {
+    const sel = E.selladas.includes(i), bloq = !sel && i > 0 && !E.selladas.includes(i - 1);
+    return `<div class="carta${sel ? " sellada" : ""}${bloq ? " bloq" : ""}" data-i="${i}">
+      <div class="sobre"><div class="n">CARTA ${i + 1} DE 3</div><h2>${x.p}</h2><div class="estado">${sel ? "Sellada ❤️ (toca para releerla o cambiarla)" : bloq ? "🔒 Primero abre la carta anterior" : "Toca para abrirla ✉️"}</div><div class="lacre">❤️</div>
+        <div class="leido">${esc(E.resp[i])}</div></div>
+      <div class="abierta"><p class="nota">${x.nota}</p><textarea maxlength="1500" placeholder="Escribe aquí…">${esc(E.resp[i])}</textarea>
+        <div class="fila"><span class="cuenta"></span><button class="boton sellar">${sel ? "Guardar cambios ❤️" : "Sellar la carta ❤️"}</button></div></div></div>`; }).join("");
+  C.querySelectorAll(".carta").forEach((el) => { const i = +el.dataset.i, ta = el.querySelector("textarea"), bt = el.querySelector(".sellar"), cu = el.querySelector(".cuenta");
+    const upd = () => { const n = ta.value.trim().length; bt.disabled = n < 2; cu.textContent = n ? n + " caracteres" : ""; }; upd();
+    ta.addEventListener("input", () => { upd(); E.resp[i] = ta.value; guardar(); });
+    el.querySelector(".sobre").addEventListener("click", () => { if (el.classList.contains("bloq")) { tono(220, .1, .03, "triangle"); decir("Una a una, princesa… primero la anterior 😊", { c: "picara" }); return; }
+      const ya = el.classList.contains("leyendo"); C.querySelectorAll(".carta").forEach((x) => x.classList.remove("leyendo")); if (ya) return;
+      el.classList.add("leyendo"); papel(); setTimeout(() => { ta.focus({ preventScroll: true }); el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 200);
+      decir(["Tómate tu tiempo… 💭", "Esta me gusta mucho 📝", "Con calma, amor… aquí estoy contigo 🤍"][i], { c: i === 2 ? "sonrojada" : "feliz" }); });
+    bt.addEventListener("click", async () => { E.resp[i] = ta.value.trim(); if (!E.selladas.includes(i)) E.selladas.push(i); guardar(); sello(); if (navigator.vibrate) navigator.vibrate(15);
+      const nueva = E.selladas.length; pintar(); animar("salta");
+      if (E.selladas.length === PREGUNTAS.length) { E.final = true; guardar(); terminar(true); }
+      else decir(["¡Primera carta sellada! 💌 Vamos con la segunda…", "¡Dos de tres! 🥹 Queda la última… la más valiente", ""][nueva - 1] || "¡Guardada! ❤️", { a: "salta" }); });
+  });
+}
+function confeti() { const cv = $("#confeti"), cx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight; const C = ["#e992ad", "#8e0d22", "#e0bb6c", "#fff4e0", "#c8324c"];
+  const P = Array.from({ length: 110 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .5, vx: (Math.random() - .5) * 15, vy: -6 - Math.random() * 12, r: 5 + Math.random() * 7, c: C[(Math.random() * C.length) | 0], a: Math.random() * 6, va: (Math.random() - .5) * .3, k: Math.random() }));
+  let t = 0; (function f() { cx.clearRect(0, 0, cv.width, cv.height); P.forEach((p) => { p.vy += .3; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c;
+    if (p.k < .4) { cx.font = `${p.r * 2.4}px serif`; cx.fillText(p.k < .2 ? "💌" : "❤", -p.r, p.r); } else cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore(); });
+    if (++t < 200) requestAnimationFrame(f); else cx.clearRect(0, 0, cv.width, cv.height); })(); }
+async function terminar(animado) {
+  $("#finalTx").textContent = FINAL; $("#final").classList.add("ver");
+  const msg = "💌 Mis tres cartas antes del 31\n\n" + PREGUNTAS.map((x, i) => `${i + 1}. ${x.p}\n${E.resp[i] || ""}`).join("\n\n");
+  $("#enviar").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  if (animado) { confeti(); [784, 988, 1175, 1568].forEach((f, i) => tono(f, .6, .035, "sine", i * .09)); setTimeout(() => $("#final").scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+    await decir("¡Las tres cartas selladas! 🥹 Ahora mándaselas a Francis… él te va a contestar también ❤️", { c: "sonrojada", a: "baila" }); }
+}
+$("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+(async () => {
+  pintar(); $("#otraVez").style.display = "block";
+  if (E.final) { terminar(false); decir("Tus tres cartas están guardaditas aquí 💌 Puedes releerlas o cambiarlas cuando quieras", { a: "salta" }); return; }
+  await decir("¡Hola, Amanda! 💌 Francis me dio tres cartas para ti… y hoy te toca contestarlas a ti", { a: "salta", esperar: true });
+  decir("Ábrelas una a una, escribe con calma… y cuando termines, se las mandas ❤️", { c: "sonrojada" });
+})();
+})();
+</script>
+</body>
+</html>
