@@ -122,6 +122,7 @@ section,.preg,#carta,#sobre{scroll-margin-top:8px}
 .prueba .foto{display:none;margin-top:10px;background:#fff;padding:8px 8px 10px;box-shadow:0 4px 12px #0002;transform:rotate(-1.5deg)}
 .prueba.vista .foto{display:block;animation:abre .5s}
 .prueba .foto img{width:100%;max-height:52vh;object-fit:cover;display:block}
+.prueba .foto img.doc{max-height:none;object-fit:contain}
 .prueba .foto span{display:block;text-align:center;font:700 19px var(--mano);color:#7a5a4a;margin-top:6px}
 .prueba:not(.vista){min-height:92px}
 /* interrogatorio */
@@ -273,7 +274,7 @@ const PRUEBAS = [
   { t: "Por convertir hasta los planes más sencillos en sus favoritos.", img: "assets/dia29-pruebaB.jpg", pie: "Una cena cualquiera… contigo 🍷", alma: "Una cena cualquiera y el pobre ya no quiere cenar con nadie más. Caso grave, gravísimo 🍷" },
   { t: "Por ser la mejor cocinera del mundo mundial.", img: "assets/dia29-pruebaC.jpg", pie: "Obra maestra de la acusada 🍝", alma: "La víctima extraña mucho tus comidas 🥺🍝" },
   { t: "Por ser la mujer más fuerte y sexy del mundo.", img: "assets/dia29-pruebaD.jpg", pie: "Puñetazo de la acusada 🥊", alma: "La víctima te tiene un poquito de miedo cuando te molestas 😅🥊" },
-  { t: "Por hacer que la extrañe incluso cuando acaban de despedirse.", img: "assets/d11/final.jpg", pie: "Ya te extraño 🥺", alma: "Se acaban de despedir y él ya está preguntando “¿llegaste bien?”. Todo por tu culpa 🙄" },
+  { t: "Por ser su persona favorita en el mundo y hacerle sentir que el tiempo no ha pasado… y va volando.", img: "assets/dia29-pruebaE.jpg", doc: true, pie: "Registro oficial de videollamadas 📞", alma: "Más de 8 horas de videollamadas… y a la víctima le parecieron 5 minutos. Caso gravísimo ⏳" },
 ];
 const PREGUNTAS = [
   { p: "¿Cómo se declara la acusada?", ops: ["Culpable 🔨", "Culpabilísima 😌", "Inocente"], huye: 2, alma: ["Anotado: culpable. ¡Qué sinceridad! 😆", "¡Culpabilísima! Esa palabra ni existe, pero el tribunal la acepta 😂"] },
@@ -284,7 +285,7 @@ const CARTA = `Querida acusada:
 
 Hoy te juzgaron por enamorarme, y tengo que confesarlo: todas las pruebas eran ciertas.
 
-Me miras como si no hubiera nadie más. Conviertes en mis favoritos hasta los planes más simples. Cocinas como nadie en el mundo mundial (y extraño muchísimo tus comidas). Eres la mujer más fuerte y sexy del mundo (aunque me das un poquito de miedo cuando te molestas)… y te extraño incluso cuando acabamos de despedirnos.
+Me miras como si no hubiera nadie más. Conviertes en mis favoritos hasta los planes más simples. Cocinas como nadie en el mundo mundial (y extraño muchísimo tus comidas). Eres la mujer más fuerte y sexy del mundo (aunque me das un poquito de miedo cuando te molestas)… y contigo el tiempo se me pasa volando, porque eres mi persona favorita en el mundo.
 
 Y aunque hoy te hayan declarado culpable, quiero que sepas que yo no pienso retirar la denuncia. Porque si lo que me hiciste es un delito, entonces espero que lo sigas cometiendo toda la vida.`;
 const FIRMA = "Firmado: La víctima más feliz del mundo ❤️";
@@ -322,7 +323,7 @@ $("#abrirExp").onclick = async () => { papel(); abrirPanel(); E.fase = Math.max(
 
 /* 2 · las pruebas */
 const tarjeta = (p, i, abierta) => `<div class="prueba${abierta ? " vista" : ""}" data-i="${i}"><p class="l">PRUEBA ${"ABCDE"[i]}</p><h3>${p.t}</h3>
-    <div class="foto"><img src="${p.img}" alt=""><span>${p.pie}</span></div><div class="tapa"><b>CONFIDENCIAL</b>${E.todas ? " toca para abrir" : ""}</div></div>`;
+    <div class="foto"><img src="${p.img}" alt=""${p.doc ? ' class="doc"' : ""}><span>${p.pie}</span></div><div class="tapa"><b>CONFIDENCIAL</b>${E.todas ? " toca para abrir" : ""}</div></div>`;
 async function mostrar(i) {
   const ya = E.vistas.includes(i); E.paso = i; guardar();
   $("#pruebas").innerHTML = tarjeta(PRUEBAS[i], i, ya); $("#sigPrueba").classList.add("oculto"); $("#aInterrogar").parentElement.classList.add("oculto");
