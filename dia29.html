@@ -57,17 +57,22 @@ h1{text-align:center;font:600 clamp(26px,4vh,34px) var(--fr);color:var(--vino);m
 /* sala del tribunal: ocupa toda la pantalla */
 :root{--esc:55dvh;--a:min(calc(var(--esc) * .44),45vw,250px)}
 @supports not (height:1dvh){:root{--esc:55vh}}
-#sala{position:fixed;inset:0;z-index:1;background:linear-gradient(to top,#6b6866 0 calc(min(var(--esc) - 104px,90vw) * .311),#0000 0),linear-gradient(#5e3118 0 calc(100% - var(--esc) + 2px),#0000 0),repeating-linear-gradient(90deg,#8b4a26 0 14px,#93532c 14px 111px,#8b4a26 111px 125px)}
-#escenario{position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:min(calc(var(--esc) - 104px),100vw * .9);aspect-ratio:10/9}
-#escenario .capa{position:absolute;inset:0;width:100%;height:100%}
+#sala{position:fixed;inset:0;z-index:1;background:#2a1a12}
+#sala::before{content:"";position:absolute;left:-40px;right:-40px;bottom:-40px;height:calc(var(--esc) + 40px);background:url(assets/dia29-sala.jpg) center/cover;filter:blur(16px) brightness(.75)}
+#escenario{position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:min(var(--esc),100vw * .9);aspect-ratio:892/692;box-shadow:0 0 40px #0008}
+@media (max-width:600px){#escenario{transform:translateX(-45.5%)}}
+#escenario .capa{position:absolute;inset:0;width:100%;height:100%;display:block}
 #escenario .frente{z-index:3;pointer-events:none}
-#sala #alma{position:absolute;left:74%;bottom:40%;width:33%;height:38%;transform:translateX(-50%);z-index:2}
-#amanda{position:absolute;left:22%;bottom:24%;width:31%;height:36%;transform:translateX(-50%);transform-origin:50% 100%;z-index:2}
+#sala #alma{position:absolute;left:75.4%;bottom:49.4%;width:28%;height:41%;transform:translateX(-50%);z-index:2}
+#amanda{position:absolute;left:18.6%;bottom:42.5%;width:28%;height:41%;transform:translateX(-50%);transform-origin:50% 100%;z-index:2}
+.placa{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;font:800 clamp(8px,1.4vh,13px) var(--sans);letter-spacing:.2em;color:#f3d58f;background:#3a1c0ce6;border:1.5px solid #e0bb6c;border-radius:5px;padding:3px 8px;box-shadow:0 3px 8px #0006;white-space:nowrap}
+.placa small{font-family:"Caveat",cursive;font-weight:700;letter-spacing:.02em;font-size:clamp(13px,2vh,19px);color:#fde6ec;line-height:1}
+#pJueza{left:65.5%;top:53.5%}#pAcusada{left:18.6%;top:68%}
 #amanda svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 6px #0006)}
 #amanda .resp{transform-origin:50% 100%;animation:respira 3.6s ease-in-out infinite}
 #amanda.salta{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
 .ojosA{transform-box:fill-box;transform-origin:center;animation:parpadea 5.2s infinite 1s}
-#sala #globo{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),760px);top:calc(100% - var(--esc) + 10px);z-index:5;min-height:0}
+#sala #globo{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),760px);top:calc(100% - var(--esc) + 8px);z-index:5;min-height:0}
 #sala #globo{transform:translateX(-50%) scale(.9)}#sala #globo.ver{transform:translateX(-50%)}
 #capi svg{filter:drop-shadow(0 6px 6px #0006)}
 main#panel{position:fixed;left:0;right:0;top:0;bottom:var(--esc);z-index:20;max-width:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 58px) max(12px,calc(50% - 320px)) 26px;background:#2a1a12;box-shadow:0 8px 24px #000a;
@@ -136,22 +141,7 @@ h1{color:#f3d58f;text-shadow:0 2px 12px #000a}.sub{color:#e7cfa8;text-shadow:0 2
 </head><body>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
 <button id="otraVez">↺ desde el principio</button>
-<div id="sala"><div id="escenario"><svg class="capa" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMax meet">
-<defs><radialGradient id="luz"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
-<linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5856"/><stop offset="1" stop-color="#7b7876"/></linearGradient>
-<path id="arco" d="M655 190 A85 85 0 0 1 825 190"/></defs>
-<rect width="1000" height="620" fill="#8b4a26"/><rect x="14" y="48" width="97" height="250" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="14" y="352" width="97" height="240" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="139" y="48" width="97" height="250" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="139" y="352" width="97" height="240" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="264" y="48" width="97" height="250" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="264" y="352" width="97" height="240" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="389" y="48" width="97" height="250" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="389" y="352" width="97" height="240" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="514" y="48" width="97" height="250" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="514" y="352" width="97" height="240" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="639" y="48" width="97" height="250" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="639" y="352" width="97" height="240" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="764" y="48" width="97" height="250" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="764" y="352" width="97" height="240" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="889" y="48" width="97" height="250" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/><rect x="889" y="352" width="97" height="240" rx="5" fill="#93532c" stroke="#6b381b" stroke-width="3"/>
-<rect y="0" width="1000" height="30" fill="#5e3118"/><rect y="318" width="1000" height="18" fill="#6b381b"/><rect y="604" width="1000" height="18" fill="#4f2914"/>
-<circle cx="150" cy="120" r="80" fill="url(#luz)"/><rect x="146" y="122" width="8" height="26" fill="#6b4a1e"/><path d="M126 96 L174 96 L167 124 L133 124Z" fill="#fbe7b8" stroke="#d9b56a" stroke-width="2"/><circle cx="420" cy="120" r="80" fill="url(#luz)"/><rect x="416" y="122" width="8" height="26" fill="#6b4a1e"/><path d="M396 96 L444 96 L437 124 L403 124Z" fill="#fbe7b8" stroke="#d9b56a" stroke-width="2"/>
-<rect x="905" y="40" width="64" height="360" fill="#7a1626" stroke="#e0bb6c" stroke-width="3"/><path d="M905 400 L937 430 L969 400" fill="#7a1626" stroke="#e0bb6c" stroke-width="3"/><path d="M937 120 l-14 -13 a9 9 0 0 1 14 -9 a9 9 0 0 1 14 9Z" fill="#e0bb6c"/><rect x="934" y="10" width="6" height="32" fill="#c99a35"/><circle cx="937" cy="10" r="8" fill="#e0bb6c"/>
-<circle cx="740" cy="190" r="104" fill="#e0bb6c"/><circle cx="740" cy="190" r="94" fill="#7a1626"/><circle cx="740" cy="190" r="66" fill="none" stroke="#e0bb6c" stroke-width="2"/>
-<text font-family="Georgia,serif" font-size="19" font-weight="700" fill="#f3d58f" letter-spacing="3"><textPath href="#arco" startOffset="50%" text-anchor="middle">TRIBUNAL DEL AMOR</textPath></text>
-<g stroke="#f3d58f" stroke-width="4" fill="none" stroke-linecap="round"><path d="M740 150 V235 M712 235 H768 M700 165 H780"/><path d="M700 165 L684 200 H716Z M780 165 L764 200 H796Z" fill="#f3d58f33"/></g>
-<path d="M740 150 l-10 -9 a6.5 6.5 0 0 1 10 -7 a6.5 6.5 0 0 1 10 7Z" fill="#f58fab"/>
-<rect x="0" y="620" width="1000" height="280" fill="url(#suelo)"/><path d="M0 620 L-300.0 900" stroke="#5c5957" stroke-width="2"/><path d="M100 620 L-140.0 900" stroke="#5c5957" stroke-width="2"/><path d="M200 620 L20.0 900" stroke="#5c5957" stroke-width="2"/><path d="M300 620 L180.0 900" stroke="#5c5957" stroke-width="2"/><path d="M400 620 L340.0 900" stroke="#5c5957" stroke-width="2"/><path d="M500 620 L500.0 900" stroke="#5c5957" stroke-width="2"/><path d="M600 620 L660.0 900" stroke="#5c5957" stroke-width="2"/><path d="M700 620 L820.0 900" stroke="#5c5957" stroke-width="2"/><path d="M800 620 L980.0 900" stroke="#5c5957" stroke-width="2"/><path d="M900 620 L1140.0 900" stroke="#5c5957" stroke-width="2"/><path d="M1000 620 L1300.0 900" stroke="#5c5957" stroke-width="2"/><path d="M0 660 H1000" stroke="#5c5957" stroke-width="2"/><path d="M0 720 H1000" stroke="#5c5957" stroke-width="2"/><path d="M0 800 H1000" stroke="#5c5957" stroke-width="2"/>
-<rect x="520" y="300" width="470" height="330" fill="#5a2d16"/><rect x="520" y="300" width="470" height="12" fill="#43200f"/>
-<rect x="672" y="300" width="136" height="230" rx="34" fill="#7a2020"/><rect x="690" y="318" width="100" height="190" rx="24" fill="#8e2a2a"/>
-</svg><div id="alma"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
+<div id="sala"><div id="escenario"><img class="capa" src="assets/dia29-sala.jpg" alt=""><div id="alma"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
       <g class="resp">
         <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
         <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
@@ -236,24 +226,7 @@ h1{color:#f3d58f;text-shadow:0 2px 12px #000a}.sub{color:#e7cfa8;text-shadow:0 2
         <path d="M37.5 8.6 l1 -1" stroke="#fff" stroke-width=".6"/>
       </g>
     </svg></div>
-<svg class="capa frente" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMax meet">
-<ellipse cx="750" cy="890" rx="270" ry="16" fill="#0004"/><ellipse cx="220" cy="890" rx="200" ry="14" fill="#0004"/>
-<rect x="496" y="830" width="500" height="70" fill="#6b381b"/><rect x="496" y="830" width="500" height="10" fill="#8a4a26"/>
-<rect x="520" y="478" width="460" height="356" fill="#9d5b31"/>
-<rect x="545" y="512" width="190" height="300" rx="6" fill="#a8653a" stroke="#7a4020" stroke-width="4"/><rect x="765" y="512" width="190" height="300" rx="6" fill="#a8653a" stroke="#7a4020" stroke-width="4"/>
-<rect x="505" y="452" width="490" height="34" rx="8" fill="#7a4020"/><rect x="505" y="452" width="490" height="10" rx="5" fill="#b07040"/>
-<rect x="640" y="566" width="200" height="60" rx="6" fill="#3a1c0c" stroke="#e0bb6c" stroke-width="3"/>
-<text x="740" y="604" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="22" letter-spacing="4" fill="#f3d58f">JUEZA ALMA</text>
-<rect x="560" y="436" width="90" height="16" rx="3" fill="#fffaf0" transform="rotate(-4 605 444)"/><rect x="566" y="430" width="90" height="16" rx="3" fill="#f4ecdd" transform="rotate(3 610 438)"/>
-<rect x="880" y="438" width="64" height="16" rx="5" fill="#6b381b"/>
-<path d="M905 452 V400 Q905 380 880 372" stroke="#333" stroke-width="5" fill="none"/><ellipse cx="876" cy="370" rx="9" ry="12" fill="#222" transform="rotate(-30 876 370)"/>
-<rect x="40" y="652" width="360" height="236" fill="#9d5b31"/><rect x="62" y="680" width="316" height="190" rx="6" fill="#a8653a" stroke="#7a4020" stroke-width="4"/>
-<rect x="25" y="628" width="390" height="32" rx="8" fill="#7a4020"/><rect x="25" y="628" width="390" height="10" rx="5" fill="#b07040"/>
-<rect x="105" y="706" width="230" height="100" rx="6" fill="#3a1c0c" stroke="#e0bb6c" stroke-width="3"/>
-<text x="220" y="746" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="24" letter-spacing="4" fill="#f3d58f">ACUSADA</text>
-<text x="220" y="788" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="34" fill="#fde6ec">Amanda</text>
-<rect x="345" y="588" width="26" height="40" rx="4" fill="#cfe8f5" opacity=".75" stroke="#fff" stroke-width="2"/><rect x="348" y="604" width="20" height="21" rx="2" fill="#9fd0ea" opacity=".7"/>
-</svg></div><div id="globo"><span class="nombre">Jueza Alma</span><div id="texto"></div><span id="sigue">▼</span></div>
+<img class="capa frente" src="assets/dia29-frente.png" alt=""><div class="placa" id="pJueza">JUEZA ALMA</div><div class="placa" id="pAcusada">ACUSADA<small>Amanda</small></div></div><div id="globo"><span class="nombre">Jueza Alma</span><div id="texto"></div><span id="sigue">▼</span></div>
   </div>
 <main id="panel">
 <h1>El juicio</h1><p class="sub">culpable de enamorarme ⚖️</p>
