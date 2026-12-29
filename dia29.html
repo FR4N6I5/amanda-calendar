@@ -246,7 +246,8 @@ h1{color:#f3d58f;text-shadow:0 2px 12px #000a}.sub{color:#e7cfa8;text-shadow:0 2
 <div id="abajo"><button class="boton oro" id="abrirExp">📂 Abrir expediente</button></div>
 <main id="panel">
 <section id="s-pruebas" class="oculto"><div class="carpeta"><div id="pruebas"></div></div>
-    <div class="centro"><button class="boton" id="aInterrogar" disabled>🎙️ Pasar al interrogatorio</button></div></section>
+    <div class="centro"><button class="boton oro oculto" id="sigPrueba">Siguiente prueba ➡️</button></div>
+    <div class="centro oculto"><button class="boton" id="aInterrogar">🎙️ Pasar al interrogatorio</button></div></section>
 
   <section id="s-preg" class="oculto"><div class="doc"><p class="tit">INTERROGATORIO A LA ACUSADA</p><div id="pregs"></div></div></section>
 
@@ -268,8 +269,8 @@ h1{color:#f3d58f;text-shadow:0 2px 12px #000a}.sub{color:#e7cfa8;text-shadow:0 2
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
 const PRUEBAS = [
-  { t: "Por mirarlo como si fuera la única persona en la habitación.", img: "assets/d19/f5.jpg", pie: "Prueba irrefutable 👀", alma: "Objeción… no, no hay objeción. Esa mirada te delata 👀" },
-  { t: "Por convertir hasta los planes más sencillos en sus favoritos.", img: "assets/d19/f2.jpg", pie: "Una cena cualquiera… contigo 🍷", alma: "Una cena cualquiera y el pobre ya no quiere cenar con nadie más. Caso grave, gravísimo 🍷" },
+  { t: "Por mirarlo como si fuera la única persona en la habitación.", img: "assets/dia29-pruebaA.jpg", pie: "Prueba irrefutable 👀", alma: "Objeción… no, no hay objeción. Esa mirada te delata 👀" },
+  { t: "Por convertir hasta los planes más sencillos en sus favoritos.", img: "assets/dia29-pruebaB.jpg", pie: "Una cena cualquiera… contigo 🍷", alma: "Una cena cualquiera y el pobre ya no quiere cenar con nadie más. Caso grave, gravísimo 🍷" },
   { t: "Por colarse en todos sus planes de futuro sin pedir permiso.", img: "assets/dia18-foto.jpg", pie: "Mirando lo que viene 🏙️", alma: "Ahora la víctima anda pensando en viajes, casas y nombres de perritos… y todo es culpa tuya 🏡" },
   { t: "Por convertir días normales en días especiales.", img: "assets/dia21-portada.jpg", pie: "Un muñeco de nieve cualquiera ⛄", alma: "Era un día normal con un muñeco de nieve… hasta que llegaste tú. Muy sospechoso ⛄" },
   { t: "Por hacer que la extrañe incluso cuando acaban de despedirse.", img: "assets/d11/final.jpg", pie: "Ya te extraño 🥺", alma: "Se acaban de despedir y él ya está preguntando “¿llegaste bien?”. Todo por tu culpa 🙄" },
@@ -317,18 +318,29 @@ const ver = (id) => { $(id).classList.remove("oculto"); setTimeout(() => $(id).s
 /* 1 · la acusación */
 const abrirPanel = () => { $("#abajo").classList.remove("ver"); $("#panel").classList.add("abierto"); };
 $("#abrirExp").onclick = async () => { papel(); abrirPanel(); E.fase = Math.max(E.fase || 0, 1); guardar(); pintarPruebas(); ver("#s-pruebas");
-  decir("Se presentan cinco pruebas. Toca cada una para descubrirla… y prepárate, porque son contundentes 🧐", { c: "normal" }); };
+   };
 
 /* 2 · las pruebas */
-function pintarPruebas() {
-  $("#pruebas").innerHTML = PRUEBAS.map((p, i) => `<div class="prueba${E.vistas.includes(i) ? " vista" : ""}" data-i="${i}"><p class="l">PRUEBA ${"ABCDE"[i]}</p><h3>${p.t}</h3>
-    <div class="foto"><img src="${p.img}" alt="" loading="lazy"><span>${p.pie}</span></div><div class="tapa"><b>CONFIDENCIAL</b> toca para abrir</div></div>`).join("");
-  $("#pruebas").querySelectorAll(".prueba").forEach((el) => el.onclick = async () => { const i = +el.dataset.i; if (el.classList.contains("vista")) return;
-    el.classList.add("vista"); papel(); E.vistas.push(i); guardar(); revisar();
-    await decir(PRUEBAS[i].alma, { c: i % 2 ? "picara" : "sorpresa", a: "salta" });
-    if (E.vistas.length === PRUEBAS.length) { await espera(900); decir("Las pruebas son abrumadoras. Que pase la acusada al estrado… o sea, tú 🎙️", { c: "normal" }); } });
-  revisar(); }
-const revisar = () => { $("#aInterrogar").disabled = E.vistas.length < PRUEBAS.length; };
+const tarjeta = (p, i, abierta) => `<div class="prueba${abierta ? " vista" : ""}" data-i="${i}"><p class="l">PRUEBA ${"ABCDE"[i]}</p><h3>${p.t}</h3>
+    <div class="foto"><img src="${p.img}" alt=""><span>${p.pie}</span></div><div class="tapa"><b>CONFIDENCIAL</b>${E.todas ? " toca para abrir" : ""}</div></div>`;
+async function mostrar(i) {
+  const ya = E.vistas.includes(i); E.paso = i; guardar();
+  $("#pruebas").innerHTML = tarjeta(PRUEBAS[i], i, ya); $("#sigPrueba").classList.add("oculto"); $("#aInterrogar").parentElement.classList.add("oculto");
+  $("#pruebas").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!ya) { await espera(700); $("#pruebas .prueba").classList.add("vista"); papel(); E.vistas.push(i); guardar();
+    decir(PRUEBAS[i].alma, { c: i % 2 ? "picara" : "sorpresa", a: "salta" }); await espera(900); }
+  const b = $("#sigPrueba"); b.textContent = i < PRUEBAS.length - 1 ? `Siguiente prueba ➡️` : "📂 Ver todas las pruebas juntas"; b.classList.remove("oculto"); }
+function todas() {
+  E.todas = true; guardar(); $("#sigPrueba").classList.add("oculto");
+  $("#pruebas").innerHTML = PRUEBAS.map((p, i) => tarjeta(p, i, true)).join("");
+  $("#pruebas").querySelectorAll(".prueba").forEach((el) => el.onclick = () => { el.classList.toggle("vista"); papel(); });
+  $("#aInterrogar").parentElement.classList.remove("oculto"); $("#aInterrogar").disabled = false;
+  $("#pruebas").scrollIntoView({ behavior: "smooth", block: "start" }); }
+$("#sigPrueba").onclick = async () => { tono(700, .08, .03); const i = E.paso || 0;
+  if (i < PRUEBAS.length - 1) mostrar(i + 1);
+  else { todas(); await decir("Aquí tienes todas las pruebas juntas. Si quieres, tócalas para cerrarlas 📁", { c: "normal", esperar: true });
+    decir("Las pruebas son abrumadoras… Cuando quieras, pasa al estrado 🎙️", { c: "picara" }); } };
+function pintarPruebas() { if (E.todas) todas(); else mostrar(E.vistas.length ? Math.min(E.vistas.length - 1, PRUEBAS.length - 1) : 0); }
 $("#aInterrogar").onclick = () => { E.fase = Math.max(E.fase, 2); guardar(); $("#aInterrogar").parentElement.classList.add("oculto"); pintarPregs(); ver("#s-preg"); preguntar(0); };
 
 /* 3 · el interrogatorio */
@@ -388,7 +400,7 @@ function confeti() { const cv = $("#confeti"), x = cv.getContext("2d"); cv.width
   ];
   for (const [t, c] of L) { await decir(t, { c, esperar: true }); }
   await decir("Cuando esté lista, abra el expediente 📂", { c: "normal" });
-  $("#abajo").classList.add("ver"); tono(660, .1, .03); tono(990, .14, .03, "sine", .1);
+  if (!$("#panel").classList.contains("abierto")) $("#abajo").classList.add("ver"); tono(660, .1, .03); tono(990, .14, .03, "sine", .1);
 })();
 })();
 </script>
