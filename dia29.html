@@ -301,18 +301,18 @@ const PRUEBAS = [
   { t: "Por convertir hasta los planes más sencillos en sus favoritos.", img: "assets/dia29-pruebaB.jpg", pie: "Una cena cualquiera… contigo 🍷", alma: "Una cena cualquiera y el pobre ya no quiere cenar con nadie más. Caso grave, gravísimo 🍷" },
   { t: "Por ser la mejor cocinera del mundo mundial.", img: "assets/dia29-pruebaC.jpg", pie: "Obra maestra de la acusada 🍝", alma: "La víctima extraña mucho tus comidas 🥺🍝" },
   { t: "Por ser la mujer más fuerte y sexy del mundo.", img: "assets/dia29-pruebaD.jpg", pie: "Puñetazo de la acusada 🥊", alma: "La víctima te tiene un poquito de miedo cuando te molestas 😅🥊" },
-  { t: "Por ser su persona favorita en el mundo y hacerle sentir que el tiempo no ha pasado… y va volando.", img: "assets/dia29-pruebaE.jpg", doc: true, pie: "Registro oficial de videollamadas 📞", alma: "Más de 8 horas de videollamadas… y a la víctima le parecieron 5 minutos. Caso gravísimo ⏳" },
+  { t: "Por ser su persona favorita en el mundo y hacerle sentir que el tiempo no ha pasado… y va volando.", img: "assets/dia29-pruebaE.jpg", doc: true, pie: "Registro oficial de videollamadas 📞", alma: "Más de 8 horas en los últimos 4 días… y a la víctima le parecieron 5 minutos. Caso gravísimo ⏳" },
 ];
 const PREGUNTAS = [
   { p: "¿Cómo se declara la acusada?", ops: ["Culpable", "Culpabilísima", "Inocente"], huye: [0, 2], alma: ["", "¡Culpabilísima! Esa palabra ni existe… pero el tribunal la acepta 😂", ""] },
   { p: "¿Lo enamoró a propósito desde el principio?", ops: ["Sí, desde el primer día 😌", "Fue sin querer… 🙈", "Me acojo a mi derecho a no responder 🤐"], alma: ["Que conste en acta: premeditado desde el día uno 📝", "¿Sin querer? El tribunal no se lo cree ni un poquito 🤭", "Ese silencio lo dice todo 😂"] },
   { p: "¿Qué sentencia cree que merece?", ops: ["Culpable, pero merezco una oportunidad.", "Culpable, condenada a quererlo para siempre.", "Culpable, y no acepto apelaciones."], alma: ["Una oportunidad… el tribunal lo pensará 🙏", "Para siempre. Qué bonita condena 🥹", "¡Sin apelaciones! Así me gusta, firme 💪"] },
 ];
-const CARTA = `Querida acusada:
+const CARTA = `Hola señorita:
 
-Hoy te juzgaron por enamorarme, y tengo que confesarlo: todas las pruebas eran ciertas.
+Creo que era hoy que tenías un juicio, ¿cierto? Recuerdo que antes de hacértelo me enseñaron todas las pruebas… lo siento mucho, pero tuve que confesarlo: ¡eres culpable!
 
-Me miras como si no hubiera nadie más. Conviertes en mis favoritos hasta los planes más simples. Cocinas como nadie en el mundo mundial (y extraño muchísimo tus comidas). Eres la mujer más fuerte y sexy del mundo (aunque me das un poquito de miedo cuando te molestas)… y contigo el tiempo se me pasa volando, porque eres mi persona favorita en el mundo.
+Me miras como si fuera la única persona que existe en la tierra. Conviertes en mis favoritos hasta los planes más simples. Cocinas como nadie en el mundo mundial (y extraño muchísimo tus comidas). Eres la mujer más fuerte y sexy del mundo (aunque me das un poquito de miedo cuando te molestas, ngl)… y contigo el tiempo me pasa volando, los minutos se vuelven horas. Tengo que admitirlo: eres mi persona favorita en el mundo.
 
 Y aunque hoy te hayan declarado culpable, quiero que sepas que yo no pienso retirar la denuncia. Porque si lo que me hiciste es un delito, entonces espero que lo sigas cometiendo toda la vida.`;
 const WHATSAPP = "17138704644";   // el WhatsApp de Francis (sin + ni espacios)
@@ -436,7 +436,7 @@ $("#btnGrabar").onclick = async () => { mostrarB(); ayuda.textContent = "";
   const tic = setInterval(() => { const q = Math.max(0, VIDEO_SEG - Math.floor((Date.now() - t0) / 1000)); cuenta.textContent = q; if (q <= 0) { clearInterval(tic); if (rec.state !== "inactive") rec.stop(); } }, 200); };
 $("#btnRepetir").onclick = () => { blob = null; $("#grabado").removeAttribute("src"); cam.classList.remove("lista", "encendida"); $("#btnCam").click(); };
 $("#btnEnviar").onclick = async () => { if (!blob) return; const nombre = `disculpas-de-amanda.${ext}`, f = new File([blob], nombre, { type: blob.type });
-  const texto = "Señor víctima: aquí está mi video de disculpas para el tribunal 🎥⚖️❤️";
+  const texto = "Señor: aquí está mi video de disculpas para el tribunal 🎥⚖️❤️";
   if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: texto }); enviado(); ayuda.textContent = "Si en la lista no salía WhatsApp, también puedes descargarlo y mandárselo a mano 😉"; return; } catch (e) { if (e.name === "AbortError") return; } }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank"), 700);
