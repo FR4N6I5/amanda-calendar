@@ -58,25 +58,40 @@ h1{text-align:center;font:600 clamp(26px,4vh,34px) var(--fr);color:var(--vino);m
 :root{--esc:55dvh;--a:min(calc(var(--esc) * .44),45vw,250px)}
 @supports not (height:1dvh){:root{--esc:55vh}}
 #sala{position:fixed;inset:0;z-index:1;background:#2a1a12}
-#sala::before{content:"";position:absolute;left:-40px;right:-40px;bottom:-40px;height:calc(var(--esc) + 40px);background:url(assets/dia29-sala.jpg) center/cover;filter:blur(16px) brightness(.75)}
-#escenario{position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:min(var(--esc),100vw * .9);aspect-ratio:892/692;box-shadow:0 0 40px #0008}
-@media (max-width:600px){#escenario{transform:translateX(-45.5%)}}
+#sala::before{content:"";position:absolute;inset:-40px;background:url(assets/dia29-sala.jpg) center 70%/cover;filter:blur(16px) brightness(.7)}
+/* escritorio: imagen horizontal a pantalla completa */
+#escenario{position:absolute;left:50%;top:0;height:100dvh;aspect-ratio:892/692;transform:translateX(-50%);box-shadow:0 0 40px #0008}
 #escenario .capa{position:absolute;inset:0;width:100%;height:100%;display:block}
 #escenario .frente{z-index:3;pointer-events:none}
+#escenario .mov{display:none}
 #sala #alma{position:absolute;left:75.4%;bottom:49.4%;width:28%;height:41%;transform:translateX(-50%);z-index:2}
 #amanda{position:absolute;left:18.6%;bottom:42.5%;width:28%;height:41%;transform:translateX(-50%);transform-origin:50% 100%;z-index:2}
+#pJueza{left:65.5%;top:53.5%}#pAcusada{left:18.6%;top:68%}
+/* móvil: versión vertical (techo + suelo alargado) */
+@media (max-width:699px){
+  #escenario{aspect-ratio:892/1650;transform:translateX(-47%)}
+  #escenario .esc{display:none}#escenario .mov{display:block}
+  #escenario .frenteM{position:absolute;left:0;width:100%;top:30.303%;height:30.303%;z-index:3;pointer-events:none}
+  #sala #alma{bottom:60.6%;height:17.2%}
+  #amanda{bottom:57.7%;height:17.2%}
+  #pJueza{top:40.6%}#pAcusada{top:46.7%}
+}
 .placa{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;font:800 clamp(8px,1.4vh,13px) var(--sans);letter-spacing:.2em;color:#f3d58f;background:#3a1c0ce6;border:1.5px solid #e0bb6c;border-radius:5px;padding:3px 8px;box-shadow:0 3px 8px #0006;white-space:nowrap}
 .placa small{font-family:"Caveat",cursive;font-weight:700;letter-spacing:.02em;font-size:clamp(13px,2vh,19px);color:#fde6ec;line-height:1}
-#pJueza{left:65.5%;top:53.5%}#pAcusada{left:18.6%;top:68%}
 #amanda svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 6px #0006)}
 #amanda .resp{transform-origin:50% 100%;animation:respira 3.6s ease-in-out infinite}
 #amanda.salta{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
 .ojosA{transform-box:fill-box;transform-origin:center;animation:parpadea 5.2s infinite 1s}
-#sala #globo{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),760px);top:calc(100% - var(--esc) + 8px);z-index:5;min-height:0}
+#sala #globo{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),760px);top:calc(env(safe-area-inset-top) + 54px);z-index:5;min-height:0}
 #sala #globo{transform:translateX(-50%) scale(.9)}#sala #globo.ver{transform:translateX(-50%)}
 #capi svg{filter:drop-shadow(0 6px 6px #0006)}
-main#panel{position:fixed;left:0;right:0;top:0;bottom:var(--esc);z-index:20;max-width:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 58px) max(12px,calc(50% - 320px)) 26px;background:#2a1a12;box-shadow:0 8px 24px #000a;
-  -webkit-mask-image:linear-gradient(#000 calc(100% - 18px),#0000);mask-image:linear-gradient(#000 calc(100% - 18px),#0000)}
+main#panel{position:fixed;left:50%;bottom:0;width:min(100%,680px);height:60dvh;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 12px calc(env(safe-area-inset-bottom) + 30px);
+  background:#2a1a12f2;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #000a;transform:translate(-50%,105%);transition:transform .6s cubic-bezier(.3,1.1,.4,1)}
+main#panel.abierto{transform:translate(-50%,0)}
+main#panel::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:#ffffff44;margin:-8px auto 12px}
+#abajo{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 26px);z-index:25;text-align:center;opacity:0;transform:translateY(30px);pointer-events:none;transition:.5s cubic-bezier(.3,1.6,.5,1)}
+#abajo.ver{opacity:1;transform:none;pointer-events:auto}
+#abajo .boton{font-size:18px;padding:15px 26px}
 #panel h1{font-size:26px;margin-top:0}
 #panel .sub{font-size:19px;margin-bottom:8px}
 header,#otraVez{z-index:40}
@@ -141,7 +156,7 @@ h1{color:#f3d58f;text-shadow:0 2px 12px #000a}.sub{color:#e7cfa8;text-shadow:0 2
 </head><body>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
 <button id="otraVez">↺ desde el principio</button>
-<div id="sala"><div id="escenario"><img class="capa" src="assets/dia29-sala.jpg" alt=""><div id="alma"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
+<div id="sala"><div id="escenario"><img class="capa esc" src="assets/dia29-sala.jpg" alt=""><img class="capa mov" src="assets/dia29-sala-movil.jpg" alt=""><div id="alma"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
       <g class="resp">
         <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
         <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
@@ -226,19 +241,11 @@ h1{color:#f3d58f;text-shadow:0 2px 12px #000a}.sub{color:#e7cfa8;text-shadow:0 2
         <path d="M37.5 8.6 l1 -1" stroke="#fff" stroke-width=".6"/>
       </g>
     </svg></div>
-<img class="capa frente" src="assets/dia29-frente.png" alt=""><div class="placa" id="pJueza">JUEZA ALMA</div><div class="placa" id="pAcusada">ACUSADA<small>Amanda</small></div></div><div id="globo"><span class="nombre">Jueza Alma</span><div id="texto"></div><span id="sigue">▼</span></div>
+<img class="capa frente esc" src="assets/dia29-frente.png" alt=""><img class="frenteM mov" src="assets/dia29-frente-movil.png" alt=""><div class="placa" id="pJueza">JUEZA ALMA</div><div class="placa" id="pAcusada">ACUSADA<small>Amanda</small></div></div><div id="globo"><span class="nombre">Jueza Alma</span><div id="texto"></div><span id="sigue">▼</span></div>
   </div>
+<div id="abajo"><button class="boton oro" id="abrirExp">📂 Abrir expediente</button></div>
 <main id="panel">
-<h1>El juicio</h1><p class="sub">culpable de enamorarme ⚖️</p>
-
-  <section id="s-caso">
-    <div class="doc"><div class="sellito">TRIBUNAL<br>DEL<br>AMOR</div>
-      <p class="tit">CASO N.º 029</p><h2>Culpable de enamorarme</h2>
-      <dl><dt>Acusada</dt><dd>Amanda</dd><dt>Víctima</dt><dd>Francis, su novio</dd><dt>Delito</dt><dd>Enamorarlo sin previo aviso</dd><dt>Jueza</dt><dd>Alma 🐹</dd><dt>Defensa</dt><dd>Tú misma (suerte 😅)</dd></dl></div>
-    <div class="centro"><button class="boton oro" id="abrirExp">📂 Abrir expediente</button></div>
-  </section>
-
-  <section id="s-pruebas" class="oculto"><div class="carpeta"><div id="pruebas"></div></div>
+<section id="s-pruebas" class="oculto"><div class="carpeta"><div id="pruebas"></div></div>
     <div class="centro"><button class="boton" id="aInterrogar" disabled>🎙️ Pasar al interrogatorio</button></div></section>
 
   <section id="s-preg" class="oculto"><div class="doc"><p class="tit">INTERROGATORIO A LA ACUSADA</p><div id="pregs"></div></div></section>
@@ -308,7 +315,8 @@ async function decir(t, { c = "feliz", esperar = false, a } = {}) { const yo = +
 const ver = (id) => { $(id).classList.remove("oculto"); setTimeout(() => $(id).scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
 
 /* 1 · la acusación */
-$("#abrirExp").onclick = async () => { papel(); $("#abrirExp").parentElement.classList.add("oculto"); E.fase = Math.max(E.fase || 0, 1); guardar(); pintarPruebas(); ver("#s-pruebas");
+const abrirPanel = () => { $("#abajo").classList.remove("ver"); $("#panel").classList.add("abierto"); };
+$("#abrirExp").onclick = async () => { papel(); abrirPanel(); E.fase = Math.max(E.fase || 0, 1); guardar(); pintarPruebas(); ver("#s-pruebas");
   decir("Se presentan cinco pruebas. Toca cada una para descubrirla… y prepárate, porque son contundentes 🧐", { c: "normal" }); };
 
 /* 2 · las pruebas */
@@ -363,15 +371,24 @@ function confeti() { const cv = $("#confeti"), x = cv.getContext("2d"); cv.width
 
 /* arranque / reanudar */
 (async () => {
-  if (E.fin) { $("#s-caso").classList.add("oculto"); $("#s-ver").classList.remove("oculto"); veredicto(true); abrirCarta(true); return; }
-  if (E.fase >= 1) { $("#abrirExp").parentElement.classList.add("oculto"); pintarPruebas(); $("#s-pruebas").classList.remove("oculto"); }
+  if (E.fin) { abrirPanel(); $("#s-ver").classList.remove("oculto"); veredicto(true); abrirCarta(true); return; }
+  if (E.fase >= 1) { abrirPanel(); pintarPruebas(); $("#s-pruebas").classList.remove("oculto"); }
   if (E.fase >= 2) { $("#aInterrogar").parentElement.classList.add("oculto"); pintarPregs(); $("#s-preg").classList.remove("oculto"); }
   if (E.fase >= 3) { veredicto(true); if (E.fase >= 4) { $("#sentencia").style.display = "none"; $("#sobre").style.display = "block"; } decir("Seguimos con el juicio… 🔨", { c: "normal" }); return; }
   if (E.fase >= 1) { decir("Se reanuda la sesión. Seguimos donde lo dejamos 🔨", { c: "normal" }); return; }
   await espera(500); await martillo(2);
-  await decir("¡Se abre la sesión! 🔨 Hoy vamos a investigar un caso bastante particular…", { c: "sorpresa", esperar: true });
-  await decir("La acusada, Amanda, está siendo investigada por cometer varios actos de enamoramiento excesivo contra la víctima: Francis. O sea… estás en problemas 😏", { c: "picara", esperar: true });
-  decir("Usted tendrá que defenderse sola. Cuando esté lista, abra el expediente 📂", { c: "normal" });
+  const L = [
+    ["¡Orden en la sala! 🔨 Se abre la sesión.", "sorpresa"],
+    ["Hoy vamos a investigar un caso bastante particular: el CASO N.º 029… «Culpable de enamorarme» ⚖️", "normal"],
+    ["La acusada: Amanda 👑. Sí, sí… tú.", "picara"],
+    ["La víctima: Francis, su novio 🥺", "triste"],
+    ["El delito: enamorarlo sin previo aviso 😳", "sorpresa"],
+    ["La jueza: una servidora, Alma 🐹", "feliz"],
+    ["Y la defensa… tú misma. Suerte 😅", "picara"],
+  ];
+  for (const [t, c] of L) { await decir(t, { c, esperar: true }); }
+  await decir("Cuando esté lista, abra el expediente 📂", { c: "normal" });
+  $("#abajo").classList.add("ver"); tono(660, .1, .03); tono(990, .14, .03, "sine", .1);
 })();
 })();
 </script>
