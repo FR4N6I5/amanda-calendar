@@ -96,6 +96,22 @@ main#panel::before{content:"";display:block;width:44px;height:5px;border-radius:
 #panel .sub{font-size:19px;margin-bottom:8px}
 header,#otraVez{z-index:40}
 section,.preg,#carta,#sobre{scroll-margin-top:8px}
+/* grabadora */
+.instr{font:600 15px/1.45 var(--redonda);text-align:center;margin:6px 0 12px}
+.cam{position:relative;width:100%;aspect-ratio:16/10;background:#1d1410;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 3px #e0bb6c}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#vivo{transform:scaleX(-1)}
+.cam.encendida #vivo{display:block}.cam.lista #vivo{display:none}.cam.lista #grabado{display:block;object-fit:contain;background:#000}
+#camVacia{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#e7cfa8;font:700 15px/1.5 var(--redonda)}
+.cam.encendida #camVacia,.cam.lista #camVacia{display:none}
+#cuenta{position:absolute;right:12px;top:10px;font:900 30px var(--sans);color:#fff;text-shadow:0 2px 8px #000a;display:none}
+#cuenta.grande{inset:0;right:auto;top:auto;display:grid!important;place-items:center;font-size:90px;width:100%;height:100%}
+#rec{position:absolute;left:12px;top:12px;font:900 14px var(--sans);color:#fff;background:#d6243f;border-radius:999px;padding:4px 10px;display:none;animation:parpadeo 1s infinite}
+.cam.grabando #rec,.cam.grabando #cuenta{display:block}
+@keyframes parpadeo{50%{opacity:.4}}
+.filaB{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+#ayuda{font:600 13px/1.4 var(--redonda);color:#7a5a4a;text-align:center;margin-top:10px}
+#ayuda:empty{display:none}
 /* juicio */
 #capi #mazo{transform-box:view-box;transform-origin:62px 80px;transition:transform .12s}
 #capi.golpe #mazo{transform:rotate(-55deg)}
@@ -131,7 +147,7 @@ section,.preg,#carta,#sobre{scroll-margin-top:8px}
 .ops{display:grid;gap:10px;position:relative}
 .op{font:800 16px var(--redonda);color:var(--tinta);background:#fffdf8;border:2px solid #e5d1b2;border-radius:14px;padding:13px 14px;cursor:pointer;text-align:center;box-shadow:0 4px 0 #e0cba9;transition:transform .25s}
 .op.elegida{background:#fde6ec;border-color:var(--rubor2);box-shadow:0 4px 0 #d87b96}
-.op.huye{position:relative;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.op.huye{position:relative;z-index:1;pointer-events:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 /* veredicto */
 #sentencia .grande{display:block;margin:12px auto 4px;width:max-content;border:4px solid #b8243f;color:#b8243f;font:900 34px var(--sans);letter-spacing:.12em;padding:6px 18px;border-radius:8px;transform:rotate(-8deg) scale(3);opacity:0;transition:.45s cubic-bezier(.3,1.7,.5,1)}
 #sentencia.sellada .grande{transform:rotate(-8deg);opacity:1}
@@ -250,7 +266,18 @@ h1{color:#f3d58f;text-shadow:0 2px 12px #000a}.sub{color:#e7cfa8;text-shadow:0 2
     <div class="centro"><button class="boton oro oculto" id="sigPrueba">Siguiente prueba ➡️</button></div>
     <div class="centro oculto"><button class="boton" id="aInterrogar">🎙️ Pasar al interrogatorio</button></div></section>
 
-  <section id="s-preg" class="oculto"><div class="doc"><p class="tit">INTERROGATORIO A LA ACUSADA</p><div id="pregs"></div></div></section>
+  <section id="s-preg" class="oculto"><div class="doc"><p class="tit">INTERROGATORIO A LA ACUSADA</p><div id="pregs"></div>
+    <div id="mejora" class="oculto"><div class="centro"><button class="boton oro" id="btnMejora">🙋‍♀️ ¿Puedo hacer algo para mejorar mi caso?</button></div></div>
+    <div id="grab" class="oculto">
+      <p class="tit" style="margin-top:16px">CASTIGO: VIDEO DE DISCULPAS 🎥</p>
+      <p class="instr">Graba un video de <b>30 segundos</b> pidiéndole “disculpas” a la víctima por haberlo enamorado de esa manera.</p>
+      <div class="cam"><video id="vivo" playsinline muted autoplay></video><video id="grabado" playsinline controls></video>
+        <div id="cuenta"></div><div id="rec">● REC</div><div id="camVacia">🎥<br>La cámara está apagada</div></div>
+      <div class="filaB"><button class="boton" id="btnCam">📷 Encender la cámara</button><button class="boton oculto" id="btnGrabar">🔴 Empezar a grabar</button>
+        <button class="boton oculto" id="btnEnviar">📤 Enviárselo a Francis por WhatsApp</button><button class="boton suave oculto" id="btnRepetir">↺ Grabar otra vez</button></div>
+      <p id="ayuda"></p>
+      <div class="centro"><button class="boton oro oculto" id="btnSeguir">⚖️ Escuchar el veredicto</button></div>
+    </div></div></section>
 
   <section id="s-ver" class="oculto"><div id="escena">
     <div class="doc" id="sentencia"><p class="tit">SENTENCIA · CASO N.º 029</p>
@@ -277,7 +304,7 @@ const PRUEBAS = [
   { t: "Por ser su persona favorita en el mundo y hacerle sentir que el tiempo no ha pasado… y va volando.", img: "assets/dia29-pruebaE.jpg", doc: true, pie: "Registro oficial de videollamadas 📞", alma: "Más de 8 horas de videollamadas… y a la víctima le parecieron 5 minutos. Caso gravísimo ⏳" },
 ];
 const PREGUNTAS = [
-  { p: "¿Cómo se declara la acusada?", ops: ["Culpable 🔨", "Culpabilísima 😌", "Inocente"], huye: 2, alma: ["Anotado: culpable. ¡Qué sinceridad! 😆", "¡Culpabilísima! Esa palabra ni existe, pero el tribunal la acepta 😂"] },
+  { p: "¿Cómo se declara la acusada?", ops: ["Culpable", "Culpabilísima", "Inocente"], huye: [0, 2], alma: ["", "¡Culpabilísima! Esa palabra ni existe… pero el tribunal la acepta 😂", ""] },
   { p: "¿Lo enamoró a propósito desde el principio?", ops: ["Sí, desde el primer día 😌", "Fue sin querer… 🙈", "Me acojo a mi derecho a no responder 🤐"], alma: ["Que conste en acta: premeditado desde el día uno 📝", "¿Sin querer? El tribunal no se lo cree ni un poquito 🤭", "Ese silencio lo dice todo 😂"] },
   { p: "¿Qué sentencia cree que merece?", ops: ["Culpable, pero merezco una oportunidad.", "Culpable, condenada a quererlo para siempre.", "Culpable, y no acepto apelaciones."], alma: ["Una oportunidad… el tribunal lo pensará 🙏", "Para siempre. Qué bonita condena 🥹", "¡Sin apelaciones! Así me gusta, firme 💪"] },
 ];
@@ -288,6 +315,8 @@ Hoy te juzgaron por enamorarme, y tengo que confesarlo: todas las pruebas eran c
 Me miras como si no hubiera nadie más. Conviertes en mis favoritos hasta los planes más simples. Cocinas como nadie en el mundo mundial (y extraño muchísimo tus comidas). Eres la mujer más fuerte y sexy del mundo (aunque me das un poquito de miedo cuando te molestas)… y contigo el tiempo se me pasa volando, porque eres mi persona favorita en el mundo.
 
 Y aunque hoy te hayan declarado culpable, quiero que sepas que yo no pienso retirar la denuncia. Porque si lo que me hiciste es un delito, entonces espero que lo sigas cometiendo toda la vida.`;
+const WHATSAPP = "17138704644";   // el WhatsApp de Francis (sin + ni espacios)
+const VIDEO_SEG = 30;
 const FIRMA = "Firmado: La víctima más feliz del mundo ❤️";
 /* ================================ */
 const $ = (s) => document.querySelector(s);
@@ -345,16 +374,75 @@ function pintarPruebas() { if (E.todas) todas(); else mostrar(E.vistas.length ? 
 $("#aInterrogar").onclick = () => { E.fase = Math.max(E.fase, 2); guardar(); $("#aInterrogar").parentElement.classList.add("oculto"); pintarPregs(); ver("#s-preg"); preguntar(0); };
 
 /* 3 · el interrogatorio */
-function pintarPregs() { $("#pregs").innerHTML = PREGUNTAS.map((x, i) => `<div class="preg${i > 0 && E.r[i - 1] == null ? " oculto" : ""}" data-i="${i}"><h3>${i + 1}. ${x.p}</h3><div class="ops">${x.ops.map((o, k) => `<button class="op${E.r[i] === k ? " elegida" : ""}" data-k="${k}">${o}</button>`).join("")}</div></div>`).join("");
+const visiblePreg = (i) => i === 0 || E.r[i - 1] != null;
+function pintarPregs() { $("#pregs").innerHTML = PREGUNTAS.map((x, i) => `<div class="preg${visiblePreg(i) ? "" : " oculto"}" data-i="${i}"><h3>${i + 1}. ${x.p}</h3><div class="ops">${x.ops.map((o, k) => `<button class="op${E.r[i] === k ? " elegida" : ""}" data-k="${k}">${o}</button>`).join("")}</div></div>`).join("");
   $("#pregs").querySelectorAll(".preg").forEach((P) => { const i = +P.dataset.i, x = PREGUNTAS[i];
     P.querySelectorAll(".op").forEach((b) => { const k = +b.dataset.k;
-      if (x.huye === k) { let n = 0; const huir = (ev) => { ev.preventDefault(); n++; const dx = (Math.random() < .5 ? -1 : 1) * (40 + Math.random() * 60), dy = -10 - Math.random() * 30; b.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 6}deg)`; tono(900, .06, .03, "square");
-          if (n === 1) decir("Ese botón está… averiado. Qué raro 🤭", { c: "picara" }); if (n === 3) { b.style.opacity = 0; b.style.pointerEvents = "none"; decir("Uy, se rompió del todo. Tendrás que elegir otra opción 😇", { c: "feliz" }); } };
-        b.addEventListener("pointerdown", huir); b.addEventListener("click", huir); return; }
+      if ((x.huye || []).includes(k)) { huidizo(b, P.querySelector(".ops")); return; }
       b.onclick = async () => { if (E.r[i] != null) return; E.r[i] = k; guardar(); b.classList.add("elegida"); const am = $("#amanda"); am.classList.remove("salta"); void am.offsetWidth; am.classList.add("salta"); tono(700, .1, .04); tono(1050, .14, .03, "sine", .08);
         await martillo(1); await decir(x.alma[k], { c: "feliz", a: "salta" }); await espera(1100);
         if (i + 1 < PREGUNTAS.length) { const sig = $(`.preg[data-i="${i + 1}"]`); sig.classList.remove("oculto"); sig.scrollIntoView({ behavior: "smooth", block: "center" }); preguntar(i + 1); }
-        else veredicto(); }; }); }); }
+        else mostrarMejora(); }; }); });
+  if (E.r[2] != null && !E.videoListo) mostrarMejora(true); }
+
+/* botones que huyen del ratón (y del dedo) */
+let avisoHuida = 0;
+function huidizo(b, caja) {
+  b.classList.add("huye"); let dx = 0, dy = 0;
+  const mover = (px, py) => { const r = b.getBoundingClientRect(), c = caja.getBoundingClientRect();
+    let vx = (r.left + r.width / 2) - px, vy = (r.top + r.height / 2) - py; const L = Math.hypot(vx, vy) || 1; vx /= L; vy /= L;
+    dx += vx * 120; dy += vy * 70;
+    const lim = Math.max(30, (c.width - r.width) / 2 + 10);
+    if (Math.abs(dx) > lim) dx = -Math.sign(dx) * (lim * .6 + Math.random() * lim * .3);
+    if (Math.abs(dy) > 70) dy = -Math.sign(dy) * (20 + Math.random() * 30);
+    b.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 14}deg)`; tono(900 + Math.random() * 300, .05, .02, "square");
+    avisoHuida++; if (avisoHuida === 1) decir("Uy… ese botón no se deja tocar. Qué raro 🤭", { c: "picara" });
+    if (avisoHuida === 6) decir("El tribunal solo acepta UNA respuesta posible 😇", { c: "feliz" }); };
+  const cerca = (e, d) => { if (!b.isConnected || b.closest(".oculto")) return false; const r = b.getBoundingClientRect();
+    const cx = Math.max(r.left, Math.min(e.clientX, r.right)), cy = Math.max(r.top, Math.min(e.clientY, r.bottom)); return Math.hypot(e.clientX - cx, e.clientY - cy) < d; };
+  document.addEventListener("pointermove", (e) => { if (cerca(e, 46)) mover(e.clientX, e.clientY); });
+  document.addEventListener("pointerdown", (e) => { if (cerca(e, 8)) mover(e.clientX, e.clientY); }, true);
+}
+
+/* ¿puedo mejorar mi caso? → video de disculpas */
+function mostrarMejora(rapido) { $("#mejora").classList.remove("oculto"); if (E.pidioMejora) { $("#mejora").classList.add("oculto"); $("#grab").classList.remove("oculto"); }
+  if (!rapido) setTimeout(() => $("#mejora").scrollIntoView({ behavior: "smooth", block: "center" }), 60); }
+$("#btnMejora").onclick = async () => { E.pidioMejora = true; guardar(); $("#mejora").classList.add("oculto"); papel();
+  await decir("Mmm… sí. Pero antes tendrás que cumplir un castigo 😈", { c: "picara", esperar: true });
+  $("#grab").classList.remove("oculto"); $("#grab").scrollIntoView({ behavior: "smooth", block: "start" });
+  decir("Tu castigo: grabar un video de 30 segundos pidiéndole “disculpas” a la víctima por haberlo enamorado de esa manera 🎥", { c: "normal" }); };
+let stream = null, rec = null, trozos = [], blob = null, tipo = "", ext = "mp4";
+const cam = $(".cam"), ayuda = $("#ayuda"), cuenta = $("#cuenta");
+const mostrarB = (...ids) => ["#btnCam", "#btnGrabar", "#btnEnviar", "#btnRepetir"].forEach((id) => $(id).classList.toggle("oculto", !ids.includes(id)));
+$("#btnCam").onclick = async () => { ayuda.textContent = "";
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: true });
+    $("#vivo").srcObject = stream; cam.classList.add("encendida"); cam.classList.remove("lista"); mostrarB("#btnGrabar");
+    decir("¡Perfecto! Cuando estés lista, dale a grabar. Que se note el arrepentimiento 🎬", { c: "feliz" });
+  } catch (e) { ayuda.textContent = "No pude encender la cámara 😢 Revisa que el navegador tenga permiso para usar la cámara y el micrófono (y que no la esté usando otra app), y vuelve a intentarlo."; } };
+$("#btnGrabar").onclick = async () => { mostrarB(); ayuda.textContent = "";
+  for (const n of [3, 2, 1]) { cuenta.textContent = n; cuenta.classList.add("grande"); tono(660, .1, .04); await espera(900); }
+  cuenta.classList.remove("grande");
+  const tipos = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"];
+  tipo = (window.MediaRecorder && tipos.find((t) => MediaRecorder.isTypeSupported(t))) || ""; ext = tipo.includes("mp4") || !tipo ? "mp4" : "webm";
+  try { rec = new MediaRecorder(stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 2500000 } : undefined); } catch (e) { ayuda.textContent = "Este navegador no deja grabar video 😢 Prueba con Safari o Chrome."; mostrarB("#btnGrabar"); return; }
+  trozos = []; rec.ondataavailable = (e) => e.data.size && trozos.push(e.data);
+  rec.onstop = () => { blob = new Blob(trozos, { type: (rec.mimeType || tipo || "video/mp4").split(";")[0] }); ext = blob.type.includes("webm") ? "webm" : "mp4";
+    $("#grabado").src = URL.createObjectURL(blob); cam.classList.remove("grabando"); cam.classList.add("lista");
+    stream.getTracks().forEach((t) => t.stop()); mostrarB("#btnEnviar", "#btnRepetir");
+    tono(523, .12, .04); tono(784, .2, .04, "sine", .12);
+    decir("¡Corten! 🎬 Qué actuación… ahora envíaselo a la víctima 📩", { c: "feliz", a: "baila" }); };
+  rec.start(500); cam.classList.add("grabando"); decir("Grabando… 🔴", { c: "sorpresa" });
+  const t0 = Date.now(); cuenta.textContent = VIDEO_SEG;
+  const tic = setInterval(() => { const q = Math.max(0, VIDEO_SEG - Math.floor((Date.now() - t0) / 1000)); cuenta.textContent = q; if (q <= 0) { clearInterval(tic); if (rec.state !== "inactive") rec.stop(); } }, 200); };
+$("#btnRepetir").onclick = () => { blob = null; $("#grabado").removeAttribute("src"); cam.classList.remove("lista", "encendida"); $("#btnCam").click(); };
+$("#btnEnviar").onclick = async () => { if (!blob) return; const nombre = `disculpas-de-amanda.${ext}`, f = new File([blob], nombre, { type: blob.type });
+  const texto = "Señor víctima: aquí está mi video de disculpas para el tribunal 🎥⚖️❤️";
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: texto }); enviado(); ayuda.textContent = "Si en la lista no salía WhatsApp, también puedes descargarlo y mandárselo a mano 😉"; return; } catch (e) { if (e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank"), 700);
+  enviado(); ayuda.innerHTML = `El video se descargó (<b>${nombre}</b>, en Descargas). En el chat de WhatsApp que se abrió, adjúntalo con el clip 📎 y envíaselo.`; };
+const enviado = () => { if (!$("#btnSeguir").classList.contains("oculto")) return; setTimeout(() => { $("#btnSeguir").classList.remove("oculto"); decir("Castigo cumplido ✅ Ahora sí… el tribunal está listo para dictar sentencia ⚖️", { c: "normal" }); }, 1500); };
+$("#btnSeguir").onclick = () => { E.videoListo = true; guardar(); $("#btnSeguir").classList.add("oculto"); veredicto(); };
 const PRE = ["Primera pregunta, señorita acusada. Piénselo bien… 🤔", "Segunda pregunta. Recuerde que está bajo juramento ✋", "Y la última, la más importante: la sentencia. La víctima espera nervioso 😬"];
 const preguntar = (i) => decir(PRE[i], { c: "normal" });
 
@@ -368,7 +456,7 @@ async function veredicto(rapido) {
   await decir("Después de analizar todas las pruebas… este tribunal declara a la acusada CULPABLE. La condena ya está escrita ⚖️", { c: "picara" }); }
 $("#cerrarCaso").onclick = async () => { $("#cerrarCaso").disabled = true; await martillo(1); papel();
   const S = $("#sentencia"); S.classList.add("plegando"); await espera(1000); S.style.display = "none";
-  $("#sobre").style.display = "block"; tono(520, .12, .04); E.fase = 4; guardar(); decir("El tribunal te deja este sobre. Ábrelo cuando estés lista 💌", { c: "sonrojada" }); };
+  $("#sobre").style.display = "block"; tono(520, .12, .04); E.fase = 4; guardar(); decir("Caso cerrado 🔨 Y aquí tienes una carta de la víctima… ábrela cuando estés lista 💌", { c: "sonrojada" }); };
 $("#sobre").onclick = () => abrirCarta();
 function abrirCarta(rapido) { $("#sobre").style.display = "none"; $("#sentencia").style.display = "none"; papel();
   const C = $("#carta"); C.innerHTML = `<span class="sello2">⚖️</span>${CARTA.replace(/&/g, "&amp;").replace(/</g, "&lt;")}<div class="firma">${FIRMA}</div>`; C.style.display = "block";
