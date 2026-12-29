@@ -55,10 +55,10 @@ h1{text-align:center;font:600 clamp(26px,4vh,34px) var(--fr);color:var(--vino);m
 #bloqueo a{color:var(--vino);display:inline-block;margin-top:16px;font:700 14px var(--sans)}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:60}
 /* sala del tribunal: ocupa toda la pantalla */
-:root{--esc:58dvh;--a:min(calc(var(--esc) * .44),45vw,250px)}
-@supports not (height:1dvh){:root{--esc:58vh}}
-#sala{position:fixed;inset:0;z-index:1;background:linear-gradient(#5e3118 0 30px,#0000 30px),linear-gradient(to bottom,#0000 0,#0000 calc(var(--esc) - 1px),#2a1a12 var(--esc)),repeating-linear-gradient(90deg,#8b4a26 0 14px,#93532c 14px 111px,#8b4a26 111px 125px)}
-#escenario{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% - var(--esc));height:min(var(--esc),100vw * .9);aspect-ratio:10/9}
+:root{--esc:55dvh;--a:min(calc(var(--esc) * .44),45vw,250px)}
+@supports not (height:1dvh){:root{--esc:55vh}}
+#sala{position:fixed;inset:0;z-index:1;background:linear-gradient(to top,#6b6866 0 calc(min(var(--esc) - 104px,90vw) * .311),#0000 0),linear-gradient(#5e3118 0 calc(100% - var(--esc) + 2px),#0000 0),repeating-linear-gradient(90deg,#8b4a26 0 14px,#93532c 14px 111px,#8b4a26 111px 125px)}
+#escenario{position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:min(calc(var(--esc) - 104px),100vw * .9);aspect-ratio:10/9}
 #escenario .capa{position:absolute;inset:0;width:100%;height:100%}
 #escenario .frente{z-index:3;pointer-events:none}
 #sala #alma{position:absolute;left:74%;bottom:40%;width:33%;height:38%;transform:translateX(-50%);z-index:2}
@@ -67,11 +67,11 @@ h1{text-align:center;font:600 clamp(26px,4vh,34px) var(--fr);color:var(--vino);m
 #amanda .resp{transform-origin:50% 100%;animation:respira 3.6s ease-in-out infinite}
 #amanda.salta{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
 .ojosA{transform-box:fill-box;transform-origin:center;animation:parpadea 5.2s infinite 1s}
-#sala #globo{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),760px);top:calc(env(safe-area-inset-top) + 54px);z-index:5;min-height:0}
+#sala #globo{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),760px);top:calc(100% - var(--esc) + 10px);z-index:5;min-height:0}
 #sala #globo{transform:translateX(-50%) scale(.9)}#sala #globo.ver{transform:translateX(-50%)}
 #capi svg{filter:drop-shadow(0 6px 6px #0006)}
-main#panel{position:fixed;left:0;right:0;bottom:0;top:var(--esc);z-index:20;max-width:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px max(12px,calc(50% - 320px)) calc(env(safe-area-inset-bottom) + 40px);
-  -webkit-mask-image:linear-gradient(#0000,#000 14px);mask-image:linear-gradient(#0000,#000 14px)}
+main#panel{position:fixed;left:0;right:0;top:0;bottom:var(--esc);z-index:20;max-width:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 58px) max(12px,calc(50% - 320px)) 26px;background:#2a1a12;box-shadow:0 8px 24px #000a;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 18px),#0000);mask-image:linear-gradient(#000 calc(100% - 18px),#0000)}
 #panel h1{font-size:26px;margin-top:0}
 #panel .sub{font-size:19px;margin-bottom:8px}
 header,#otraVez{z-index:40}
