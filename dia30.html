@@ -242,7 +242,9 @@ body.limpiando #plumero{display:block}
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
 // Cuando grabes tu audio, súbelo como media/dia30-casete.mp3 (o .m4a) y sonará tu voz; el texto de abajo se muestra mientras suena.
-const AUDIOS = ["media/dia30-casete.mp3", "media/dia30-casete.m4a"];
+const AUDIOS = ["media/dia30-casete.m4a"];
+// Subtítulos de tu audio: [segundo en que empieza, "texto"]. Si está vacío, se muestra el tiempo de la cinta.
+const SUBTITULOS = [];
 const LINEAS = [
   "Buenas noches… Estás escuchando una cinta grabada para una sola persona en el mundo mundial: tú.",
   "Hoy es 30 de diciembre, y vengo con tres cosas que decirte.",
@@ -365,6 +367,13 @@ async function reproducir() {
   const durs = LINEAS.map((l) => Math.max(2800, l.length * 64));
   if (voz) { try { await voz.play(); await new Promise((r) => voz.readyState >= 1 ? r() : voz.addEventListener("loadedmetadata", r, { once: true })); const T = (voz.duration || 60) * 1000, tot = durs.reduce((a, b) => a + b, 0); for (let k = 0; k < durs.length; k++) durs[k] = durs[k] / tot * T; } catch (e) { voz = null; } }
   if (!voz) empezarMusica();
+  if (voz) {   // tu voz: subtítulos sincronizados o reloj de la cinta
+    const mmss = (t) => `${t / 60 | 0}:${String(t % 60 | 0).padStart(2, "0")}`; let ult = -1;
+    await new Promise((r) => { const tic = () => { if (voz.ended) return r(); const t = voz.currentTime, T = voz.duration || 1; barra.style.width = `${t / T * 100}%`;
+        if (SUBTITULOS.length) { let k = -1; SUBTITULOS.forEach(([s0], j) => { if (t >= s0) k = j; }); if (k !== ult && k >= 0) { ult = k; linea.textContent = SUBTITULOS[k][1]; } }
+        else linea.innerHTML = `🎙️ Escuchando la cinta de Francis…<br><span style="font-size:14px;color:#a68fbd">${mmss(t)} / ${mmss(T)}</span>`;
+        requestAnimationFrame(tic); }; voz.addEventListener("ended", r, { once: true }); tic(); });
+    LINEAS.length = 0; }
   const total = durs.reduce((a, b) => a + b, 0); let hecho = 0;
   for (let k = 0; k < LINEAS.length; k++) {
     linea.innerHTML = [...LINEAS[k]].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join(""); const chs = linea.querySelectorAll(".ch"), paso = Math.min(28, durs[k] * .55 / chs.length);
