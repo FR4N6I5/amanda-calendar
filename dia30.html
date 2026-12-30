@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#140d1c">
+<title>Día 30 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* DÍA 30 — Radio Amanda 📻 · localStorage "amanda-dia30" {oidas[], fin} */
+:root{--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--redonda:"Nunito",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad;--rubor2:#e57f9f;--tinta:#4b2f2a;--top:calc(env(safe-area-inset-top) + 56px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{min-height:100%;overscroll-behavior:none}
+body{font-family:var(--redonda);color:var(--tinta);background:#efe7da;background-image:radial-gradient(#d9c9ae55 1px,transparent 1px);background-size:16px 16px}
+header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:40}
+.volver{display:inline-flex;align-items:center;gap:7px;color:var(--tinta);background:#fffaf2e8;border:1px solid #e7cfb4;border-radius:999px;padding:7px 13px 7px 9px;font:700 12.5px var(--sans);text-decoration:none;box-shadow:0 4px 12px #0001}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:40;display:none;color:var(--tinta);background:#fffaf2e8;border:1px solid #e7cfb4;border-radius:999px;padding:8px 14px;font:700 12.5px var(--sans);cursor:pointer}
+main{max-width:620px;margin:0 auto;padding:var(--top) 12px calc(env(safe-area-inset-bottom) + 40px)}
+#zonaGlobo{position:sticky;top:calc(env(safe-area-inset-top) + 52px);z-index:30;display:flex;align-items:flex-end;gap:6px;margin:6px 0 12px;pointer-events:none}
+#alma{flex:none;width:72px;height:82px}
+#capi{position:relative;width:100%;height:100%;transform-origin:50% 100%}
+#capi svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px #0003)}
+#capi .resp{transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.015,.985)}}
+#capi.salta{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes salta{35%{transform:translateY(-20px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.07,.93)}}
+#capi.baila{animation:baila .5s ease-in-out 4 alternate}
+@keyframes baila{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-6px)}}
+.cara{display:none}
+#capi[data-cara="normal"] .c-normal,#capi[data-cara="feliz"] .c-feliz,#capi[data-cara="sorpresa"] .c-sorpresa,#capi[data-cara="sonrojada"] .c-sonrojada,#capi[data-cara="triste"] .c-triste,#capi[data-cara="picara"] .c-picara{display:inline}
+#capi[data-cara="sonrojada"] .mejillas ellipse{fill:#ef7f9c;opacity:1}
+.ojos-n{transform-box:fill-box;transform-origin:center;animation:parpadea 4.5s infinite}
+@keyframes parpadea{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.patas{transform-box:fill-box;transform-origin:50% 90%}
+#globo{position:relative;flex:1;min-height:64px;background:#fffdf8;border-radius:18px 18px 18px 6px;padding:12px 15px 11px;box-shadow:0 10px 26px #0002,0 0 0 1.5px #f1dfe4;font:700 15px/1.36 var(--redonda);opacity:0;transform:scale(.85) translateY(6px);transform-origin:0 100%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:auto}
+#globo.ver{opacity:1;transform:none}
+#globo .nombre{position:absolute;left:14px;top:-10px;background:var(--rubor2);color:#fff;font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px}
+#texto{white-space:pre-line}
+#texto .ch{opacity:0}#texto .ch.on{opacity:1}
+#sigue{position:absolute;right:12px;bottom:3px;font-size:11px;color:var(--rubor2);opacity:0}
+#sigue.ver{opacity:1;animation:bota 1s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(3px)}}
+h1{text-align:center;font:600 clamp(26px,4vh,34px) var(--fr);color:var(--vino);margin:4px 0 2px}
+.sub{text-align:center;font:700 22px var(--mano);color:#9c7a5a;margin-bottom:10px}
+@keyframes abre{from{transform:translateY(-14px) scaleY(.85);opacity:0}}
+.boton{display:inline-block;font:900 15.5px var(--redonda);color:#fff;background:linear-gradient(#e0566f,#b8243f);border:none;border-radius:16px;padding:13px 20px;cursor:pointer;box-shadow:0 4px 0 #861a2e,0 10px 20px #0003;text-decoration:none}
+.boton:disabled{opacity:.4;cursor:default}
+.boton.suave{background:#fffaf2;color:var(--tinta);box-shadow:0 4px 0 #d9bfa0,0 10px 20px #0002}
+.boton:active{transform:translateY(3px)}
+#bloqueo{position:fixed;inset:0;z-index:80;display:none;place-items:center;text-align:center;background:#efe7da;font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--vino);display:inline-block;margin-top:16px;font:700 14px var(--sans)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:60}
+body{background:#140d1c;background-image:radial-gradient(1px 1px at 20% 30%,#fff8 50%,#0000 51%),radial-gradient(1px 1px at 70% 12%,#fff6 50%,#0000 51%),radial-gradient(1.5px 1.5px at 85% 40%,#fff7 50%,#0000 51%),radial-gradient(1px 1px at 40% 8%,#fff5 50%,#0000 51%),radial-gradient(1px 1px at 10% 60%,#fff4 50%,#0000 51%),radial-gradient(ellipse at 50% 110%,#5b2a4a 0,#2a1730 45%,#140d1c 75%);background-attachment:fixed}
+h1{color:#f3d58f;text-shadow:0 2px 14px #e0bb6c55}.sub{color:#e9b9c8}
+#zonaGlobo{top:calc(env(safe-area-inset-top) + 50px)}
+/* radio */
+.radio{position:relative;margin:10px auto 0;max-width:520px;border-radius:28px;padding:16px 16px 18px;
+  background:linear-gradient(160deg,#9a5a2e,#6e3a1b 55%,#4e260f);box-shadow:inset 0 2px 0 #c4864f,inset 0 -6px 14px #0006,0 24px 50px #000a,0 0 0 2px #2b1408}
+.radio::before{content:"";position:absolute;inset:6px;border-radius:23px;background:repeating-linear-gradient(100deg,#ffffff06 0 3px,#0000 3px 9px);pointer-events:none}
+.marca{display:flex;align-items:center;justify-content:space-between;padding:0 6px 10px}
+.marca b{font:700 30px/1 var(--mano);color:#f3d58f;text-shadow:0 2px 0 #3a1c0c}
+.lampara{display:flex;align-items:center;gap:7px;font:900 11px var(--sans);letter-spacing:.18em;color:#7a5a4a;background:#2b1408;border-radius:999px;padding:5px 11px;box-shadow:inset 0 2px 4px #000a}
+.lampara i{width:9px;height:9px;border-radius:50%;background:#5a2a2a}
+.radio.aire .lampara{color:#ffd3dc}.radio.aire .lampara i{background:#ff3b5c;box-shadow:0 0 10px #ff3b5c,0 0 22px #ff3b5c}
+.radio.encendida:not(.aire) .lampara i{background:#ffb347;box-shadow:0 0 8px #ffb347}
+.dial{position:relative;height:104px;border-radius:14px;background:linear-gradient(#2a1d12,#1b120b);box-shadow:inset 0 3px 10px #000c,0 0 0 3px #c99a35,0 0 0 5px #3a1c0c;overflow:hidden;touch-action:none;cursor:ew-resize}
+.radio.encendida .dial{background:radial-gradient(ellipse at 50% 60%,#ffcf7a55,#0000 70%),linear-gradient(#3b2614,#21160c)}
+.escala{position:absolute;left:4%;right:4%;top:14px;height:40px;background:repeating-linear-gradient(90deg,#e7cfa8aa 0 1.5px,#0000 1.5px 2%) bottom/100% 12px no-repeat,repeating-linear-gradient(90deg,#e7cfa8 0 2px,#0000 2px 10%) bottom/100% 20px no-repeat}
+.est{position:absolute;bottom:10px;transform:translateX(-50%);text-align:center;font:800 13px/1.15 var(--sans);color:#e7cfa8;white-space:nowrap;transition:color .3s,text-shadow .3s}
+.est small{display:block;font:700 15px var(--mano);color:#c9a27c}
+.est em,.preset em{display:block;font:700 9.5px var(--sans);font-style:normal;letter-spacing:.08em;color:#a88a6a;margin-top:1px}.preset em{color:#7a5a4a}
+.est.bloq{opacity:.45}.est.oida small::after{content:" ✓"}
+.est.activa{color:#fff;text-shadow:0 0 10px #ffcf7a}
+.aguja{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1.5px;background:#ff3b3b;border-radius:2px;box-shadow:0 0 8px #ff3b3b99;transition:left .08s}
+.cuerpo{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:14px}
+.altavoz{height:120px;border-radius:16px;background:radial-gradient(circle,#1c100a 2.2px,#0000 2.6px) 0 0/11px 11px,linear-gradient(#c9a27c,#a07a55);box-shadow:inset 0 3px 8px #0007,0 0 0 3px #3a1c0c;position:relative;overflow:hidden}
+.radio.aire .altavoz{animation:vibra .18s infinite alternate}
+@keyframes vibra{to{transform:scale(1.006)}}
+.ondas{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px;opacity:0;transition:opacity .4s}
+.radio.aire .ondas{opacity:1}
+.ondas span{width:5px;border-radius:3px;background:#fff9;height:20%;animation:barra .6s ease-in-out infinite alternate}
+.ondas span:nth-child(2n){animation-delay:.15s}.ondas span:nth-child(3n){animation-delay:.3s}.ondas span:nth-child(5n){animation-delay:.45s}
+@keyframes barra{to{height:70%}}
+.mandos{display:flex;flex-direction:column;align-items:center;gap:10px}
+.perilla{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d58f,#b88a30 55%,#6e4c12);box-shadow:0 5px 10px #0008,inset 0 -3px 6px #0005;position:relative;touch-action:none;cursor:grab}
+.perilla::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#3a1c0c}
+.perillaW{display:flex;flex-direction:column;align-items:center;gap:5px}.perillaW small{font:800 9px var(--sans);letter-spacing:.2em;color:#f3d58f;white-space:nowrap}
+#power{width:54px;height:54px;border-radius:50%;border:none;font-size:22px;cursor:pointer;margin-top:4px!important;background:radial-gradient(circle at 35% 30%,#ff8fa8,#d6243f 60%,#7a0d20);color:#fff;box-shadow:0 5px 10px #0008,inset 0 -3px 6px #0006;margin-top:16px}
+.radio.encendida #power{background:radial-gradient(circle at 35% 30%,#a7f3c0,#1f9d55 60%,#0c4d28)}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
+.preset{border:none;border-radius:12px;padding:9px 4px 8px;background:linear-gradient(#f4e6cf,#d9c09b);box-shadow:0 4px 0 #8a6a45,0 6px 10px #0006;font:800 13px/1.15 var(--sans);color:#3a1c0c;cursor:pointer}
+.preset small{display:block;font:700 15px var(--mano);color:#8e0d22}
+.preset:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6a45}
+.preset.bloq{filter:grayscale(.7);opacity:.6}
+.preset.activa{background:linear-gradient(#fff3d6,#f3d58f)}
+/* transcripción */
+#aire{margin:16px auto 0;max-width:520px;border-radius:16px;background:#0e0a12;box-shadow:0 0 0 2px #3a2a45,0 16px 30px #000a;padding:14px 16px 16px;color:#f3e6ff;min-height:120px}
+#aire .cab{display:flex;justify-content:space-between;align-items:center;font:900 10.5px var(--sans);letter-spacing:.2em;color:#a68fbd;margin-bottom:10px}
+#aire .cab b{color:#ff6b88}
+#linea{font:600 18px/1.45 var(--redonda);min-height:52px}
+#linea .ch{opacity:0}#linea .ch.on{opacity:1}
+#anteriores{font:600 13.5px/1.45 var(--redonda);color:#a68fbd;margin-bottom:8px;max-height:96px;overflow:hidden;-webkit-mask-image:linear-gradient(#0000,#000 40%)}
+#barra{height:4px;border-radius:3px;background:#2a1f33;margin-top:12px;overflow:hidden}#barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b88,#f3d58f)}
+/* carta */
+#carta{scroll-margin-top:150px;display:none;max-width:560px;margin:22px auto 0;background:#fffdf8;border-radius:8px;padding:26px 22px;box-shadow:0 20px 40px #000a;font:700 22px/1.4 var(--mano);color:var(--tinta);white-space:pre-line;background-image:repeating-linear-gradient(#0000 0 30px,#f0e2cf 30px 31px);animation:abre .9s}
+#carta .firma{text-align:right;font-size:26px;color:var(--vino);margin-top:8px}
+#carta .cab2{font:900 11px var(--sans);letter-spacing:.25em;color:#9c7a5a;text-align:center;margin-bottom:10px;white-space:normal}
+.radio.apagando{animation:apaga 2.4s forwards}
+@keyframes apaga{to{filter:brightness(.55) saturate(.6)}}
+</style>
+</head><body>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+<button id="otraVez">↺ desde el principio</button>
+<main>
+  <div id="zonaGlobo"><div id="alma"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
+        
+        <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
+        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
+        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+        <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
+        <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
+        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
+        <!-- ojos y boca según la cara -->
+        <g class="cara c-normal c-sonrojada">
+          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
+        </g>
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- lacito -->
+        <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
+        <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
+        <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
+      </g>
+    <!-- cascos de DJ -->
+        <g><path d="M14 30 Q14 2 40 2 Q66 2 66 30" fill="none" stroke="#2c2235" stroke-width="5" stroke-linecap="round"/>
+          <rect x="7" y="24" width="13" height="20" rx="6" fill="#e95c86" stroke="#2c2235" stroke-width="2.5"/><rect x="60" y="24" width="13" height="20" rx="6" fill="#e95c86" stroke="#2c2235" stroke-width="2.5"/>
+          <circle cx="13.5" cy="34" r="3" fill="#fff" opacity=".5"/><circle cx="66.5" cy="34" r="3" fill="#fff" opacity=".5"/></g>
+      </svg></div></div>
+    <div id="globo"><span class="nombre">Alma · técnica de sonido</span><div id="texto"></div><span id="sigue">▼</span></div></div>
+  <h1>Radio Amanda</h1><p class="sub">la emisora con una sola oyente 📻</p>
+
+  <div class="radio" id="radio">
+    <div class="marca"><b>Radio Amanda</b><span class="lampara"><i></i>ON AIR</span></div>
+    <div class="dial" id="dial"><div class="escala"></div><div id="estaciones"></div><div class="aguja" id="aguja"></div></div>
+    <div class="cuerpo">
+      <div class="altavoz"><div class="ondas"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="mandos"><div class="perillaW"><div class="perilla" id="perilla"></div><small>SINTONÍA</small></div><button id="power" aria-label="Encender">⏻</button></div>
+    </div>
+    <div class="presets" id="presets"></div>
+  </div>
+
+  <div id="aire"><div class="cab"><span id="estadoAire">RADIO APAGADA</span><b id="frecAire"></b></div>
+    <div id="anteriores"></div><div id="linea">Enciende la radio con el botón rojo ⏻</div><div id="barra"><i></i></div></div>
+
+  <div id="carta"></div>
+</main>
+<canvas id="confeti"></canvas>
+<div id="bloqueo"><div><div style="font-size:40px">📻</div><h2>Aún no, amor</h2><p>Radio Amanda empieza a emitir el 30 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script>
+(() => {
+/* ======== ✏️ EDITAR AQUÍ ======== */
+// Si algún día grabas tu voz: sube media/dia30-presente.mp3 y media/dia30-futuro.mp3 y sonará tu audio en vez de la música.
+const EMISIONES = [
+  { id: "presente", frec: "30.12", nombre: "El presente", fecha: "30 · 12 · 2026", pos: 30, lineas: [
+    "📻 Buenas noches… y bienvenida a Radio Amanda.",
+    "La única emisora del mundo con una sola oyente: tú.",
+    "Estamos en directo. ¿La hora? Da igual: aquí siempre es hora de pensar en ti.",
+    "Ahora mismo nos separan un océano y unas cuantas horas de diferencia.",
+    "Pero en esta emisora estamos en la misma frecuencia.",
+    "Mi presente son las videollamadas que se nos hacen cortas, los buenos días que me llegan cuando tú ya vas por la tarde…",
+    "…las fotos de tus comidas que me dan envidia, y tu voz antes de dormir.",
+    "Este diciembre lo estamos pasando lejos… pero lo estamos pasando juntos: un día, una puertita, una sorpresa a la vez.",
+    "Y cada día que pasa es un día menos para verte.",
+    "Esto fue «El presente». Lo mejor está por sonar… 📻" ] },
+  { id: "futuro", frec: "??.01", nombre: "El futuro", fecha: "somewhere in January", pos: 70, lineas: [
+    "📻 Y ahora… el pronóstico del tiempo para el futuro.",
+    "Cielos despejados y altísimas probabilidades de abrazos… en algún día de enero ✈️",
+    "Se esperan viajes por Europa, una tarde en Viena como en la película y galletas recién salidas del horno.",
+    "También muchos planes sencillos con ustedes tres, de esos que terminan siendo los mejores.",
+    "Para 2027 se pronostica lo mismo que en esta emisora: tú, en todas las canciones.",
+    "Y para cerrar la emisión de hoy… voy a apagar la música.",
+    "Lo que viene ahora no es para la radio.",
+    "Es solo para ti. ❤️" ] },
+];
+const CARTA = `Mi amor:
+
+Si estás leyendo esto, es que escuchaste las dos emisiones de la radio más pequeña del mundo… la que solo existe para ti.
+
+Del presente me quedo con cada llamada, cada mensaje y cada día que contamos juntos aunque estemos lejos. Y del futuro… con la certeza de que lo quiero contigo.
+
+Gracias por ser mi canción favorita de este año. No sé todo lo que nos va a traer el 2027, pero sí sé con quién quiero escucharlo.`;
+const FIRMA = "Siempre en tu frecuencia,\nFrancis ❤️";
+/* ================================ */
+const $ = (s) => document.querySelector(s);
+const CLAVE = "amanda-dia30", ABRE = Date.UTC(2026, 11, 30, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
+E.oidas = E.oidas || [];
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const capi = $("#capi"), globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue");
+
+/* ---- audio ---- */
+let ac, estatica, gEst, musica = null;
+const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume(); } catch (e) {} return ac; };
+function tono(f = 660, d = .08, v = .03, tipo = "sine", t0 = 0) { const a = audio(); if (!a) return; try { const o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.value = f; const t = a.currentTime + t0;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); } catch (e) {} }
+function iniciarEstatica() { const a = audio(); if (!a || estatica) return; const n = a.sampleRate * 2, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0);
+  for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (Math.random() < .002 ? 1 : .55);
+  estatica = a.createBufferSource(); estatica.buffer = b; estatica.loop = true; const f = a.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2200; f.Q.value = .6;
+  gEst = a.createGain(); gEst.gain.value = 0; estatica.connect(f).connect(gEst).connect(a.destination); estatica.start(); }
+const volEstatica = (v) => { if (gEst) gEst.gain.setTargetAtTime(v, ac.currentTime, .05); };
+function jingle() { [523, 659, 784, 1047].forEach((f, i) => { tono(f, .5, .05, "triangle", i * .13); tono(f * 2, .3, .012, "sine", i * .13); }); }
+function empezarMusica() { const a = audio(); if (!a) return; pararMusica(); const g = a.createGain(); g.gain.value = 0; g.gain.linearRampToValueAtTime(.05, a.currentTime + 2);
+  const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; g.connect(lp).connect(a.destination);
+  const ACORDES = [[261.6, 329.6, 392, 493.9], [220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [196, 246.9, 293.7, 392]];
+  let k = 0, vivo = true; const t0 = a.currentTime;
+  const tocar = () => { if (!vivo) return; const ch = ACORDES[k % 4], t = a.currentTime;
+    ch.forEach((f, j) => { const o = a.createOscillator(), e = a.createGain(); o.type = j ? "sine" : "triangle"; o.frequency.value = f; o.detune.value = (Math.random() - .5) * 8;
+      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.22, t + .8); e.gain.linearRampToValueAtTime(.15, t + 2.6); e.gain.linearRampToValueAtTime(0, t + 3.3); o.connect(e).connect(g); o.start(t); o.stop(t + 3.4); });
+    [0, 1, 2, 3].forEach((s) => { const f = ch[(s + k) % 4] * 2, o = a.createOscillator(), e = a.createGain(), ts = t + s * .8 + .1; o.type = "sine"; o.frequency.value = f;
+      e.gain.setValueAtTime(0, ts); e.gain.linearRampToValueAtTime(.12, ts + .02); e.gain.exponentialRampToValueAtTime(.001, ts + .7); o.connect(e).connect(g); o.start(ts); o.stop(ts + .75); });
+    k++; tm = setTimeout(tocar, 3200); };
+  let tm; tocar();
+  musica = { parar: () => { vivo = false; clearTimeout(tm); try { g.gain.setTargetAtTime(0, a.currentTime, .5); } catch (e) {} } }; }
+function pararMusica() { if (musica) { musica.parar(); musica = null; } }
+
+/* ---- Alma ---- */
+function animar(n) { capi.classList.remove(n); void capi.offsetWidth; capi.classList.add(n); setTimeout(() => capi.classList.remove(n), 2200); }
+let tok = 0;
+async function decir(t, { c = "feliz", esperar = false, a } = {}) { const yo = ++tok; capi.dataset.cara = c; if (a) animar(a); globo.classList.add("ver"); sigue.classList.remove("ver");
+  texto.innerHTML = [...t].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join(""); const chs = texto.querySelectorAll(".ch");
+  for (let i = 0; i < chs.length; i++) { if (yo !== tok) return; chs[i].classList.add("on"); await espera(16); }
+  if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = () => { document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); } }
+
+/* ---- radio ---- */
+const radio = $("#radio"), dial = $("#dial"), aguja = $("#aguja"), perilla = $("#perilla"), linea = $("#linea"), ant = $("#anteriores"), barra = $("#barra i");
+let encendida = false, pos = 4, emitiendo = null, saltando = false;
+const desbloqueada = (i) => i === 0 || E.oidas.includes(EMISIONES[i - 1].id);
+function pintar() {
+  $("#estaciones").innerHTML = EMISIONES.map((e, i) => `<div class="est${desbloqueada(i) ? "" : " bloq"}${E.oidas.includes(e.id) ? " oida" : ""}" data-i="${i}" style="left:${4 + e.pos * .92}%">${desbloqueada(i) ? "" : "🔒 "}${e.frec}<small>${e.nombre}</small><em>${e.fecha}</em></div>`).join("");
+  $("#presets").innerHTML = EMISIONES.map((e, i) => `<button class="preset${desbloqueada(i) ? "" : " bloq"}" data-i="${i}">${desbloqueada(i) ? "" : "🔒 "}${e.frec}<small>${e.nombre}</small><em>${e.fecha}</em></button>`).join("");
+  $("#presets").querySelectorAll(".preset").forEach((b) => b.onclick = () => { if (!encendida) return pedirEncender(); if (emitiendo) return; moverA(EMISIONES[+b.dataset.i].pos, true); });
+}
+const pedirEncender = () => { decir("Primero enciende la radio con el botón rojo ⏻", { c: "normal" }); $("#power").animate([{ transform: "scale(1)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }], 500); };
+function ponerAguja() { aguja.style.left = `${4 + pos * .92}%`; perilla.style.transform = `rotate(${pos * 3.2 - 160}deg)`; }
+function moverA(p, suave) {
+  if (!suave) { pos = p; ponerAguja(); revisar(); return; }
+  saltando = true; const ini = pos, t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / 600); pos = ini + (p - ini) * (1 - Math.pow(1 - k, 3)); ponerAguja(); if (k < 1) requestAnimationFrame(f); else { saltando = false; revisar(); } }; requestAnimationFrame(f); }
+let ultimoTic = 0;
+function revisar() {
+  if (!encendida || emitiendo || saltando) return;
+  if (Math.abs(pos - ultimoTic) > 3) { ultimoTic = pos; tono(1800 + Math.random() * 400, .02, .01, "square"); }
+  let mejor = null, dist = 99; EMISIONES.forEach((e, i) => { const d = Math.abs(e.pos - pos); if (d < dist) { dist = d; mejor = i; } });
+  volEstatica(Math.min(.32, .04 + dist * .025));
+  document.querySelectorAll(".est").forEach((el) => el.classList.toggle("activa", +el.dataset.i === mejor && dist < 3));
+  if (dist < 2.5) {
+    if (!desbloqueada(mejor)) { if (avisado !== mejor) { avisado = mejor; decir(`Esa emisora todavía no emite… primero sintoniza el ${EMISIONES[mejor - 1].frec} 📻`, { c: "picara" }); } return; }
+    avisado = null; emitir(mejor);
+  }
+}
+let avisado = null;
+// arrastrar el dial o la perilla
+function arrastre(el, porX) {
+  let ini = null;
+  el.addEventListener("pointerdown", (e) => { if (!encendida) return pedirEncender(); if (emitiendo) return; ini = { x: e.clientX, y: e.clientY, p: pos }; el.setPointerCapture(e.pointerId);
+    if (porX) { const r = dial.getBoundingClientRect(); pos = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width - .04) / .92 * 100)); ponerAguja(); revisar(); } });
+  el.addEventListener("pointermove", (e) => { if (!ini || emitiendo) return;
+    if (porX) { const r = dial.getBoundingClientRect(); pos = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width - .04) / .92 * 100)); }
+    else pos = Math.max(0, Math.min(100, ini.p + (e.clientX - ini.x) * .5 - (e.clientY - ini.y) * .5));
+    ponerAguja(); revisar(); });
+  const fin = () => { ini = null; }; el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin);
+}
+arrastre(dial, true); arrastre(perilla, false);
+
+$("#power").onclick = async () => { audio(); iniciarEstatica();
+  if (emitiendo) return;
+  encendida = !encendida; radio.classList.toggle("encendida", encendida); tono(encendida ? 440 : 220, .12, .05, "square");
+  if (encendida) { $("#estadoAire").textContent = "BUSCANDO SEÑAL…"; linea.textContent = "Mueve el dial (o toca una emisora abajo) para sintonizar 🎚️"; revisar();
+    if (!E.oidas.length) decir("¡Se oye estática! Mueve el dial hasta el 30.12… ahí empieza todo 🎚️", { c: "sorpresa", a: "salta" });
+  } else { volEstatica(0); $("#estadoAire").textContent = "RADIO APAGADA"; $("#frecAire").textContent = ""; linea.textContent = "Enciende la radio con el botón rojo ⏻"; document.querySelectorAll(".est").forEach((el) => el.classList.remove("activa")); } };
+
+async function emitir(i) {
+  const e = EMISIONES[i]; emitiendo = e; moverA(e.pos); volEstatica(.05); setTimeout(() => volEstatica(0), 500);
+  radio.classList.add("aire"); $("#estadoAire").textContent = `EN EL AIRE · ${e.nombre.toUpperCase()}`; $("#frecAire").textContent = `${e.frec} FM`;
+  globo.classList.remove("ver"); ant.innerHTML = ""; barra.style.width = "0";
+  jingle(); await espera(900);
+  // ¿hay audio grabado?
+  let voz = null; try { const r = await fetch(`media/dia30-${e.id}.mp3`, { method: "HEAD" }); if (r.ok) voz = new Audio(`media/dia30-${e.id}.mp3`); } catch (x) {}
+  const durs = e.lineas.map((l) => Math.max(2600, l.length * 62));
+  if (voz) { try { await voz.play(); } catch (x) { voz = null; } }
+  if (voz) { await new Promise((r) => voz.onloadedmetadata = voz.readyState ? r() : r); const T = (voz.duration || 30) * 1000, tot = durs.reduce((a, b) => a + b, 0); for (let k = 0; k < durs.length; k++) durs[k] = durs[k] / tot * T; }
+  else empezarMusica();
+  const total = durs.reduce((a, b) => a + b, 0); let hecho = 0;
+  for (let k = 0; k < e.lineas.length; k++) {
+    if (k) { const p = document.createElement("div"); p.textContent = e.lineas[k - 1]; ant.appendChild(p); }
+    linea.innerHTML = [...e.lineas[k]].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join("");
+    const chs = linea.querySelectorAll(".ch"), paso = Math.min(28, durs[k] * .6 / chs.length);
+    for (const c of chs) { c.classList.add("on"); await espera(paso); }
+    await espera(durs[k] - paso * chs.length); hecho += durs[k]; barra.style.width = `${hecho / total * 100}%`;
+  }
+  if (voz && !voz.ended) await new Promise((r) => { voz.onended = r; setTimeout(r, 4000); });
+  pararMusica(); radio.classList.remove("aire"); emitiendo = null;
+  if (!E.oidas.includes(e.id)) E.oidas.push(e.id); guardar(); pintar(); $("#estadoAire").textContent = "FIN DE LA EMISIÓN";
+  if (e.id === "presente") decir("Qué bonito… 🥹 Queda una emisión más: el futuro, en algún lugar de enero ✨", { c: "sonrojada", a: "salta" });
+  else finalCarta();
+}
+
+async function finalCarta(rapido) {
+  E.fin = true; guardar(); encendida = false; volEstatica(0);
+  if (!rapido) { radio.classList.add("apagando"); tono(330, .4, .05, "sine"); tono(220, .6, .04, "sine", .2); $("#estadoAire").textContent = "SEÑAL FINALIZADA"; linea.textContent = "…"; await espera(2200); }
+  const C = $("#carta"); C.innerHTML = `<div class="cab2">RADIO AMANDA · TRANSMISIÓN PRIVADA</div>${CARTA.replace(/&/g, "&amp;").replace(/</g, "&lt;")}<div class="firma">${FIRMA.replace(/\n/g, "<br>")}</div>`;
+  C.style.display = "block"; setTimeout(() => C.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+  radio.classList.remove("encendida"); $("#otraVez").style.display = "block";
+  if (!rapido) { confeti(); decir("Esta parte ya no es para la radio… es solo para ti ❤️", { c: "sonrojada" }); }
+}
+$("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+
+function confeti() { const cv = $("#confeti"), x = cv.getContext("2d"); cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; x.scale(devicePixelRatio, devicePixelRatio);
+  const cols = ["#ff6b88", "#f3d58f", "#f5b3c8", "#fff"], P = Array.from({ length: 110 }, () => ({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, v: 1.5 + Math.random() * 2.5, r: Math.random() * 6, c: cols[Math.random() * 4 | 0], e: Math.random() < .4 }));
+  let t = 0; (function f() { x.clearRect(0, 0, innerWidth, innerHeight); P.forEach((p) => { p.y += p.v; p.x += Math.sin((t + p.r * 40) / 30); x.save(); x.translate(p.x, p.y); x.rotate(t / 25 + p.r); x.fillStyle = p.c;
+      if (p.e) { x.font = "16px serif"; x.fillText(Math.random() < .5 ? "❤" : "♪", 0, 0); } else x.fillRect(-3, -1.5, 6, 3); x.restore(); }); if (++t < 360) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight); })(); }
+
+/* arranque */
+pintar(); ponerAguja();
+(async () => {
+  if (E.fin) { finalCarta(true); decir("Las emisiones siguen guardadas en el dial, por si quieres volver a escucharlas 📻", { c: "feliz" }); return; }
+  if (E.oidas.length) { decir("¡Seguimos con la programación! Enciende la radio 📻", { c: "feliz" }); return; }
+  await espera(400);
+  await decir("¡Hola, Amanda! 🎧 Esta noche hago de técnica de sonido en una emisora muy especial…", { c: "feliz", a: "salta", esperar: true });
+  await decir("Se llama Radio Amanda… y tiene una sola oyente en todo el mundo: tú 📻", { c: "sonrojada", esperar: true });
+  await decir("Francis dejó grabadas dos emisiones: una sobre el presente y otra sobre el futuro. Enciende la radio y mueve el dial para sintonizarlas 🎚️", { c: "normal" });
+})();
+})();
+</script>
+</body></html>
