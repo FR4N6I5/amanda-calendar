@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>transcribir</title></head><body>
+<pre id="estado">cargando…</pre><pre id="out"></pre>
+<script type="module">
+import { pipeline } from "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
+const est = document.getElementById("estado");
+try {
+  const asr = await pipeline("automatic-speech-recognition", "Xenova/whisper-small", { progress_callback: (p) => { if (p.status === "progress") est.textContent = `descargando ${p.file} ${Math.round(p.progress)}%`; } });
+  est.textContent = "decodificando audio…";
+  const buf = await (await fetch("../media/dia30-casete.m4a")).arrayBuffer();
+  const ctx = new OfflineAudioContext(1, 16000 * 400, 16000);
+  const ab = await ctx.decodeAudioData(buf);
+  est.textContent = "transcribiendo… (" + (ab.duration|0) + " s)";
+  const t0 = performance.now();
+  const r = await asr(ab.getChannelData(0), { language: "spanish", task: "transcribe", chunk_length_s: 30, stride_length_s: 5, return_timestamps: true });
+  document.getElementById("out").textContent = JSON.stringify(r.chunks || r);
+  est.textContent = "LISTO en " + ((performance.now() - t0) / 1000 | 0) + " s";
+} catch (e) { est.textContent = "ERROR " + e; }
+</script></body></html>
