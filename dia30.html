@@ -54,69 +54,139 @@ h1{text-align:center;font:600 clamp(26px,4vh,34px) var(--fr);color:var(--vino);m
 #bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
 #bloqueo a{color:var(--vino);display:inline-block;margin-top:16px;font:700 14px var(--sans)}
 #confeti{position:fixed;inset:0;pointer-events:none;z-index:60}
-body{background:#140d1c;background-image:radial-gradient(1px 1px at 20% 30%,#fff8 50%,#0000 51%),radial-gradient(1px 1px at 70% 12%,#fff6 50%,#0000 51%),radial-gradient(1.5px 1.5px at 85% 40%,#fff7 50%,#0000 51%),radial-gradient(1px 1px at 40% 8%,#fff5 50%,#0000 51%),radial-gradient(1px 1px at 10% 60%,#fff4 50%,#0000 51%),radial-gradient(ellipse at 50% 110%,#5b2a4a 0,#2a1730 45%,#140d1c 75%);background-attachment:fixed}
-h1{color:#f3d58f;text-shadow:0 2px 14px #e0bb6c55}.sub{color:#e9b9c8}
-#zonaGlobo{top:calc(env(safe-area-inset-top) + 50px)}
-/* radio */
-.radio{position:relative;margin:10px auto 0;max-width:520px;border-radius:28px;padding:16px 16px 18px;
-  background:linear-gradient(160deg,#9a5a2e,#6e3a1b 55%,#4e260f);box-shadow:inset 0 2px 0 #c4864f,inset 0 -6px 14px #0006,0 24px 50px #000a,0 0 0 2px #2b1408}
-.radio::before{content:"";position:absolute;inset:6px;border-radius:23px;background:repeating-linear-gradient(100deg,#ffffff06 0 3px,#0000 3px 9px);pointer-events:none}
-.marca{display:flex;align-items:center;justify-content:space-between;padding:0 6px 10px}
-.marca b{font:700 30px/1 var(--mano);color:#f3d58f;text-shadow:0 2px 0 #3a1c0c}
-.lampara{display:flex;align-items:center;gap:7px;font:900 11px var(--sans);letter-spacing:.18em;color:#7a5a4a;background:#2b1408;border-radius:999px;padding:5px 11px;box-shadow:inset 0 2px 4px #000a}
-.lampara i{width:9px;height:9px;border-radius:50%;background:#5a2a2a}
-.radio.aire .lampara{color:#ffd3dc}.radio.aire .lampara i{background:#ff3b5c;box-shadow:0 0 10px #ff3b5c,0 0 22px #ff3b5c}
-.radio.encendida:not(.aire) .lampara i{background:#ffb347;box-shadow:0 0 8px #ffb347}
-.dial{position:relative;height:104px;border-radius:14px;background:linear-gradient(#2a1d12,#1b120b);box-shadow:inset 0 3px 10px #000c,0 0 0 3px #c99a35,0 0 0 5px #3a1c0c;overflow:hidden;touch-action:none;cursor:ew-resize}
-.radio.encendida .dial{background:radial-gradient(ellipse at 50% 60%,#ffcf7a55,#0000 70%),linear-gradient(#3b2614,#21160c)}
-.escala{position:absolute;left:4%;right:4%;top:14px;height:40px;background:repeating-linear-gradient(90deg,#e7cfa8aa 0 1.5px,#0000 1.5px 2%) bottom/100% 12px no-repeat,repeating-linear-gradient(90deg,#e7cfa8 0 2px,#0000 2px 10%) bottom/100% 20px no-repeat}
-.est{position:absolute;bottom:10px;transform:translateX(-50%);text-align:center;font:800 13px/1.15 var(--sans);color:#e7cfa8;white-space:nowrap;transition:color .3s,text-shadow .3s}
-.est small{display:block;font:700 15px var(--mano);color:#c9a27c}
-.est em,.preset em{display:block;font:700 9.5px var(--sans);font-style:normal;letter-spacing:.08em;color:#a88a6a;margin-top:1px}.preset em{color:#7a5a4a}
-.est.bloq{opacity:.45}.est.oida small::after{content:" ✓"}
-.est.activa{color:#fff;text-shadow:0 0 10px #ffcf7a}
-.aguja{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1.5px;background:#ff3b3b;border-radius:2px;box-shadow:0 0 8px #ff3b3b99;transition:left .08s}
-.cuerpo{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:14px}
-.altavoz{height:120px;border-radius:16px;background:radial-gradient(circle,#1c100a 2.2px,#0000 2.6px) 0 0/11px 11px,linear-gradient(#c9a27c,#a07a55);box-shadow:inset 0 3px 8px #0007,0 0 0 3px #3a1c0c;position:relative;overflow:hidden}
-.radio.aire .altavoz{animation:vibra .18s infinite alternate}
-@keyframes vibra{to{transform:scale(1.006)}}
-.ondas{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px;opacity:0;transition:opacity .4s}
-.radio.aire .ondas{opacity:1}
-.ondas span{width:5px;border-radius:3px;background:#fff9;height:20%;animation:barra .6s ease-in-out infinite alternate}
-.ondas span:nth-child(2n){animation-delay:.15s}.ondas span:nth-child(3n){animation-delay:.3s}.ondas span:nth-child(5n){animation-delay:.45s}
-@keyframes barra{to{height:70%}}
-.mandos{display:flex;flex-direction:column;align-items:center;gap:10px}
-.perilla{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d58f,#b88a30 55%,#6e4c12);box-shadow:0 5px 10px #0008,inset 0 -3px 6px #0005;position:relative;touch-action:none;cursor:grab}
-.perilla::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#3a1c0c}
-.perillaW{display:flex;flex-direction:column;align-items:center;gap:5px}.perillaW small{font:800 9px var(--sans);letter-spacing:.2em;color:#f3d58f;white-space:nowrap}
-#power{width:54px;height:54px;border-radius:50%;border:none;font-size:22px;cursor:pointer;margin-top:4px!important;background:radial-gradient(circle at 35% 30%,#ff8fa8,#d6243f 60%,#7a0d20);color:#fff;box-shadow:0 5px 10px #0008,inset 0 -3px 6px #0006;margin-top:16px}
-.radio.encendida #power{background:radial-gradient(circle at 35% 30%,#a7f3c0,#1f9d55 60%,#0c4d28)}
-.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
-.preset{border:none;border-radius:12px;padding:9px 4px 8px;background:linear-gradient(#f4e6cf,#d9c09b);box-shadow:0 4px 0 #8a6a45,0 6px 10px #0006;font:800 13px/1.15 var(--sans);color:#3a1c0c;cursor:pointer}
-.preset small{display:block;font:700 15px var(--mano);color:#8e0d22}
-.preset:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6a45}
-.preset.bloq{filter:grayscale(.7);opacity:.6}
-.preset.activa{background:linear-gradient(#fff3d6,#f3d58f)}
-/* transcripción */
-#aire{margin:16px auto 0;max-width:520px;border-radius:16px;background:#0e0a12;box-shadow:0 0 0 2px #3a2a45,0 16px 30px #000a;padding:14px 16px 16px;color:#f3e6ff;min-height:120px}
-#aire .cab{display:flex;justify-content:space-between;align-items:center;font:900 10.5px var(--sans);letter-spacing:.2em;color:#a68fbd;margin-bottom:10px}
-#aire .cab b{color:#ff6b88}
-#linea{font:600 18px/1.45 var(--redonda);min-height:52px}
-#linea .ch{opacity:0}#linea .ch.on{opacity:1}
-#anteriores{font:600 13.5px/1.45 var(--redonda);color:#a68fbd;margin-bottom:8px;max-height:96px;overflow:hidden;-webkit-mask-image:linear-gradient(#0000,#000 40%)}
-#barra{height:4px;border-radius:3px;background:#2a1f33;margin-top:12px;overflow:hidden}#barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b88,#f3d58f)}
-/* carta */
-#carta{scroll-margin-top:150px;display:none;max-width:560px;margin:22px auto 0;background:#fffdf8;border-radius:8px;padding:26px 22px;box-shadow:0 20px 40px #000a;font:700 22px/1.4 var(--mano);color:var(--tinta);white-space:pre-line;background-image:repeating-linear-gradient(#0000 0 30px,#f0e2cf 30px 31px);animation:abre .9s}
+body{background:#1a0f14;overflow:hidden}
+html,body{height:100%}
+#zonaGlobo{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 52px);z-index:30;max-width:640px;margin:0 auto;display:block}
+#zonaGlobo #globo{min-height:0}
+.escena{position:fixed;inset:0;transition:opacity 1s}
+.escena.fuera{opacity:0;pointer-events:none}
+#s1{background:#2a1a14 url(https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261205_072017_ea4a265f-12e2-4f09-b10e-e63022875681.png) center/cover}
+#s1::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#1a0e0899);pointer-events:none}
+#s1 #alma1{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 150px);width:150px;height:170px;transform:translateX(-50%);z-index:2}
+#casSuelo{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 118px);width:96px;transform:translateX(-140%) rotate(-12deg);z-index:3;filter:drop-shadow(0 0 14px #ffd98a) drop-shadow(0 6px 6px #0006);animation:brilla 1.6s ease-in-out infinite;cursor:pointer}
+#casSuelo.arriba{transform:translate(-50%,-210px) rotate(0deg) scale(1.4);animation:none;transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+@keyframes brilla{50%{filter:drop-shadow(0 0 26px #ffd98a) drop-shadow(0 6px 6px #0006)}}
+#s2{background:repeating-linear-gradient(90deg,#8a3346 0 25px,#933a4e 25px 50px)}
+#s2::before{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(#7a4527,#a8683c)}
+#esc{position:absolute;left:50%;bottom:0;height:100dvh;aspect-ratio:600/1000;transform:translateX(-50%)}
+@supports not (height:1dvh){#esc{height:100vh}}
+#esc .capa{position:absolute;inset:0;width:100%;height:100%;display:block}
+#esc #alma2{position:absolute;left:78%;bottom:18.5%;width:25%;height:17.5%;transform:translateX(-50%);z-index:3;transition:left 1.4s ease-in-out}
+#esc #alma2.entrando{left:118%}
+.copo{animation:cae 7s linear infinite}@keyframes cae{from{transform:translateY(-40px)}to{transform:translateY(360px)}}
+.luz{animation:luzT 1.6s ease-in-out infinite alternate}@keyframes luzT{to{opacity:.25}}
+.mota{animation:flota 4s ease-in-out infinite alternate}@keyframes flota{to{transform:translate(6px,-10px)}}
+.tela{cursor:pointer;transition:opacity .6s,transform .6s;transform-box:fill-box;transform-origin:center}
+.tela.limpia,#polvo.limpio{opacity:0;transform:scale(.4) rotate(40deg);pointer-events:none}
+#polvo{transition:opacity .8s;cursor:pointer}
+body.limpiando,body.limpiando *{cursor:none!important}
+#plumero{position:fixed;left:0;top:0;width:64px;height:64px;z-index:80;pointer-events:none;display:none;transform:translate(-14px,-54px) rotate(-20deg);transform-origin:20% 90%}
+body.limpiando #plumero{display:block}
+#plumero.sacude{animation:sacude .35s}@keyframes sacude{30%{transform:translate(-14px,-54px) rotate(-45deg)}70%{transform:translate(-14px,-54px) rotate(5deg)}}
+.puf{position:fixed;z-index:70;pointer-events:none;width:8px;height:8px;border-radius:50%;background:#e9e2d8;animation:puf .9s ease-out forwards}
+@keyframes puf{to{transform:translate(var(--dx),var(--dy)) scale(2.4);opacity:0}}
+#chip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:40;background:#fffdf8;border-radius:999px;padding:9px 16px;font:800 14px var(--redonda);box-shadow:0 8px 20px #0006;display:none;white-space:nowrap}
+#abajo{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:45;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 12px;opacity:0;transform:translateY(24px);pointer-events:none;transition:.45s cubic-bezier(.3,1.5,.5,1)}
+#abajo.ver{opacity:1;transform:none;pointer-events:auto}
+#abajo .boton{font-size:17px}
+.pulsa{animation:pulsa 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulsa{50%{transform:scale(1.35);filter:drop-shadow(0 0 6px #ffd98a)}}
+#led.on{fill:#ff3b5c;filter:drop-shadow(0 0 4px #ff3b5c)}
+.vuL.on{fill:#7ee08a}.vuL.on.alto{fill:#ffcf5a}.vuL.on.rojo{fill:#ff5b6b}
+.carrete.gira{animation:gira 1.4s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes gira{to{transform:rotate(360deg)}}
+#casMano{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);width:130px;transform:translateX(-50%);z-index:46;display:none;filter:drop-shadow(0 0 16px #ffd98a) drop-shadow(0 6px 8px #0007);cursor:pointer;animation:brilla 1.6s ease-in-out infinite}
+#casMano.vuela{animation:none;transition:all .8s cubic-bezier(.5,0,.3,1)}
+#cinta{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 16px);width:min(calc(100% - 24px),600px);z-index:42;border-radius:16px;background:#0e0a12ee;box-shadow:0 0 0 2px #3a2a45,0 16px 30px #000a;padding:13px 16px 15px;color:#f3e6ff;display:none}
+#cinta .cab{display:flex;justify-content:space-between;font:900 10.5px var(--sans);letter-spacing:.2em;color:#a68fbd;margin-bottom:8px}#cinta .cab b{color:#ff6b88}
+#linea{font:600 17px/1.45 var(--redonda);min-height:50px}#linea .ch{opacity:0}#linea .ch.on{opacity:1}
+#barra{height:4px;border-radius:3px;background:#2a1f33;margin-top:10px;overflow:hidden}#barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b88,#f3d58f)}
+#hoja{position:fixed;left:50%;bottom:0;width:min(100%,620px);height:72dvh;transform:translate(-50%,105%);transition:transform .9s cubic-bezier(.3,1.1,.4,1);z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 12px calc(env(safe-area-inset-bottom) + 30px);background:#2a1a14f2;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #000a}
+#hoja.abierta{transform:translate(-50%,0)}
+#carta{background:#fffdf8;border-radius:8px;padding:24px 20px;font:700 22px/1.4 var(--mano);color:var(--tinta);white-space:pre-line;background-image:repeating-linear-gradient(#0000 0 30px,#f0e2cf 30px 31px);-webkit-user-select:text;user-select:text}
 #carta .firma{text-align:right;font-size:26px;color:var(--vino);margin-top:8px}
 #carta .cab2{font:900 11px var(--sans);letter-spacing:.25em;color:#9c7a5a;text-align:center;margin-bottom:10px;white-space:normal}
-.radio.apagando{animation:apaga 2.4s forwards}
-@keyframes apaga{to{filter:brightness(.55) saturate(.6)}}
+#otraVez{z-index:60}
 </style>
 </head><body>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
 <button id="otraVez">↺ desde el principio</button>
-<main>
-  <div id="zonaGlobo"><div id="alma"><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
+
+<div class="escena" id="s1"><div id="alma1"></div><div id="casSuelo"><svg viewBox="0 0 120 78"><rect x="2" y="2" width="116" height="74" rx="7" fill="#f5b3c8" stroke="#d87b96" stroke-width="3"/><rect x="12" y="10" width="96" height="22" rx="4" fill="#fffaf2"/>
+<text x="60" y="26" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="15" fill="#8e0d22">Para Amanda ❤</text>
+<rect x="22" y="40" width="76" height="24" rx="12" fill="#3a2a2a"/><circle cx="40" cy="52" r="9" fill="#fff"/><circle cx="80" cy="52" r="9" fill="#fff"/><path d="M40 44 V60 M32 52 H48 M80 44 V60 M72 52 H88" stroke="#3a2a2a" stroke-width="2.4"/>
+<path d="M30 76 L36 66 H84 L90 76" fill="#e895ae"/></svg></div></div>
+<div class="escena fuera" id="s2"><div id="esc"><svg class="capa" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMax meet">
+<defs>
+ <pattern id="papel" width="50" height="70" patternUnits="userSpaceOnUse"><rect width="50" height="70" fill="#8a3346"/><rect x="0" width="25" height="70" fill="#933a4e"/>
+  <path d="M25 18 q6 8 0 16 q-6 -8 0 -16Z M25 52 q4 5 0 10 q-4 -5 0 -10Z" fill="#e0bb6c" opacity=".38"/><circle cx="0" cy="35" r="2.2" fill="#e0bb6c" opacity=".35"/><circle cx="50" cy="35" r="2.2" fill="#e0bb6c" opacity=".35"/></pattern>
+ <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a36"/><stop offset="1" stop-color="#3b4f7e"/></linearGradient>
+ <linearGradient id="madera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f2a"/><stop offset="1" stop-color="#5e3118"/></linearGradient>
+ <linearGradient id="suelo2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4527"/><stop offset="1" stop-color="#a8683c"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="rejilla" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".7" stop-color="#1e1e1e"/><stop offset="1" stop-color="#111"/></radialGradient>
+ <filter id="borroso"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs>
+<rect width="600" height="720" fill="url(#papel)"/>
+<rect width="600" height="28" fill="#5e1f2c"/><rect y="28" width="600" height="8" fill="#c99a35"/>
+<rect y="560" width="600" height="160" fill="url(#madera)"/><rect y="556" width="600" height="8" fill="#c99a35"/>
+<g fill="none" stroke="#4a240f" stroke-width="3" opacity=".7"><rect x="20" y="580" width="120" height="120" rx="4"/><rect x="160" y="580" width="120" height="120" rx="4"/><rect x="320" y="580" width="120" height="120" rx="4"/><rect x="460" y="580" width="120" height="120" rx="4"/></g>
+<!-- ventana -->
+<path d="M190 440 V210 A110 110 0 0 1 410 210 V440Z" fill="url(#cielo)"/><circle cx="260" cy="281" r="1.3" fill="#fff" opacity="0.5"/><circle cx="294" cy="284" r="1" fill="#fff" opacity="1"/><circle cx="348" cy="146" r="1.3" fill="#fff" opacity="0.5"/><circle cx="320" cy="196" r="1.3" fill="#fff" opacity="0.5"/><circle cx="249" cy="313" r="1" fill="#fff" opacity="1"/><circle cx="340" cy="251" r="1" fill="#fff" opacity="1"/><circle cx="238" cy="189" r="1.3" fill="#fff" opacity="0.5"/><circle cx="333" cy="229" r="1.3" fill="#fff" opacity="0.5"/><circle cx="371" cy="328" r="0.8" fill="#fff" opacity="0.5"/><circle cx="394" cy="281" r="0.8" fill="#fff" opacity="0.8"/><circle cx="399" cy="137" r="1" fill="#fff" opacity="0.8"/><circle cx="352" cy="314" r="1" fill="#fff" opacity="1"/><circle cx="309" cy="231" r="1.3" fill="#fff" opacity="1"/><circle cx="313" cy="164" r="1" fill="#fff" opacity="0.5"/><circle cx="209" cy="164" r="1" fill="#fff" opacity="0.5"/><circle cx="266" cy="302" r="1" fill="#fff" opacity="1"/><circle cx="277" cy="237" r="1.3" fill="#fff" opacity="0.8"/><circle cx="346" cy="219" r="1.3" fill="#fff" opacity="1"/><circle cx="304" cy="279" r="0.8" fill="#fff" opacity="0.8"/><circle cx="374" cy="137" r="1" fill="#fff" opacity="1"/><circle cx="371" cy="308" r="0.8" fill="#fff" opacity="1"/><circle cx="283" cy="268" r="1.3" fill="#fff" opacity="1"/><circle cx="340" cy="190" r="22" fill="#fff6d8"/><circle cx="350" cy="184" r="20" fill="url(#cielo)" opacity=".0"/><circle class="copo" cx="221" cy="208" r="2.6" fill="#fff" style="animation-delay:-5.0s;animation-duration:7.3s"/><circle class="copo" cx="267" cy="163" r="1.4" fill="#fff" style="animation-delay:-2.9s;animation-duration:7.6s"/><circle class="copo" cx="318" cy="145" r="2" fill="#fff" style="animation-delay:-4.8s;animation-duration:6.6s"/><circle class="copo" cx="233" cy="110" r="2" fill="#fff" style="animation-delay:-2.6s;animation-duration:6.7s"/><circle class="copo" cx="225" cy="122" r="2.6" fill="#fff" style="animation-delay:-3.7s;animation-duration:5.2s"/><circle class="copo" cx="378" cy="400" r="2" fill="#fff" style="animation-delay:-3.3s;animation-duration:8.7s"/><circle class="copo" cx="266" cy="358" r="1.4" fill="#fff" style="animation-delay:-6.0s;animation-duration:6.2s"/><circle class="copo" cx="214" cy="155" r="2.6" fill="#fff" style="animation-delay:-3.2s;animation-duration:8.8s"/><circle class="copo" cx="299" cy="249" r="2.6" fill="#fff" style="animation-delay:-1.6s;animation-duration:7.8s"/><circle class="copo" cx="281" cy="260" r="2" fill="#fff" style="animation-delay:-5.8s;animation-duration:8.6s"/><circle class="copo" cx="291" cy="292" r="2" fill="#fff" style="animation-delay:-5.2s;animation-duration:6.5s"/><circle class="copo" cx="347" cy="386" r="1.4" fill="#fff" style="animation-delay:-3.7s;animation-duration:8.8s"/><circle class="copo" cx="324" cy="238" r="2" fill="#fff" style="animation-delay:-3.8s;animation-duration:7.9s"/><circle class="copo" cx="272" cy="323" r="2" fill="#fff" style="animation-delay:-3.1s;animation-duration:7.2s"/><circle class="copo" cx="197" cy="312" r="2.6" fill="#fff" style="animation-delay:-1.9s;animation-duration:6.5s"/><circle class="copo" cx="345" cy="423" r="1.4" fill="#fff" style="animation-delay:-0.4s;animation-duration:7.5s"/><circle class="copo" cx="314" cy="280" r="2.6" fill="#fff" style="animation-delay:-5.5s;animation-duration:7.4s"/><circle class="copo" cx="266" cy="350" r="1.4" fill="#fff" style="animation-delay:-3.5s;animation-duration:8.8s"/><circle class="copo" cx="200" cy="289" r="2" fill="#fff" style="animation-delay:-3.8s;animation-duration:6.2s"/><circle class="copo" cx="348" cy="263" r="1.4" fill="#fff" style="animation-delay:-2.2s;animation-duration:6.3s"/><circle class="copo" cx="289" cy="404" r="2" fill="#fff" style="animation-delay:-1.8s;animation-duration:6.5s"/><circle class="copo" cx="392" cy="113" r="2.6" fill="#fff" style="animation-delay:-4.1s;animation-duration:5.5s"/><circle class="copo" cx="323" cy="213" r="2.6" fill="#fff" style="animation-delay:-4.8s;animation-duration:6.0s"/><circle class="copo" cx="242" cy="322" r="2.6" fill="#fff" style="animation-delay:-4.2s;animation-duration:5.4s"/><circle class="copo" cx="277" cy="270" r="2.6" fill="#fff" style="animation-delay:-5.0s;animation-duration:6.8s"/><circle class="copo" cx="238" cy="140" r="2" fill="#fff" style="animation-delay:-4.5s;animation-duration:5.9s"/>
+<path d="M190 440 V210 A110 110 0 0 1 410 210 V440Z M300 100 V440 M190 300 H410" fill="none" stroke="#e8d3b0" stroke-width="7"/>
+<path d="M180 440 H420 V456 H180Z" fill="#e8d3b0"/>
+<path d="M150 90 Q170 260 160 470 L205 470 Q190 300 205 120Z" fill="#6e1424"/><path d="M450 90 Q430 260 440 470 L395 470 Q410 300 395 120Z" fill="#6e1424"/>
+<path d="M150 80 H450 V102 H150Z" fill="#c99a35"/><circle cx="182" cy="330" r="7" fill="#e0bb6c"/><circle cx="418" cy="330" r="7" fill="#e0bb6c"/>
+<!-- apliques -->
+<circle cx="110" cy="300" r="70" fill="url(#glow)"/><circle cx="490" cy="300" r="70" fill="url(#glow)"/>
+<g><rect x="106" y="300" width="8" height="34" fill="#a8822f"/><path d="M90 280 H130 L122 304 H98Z" fill="#fbe7b8" stroke="#d9b56a" stroke-width="2"/></g>
+<g><rect x="486" y="300" width="8" height="34" fill="#a8822f"/><path d="M470 280 H510 L502 304 H478Z" fill="#fbe7b8" stroke="#d9b56a" stroke-width="2"/></g>
+<!-- cuadro corazón y estante de discos -->
+<rect x="62" y="150" width="86" height="96" rx="4" fill="#e0bb6c"/><rect x="70" y="158" width="70" height="80" fill="#fde6ec"/><path d="M105 214 l-16 -15 a10 10 0 0 1 16 -12 a10 10 0 0 1 16 12Z" fill="#e0566f"/>
+<rect x="452" y="232" width="104" height="8" fill="#5e3118"/><g><rect x="458" y="176" width="10" height="56" fill="#2c6e8a"/><rect x="470" y="180" width="10" height="52" fill="#e0bb6c"/><rect x="482" y="172" width="10" height="60" fill="#8e0d22"/><rect x="494" y="182" width="10" height="50" fill="#4a6b3a"/><circle cx="530" cy="206" r="24" fill="#111"/><circle cx="530" cy="206" r="8" fill="#e95c86"/></g>
+<!-- suelo y alfombra -->
+<rect y="720" width="600" height="280" fill="url(#suelo2)"/><path d="M-60 720 L-312 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M0 720 L-210 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M60 720 L-108 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M120 720 L-6 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M180 720 L96 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M240 720 L198 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M300 720 L300 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M360 720 L402 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M420 720 L504 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M480 720 L606 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M540 720 L708 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M600 720 L810 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/><path d="M660 720 L912 1000" stroke="#5a2f17" stroke-width="2" opacity=".55"/>
+<ellipse cx="300" cy="860" rx="250" ry="78" fill="#7a1626"/><ellipse cx="300" cy="860" rx="232" ry="66" fill="none" stroke="#e0bb6c" stroke-width="4" stroke-dasharray="10 8"/>
+<!-- arbolito -->
+<path d="M80 500 L140 640 L110 640 L150 730 L10 730 L50 640 L20 640Z" fill="#2f6b3a"/><rect x="70" y="730" width="20" height="24" fill="#6b3a1d"/><path d="M80 488 l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1Z" fill="#f3d58f"/><circle class="luz" cx="70" cy="560" r="4" fill="#ffd36b" style="animation-delay:-1.1s"/><circle class="luz" cx="95" cy="590" r="4" fill="#ff6b88" style="animation-delay:-0.5s"/><circle class="luz" cx="55" cy="615" r="4" fill="#8fd3f0" style="animation-delay:-1.6s"/><circle class="luz" cx="100" cy="640" r="4" fill="#ffd36b" style="animation-delay:-0.1s"/><circle class="luz" cx="60" cy="670" r="4" fill="#ff6b88" style="animation-delay:-1.9s"/><circle class="luz" cx="112" cy="690" r="4" fill="#8fd3f0" style="animation-delay:-0.6s"/><circle class="luz" cx="78" cy="712" r="4" fill="#ffd36b" style="animation-delay:-1.7s"/><circle class="luz" cx="40" cy="705" r="4" fill="#ff6b88" style="animation-delay:-1.1s"/><circle class="luz" cx="85" cy="535" r="4" fill="#8fd3f0" style="animation-delay:-1.7s"/>
+<rect x="40" y="740" width="30" height="24" rx="3" fill="#e0566f"/><rect x="52" y="740" width="6" height="24" fill="#f3d58f"/><rect x="92" y="744" width="34" height="20" rx="3" fill="#8fd3f0"/><rect x="105" y="744" width="6" height="20" fill="#fff"/>
+<!-- mesita -->
+<rect x="170" y="616" width="260" height="22" rx="6" fill="#7a4020"/><rect x="170" y="616" width="260" height="7" rx="4" fill="#a8683c"/>
+<rect x="190" y="638" width="220" height="62" fill="#8a4f2a"/><rect x="205" y="650" width="190" height="38" rx="4" fill="#9d5b31" stroke="#5e3118" stroke-width="3"/><circle cx="300" cy="669" r="5" fill="#e0bb6c"/>
+<rect x="196" y="700" width="16" height="96" fill="#6b3a1d"/><rect x="388" y="700" width="16" height="96" fill="#6b3a1d"/>
+<!-- radiocasete -->
+<g id="deck">
+ <path d="M222 504 V478 Q222 466 234 466 H366 Q378 466 378 478 V504" fill="none" stroke="#2e2b2b" stroke-width="9" stroke-linecap="round"/>
+ <rect x="180" y="500" width="240" height="118" rx="18" fill="#d9cbb8"/><rect x="180" y="580" width="240" height="38" rx="14" fill="#c4b39d"/>
+ <circle cx="226" cy="566" r="36" fill="#a99a86"/><circle cx="226" cy="566" r="31" fill="url(#rejilla)"/><circle cx="226" cy="566" r="11" fill="#444"/><circle cx="226" cy="566" r="5" fill="#666"/>
+ <circle cx="374" cy="566" r="36" fill="#a99a86"/><circle cx="374" cy="566" r="31" fill="url(#rejilla)"/><circle cx="374" cy="566" r="11" fill="#444"/><circle cx="374" cy="566" r="5" fill="#666"/>
+ <rect x="266" y="536" width="68" height="62" rx="6" fill="#2a2626" stroke="#8a7c6a" stroke-width="2"/>
+ <g id="casIn" opacity="0"><rect x="271" y="547" width="58" height="38" rx="3" fill="#f5b3c8"/><rect x="276" y="552" width="48" height="10" rx="2" fill="#fffaf2"/><text x="300" y="560" text-anchor="middle" font-size="6.5" font-family="Caveat,cursive" font-weight="700" fill="#8e0d22">Para Amanda</text>
+   <rect x="279" y="566" width="42" height="14" rx="7" fill="#3a2a2a"/><g class="carrete" id="c1"><circle cx="288" cy="573" r="5.5" fill="#fff"/><path d="M288 568.5 V577.5 M283.5 573 H292.5" stroke="#3a2a2a" stroke-width="1.6"/></g><g class="carrete" id="c2"><circle cx="312" cy="573" r="5.5" fill="#fff"/><path d="M312 568.5 V577.5 M307.5 573 H316.5" stroke="#3a2a2a" stroke-width="1.6"/></g></g>
+ <rect x="266" y="536" width="68" height="62" rx="6" fill="#ffffff" opacity=".08"/>
+ <g id="vu"><rect x="268.0" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="0"/><rect x="274.6" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="1"/><rect x="281.2" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="2"/><rect x="287.8" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="3"/><rect x="294.4" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="4"/><rect x="301.0" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="5"/><rect x="307.6" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="6"/><rect x="314.2" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="7"/><rect x="320.8" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="8"/><rect x="327.4" y="522" width="4.6" height="8" rx="1" fill="#3b3b3b" class="vuL" data-k="9"/></g>
+ <g id="teclas"><rect x="246" y="504" width="20" height="10" rx="2" fill="#6b6259"/><rect x="270" y="504" width="20" height="10" rx="2" fill="#6b6259"/><rect id="btnPlay" x="294" y="504" width="24" height="10" rx="2" fill="#6b6259"/><path d="M302 506 l7 3 l-7 3Z" fill="#f3e6d0"/><rect x="322" y="504" width="20" height="10" rx="2" fill="#6b6259"/></g>
+ <circle id="btnPower" cx="398" cy="516" r="8" fill="#b8243f" stroke="#7a0d20" stroke-width="2"/><circle id="led" cx="398" cy="532" r="3" fill="#4a2a2a"/>
+ <text x="200" y="530" font-size="9" font-family="Inter,Arial,sans-serif" font-weight="800" fill="#8a7c6a" letter-spacing="1">AMANDA-FM</text>
+ <!-- zonas grandes para tocar -->
+ <circle id="zPower" cx="398" cy="516" r="22" fill="#fff" fill-opacity="0"/><rect id="zPlay" x="280" y="490" width="52" height="34" fill="#fff" fill-opacity="0"/><rect id="zRanura" x="258" y="528" width="84" height="78" fill="#fff" fill-opacity="0"/>
+</g>
+<!-- polvo -->
+<g id="polvo"><g filter="url(#borroso)" opacity=".9"><ellipse cx="300" cy="502" rx="118" ry="9" fill="#bdb4a8"/><ellipse cx="300" cy="470" rx="80" ry="7" fill="#c9c1b6"/><ellipse cx="226" cy="540" rx="30" ry="10" fill="#bdb4a8" opacity=".7"/><ellipse cx="374" cy="540" rx="30" ry="10" fill="#bdb4a8" opacity=".7"/></g>
+ <circle class="mota" cx="277" cy="450" r="2.4" fill="#d8d0c4" style="animation-delay:-1.4s"/><circle class="mota" cx="223" cy="493" r="1.8" fill="#d8d0c4" style="animation-delay:-2.1s"/><circle class="mota" cx="407" cy="474" r="1.8" fill="#d8d0c4" style="animation-delay:-1.4s"/><circle class="mota" cx="296" cy="477" r="1.8" fill="#d8d0c4" style="animation-delay:-2.3s"/><circle class="mota" cx="199" cy="492" r="1.2" fill="#d8d0c4" style="animation-delay:-0.8s"/><circle class="mota" cx="312" cy="519" r="2.4" fill="#d8d0c4" style="animation-delay:-1.7s"/><circle class="mota" cx="373" cy="468" r="1.2" fill="#d8d0c4" style="animation-delay:-3.0s"/><circle class="mota" cx="404" cy="506" r="1.8" fill="#d8d0c4" style="animation-delay:-2.2s"/><circle class="mota" cx="248" cy="448" r="2.4" fill="#d8d0c4" style="animation-delay:-3.9s"/><circle class="mota" cx="220" cy="471" r="1.2" fill="#d8d0c4" style="animation-delay:-0.1s"/><circle class="mota" cx="395" cy="505" r="1.2" fill="#d8d0c4" style="animation-delay:-3.6s"/><circle class="mota" cx="300" cy="513" r="1.2" fill="#d8d0c4" style="animation-delay:-0.1s"/><circle class="mota" cx="380" cy="455" r="1.2" fill="#d8d0c4" style="animation-delay:-2.0s"/><circle class="mota" cx="251" cy="442" r="2.4" fill="#d8d0c4" style="animation-delay:-2.1s"/><circle class="mota" cx="203" cy="518" r="1.2" fill="#d8d0c4" style="animation-delay:-1.4s"/><circle class="mota" cx="254" cy="509" r="1.8" fill="#d8d0c4" style="animation-delay:-3.2s"/>
+ <rect x="170" y="440" width="260" height="100" fill="#fff" fill-opacity="0"/></g>
+<g class="tela" data-i="0"><circle cx="108" cy="372" r="60" fill="#fff" fill-opacity="0"/><path d="M108 372L154 372M108 372L141 405M108 372L108 418M108 372L75 405M108 372L62 372M108 372L75 339M108 372L108 326M108 372L141 339M122 372 Q119 376 118 382 Q112 383 108 386 Q104 383 98 382 Q97 376 94 372 Q97 368 98 362 Q104 361 108 358 Q112 361 118 362Q119 368 122 372M133 372 Q127 380 126 390 Q116 391 108 397 Q100 391 90 390 Q89 380 83 372 Q89 364 90 354 Q100 353 108 347 Q116 353 126 354Q127 364 133 372M145 372 Q136 384 134 398 Q120 400 108 409 Q96 400 82 398 Q80 384 71 372 Q80 360 82 346 Q96 344 108 335 Q120 344 134 346Q136 360 145 372M154 372 Q143 387 141 405 Q123 407 108 418 Q93 407 75 405 Q73 387 62 372 Q73 357 75 339 Q93 337 108 326 Q123 337 141 339Q143 357 154 372" fill="none" stroke="#f1ece6" stroke-width="1.6" stroke-opacity=".85"/><circle cx="124" cy="381" r="4" fill="#2a2228"/><path d="M124 377V344" stroke="#f1ece6" stroke-width=".8"/></g><g class="tela" data-i="1"><circle cx="492" cy="372" r="60" fill="#fff" fill-opacity="0"/><path d="M492 372L538 372M492 372L525 405M492 372L492 418M492 372L459 405M492 372L446 372M492 372L459 339M492 372L492 326M492 372L525 339M506 372 Q503 376 502 382 Q496 383 492 386 Q488 383 482 382 Q481 376 478 372 Q481 368 482 362 Q488 361 492 358 Q496 361 502 362Q503 368 506 372M517 372 Q511 380 510 390 Q500 391 492 397 Q484 391 474 390 Q473 380 467 372 Q473 364 474 354 Q484 353 492 347 Q500 353 510 354Q511 364 517 372M529 372 Q520 384 518 398 Q504 400 492 409 Q480 400 466 398 Q464 384 455 372 Q464 360 466 346 Q480 344 492 335 Q504 344 518 346Q520 360 529 372M538 372 Q527 387 525 405 Q507 407 492 418 Q477 407 459 405 Q457 387 446 372 Q457 357 459 339 Q477 337 492 326 Q507 337 525 339Q527 357 538 372" fill="none" stroke="#f1ece6" stroke-width="1.6" stroke-opacity=".85"/><circle cx="508" cy="381" r="4" fill="#2a2228"/><path d="M508 377V344" stroke="#f1ece6" stroke-width=".8"/></g><g class="tela" data-i="2"><circle cx="245" cy="225" r="56" fill="#fff" fill-opacity="0"/><path d="M245 225L287 225M245 225L275 255M245 225L245 267M245 225L215 255M245 225L203 225M245 225L215 195M245 225L245 183M245 225L275 195M258 225 Q255 229 254 234 Q249 235 245 238 Q241 235 236 234 Q235 229 232 225 Q235 221 236 216 Q241 215 245 212 Q249 215 254 216Q255 221 258 225M268 225 Q263 232 261 241 Q252 243 245 248 Q238 243 229 241 Q227 232 222 225 Q227 218 229 209 Q238 207 245 202 Q252 207 261 209Q263 218 268 225M279 225 Q271 236 269 249 Q256 251 245 259 Q234 251 221 249 Q219 236 211 225 Q219 214 221 201 Q234 199 245 191 Q256 199 269 201Q271 214 279 225M287 225 Q277 238 275 255 Q258 257 245 267 Q232 257 215 255 Q213 238 203 225 Q213 212 215 195 Q232 193 245 183 Q258 193 275 195Q277 212 287 225" fill="none" stroke="#f1ece6" stroke-width="1.6" stroke-opacity=".85"/><circle cx="260" cy="233" r="4" fill="#2a2228"/><path d="M260 229V200" stroke="#f1ece6" stroke-width=".8"/></g><g class="tela" data-i="3"><circle cx="505" cy="505" r="52" fill="#fff" fill-opacity="0"/><path d="M505 505L543 505M505 505L532 532M505 505L505 543M505 505L478 532M505 505L467 505M505 505L478 478M505 505L505 467M505 505L532 478M516 505 Q514 509 513 513 Q509 514 505 516 Q501 514 497 513 Q496 509 494 505 Q496 501 497 497 Q501 496 505 494 Q509 496 513 497Q514 501 516 505M526 505 Q521 512 520 520 Q512 521 505 526 Q498 521 490 520 Q489 512 484 505 Q489 498 490 490 Q498 489 505 484 Q512 489 520 490Q521 498 526 505M535 505 Q528 515 526 526 Q515 528 505 535 Q495 528 484 526 Q482 515 475 505 Q482 495 484 484 Q495 482 505 475 Q515 482 526 484Q528 495 535 505M543 505 Q534 517 532 532 Q517 534 505 543 Q493 534 478 532 Q476 517 467 505 Q476 493 478 478 Q493 476 505 467 Q517 476 532 478Q534 493 543 505" fill="none" stroke="#f1ece6" stroke-width="1.6" stroke-opacity=".85"/><circle cx="518" cy="513" r="4" fill="#2a2228"/><path d="M518 509V482" stroke="#f1ece6" stroke-width=".8"/></g><g class="tela" data-i="4"><circle cx="192" cy="196" r="50" fill="#fff" fill-opacity="0"/><path d="M192 196L228 196M192 196L217 221M192 196L192 232M192 196L167 221M192 196L156 196M192 196L167 171M192 196L192 160M192 196L217 171M203 196 Q200 199 200 204 Q195 204 192 207 Q189 204 184 204 Q184 199 181 196 Q184 193 184 188 Q189 188 192 185 Q195 188 200 188Q200 193 203 196M212 196 Q207 202 206 210 Q198 211 192 216 Q186 211 178 210 Q177 202 172 196 Q177 190 178 182 Q186 181 192 176 Q198 181 206 182Q207 190 212 196M221 196 Q214 205 212 216 Q201 218 192 225 Q183 218 172 216 Q170 205 163 196 Q170 187 172 176 Q183 174 192 167 Q201 174 212 176Q214 187 221 196M228 196 Q220 207 217 221 Q203 224 192 232 Q181 224 167 221 Q164 207 156 196 Q164 185 167 171 Q181 168 192 160 Q203 168 217 171Q220 185 228 196" fill="none" stroke="#f1ece6" stroke-width="1.6" stroke-opacity=".85"/><circle cx="205" cy="203" r="4" fill="#2a2228"/><path d="M205 199V174" stroke="#f1ece6" stroke-width=".8"/></g></svg><div id="alma2" class="entrando"></div></div></div>
+
+<div id="zonaGlobo"><div id="globo"><span class="nombre">Alma</span><div id="texto"></div><span id="sigue">▼</span></div></div>
+<div id="abajo"></div><div id="chip"></div>
+<div id="casMano"><svg viewBox="0 0 120 78"><rect x="2" y="2" width="116" height="74" rx="7" fill="#f5b3c8" stroke="#d87b96" stroke-width="3"/><rect x="12" y="10" width="96" height="22" rx="4" fill="#fffaf2"/>
+<text x="60" y="26" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="15" fill="#8e0d22">Para Amanda ❤</text>
+<rect x="22" y="40" width="76" height="24" rx="12" fill="#3a2a2a"/><circle cx="40" cy="52" r="9" fill="#fff"/><circle cx="80" cy="52" r="9" fill="#fff"/><path d="M40 44 V60 M32 52 H48 M80 44 V60 M72 52 H88" stroke="#3a2a2a" stroke-width="2.4"/>
+<path d="M30 76 L36 66 H84 L90 76" fill="#e895ae"/></svg></div>
+<div id="cinta"><div class="cab"><span id="estadoCinta">▶ REPRODUCIENDO</span><b>LADO A</b></div><div id="linea"></div><div id="barra"><i></i></div></div>
+<div id="hoja"><div id="carta"></div><div style="text-align:center;margin-top:16px"><button class="boton oro" id="otraCinta">📼 Escuchar la cinta otra vez</button></div></div>
+<svg id="plumero" viewBox="0 0 64 64"><rect x="9" y="40" width="7" height="24" rx="3" fill="#8a5532" transform="rotate(-8 12 52)"/>
+<g><ellipse cx="14" cy="26" rx="9" ry="16" fill="#f58fab" transform="rotate(-20 14 26)"/><ellipse cx="22" cy="24" rx="9" ry="17" fill="#ffd1dc" transform="rotate(10 22 24)"/><ellipse cx="9" cy="30" rx="7" ry="13" fill="#e95c86" transform="rotate(-40 9 30)"/><ellipse cx="20" cy="14" rx="7" ry="12" fill="#f7b6c8"/></g><rect x="9" y="37" width="10" height="6" rx="2" fill="#e0bb6c" transform="rotate(-8 14 40)"/></svg>
+<div id="almaSrc" hidden><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
       <g class="resp">
         <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
         <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
@@ -165,206 +235,173 @@ h1{color:#f3d58f;text-shadow:0 2px 14px #e0bb6c55}.sub{color:#e9b9c8}
         <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
         <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
       </g>
-    <!-- cascos de DJ -->
-        <g><path d="M14 30 Q14 2 40 2 Q66 2 66 30" fill="none" stroke="#2c2235" stroke-width="5" stroke-linecap="round"/>
-          <rect x="7" y="24" width="13" height="20" rx="6" fill="#e95c86" stroke="#2c2235" stroke-width="2.5"/><rect x="60" y="24" width="13" height="20" rx="6" fill="#e95c86" stroke="#2c2235" stroke-width="2.5"/>
-          <circle cx="13.5" cy="34" r="3" fill="#fff" opacity=".5"/><circle cx="66.5" cy="34" r="3" fill="#fff" opacity=".5"/></g>
-      </svg></div></div>
-    <div id="globo"><span class="nombre">Alma · técnica de sonido</span><div id="texto"></div><span id="sigue">▼</span></div></div>
-  <h1>Radio Amanda</h1><p class="sub">la emisora con una sola oyente 📻</p>
-
-  <div class="radio" id="radio">
-    <div class="marca"><b>Radio Amanda</b><span class="lampara"><i></i>ON AIR</span></div>
-    <div class="dial" id="dial"><div class="escala"></div><div id="estaciones"></div><div class="aguja" id="aguja"></div></div>
-    <div class="cuerpo">
-      <div class="altavoz"><div class="ondas"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-      <div class="mandos"><div class="perillaW"><div class="perilla" id="perilla"></div><small>SINTONÍA</small></div><button id="power" aria-label="Encender">⏻</button></div>
-    </div>
-    <div class="presets" id="presets"></div>
-  </div>
-
-  <div id="aire"><div class="cab"><span id="estadoAire">RADIO APAGADA</span><b id="frecAire"></b></div>
-    <div id="anteriores"></div><div id="linea">Enciende la radio con el botón rojo ⏻</div><div id="barra"><i></i></div></div>
-
-  <div id="carta"></div>
-</main>
+    </svg></div></div>
 <canvas id="confeti"></canvas>
-<div id="bloqueo"><div><div style="font-size:40px">📻</div><h2>Aún no, amor</h2><p>Radio Amanda empieza a emitir el 30 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<div id="bloqueo"><div><div style="font-size:40px">📼</div><h2>Aún no, amor</h2><p>Esta sorpresa se abre el 30 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
 <script>
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
-// Si algún día grabas tu voz: sube media/dia30-presente.mp3 y media/dia30-futuro.mp3 y sonará tu audio en vez de la música.
-const EMISIONES = [
-  { id: "presente", frec: "30.12", nombre: "El presente", fecha: "30 · 12 · 2026", pos: 30, lineas: [
-    "📻 Buenas noches… y bienvenida a Radio Amanda.",
-    "La única emisora del mundo con una sola oyente: tú.",
-    "Estamos en directo. ¿La hora? Da igual: aquí siempre es hora de pensar en ti.",
-    "Ahora mismo nos separan un océano y unas cuantas horas de diferencia.",
-    "Pero en esta emisora estamos en la misma frecuencia.",
-    "Mi presente son las videollamadas que se nos hacen cortas, los buenos días que me llegan cuando tú ya vas por la tarde…",
-    "…las fotos de tus comidas que me dan envidia, y tu voz antes de dormir.",
-    "Este diciembre lo estamos pasando lejos… pero lo estamos pasando juntos: un día, una puertita, una sorpresa a la vez.",
-    "Y cada día que pasa es un día menos para verte.",
-    "Esto fue «El presente». Lo mejor está por sonar… 📻" ] },
-  { id: "futuro", frec: "??.01", nombre: "El futuro", fecha: "somewhere in January", pos: 70, lineas: [
-    "📻 Y ahora… el pronóstico del tiempo para el futuro.",
-    "Cielos despejados y altísimas probabilidades de abrazos… en algún día de enero ✈️",
-    "Se esperan viajes por Europa, una tarde en Viena como en la película y galletas recién salidas del horno.",
-    "También muchos planes sencillos con ustedes tres, de esos que terminan siendo los mejores.",
-    "Para 2027 se pronostica lo mismo que en esta emisora: tú, en todas las canciones.",
-    "Y para cerrar la emisión de hoy… voy a apagar la música.",
-    "Lo que viene ahora no es para la radio.",
-    "Es solo para ti. ❤️" ] },
+// Cuando grabes tu audio, súbelo como media/dia30-casete.mp3 (o .m4a) y sonará tu voz; el texto de abajo se muestra mientras suena.
+const AUDIOS = ["media/dia30-casete.mp3", "media/dia30-casete.m4a"];
+const LINEAS = [
+  "Buenas noches… Estás escuchando una cinta grabada para una sola persona en el mundo mundial: tú.",
+  "Hoy es 30 de diciembre, y vengo con tres cosas que decirte.",
+  "La primera: te amo. Ya te lo dije, ya lo sabes… pero hay cosas que suenan mejor grabadas, para que las escuches todas las veces que quieras.",
+  "La segunda: gracias. Por tu paciencia con la distancia, por las videollamadas eternas y por hacerme sentir cerca aunque nos separe un océano.",
+  "La tercera: lo de lejos se acaba pronto. Cada día que pasa es un día menos para abrazarte.",
+  "Y ahora, el pronóstico para el futuro: cielos despejados, cero kilómetros de distancia y un cien por cien de abrazos… en algún día de enero.",
+  "Viajes por Europa, una tarde en Viena como en la película, galletas en el horno y muchos planes sencillos contigo y con los niños.",
+  "Si me preguntas qué quiero del futuro, la respuesta es fácil: lo quiero todo, pero contigo.",
+  "Y para cerrar esta cinta… lo que viene ahora no es para grabarlo. Es solo para ti. ❤️",
 ];
 const CARTA = `Mi amor:
 
-Si estás leyendo esto, es que escuchaste las dos emisiones de la radio más pequeña del mundo… la que solo existe para ti.
+Si estás leyendo esto, es que encontraste la cinta, ayudaste a Alma a limpiar (gracias, pobrecita) y la escuchaste entera.
 
-Del presente me quedo con cada llamada, cada mensaje y cada día que contamos juntos aunque estemos lejos. Y del futuro… con la certeza de que lo quiero contigo.
+Me quedo con cada llamada, cada mensaje y cada día que contamos juntos aunque estemos lejos. Y del futuro… con la certeza de que lo quiero contigo.
 
 Gracias por ser mi canción favorita de este año. No sé todo lo que nos va a traer el 2027, pero sí sé con quién quiero escucharlo.`;
-const FIRMA = "Siempre en tu frecuencia,\nFrancis ❤️";
+const FIRMA = "Siempre tuyo,\nFrancis ❤️";
 /* ================================ */
 const $ = (s) => document.querySelector(s);
 const CLAVE = "amanda-dia30", ABRE = Date.UTC(2026, 11, 30, 6, 0, 0);
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
 if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
 let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
-E.oidas = E.oidas || [];
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-const capi = $("#capi"), globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue");
+const globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue");
+const capi = $("#capi"); $("#alma1").appendChild(capi);
+const moverAlma = (dest) => $(dest).appendChild(capi);
 
-/* ---- audio ---- */
-let ac, estatica, gEst, musica = null;
-const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume(); } catch (e) {} return ac; };
+/* audio */
+let ac; const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume(); } catch (e) {} return ac; };
+addEventListener("pointerdown", audio, { capture: true });
 function tono(f = 660, d = .08, v = .03, tipo = "sine", t0 = 0) { const a = audio(); if (!a) return; try { const o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.value = f; const t = a.currentTime + t0;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); } catch (e) {} }
-function iniciarEstatica() { const a = audio(); if (!a || estatica) return; const n = a.sampleRate * 2, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0);
-  for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (Math.random() < .002 ? 1 : .55);
-  estatica = a.createBufferSource(); estatica.buffer = b; estatica.loop = true; const f = a.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2200; f.Q.value = .6;
-  gEst = a.createGain(); gEst.gain.value = 0; estatica.connect(f).connect(gEst).connect(a.destination); estatica.start(); }
-const volEstatica = (v) => { if (gEst) gEst.gain.setTargetAtTime(v, ac.currentTime, .05); };
-function jingle() { [523, 659, 784, 1047].forEach((f, i) => { tono(f, .5, .05, "triangle", i * .13); tono(f * 2, .3, .012, "sine", i * .13); }); }
-function empezarMusica() { const a = audio(); if (!a) return; pararMusica(); const g = a.createGain(); g.gain.value = 0; g.gain.linearRampToValueAtTime(.05, a.currentTime + 2);
-  const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; g.connect(lp).connect(a.destination);
-  const ACORDES = [[261.6, 329.6, 392, 493.9], [220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [196, 246.9, 293.7, 392]];
-  let k = 0, vivo = true; const t0 = a.currentTime;
-  const tocar = () => { if (!vivo) return; const ch = ACORDES[k % 4], t = a.currentTime;
-    ch.forEach((f, j) => { const o = a.createOscillator(), e = a.createGain(); o.type = j ? "sine" : "triangle"; o.frequency.value = f; o.detune.value = (Math.random() - .5) * 8;
-      e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.22, t + .8); e.gain.linearRampToValueAtTime(.15, t + 2.6); e.gain.linearRampToValueAtTime(0, t + 3.3); o.connect(e).connect(g); o.start(t); o.stop(t + 3.4); });
-    [0, 1, 2, 3].forEach((s) => { const f = ch[(s + k) % 4] * 2, o = a.createOscillator(), e = a.createGain(), ts = t + s * .8 + .1; o.type = "sine"; o.frequency.value = f;
-      e.gain.setValueAtTime(0, ts); e.gain.linearRampToValueAtTime(.12, ts + .02); e.gain.exponentialRampToValueAtTime(.001, ts + .7); o.connect(e).connect(g); o.start(ts); o.stop(ts + .75); });
-    k++; tm = setTimeout(tocar, 3200); };
-  let tm; tocar();
-  musica = { parar: () => { vivo = false; clearTimeout(tm); try { g.gain.setTargetAtTime(0, a.currentTime, .5); } catch (e) {} } }; }
-function pararMusica() { if (musica) { musica.parar(); musica = null; } }
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); } catch (e) {} }
+function ruido(d = .3, fr = 2000, v = .2, t0 = 0) { const a = audio(); if (!a) return; try { const n = a.sampleRate * d, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "bandpass"; f.frequency.value = fr; g.gain.value = v; s.connect(f).connect(g).connect(a.destination); s.start(a.currentTime + t0); } catch (e) {} }
+const clac = () => { ruido(.06, 1200, .9); tono(180, .08, .08, "square"); };
+let musica = null;
+function empezarMusica() { const a = audio(); if (!a) return; const g = a.createGain(); g.gain.value = 0; g.gain.linearRampToValueAtTime(.045, a.currentTime + 2); const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1300; g.connect(lp).connect(a.destination);
+  const AC = [[261.6, 329.6, 392, 493.9], [220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [196, 246.9, 293.7, 392]]; let k = 0, vivo = true, tm;
+  const tocar = () => { if (!vivo) return; const ch = AC[k % 4], t = a.currentTime;
+    ch.forEach((f, j) => { const o = a.createOscillator(), e = a.createGain(); o.type = j ? "sine" : "triangle"; o.frequency.value = f; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.22, t + .8); e.gain.linearRampToValueAtTime(0, t + 3.3); o.connect(e).connect(g); o.start(t); o.stop(t + 3.4); });
+    [0, 1, 2, 3].forEach((s) => { const o = a.createOscillator(), e = a.createGain(), ts = t + s * .8 + .1; o.frequency.value = ch[(s + k) % 4] * 2; e.gain.setValueAtTime(0, ts); e.gain.linearRampToValueAtTime(.1, ts + .02); e.gain.exponentialRampToValueAtTime(.001, ts + .7); o.connect(e).connect(g); o.start(ts); o.stop(ts + .75); });
+    k++; tm = setTimeout(tocar, 3200); }; tocar();
+  musica = { parar: () => { vivo = false; clearTimeout(tm); try { g.gain.setTargetAtTime(0, a.currentTime, .4); } catch (e) {} } }; }
 
-/* ---- Alma ---- */
+/* Alma */
 function animar(n) { capi.classList.remove(n); void capi.offsetWidth; capi.classList.add(n); setTimeout(() => capi.classList.remove(n), 2200); }
 let tok = 0;
 async function decir(t, { c = "feliz", esperar = false, a } = {}) { const yo = ++tok; capi.dataset.cara = c; if (a) animar(a); globo.classList.add("ver"); sigue.classList.remove("ver");
   texto.innerHTML = [...t].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join(""); const chs = texto.querySelectorAll(".ch");
-  for (let i = 0; i < chs.length; i++) { if (yo !== tok) return; chs[i].classList.add("on"); await espera(16); }
+  for (let i = 0; i < chs.length; i++) { if (yo !== tok) return; chs[i].classList.add("on"); if (i % 3 === 0) tono(560 + Math.random() * 120, .03, .01); await espera(17); }
   if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = () => { document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); } }
+function botones(ops) { const ab = $("#abajo"); return new Promise((r) => { ab.innerHTML = ops.map((o, i) => `<button class="boton ${i ? "" : "oro"}" data-i="${i}">${o}</button>`).join(""); ab.classList.add("ver");
+  ab.querySelectorAll("button").forEach((b) => b.onclick = (e) => { e.stopPropagation(); ab.classList.remove("ver"); tono(700, .08, .03); r(+b.dataset.i); }); }); }
+const achis = () => { ruido(.25, 900, .5); tono(500, .15, .05, "triangle"); animar("salta"); };
 
-/* ---- radio ---- */
-const radio = $("#radio"), dial = $("#dial"), aguja = $("#aguja"), perilla = $("#perilla"), linea = $("#linea"), ant = $("#anteriores"), barra = $("#barra i");
-let encendida = false, pos = 4, emitiendo = null, saltando = false;
-const desbloqueada = (i) => i === 0 || E.oidas.includes(EMISIONES[i - 1].id);
-function pintar() {
-  $("#estaciones").innerHTML = EMISIONES.map((e, i) => `<div class="est${desbloqueada(i) ? "" : " bloq"}${E.oidas.includes(e.id) ? " oida" : ""}" data-i="${i}" style="left:${4 + e.pos * .92}%">${desbloqueada(i) ? "" : "🔒 "}${e.frec}<small>${e.nombre}</small><em>${e.fecha}</em></div>`).join("");
-  $("#presets").innerHTML = EMISIONES.map((e, i) => `<button class="preset${desbloqueada(i) ? "" : " bloq"}" data-i="${i}">${desbloqueada(i) ? "" : "🔒 "}${e.frec}<small>${e.nombre}</small><em>${e.fecha}</em></button>`).join("");
-  $("#presets").querySelectorAll(".preset").forEach((b) => b.onclick = () => { if (!encendida) return pedirEncender(); if (emitiendo) return; moverA(EMISIONES[+b.dataset.i].pos, true); });
+/* ---- escena 1: el casete ---- */
+async function escena1() {
+  await espera(500);
+  await decir("¡Amanda! Mira lo que me encontré en el pasillo… 👀", { c: "sorpresa", a: "salta", esperar: true });
+  $("#casSuelo").classList.add("arriba"); tono(880, .2, .03); tono(1320, .3, .02, "sine", .12);
+  await decir("Es un casete 📼… y tiene escrito «Para Amanda».", { c: "normal", esperar: true });
+  await decir("Mmm… yo creo que lo dejó Francis 🤭", { c: "picara", esperar: true });
+  await decir("¿Quieres escucharlo?", { c: "feliz" });
+  await botones(["¡Sí! 🥹", "Claro que sí ❤️"]);
+  await decir("¡Pues ven conmigo! En el cuarto de la música hay una reproductora viejita… vamos 🏃‍♀️", { c: "feliz", a: "baila", esperar: true });
+  E.paso = 1; guardar(); escena2();
 }
-const pedirEncender = () => { decir("Primero enciende la radio con el botón rojo ⏻", { c: "normal" }); $("#power").animate([{ transform: "scale(1)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }], 500); };
-function ponerAguja() { aguja.style.left = `${4 + pos * .92}%`; perilla.style.transform = `rotate(${pos * 3.2 - 160}deg)`; }
-function moverA(p, suave) {
-  if (!suave) { pos = p; ponerAguja(); revisar(); return; }
-  saltando = true; const ini = pos, t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / 600); pos = ini + (p - ini) * (1 - Math.pow(1 - k, 3)); ponerAguja(); if (k < 1) requestAnimationFrame(f); else { saltando = false; revisar(); } }; requestAnimationFrame(f); }
-let ultimoTic = 0;
-function revisar() {
-  if (!encendida || emitiendo || saltando) return;
-  if (Math.abs(pos - ultimoTic) > 3) { ultimoTic = pos; tono(1800 + Math.random() * 400, .02, .01, "square"); }
-  let mejor = null, dist = 99; EMISIONES.forEach((e, i) => { const d = Math.abs(e.pos - pos); if (d < dist) { dist = d; mejor = i; } });
-  volEstatica(Math.min(.32, .04 + dist * .025));
-  document.querySelectorAll(".est").forEach((el) => el.classList.toggle("activa", +el.dataset.i === mejor && dist < 3));
-  if (dist < 2.5) {
-    if (!desbloqueada(mejor)) { if (avisado !== mejor) { avisado = mejor; decir(`Esa emisora todavía no emite… primero sintoniza el ${EMISIONES[mejor - 1].frec} 📻`, { c: "picara" }); } return; }
-    avisado = null; emitir(mejor);
-  }
-}
-let avisado = null;
-// arrastrar el dial o la perilla
-function arrastre(el, porX) {
-  let ini = null;
-  el.addEventListener("pointerdown", (e) => { if (!encendida) return pedirEncender(); if (emitiendo) return; ini = { x: e.clientX, y: e.clientY, p: pos }; el.setPointerCapture(e.pointerId);
-    if (porX) { const r = dial.getBoundingClientRect(); pos = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width - .04) / .92 * 100)); ponerAguja(); revisar(); } });
-  el.addEventListener("pointermove", (e) => { if (!ini || emitiendo) return;
-    if (porX) { const r = dial.getBoundingClientRect(); pos = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width - .04) / .92 * 100)); }
-    else pos = Math.max(0, Math.min(100, ini.p + (e.clientX - ini.x) * .5 - (e.clientY - ini.y) * .5));
-    ponerAguja(); revisar(); });
-  const fin = () => { ini = null; }; el.addEventListener("pointerup", fin); el.addEventListener("pointercancel", fin);
-}
-arrastre(dial, true); arrastre(perilla, false);
 
-$("#power").onclick = async () => { audio(); iniciarEstatica();
-  if (emitiendo) return;
-  encendida = !encendida; radio.classList.toggle("encendida", encendida); tono(encendida ? 440 : 220, .12, .05, "square");
-  if (encendida) { $("#estadoAire").textContent = "BUSCANDO SEÑAL…"; linea.textContent = "Mueve el dial (o toca una emisora abajo) para sintonizar 🎚️"; revisar();
-    if (!E.oidas.length) decir("¡Se oye estática! Mueve el dial hasta el 30.12… ahí empieza todo 🎚️", { c: "sorpresa", a: "salta" });
-  } else { volEstatica(0); $("#estadoAire").textContent = "RADIO APAGADA"; $("#frecAire").textContent = ""; linea.textContent = "Enciende la radio con el botón rojo ⏻"; document.querySelectorAll(".est").forEach((el) => el.classList.remove("activa")); } };
-
-async function emitir(i) {
-  const e = EMISIONES[i]; emitiendo = e; moverA(e.pos); volEstatica(.05); setTimeout(() => volEstatica(0), 500);
-  radio.classList.add("aire"); $("#estadoAire").textContent = `EN EL AIRE · ${e.nombre.toUpperCase()}`; $("#frecAire").textContent = `${e.frec} FM`;
-  globo.classList.remove("ver"); ant.innerHTML = ""; barra.style.width = "0";
-  jingle(); await espera(900);
-  // ¿hay audio grabado?
-  let voz = null; try { const r = await fetch(`media/dia30-${e.id}.mp3`, { method: "HEAD" }); if (r.ok) voz = new Audio(`media/dia30-${e.id}.mp3`); } catch (x) {}
-  const durs = e.lineas.map((l) => Math.max(2600, l.length * 62));
-  if (voz) { try { await voz.play(); } catch (x) { voz = null; } }
-  if (voz) { await new Promise((r) => voz.onloadedmetadata = voz.readyState ? r() : r); const T = (voz.duration || 30) * 1000, tot = durs.reduce((a, b) => a + b, 0); for (let k = 0; k < durs.length; k++) durs[k] = durs[k] / tot * T; }
-  else empezarMusica();
+/* ---- escena 2: el cuarto ---- */
+async function escena2(rapido) {
+  $("#s1").classList.add("fuera"); $("#s2").classList.remove("fuera"); moverAlma("#alma2");
+  if (rapido) { $("#alma2").classList.remove("entrando"); return; }
+  globo.classList.remove("ver"); await espera(900); $("#alma2").classList.remove("entrando"); await espera(1500);
+  await decir("¡Ay, no! Mira cuánto polvo… hace siglos que nadie entra aquí 😅", { c: "sorpresa", esperar: true });
+  await decir("¿Me ayudas a limpiar real quick?", { c: "sonrojada" });
+  await botones(["Sí, claro 🪶"]);
+  limpiar();
+}
+let quedan = 6;
+function limpiar() {
+  document.body.classList.add("limpiando"); $("#chip").style.display = "block"; contar();
+  decir("¡Toma el plumero! Toca las 5 telarañas y el polvo de encima de la reproductora 🕸️", { c: "feliz" });
+  const plu = $("#plumero"); addEventListener("pointermove", (e) => { plu.style.left = e.clientX + "px"; plu.style.top = e.clientY + "px"; });
+  addEventListener("pointerdown", (e) => { plu.style.left = e.clientX + "px"; plu.style.top = e.clientY + "px"; plu.classList.remove("sacude"); void plu.offsetWidth; plu.classList.add("sacude"); }, true);
+  document.querySelectorAll(".tela, #polvo").forEach((el) => el.addEventListener("pointerdown", (e) => { if (el.classList.contains("limpia") || el.classList.contains("limpio")) return; puf(e.clientX, e.clientY); el.classList.add(el.id === "polvo" ? "limpio" : "limpia"); quedan--; contar(); ruido(.35, 3000, .25);
+      const n = 6 - quedan; if (n === 2) { setTimeout(achis, 300); decir("¡Achís! 🤧 Perdón…", { c: "sonrojada" }); } else if (n === 4) decir("¡Eso! Ya casi… 🪶", { c: "feliz", a: "salta" });
+      if (!quedan) terminado(); }));
+}
+const contar = () => { $("#chip").textContent = quedan ? `🕸️ Por limpiar: ${quedan}` : "✨ ¡Limpio!"; };
+function puf(x, y) { for (let i = 0; i < 14; i++) { const p = document.createElement("div"); p.className = "puf"; p.style.left = x + "px"; p.style.top = y + "px"; p.style.setProperty("--dx", (Math.random() - .5) * 120 + "px"); p.style.setProperty("--dy", (Math.random() - .7) * 100 + "px"); document.body.appendChild(p); setTimeout(() => p.remove(), 950); } }
+async function terminado() {
+  await espera(500); document.body.classList.remove("limpiando"); $("#chip").style.display = "none"; E.paso = 2; guardar();
+  await decir("¡Muchas gracias! 🥹 Es que yo también soy alérgica… igual que tú.", { c: "sonrojada", a: "salta", esperar: true });
+  achis(); await decir("Espero no enfermarme 🤧", { c: "triste", esperar: true });
+  encender();
+}
+/* ---- reproducir ---- */
+function encender() { decir("Bueno… ¡ahora sí! Enciende la reproductora con el botón rojo 🔴", { c: "feliz" }); $("#btnPower").classList.add("pulsa");
+  $("#zPower").addEventListener("pointerdown", function f() { if (E.paso !== 2) return; $("#zPower").removeEventListener("pointerdown", f); $("#btnPower").classList.remove("pulsa"); $("#led").classList.add("on"); clac(); tono(440, .15, .04, "square", .05);
+    E.paso = 3; guardar(); vuDemo(); insertar(); }); }
+function vuDemo() { const L = document.querySelectorAll(".vuL"); L.forEach((l, k) => setTimeout(() => { l.classList.add("on"); if (k > 6) l.classList.add("alto"); if (k > 8) l.classList.add("rojo"); setTimeout(() => l.classList.remove("on", "alto", "rojo"), 400); }, k * 50)); }
+function insertar() { decir("¡Se encendió! Ahora mete el casete 📼", { c: "sorpresa", a: "salta" }); const c = $("#casMano"); c.style.display = "block";
+  c.onclick = async () => { c.onclick = null; const r = $("#zRanura").getBoundingClientRect(), m = c.getBoundingClientRect(); c.classList.add("vuela");
+    c.style.left = r.left + r.width / 2 + "px"; c.style.bottom = (innerHeight - r.bottom + r.height * .1) + "px"; c.style.width = r.width * .8 + "px"; c.style.opacity = ".2";
+    await espera(800); c.style.display = "none"; $("#casIn").setAttribute("opacity", "1"); clac(); ruido(.12, 600, .6, .1); E.paso = 4; guardar(); darPlay(); }; }
+function darPlay() { decir("Y ahora… dale al PLAY ▶", { c: "picara" }); $("#btnPlay").classList.add("pulsa");
+  $("#zPlay").addEventListener("pointerdown", function f() { if (E.paso !== 4 && E.paso !== 5) return; $("#zPlay").removeEventListener("pointerdown", f); $("#btnPlay").classList.remove("pulsa"); clac(); reproducir(); }); }
+let vuT;
+async function reproducir() {
+  globo.classList.remove("ver"); capi.dataset.cara = "sonrojada";
+  document.querySelectorAll(".carrete").forEach((c) => c.classList.add("gira"));
+  vuT = setInterval(() => { const n = 3 + Math.random() * 7 | 0; document.querySelectorAll(".vuL").forEach((l, k) => { l.classList.toggle("on", k < n); l.classList.toggle("alto", k < n && k > 6); l.classList.toggle("rojo", k < n && k > 8); }); }, 120);
+  const cinta = $("#cinta"), linea = $("#linea"), barra = $("#barra i"); cinta.style.display = "block"; barra.style.width = "0";
+  ruido(1.2, 1500, .06);
+  let voz = null; for (const u of AUDIOS) { try { const r = await fetch(u, { method: "HEAD" }); if (r.ok) { voz = new Audio(u); break; } } catch (e) {} }
+  const durs = LINEAS.map((l) => Math.max(2800, l.length * 64));
+  if (voz) { try { await voz.play(); await new Promise((r) => voz.readyState >= 1 ? r() : voz.addEventListener("loadedmetadata", r, { once: true })); const T = (voz.duration || 60) * 1000, tot = durs.reduce((a, b) => a + b, 0); for (let k = 0; k < durs.length; k++) durs[k] = durs[k] / tot * T; } catch (e) { voz = null; } }
+  if (!voz) empezarMusica();
   const total = durs.reduce((a, b) => a + b, 0); let hecho = 0;
-  for (let k = 0; k < e.lineas.length; k++) {
-    if (k) { const p = document.createElement("div"); p.textContent = e.lineas[k - 1]; ant.appendChild(p); }
-    linea.innerHTML = [...e.lineas[k]].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join("");
-    const chs = linea.querySelectorAll(".ch"), paso = Math.min(28, durs[k] * .6 / chs.length);
+  for (let k = 0; k < LINEAS.length; k++) {
+    linea.innerHTML = [...LINEAS[k]].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join(""); const chs = linea.querySelectorAll(".ch"), paso = Math.min(28, durs[k] * .55 / chs.length);
     for (const c of chs) { c.classList.add("on"); await espera(paso); }
-    await espera(durs[k] - paso * chs.length); hecho += durs[k]; barra.style.width = `${hecho / total * 100}%`;
-  }
-  if (voz && !voz.ended) await new Promise((r) => { voz.onended = r; setTimeout(r, 4000); });
-  pararMusica(); radio.classList.remove("aire"); emitiendo = null;
-  if (!E.oidas.includes(e.id)) E.oidas.push(e.id); guardar(); pintar(); $("#estadoAire").textContent = "FIN DE LA EMISIÓN";
-  if (e.id === "presente") decir("Qué bonito… 🥹 Queda una emisión más: el futuro, en algún lugar de enero ✨", { c: "sonrojada", a: "salta" });
-  else finalCarta();
+    await espera(durs[k] - paso * chs.length); hecho += durs[k]; barra.style.width = `${hecho / total * 100}%`; }
+  if (voz && !voz.ended) await new Promise((r) => { voz.onended = r; setTimeout(r, 5000); });
+  if (musica) { musica.parar(); musica = null; }
+  clearInterval(vuT); document.querySelectorAll(".vuL").forEach((l) => l.classList.remove("on", "alto", "rojo")); document.querySelectorAll(".carrete").forEach((c) => c.classList.remove("gira"));
+  clac(); $("#estadoCinta").textContent = "■ FIN DE LA CINTA"; await espera(1200); cinta.style.display = "none";
+  E.paso = 5; guardar(); finalCarta();
 }
-
-async function finalCarta(rapido) {
-  E.fin = true; guardar(); encendida = false; volEstatica(0);
-  if (!rapido) { radio.classList.add("apagando"); tono(330, .4, .05, "sine"); tono(220, .6, .04, "sine", .2); $("#estadoAire").textContent = "SEÑAL FINALIZADA"; linea.textContent = "…"; await espera(2200); }
-  const C = $("#carta"); C.innerHTML = `<div class="cab2">RADIO AMANDA · TRANSMISIÓN PRIVADA</div>${CARTA.replace(/&/g, "&amp;").replace(/</g, "&lt;")}<div class="firma">${FIRMA.replace(/\n/g, "<br>")}</div>`;
-  C.style.display = "block"; setTimeout(() => C.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
-  radio.classList.remove("encendida"); $("#otraVez").style.display = "block";
-  if (!rapido) { confeti(); decir("Esta parte ya no es para la radio… es solo para ti ❤️", { c: "sonrojada" }); }
+function finalCarta(rapido) {
+  const C = $("#carta"); C.innerHTML = `<div class="cab2">📼 LADO B · SOLO PARA TI</div>${CARTA.replace(/&/g, "&amp;").replace(/</g, "&lt;")}<div class="firma">${FIRMA.replace(/\n/g, "<br>")}</div>`;
+  $("#hoja").classList.add("abierta"); $("#otraVez").style.display = "block";
+  if (!E.fin) { E.fin = true; guardar(); confeti(); }
+  decir(rapido ? "La cinta sigue puesta, por si quieres escucharla otra vez 📼" : "Esto ya no es para grabarlo… es solo para ti ❤️", { c: "sonrojada" });
+  $("#otraCinta").onclick = () => { if ($("#cinta").style.display === "block") return; $("#hoja").classList.remove("abierta"); clac(); $("#estadoCinta").textContent = "▶ REPRODUCIENDO"; reproducir(); };
 }
 $("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + (previa ? "?vista=todo" : ""); };
-
 function confeti() { const cv = $("#confeti"), x = cv.getContext("2d"); cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; x.scale(devicePixelRatio, devicePixelRatio);
   const cols = ["#ff6b88", "#f3d58f", "#f5b3c8", "#fff"], P = Array.from({ length: 110 }, () => ({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, v: 1.5 + Math.random() * 2.5, r: Math.random() * 6, c: cols[Math.random() * 4 | 0], e: Math.random() < .4 }));
   let t = 0; (function f() { x.clearRect(0, 0, innerWidth, innerHeight); P.forEach((p) => { p.y += p.v; p.x += Math.sin((t + p.r * 40) / 30); x.save(); x.translate(p.x, p.y); x.rotate(t / 25 + p.r); x.fillStyle = p.c;
-      if (p.e) { x.font = "16px serif"; x.fillText(Math.random() < .5 ? "❤" : "♪", 0, 0); } else x.fillRect(-3, -1.5, 6, 3); x.restore(); }); if (++t < 360) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight); })(); }
+      if (p.e) { x.font = "16px serif"; x.fillText("❤", 0, 0); } else x.fillRect(-3, -1.5, 6, 3); x.restore(); }); if (++t < 360) requestAnimationFrame(f); else x.clearRect(0, 0, innerWidth, innerHeight); })(); }
 
-/* arranque */
-pintar(); ponerAguja();
+/* arranque / reanudar */
 (async () => {
-  if (E.fin) { finalCarta(true); decir("Las emisiones siguen guardadas en el dial, por si quieres volver a escucharlas 📻", { c: "feliz" }); return; }
-  if (E.oidas.length) { decir("¡Seguimos con la programación! Enciende la radio 📻", { c: "feliz" }); return; }
-  await espera(400);
-  await decir("¡Hola, Amanda! 🎧 Esta noche hago de técnica de sonido en una emisora muy especial…", { c: "feliz", a: "salta", esperar: true });
-  await decir("Se llama Radio Amanda… y tiene una sola oyente en todo el mundo: tú 📻", { c: "sonrojada", esperar: true });
-  await decir("Francis dejó grabadas dos emisiones: una sobre el presente y otra sobre el futuro. Enciende la radio y mueve el dial para sintonizarlas 🎚️", { c: "normal" });
+  const p = E.paso || 0;
+  if (p >= 1) { escena2(true); }
+  if (p >= 2) { document.querySelectorAll(".tela").forEach((t) => t.classList.add("limpia")); $("#polvo").classList.add("limpio"); }
+  if (p >= 3) { $("#led").classList.add("on"); }
+  if (p >= 4) { $("#casIn").setAttribute("opacity", "1"); }
+  if (E.fin) { finalCarta(true); return; }
+  if (p === 0) return escena1();
+  if (p === 1) { await decir("¡Seguimos! Hay que limpiar este cuarto 😅", { c: "feliz" }); await botones(["Sí, claro 🪶"]); return limpiar(); }
+  if (p === 2) return encender();
+  if (p === 3) return insertar();
+  if (p >= 4) return darPlay();
 })();
 })();
 </script>
