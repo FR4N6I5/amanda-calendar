@@ -246,7 +246,7 @@ html,body{height:100%}body{background:#120c22;overflow:hidden}
       </g>
     </svg></div></div>
 <canvas id="confeti"></canvas>
-<div id="bloqueo"><div><div style="font-size:40px">🏡</div><h2>Aún no, amor</h2><p>La última puertita se abre el 31 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<div id="bloqueo"><div><div style="font-size:40px">🏡</div><h2>Aún no, amor</h2><p>Esta última puertita todavía se está preparando.<br>Vuelve un poquito más tarde, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
 <script>
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
@@ -273,7 +273,7 @@ const ALMA = [
 const FINAL = ["Feliz Año Nuevo, mi amor ❤️", "Que no nos falte el amor en nuestro segundo año juntos ❤️"];
 /* ================================ */
 const $ = (s) => document.querySelector(s);
-const CLAVE = "amanda-dia31", ABRE = Date.UTC(2026, 11, 31, 6, 0, 0);
+const CLAVE = "amanda-dia31", ABRE = Date.UTC(2099, 0, 1);   // OCULTO de momento (fecha real: Date.UTC(2026, 11, 31, 6, 0, 0))
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
 if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
 let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
