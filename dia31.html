@@ -180,6 +180,12 @@ html,body{height:100%}body{background:#120c22;overflow:hidden}
 #mensaje .firma{font:700 26px var(--mano);color:#ffd1dc}
 #mensaje .botones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;transition:1s;margin-top:8px}
 #mensaje .botones.on{opacity:1}
+.nada{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.nada .burb{background:#fffdf8;color:var(--tinta);font:800 18px/1.4 var(--redonda);padding:14px 20px;border-radius:20px;box-shadow:0 10px 24px #0005;max-width:300px;position:relative;animation:abre .6s}
+.nada .burb::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fffdf8}
+.nada .almaN{width:150px;height:172px;animation:abre .8s}
+.nada .almaN #capi{width:100%;height:100%}
+.nada a{color:#ffe9b8;font:800 14px var(--redonda)}
 </style>
 </head><body>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
@@ -275,7 +281,11 @@ const FINAL = ["Feliz Año Nuevo, mi amor ❤️", "Que no nos falte el amor en 
 const $ = (s) => document.querySelector(s);
 const CLAVE = "amanda-dia31", ABRE = Date.UTC(2099, 0, 1);   // OCULTO de momento (fecha real: Date.UTC(2026, 11, 31, 6, 0, 0))
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
-if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+if (!previa && Date.now() < ABRE) {   // de momento: Alma dice que aquí no hay nada
+  const b = $("#bloqueo"); b.innerHTML = `<div class="nada"><div class="burb">Ups… aquí no hay nada 🙈</div><div class="almaN"></div><a href="index.html">← Volver al castillo</a></div>`;
+  const c = $("#capi"); c.dataset.cara = "sorpresa"; b.querySelector(".almaN").appendChild(c); b.style.display = "grid";
+  setTimeout(() => { c.dataset.cara = "picara"; b.querySelector(".burb").textContent = "Ups… aquí no hay nada 🙈 Vuelve más tardecito 😉"; }, 2600);
+  return; }
 let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
