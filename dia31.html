@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#140d1c">
+<title>Día 31 · Para Amanda ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* DÍA 31 — Un lugar en cada mañana 🏡 · localStorage "amanda-dia31" {paso, vistas[], fin} */
+:root{--fr:"Fraunces",Georgia,serif;--mano:"Caveat",cursive;--redonda:"Nunito",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--vino:#8e0d22;--oro:#e0bb6c;--rosa:#e992ad;--rubor2:#e57f9f;--tinta:#4b2f2a;--top:calc(env(safe-area-inset-top) + 56px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{min-height:100%;overscroll-behavior:none}
+body{font-family:var(--redonda);color:var(--tinta);background:#efe7da;background-image:radial-gradient(#d9c9ae55 1px,transparent 1px);background-size:16px 16px}
+header{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:40}
+.volver{display:inline-flex;align-items:center;gap:7px;color:var(--tinta);background:#fffaf2e8;border:1px solid #e7cfb4;border-radius:999px;padding:7px 13px 7px 9px;font:700 12.5px var(--sans);text-decoration:none;box-shadow:0 4px 12px #0001}
+.volver .mp{width:15px;height:21px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#5e3420,#8a5532);box-shadow:inset 0 0 0 1.2px #3c1f10,0 0 0 1.5px #e0bb6c;flex:none}
+#otraVez{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 12px);z-index:40;display:none;color:var(--tinta);background:#fffaf2e8;border:1px solid #e7cfb4;border-radius:999px;padding:8px 14px;font:700 12.5px var(--sans);cursor:pointer}
+main{max-width:620px;margin:0 auto;padding:var(--top) 12px calc(env(safe-area-inset-bottom) + 40px)}
+#zonaGlobo{position:sticky;top:calc(env(safe-area-inset-top) + 52px);z-index:30;display:flex;align-items:flex-end;gap:6px;margin:6px 0 12px;pointer-events:none}
+#alma{flex:none;width:72px;height:82px}
+#capi{position:relative;width:100%;height:100%;transform-origin:50% 100%}
+#capi svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px #0003)}
+#capi .resp{transform-origin:50% 100%;animation:respira 3.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.015,.985)}}
+#capi.salta{animation:salta .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes salta{35%{transform:translateY(-20px) scale(.96,1.05)}70%{transform:translateY(0) scale(1.07,.93)}}
+#capi.baila{animation:baila .5s ease-in-out 4 alternate}
+@keyframes baila{from{transform:rotate(-8deg)}to{transform:rotate(8deg) translateY(-6px)}}
+.cara{display:none}
+#capi[data-cara="normal"] .c-normal,#capi[data-cara="feliz"] .c-feliz,#capi[data-cara="sorpresa"] .c-sorpresa,#capi[data-cara="sonrojada"] .c-sonrojada,#capi[data-cara="triste"] .c-triste,#capi[data-cara="picara"] .c-picara{display:inline}
+#capi[data-cara="sonrojada"] .mejillas ellipse{fill:#ef7f9c;opacity:1}
+.ojos-n{transform-box:fill-box;transform-origin:center;animation:parpadea 4.5s infinite}
+@keyframes parpadea{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.patas{transform-box:fill-box;transform-origin:50% 90%}
+#globo{position:relative;flex:1;min-height:64px;background:#fffdf8;border-radius:18px 18px 18px 6px;padding:12px 15px 11px;box-shadow:0 10px 26px #0002,0 0 0 1.5px #f1dfe4;font:700 15px/1.36 var(--redonda);opacity:0;transform:scale(.85) translateY(6px);transform-origin:0 100%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);pointer-events:auto}
+#globo.ver{opacity:1;transform:none}
+#globo .nombre{position:absolute;left:14px;top:-10px;background:var(--rubor2);color:#fff;font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px}
+#texto{white-space:pre-line}
+#texto .ch{opacity:0}#texto .ch.on{opacity:1}
+#sigue{position:absolute;right:12px;bottom:3px;font-size:11px;color:var(--rubor2);opacity:0}
+#sigue.ver{opacity:1;animation:bota 1s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(3px)}}
+h1{text-align:center;font:600 clamp(26px,4vh,34px) var(--fr);color:var(--vino);margin:4px 0 2px}
+.sub{text-align:center;font:700 22px var(--mano);color:#9c7a5a;margin-bottom:10px}
+@keyframes abre{from{transform:translateY(-14px) scaleY(.85);opacity:0}}
+.boton{display:inline-block;font:900 15.5px var(--redonda);color:#fff;background:linear-gradient(#e0566f,#b8243f);border:none;border-radius:16px;padding:13px 20px;cursor:pointer;box-shadow:0 4px 0 #861a2e,0 10px 20px #0003;text-decoration:none}
+.boton:disabled{opacity:.4;cursor:default}
+.boton.suave{background:#fffaf2;color:var(--tinta);box-shadow:0 4px 0 #d9bfa0,0 10px 20px #0002}
+.boton:active{transform:translateY(3px)}
+#bloqueo{position:fixed;inset:0;z-index:80;display:none;place-items:center;text-align:center;background:#efe7da;font-family:Georgia,serif}
+#bloqueo h2{font:500 32px Georgia,serif;font-style:italic;margin:8px 0}
+#bloqueo a{color:var(--vino);display:inline-block;margin-top:16px;font:700 14px var(--sans)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:60}
+html,body{height:100%}body{background:#120c22;overflow:hidden}
+#zonaGlobo{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 52px);z-index:30;max-width:640px;margin:0 auto;display:block}
+#zonaGlobo #globo{min-height:0}
+.escena{position:fixed;inset:0;transition:opacity 1.2s}
+.escena.fuera{opacity:0;pointer-events:none}
+#e1{background:#1b1240}
+#esc1{position:absolute;left:50%;bottom:0;height:max(100dvh,calc(100vw * 1122 / 1402));aspect-ratio:1402/1122;transform:translateX(-51.6%);transition:transform 2.2s cubic-bezier(.6,0,.3,1)}
+#esc1.zoom{transform:translateX(-51.6%) scale(3.2);transform-origin:51.6% 62%}
+#esc1 img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#esc1 #alma1{position:absolute;left:40%;bottom:12%;width:12%;height:15%;transform:translateX(-50%);z-index:2}
+#luzP{position:absolute;left:47.7%;top:48%;width:7.9%;height:18.6%;border-radius:50% 50% 4px 4px/18% 18% 4px 4px;background:radial-gradient(ellipse at 50% 70%,#fff6d8,#ffd98a 45%,#ffb34700 75%);opacity:0;transition:opacity 1.2s;mix-blend-mode:screen;z-index:1}
+#e1.abierta #luzP{opacity:1}
+#llave{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 110px);width:120px;transform:translateX(-50%) rotate(-18deg);z-index:46;display:none;cursor:pointer;filter:drop-shadow(0 0 16px #ffd98a) drop-shadow(0 6px 8px #0008);animation:flotaK 2s ease-in-out infinite}
+@keyframes flotaK{50%{transform:translateX(-50%) translateY(-10px) rotate(-12deg)}}
+#llave.vuela{animation:none;transition:all 1s cubic-bezier(.5,0,.3,1)}
+#e2{background:linear-gradient(#0b1030,#3a2f66)}
+#e2::before{content:"";position:absolute;inset:-40px;background:url(https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074509_2bedbb18-66b8-47a3-bc70-17decb234218.42717aa85e98380c6c231027657a32f9ea7da74442df8c5eb9e70458300c43ec.png) center/cover;filter:blur(18px) brightness(.6)}
+#esc2{position:absolute;left:50%;bottom:0;height:100dvh;aspect-ratio:1530/2720;transform:translateX(-50%);box-shadow:0 0 50px #000a}
+#esc2 .capa{position:absolute;inset:0;width:100%;height:100%;display:block}
+#esc2 #alma2{position:absolute;left:40%;bottom:.5%;width:17%;height:10.5%;transform:translateX(-50%);z-index:3}
+@supports not (height:1dvh){#esc1{height:max(100vh,calc(100vw * 1122 / 1402))}#esc2{height:100vh}}
+.estrella{animation:titila 2.4s ease-in-out infinite alternate}@keyframes titila{to{opacity:.25}}
+.cuarto{cursor:pointer;transition:filter .4s}
+.cuarto.visto{filter:none}
+.etq{position:absolute;transform:translate(-50%,-50%);z-index:4;border:none;border-radius:999px;padding:7px 13px;font:800 13px var(--redonda);color:var(--tinta);background:#fffdf8;box-shadow:0 6px 16px #0006,0 0 0 3px #ffd98a88;cursor:pointer;white-space:nowrap;animation:late 1.8s ease-in-out infinite}
+.etq.visto{animation:none;background:#fde6ec;box-shadow:0 4px 10px #0005}
+.etq.visto::after{content:" ✓";color:#2a8a4a}
+@keyframes late{50%{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 6px 16px #0006,0 0 0 7px #ffd98a55}}
+.oculto{display:none!important}
+#abajo{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:45;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 12px;opacity:0;transform:translateY(24px);pointer-events:none;transition:.45s cubic-bezier(.3,1.5,.5,1)}
+#abajo.ver{opacity:1;transform:none;pointer-events:auto}
+/* ficha de habitación */
+#ficha{position:fixed;left:50%;bottom:0;width:min(100%,560px);z-index:50;transform:translate(-50%,110%);transition:transform .7s cubic-bezier(.3,1.1,.4,1);background:#fffdf8;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px #0009;padding:18px 18px calc(env(safe-area-inset-bottom) + 20px);text-align:center;max-height:78dvh;overflow:auto}
+#ficha.ver{transform:translate(-50%,0)}
+#ficha h2{font:600 26px var(--fr);color:var(--vino);margin:2px 0 8px}
+#ficha p{font:600 16.5px/1.5 var(--redonda);margin:12px 4px 14px}
+.mini{position:relative;height:210px;background-size:cover!important;background-position:center!important;border-radius:18px;overflow:hidden;font-size:54px;display:flex;align-items:center;justify-content:center;user-select:none}
+.m-salon{background:linear-gradient(#f6e6cf,#efd6b4)}.m-cocina{background:linear-gradient(#fdf5ea,#f1e2cc)}.m-jardin{background:linear-gradient(#bfe6ff,#d8f5c9 60%,#7cc46a 60%)}.m-dormitorio{background:linear-gradient(#e9d8f0,#f5e6f6)}.m-viajes{background:linear-gradient(#cfe3f3,#e8f4fb)}
+.mini span{position:absolute}
+.zz{font:800 22px var(--redonda);color:#8a6fb0;animation:zz 2.4s linear infinite;opacity:0}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(30px,-60px)}}
+.pop{font-size:26px!important;animation:pop 1.6s ease-out infinite;opacity:0}
+@keyframes pop{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-80px) rotate(200deg)}}
+.vap{font-size:30px!important;animation:vap 2s ease-out infinite;opacity:0}@keyframes vap{0%{opacity:0;transform:translateY(0)}30%{opacity:.8}100%{opacity:0;transform:translateY(-60px) scale(1.5)}}
+.semilla{cursor:pointer;transition:transform .4s cubic-bezier(.3,1.8,.5,1);font-size:40px!important}
+.semilla.flor{transform:scale(1.25) translateY(-8px)}
+.sol{animation:sale 4s ease-out forwards}@keyframes sale{from{transform:translateY(80px);filter:brightness(.6)}to{transform:translateY(-10px)}}
+.ventanita{position:absolute;inset:16px 30%;border:8px solid #fff;border-radius:10px;background:linear-gradient(#ffcf9a,#ffe9c4);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.avion{font-size:34px!important;offset-path:path("M30 120 Q120 20 250 70 T470 60");offset-rotate:auto 45deg;animation:vuela 4.5s ease-in-out infinite}
+@keyframes vuela{from{offset-distance:0%}to{offset-distance:100%}}
+.pin{font:800 12px var(--redonda)!important;color:#8e0d22;background:#fff;border-radius:999px;padding:3px 8px;box-shadow:0 3px 8px #0003}
+/* oscuridad y cartas */
+#oscuro{position:fixed;inset:0;z-index:60;background:#05030b;opacity:0;pointer-events:none;transition:opacity 2s}
+#oscuro.ver{opacity:1;pointer-events:auto}
+#sobreF,#sobreP{position:fixed;left:50%;top:50%;width:min(320px,82vw);aspect-ratio:1.5;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:62;border-radius:12px;background:linear-gradient(160deg,#fff7ea,#ead3b1);box-shadow:0 0 60px #ffd98a66,0 20px 40px #000a;cursor:pointer;transition:all 1.2s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+#sobreF.ver,#sobreP.ver{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#sobreF::before,#sobreP::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,#0000 49.6%,#d9bf98 50%,#0000 50.6%) left/50% 60% no-repeat,linear-gradient(to bottom left,#0000 49.6%,#d9bf98 50%,#0000 50.6%) right/50% 60% no-repeat}
+.lacre{position:absolute;left:50%;top:55%;width:58px;height:58px;margin:-29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8324c,#8e0d22 60%,#5e0715);display:grid;place-items:center;font-size:24px;box-shadow:0 3px 6px #0006}
+.sobreT{position:absolute;left:0;right:0;top:-56px;text-align:center;font:600 22px/1.25 var(--fr);color:#ffe9b8;text-shadow:0 2px 12px #000}
+.sobreT small{display:block;font:700 13px var(--sans);letter-spacing:.2em;color:#c9a27c;margin-top:4px}
+.hojaC{position:fixed;left:50%;top:50%;width:min(560px,92vw);max-height:84dvh;overflow:auto;transform:translate(-50%,-46%);opacity:0;pointer-events:none;z-index:64;transition:all 1s;background:#fffdf8;border-radius:10px;padding:26px 22px 22px;box-shadow:0 30px 60px #000c;font:700 21px/1.42 var(--mano);color:var(--tinta);white-space:pre-line;background-image:repeating-linear-gradient(#0000 0 29px,#f0e2cf 29px 30px)}
+.hojaC.ver{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.hojaC .cab2{font:900 11px var(--sans);letter-spacing:.25em;color:#9c7a5a;text-align:center;margin-bottom:8px;white-space:normal}
+.hojaC .tit{font:600 24px/1.25 var(--fr);color:var(--vino);text-align:center;white-space:normal;margin-bottom:12px}
+.hojaC .firma{text-align:right;font-size:24px;color:var(--vino);margin-top:6px}
+.hojaC .boton{font-family:var(--redonda);white-space:normal}
+.hojaC.futuro{background-color:#f4f1ff;background-image:repeating-linear-gradient(#0000 0 29px,#dcd4f3 29px 30px)}
+#almaN{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);width:110px;height:126px;transform:translateX(-50%) translateY(200px);z-index:63;transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+#almaN.ver{transform:translateX(-50%)}
+/* final */
+#final{position:fixed;inset:0;z-index:70;display:none;background:radial-gradient(120% 90% at 50% 40%,#1b0d2e,#07040f)}
+#final.ver{display:block;animation:abre 1s}
+#final canvas{position:absolute;inset:0;width:100%;height:100%}
+#final .txt{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:70px 22px 40px;text-align:center}
+#final .l{font:700 clamp(22px,3.3vh,30px)/1.3 var(--mano);color:#ffe9b8;text-shadow:0 2px 12px #000;opacity:0;transform:translateY(12px);transition:1.2s;max-width:560px}
+#final .l.on{opacity:1;transform:none}
+#final .l.grande{font:600 clamp(26px,4.2vh,40px)/1.2 var(--fr);color:#fff}
+#final .botones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;transition:1s}
+#final .botones.on{opacity:1}
+/* imprimir: solo la carta */
+#imprimir{display:none}
+@media print{@page{size:A4;margin:16mm}body{background:#fff!important;overflow:visible}body>*:not(#imprimir){display:none!important}#imprimir{display:block!important;font:700 15pt/1.5 Caveat,cursive;color:#3a2a24;white-space:pre-line}#imprimir h1{font:600 20pt Fraunces,serif;color:#8e0d22;text-align:center;margin:0 0 8mm}#imprimir .pie{font:600 10pt Nunito,sans-serif;color:#9c7a5a;text-align:center;margin-top:10mm;white-space:normal}#imprimir .firma{text-align:right;color:#8e0d22;font-size:17pt}#imprimir hr{border:none;border-top:1px solid #e3d3bd;margin:10mm 0}}
+</style>
+</head><body>
+<header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
+<button id="otraVez">↺ desde el principio</button>
+<div class="escena" id="e1"><div id="esc1"><img src="assets/dia31-casa.jpg" alt=""><div id="luzP"></div><div id="alma1"></div></div></div>
+<div class="escena fuera" id="e2"><div id="esc2"><img class="capa" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074509_2bedbb18-66b8-47a3-bc70-17decb234218.42717aa85e98380c6c231027657a32f9ea7da74442df8c5eb9e70458300c43ec.png" alt=""><button class="etq" data-c="viajes" style="left:52%;top:30%">🧳 Sala de viajes</button>
+<button class="etq" data-c="dormitorio" style="left:34%;top:54%">🛏️ El dormitorio</button>
+<button class="etq" data-c="salon" style="left:28%;top:77%">🛋️ El salón</button>
+<button class="etq" data-c="cocina" style="left:70%;top:74%">🍳 La cocina</button>
+<button class="etq" data-c="jardin" style="left:72%;top:93%">🌷 El jardín</button><div id="alma2"></div></div></div>
+<div id="zonaGlobo"><div id="globo"><span class="nombre">Alma</span><div id="texto"></div><span id="sigue">▼</span></div></div>
+<div id="abajo"></div>
+<div id="llave"><svg viewBox="0 0 120 50"><circle cx="24" cy="25" r="20" fill="none" stroke="#e0bb6c" stroke-width="9"/><circle cx="24" cy="25" r="20" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".6"/>
+<path d="M24 18 l-6 -5.5 a4 4 0 0 1 6 -4.5 a4 4 0 0 1 6 4.5Z" transform="translate(0 10)" fill="#e0566f"/>
+<rect x="42" y="20" width="72" height="10" rx="4" fill="#e0bb6c"/><rect x="92" y="28" width="8" height="14" rx="2" fill="#e0bb6c"/><rect x="104" y="28" width="7" height="10" rx="2" fill="#e0bb6c"/></svg></div>
+<div id="ficha"><div class="mini" id="mini"></div><h2 id="fT"></h2><p id="fP"></p><button class="boton oro" id="fSeguir">Seguir explorando 🏡</button></div>
+<div id="oscuro"></div>
+<div id="sobreF"><div class="sobreT">Una carta de nosotros,<br>dentro de 10 años<small>31 · 12 · 2036</small></div><div class="lacre">✨</div></div>
+<div class="hojaC futuro" id="cartaF"></div>
+<div id="almaN"></div>
+<div id="sobreP"><div class="sobreT">Para Amanda<small>DE FRANCIS</small></div><div class="lacre">❤</div></div>
+<div class="hojaC" id="cartaP"></div>
+<div id="final"><canvas id="fuegosC"></canvas><div class="txt" id="finalTxt"></div></div>
+<div id="imprimir"></div>
+<div id="almaSrc" hidden><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
+      <g class="resp">
+        <ellipse cx="40" cy="103" rx="30" ry="4" fill="#5a3e36" opacity=".12"/>
+        <ellipse cx="30" cy="98" rx="9" ry="4.5" fill="#8a6248"/><ellipse cx="50" cy="98" rx="9" ry="4.5" fill="#8a6248"/>
+        <ellipse cx="40" cy="70" rx="27" ry="30" fill="#c9a47e"/>
+        <ellipse cx="40" cy="76" rx="17" ry="21" fill="#dcc2a3"/>
+        <g class="patas"><ellipse cx="16" cy="74" rx="6" ry="12" fill="#b8916c" transform="rotate(18 16 74)"/></g>
+        
+        <g class="patas"><ellipse cx="62" cy="76" rx="6" ry="10" fill="#b8916c" transform="rotate(-40 62 76)"/></g>
+        <ellipse cx="22" cy="15" rx="4" ry="3.3" fill="#a37d5d"/><ellipse cx="58" cy="15" rx="4" ry="3.3" fill="#a37d5d"/>
+        <ellipse cx="22" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/><ellipse cx="58" cy="15.5" rx="2" ry="1.6" fill="#7d5a42"/>
+        <rect x="18" y="13" width="44" height="42" rx="17" fill="#c9a47e"/>
+        <rect x="25" y="30" width="30" height="25" rx="12" fill="#b28b67"/><rect x="27" y="31" width="26" height="8" rx="4" fill="#bd9773" opacity=".7"/>
+        <ellipse cx="34.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/><ellipse cx="45.5" cy="40" rx="2.6" ry="1.6" fill="#4a3326"/>
+        <g class="mejillas"><ellipse cx="22.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/><ellipse cx="57.5" cy="33" rx="3.4" ry="2.2" fill="#f2a3b3" opacity=".8"/></g>
+        <!-- ojos y boca según la cara -->
+        <g class="cara c-normal c-sonrojada">
+          <g class="ojos-n"><circle cx="26" cy="25" r="2.9" fill="#1d1410"/><circle cx="54" cy="25" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="24" r="1" fill="#fff"/><circle cx="55" cy="24" r="1" fill="#fff"/></g>
+        </g>
+        <g class="cara c-normal"><path d="M36 48.5 Q40 52 44 48.5" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-sonrojada"><path d="M37 49 Q38.5 51 40 49 Q41.5 51 43 49" stroke="#4a3326" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
+        <g class="cara c-feliz">
+          <path d="M22.5 26 Q26 21.5 29.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M50.5 26 Q54 21.5 57.5 26" stroke="#1d1410" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35.5 47.5 Q40 54 44.5 47.5 Z" fill="#7a3b3b"/><path d="M37.5 50 Q40 52.5 42.5 50" fill="#e98a9c"/>
+        </g>
+        <g class="cara c-sorpresa">
+          <circle cx="26" cy="25" r="3.6" fill="#1d1410"/><circle cx="54" cy="25" r="3.6" fill="#1d1410"/>
+          <circle cx="27.2" cy="23.8" r="1.3" fill="#fff"/><circle cx="55.2" cy="23.8" r="1.3" fill="#fff"/>
+          <ellipse cx="40" cy="50" rx="2.6" ry="3.2" fill="#7a3b3b"/>
+        </g>
+        <g class="cara c-triste">
+          <circle cx="26" cy="26" r="2.9" fill="#1d1410"/><circle cx="54" cy="26" r="2.9" fill="#1d1410"/>
+          <circle cx="27" cy="25" r="1" fill="#fff"/><circle cx="55" cy="25" r="1" fill="#fff"/>
+          <path d="M21.5 20 L29 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/><path d="M58.5 20 L51 22" stroke="#7d5a42" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36.5 51 Q40 48 43.5 51" stroke="#4a3326" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M29 29 Q30 33 28.5 34.5 Q27 33 29 29Z" fill="#8fc8ec"/>
+        </g>
+        <g class="cara c-picara">
+          <path d="M22.5 25 L29.5 25" stroke="#1d1410" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="54" cy="25" r="2.9" fill="#1d1410"/><circle cx="55" cy="24" r="1" fill="#fff"/>
+          <path d="M36 49 Q41 52 45 47.5" stroke="#4a3326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- lacito -->
+        <path d="M40 15 Q25 1 22 11 Q23 22 40 17Z" fill="#f5b3c8"/><path d="M40 15 Q55 1 58 11 Q57 22 40 17Z" fill="#f5b3c8"/>
+        <path d="M38 15 Q28 8 26 12 Q28 17 38 16Z" fill="#ee9db6" opacity=".7"/><path d="M42 15 Q52 8 54 12 Q52 17 42 16Z" fill="#ee9db6" opacity=".7"/>
+        <ellipse cx="40" cy="15.5" rx="4.2" ry="3.8" fill="#ec98b2"/>
+      </g>
+    </svg></div></div>
+<canvas id="confeti"></canvas>
+<div id="bloqueo"><div><div style="font-size:40px">🏡</div><h2>Aún no, amor</h2><p>La última puertita se abre el 31 de diciembre.<br>Un poquito más de paciencia, princesa ❤️</p><a href="index.html">← Volver al castillo</a></div></div>
+<script>
+(() => {
+/* ======== ✏️ EDITAR AQUÍ ======== */
+const CUARTOS = {
+  salon:      { t: "El salón 🛋️", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074508_f30cfaef-52b4-446e-8955-b2f7247bf59f.211f025d3b8f15454b33d6b5cef39722079433b2aa86996ab27e551204e6acab.png", p: "Domingos de no hacer nada. Pelis, mantas, palomitas… y quedarnos dormidos a mitad de la película, abrazados en el sofá.", alma: "Yo me apunto a la parte de las palomitas 🍿" },
+  cocina:     { t: "La cocina 🍳", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074507_a2a014fe-969a-4ede-92ea-ea52fb3d02b9.07a7cc50889b664e33ba72667d1979586f2ad42fe6ef59a97264238e90c58206.png", p: "Cocinar juntos: tú de chef (la mejor del mundo mundial) y yo de ayudante. Hacer un desastre, llenarlo todo de harina y reírnos hasta que se nos queme algo.", alma: "Esa última parte seguro que pasa 😂" },
+  jardin:     { t: "El jardín 🌷", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074505_15893755-feea-42ec-bad3-7a55cd013df8.1c2fbc826c081f6914ef3ac6015b9e4ee5e7ffca53aa5a37a9338613ac9b84b8.png", p: "Plantar flores, verlas crecer… y crecer nosotros también. Hacernos viejitos aquí, en dos sillas, mirando cómo florece todo.", alma: "Ay… qué bonito 🥹" },
+  dormitorio: { t: "El dormitorio 🛏️", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074506_5caf1ec3-61fb-4dd8-9209-687e1330a143.10b6af92635dbfdfa23c68394bf6cbc233b262ba30650a6eb50e7803f9b418cb.png", p: "Despertarme a tu lado. Todas las mañanas. Sin alarmas de videollamada ni diferencias horarias: solo tú, el café y los buenos días en persona.", alma: "Buenos días de verdad ☀️" },
+  viajes:     { t: "La sala de viajes 🧳", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074506_7a476514-91ed-4a73-a49d-3c0752a1a6ee.ac0f270f1700648f8dd40cae5f23a4b409919e78c3e2a48d5fbab96cbe17be8b.png", p: "España, Portugal, Madeira… y todos los sitios que todavía nos están esperando. Que la maleta nunca esté guardada mucho tiempo.", alma: "¡Y que me lleven a mí también! 🧳" },
+};
+const CARTA_FUTURO = `Querida Amanda de 2026 (y querido Francis también):
+
+Te escribimos desde un 31 de diciembre de 2036. Ya no hay videollamadas de madrugada ni cuentas atrás: hay una casa, una cocina con harina en el suelo y un sofá donde, como siempre, nos dormimos a mitad de la película.
+
+Esperamos que todavía te acuerdes de cómo empezó todo: de los mensajes a deshoras, de los kilómetros y de los días contados en un calendario lleno de puertitas.
+
+Esperamos seguir riéndonos de las mismas tonterías, seguir encontrando excusas para viajar, seguir bailando en la cocina… y que todavía nos miremos como al principio.
+
+Hubo días difíciles, no te vamos a mentir. Pero cada uno de ellos valió la pena.
+
+No tengas miedo del camino. Lo mejor todavía estaba por llegar… y llegó.`;
+const FIRMA_FUTURO = "Con todo nuestro amor,\nAmanda y Francis, 2036 ❤️";
+const CARTA = `Mi amor:
+
+Antes de ti, mi vida tenía planes, rutinas y horarios… pero le faltaba color. Tú cambiaste eso. Me enseñaste lo que es que alguien te cuide de verdad, me hiciste más paciente, más tierno y muchísimo más feliz.
+
+Cuando pienso en el futuro no pienso en sitios ni en cosas: pienso en ti. En una cocina desordenada, en los niños riéndose, en despertarme a tu lado y en contarte mi día sin una pantalla de por medio.
+
+Te prometo que voy a seguir eligiéndote, también los días difíciles. Que voy a escucharte, a pedirte perdón cuando me equivoque y a seguir buscando maneras de sorprenderte, aunque ya no haga falta un calendario.
+
+De todos los futuros posibles, quiero el que tiene tu nombre. Porque contigo hasta lo difícil se vuelve fácil, y porque no conozco ningún lugar en el mundo donde quiera estar más que a tu lado.
+
+Te amo re-mal, Amanda.`;
+const FIRMA = "Francis ❤️";
+const FINAL = [
+  "No sé exactamente cómo será el mañana.",
+  "No sé dónde vamos a vivir, cuántos sitios vamos a visitar ni cuántas cosas van a cambiar.",
+  "Pero hay una cosa que espero que nunca cambie…",
+  "Quiero que seas parte de todas las versiones de mi futuro.",
+  "Feliz Año Nuevo, mi amor. Por todos los mañanas que todavía no hemos vivido. ❤️",
+];
+/* ================================ */
+const $ = (s) => document.querySelector(s);
+const CLAVE = "amanda-dia31", ABRE = Date.UTC(2026, 11, 31, 6, 0, 0);
+const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
+if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
+let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
+E.vistas = E.vistas || [];
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue"), capi = $("#capi");
+const moverAlma = (d) => $(d).appendChild(capi); moverAlma("#alma1");
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+let ac; const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume(); } catch (e) {} return ac; };
+addEventListener("pointerdown", audio, { capture: true });
+function tono(f = 660, d = .08, v = .03, tipo = "sine", t0 = 0) { const a = audio(); if (!a) return; try { const o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.value = f; const t = a.currentTime + t0;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); } catch (e) {} }
+const magia = () => [784, 988, 1175, 1568].forEach((f, i) => tono(f, .5, .03, "sine", i * .09));
+const papel = () => { const a = audio(); if (!a) return; try { const n = a.sampleRate * .3, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "bandpass"; f.frequency.value = 2400; g.gain.value = .3; s.connect(f).connect(g).connect(a.destination); s.start(); } catch (e) {} };
+
+function animar(n) { capi.classList.remove(n); void capi.offsetWidth; capi.classList.add(n); setTimeout(() => capi.classList.remove(n), 2200); }
+let tok = 0;
+async function decir(t, { c = "feliz", esperar = false, a } = {}) { const yo = ++tok; capi.dataset.cara = c; if (a) animar(a); globo.classList.add("ver"); sigue.classList.remove("ver");
+  texto.innerHTML = [...t].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join(""); const chs = texto.querySelectorAll(".ch");
+  for (let i = 0; i < chs.length; i++) { if (yo !== tok) return; chs[i].classList.add("on"); if (i % 3 === 0) tono(560 + Math.random() * 120, .03, .01); await espera(18); }
+  if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = () => { document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); } }
+function botones(ops) { const ab = $("#abajo"); return new Promise((r) => { ab.innerHTML = ops.map((o, i) => `<button class="boton ${i ? "" : "oro"}" data-i="${i}">${o}</button>`).join(""); ab.classList.add("ver");
+  ab.querySelectorAll("button").forEach((b) => b.onclick = (e) => { e.stopPropagation(); ab.classList.remove("ver"); tono(700, .08, .03); r(+b.dataset.i); }); }); }
+const toque = (el) => new Promise((r) => { const f = (e) => { e.stopPropagation(); el.removeEventListener("click", f); r(); }; el.addEventListener("click", f); });
+
+/* ---- 1 · fuera de la casa ---- */
+async function fuera() {
+  await espera(600);
+  await decir("Amanda… 🥹", { c: "sonrojada", esperar: true });
+  await decir("Llevamos todos estos días juntas descubriendo recuerdos, resolviendo puzles, viajando a sitios preciosos y encontrando sorpresitas.", { c: "feliz", esperar: true });
+  await decir("Pero hoy… hoy tengo algo diferente para ti.", { c: "normal", esperar: true });
+  await decir("Esta es la llave de una casa que todavía no existe 🔑", { c: "sorpresa", a: "salta", esperar: true });
+  const k = $("#llave"); k.style.display = "block"; magia();
+  await decir("Francis me pidió que te la diera. Dice que esta casa es vuestra… Toca la llave para abrir la puerta ✨", { c: "sonrojada" });
+  await toque(k);
+  const r = $("#luzP").getBoundingClientRect(); k.classList.add("vuela");
+  k.style.left = (r.left + r.width * .85) + "px"; k.style.bottom = (innerHeight - r.top - r.height * .62) + "px"; k.style.width = "46px"; k.style.transform = "translateX(-50%) rotate(0deg)";
+  await espera(1100); k.style.transform = "translateX(-50%) rotate(90deg)"; tono(260, .1, .08, "square"); tono(180, .12, .08, "square", .12); await espera(600);
+  k.style.display = "none"; $("#e1").classList.add("abierta"); magia(); globo.classList.remove("ver");
+  await espera(900); $("#esc1").classList.add("zoom"); await espera(1800);
+  E.paso = 1; guardar(); dentro();
+}
+/* ---- 2 · dentro ---- */
+async function dentro(rapido) {
+  $("#e1").classList.add("fuera"); $("#e2").classList.remove("fuera"); moverAlma("#alma2"); pintarEtq();
+  if (rapido) return;
+  await espera(900);
+  await decir("¡Bienvenida a casa! 🏡", { c: "feliz", a: "baila", esperar: true });
+  await decir("Cada habitación guarda algo que Francis sueña con vivir contigo. Tócalas para descubrirlas ✨", { c: "sonrojada" });
+}
+function pintarEtq() { document.querySelectorAll(".etq").forEach((b) => { b.classList.toggle("visto", E.vistas.includes(b.dataset.c)); b.onclick = (e) => { e.stopPropagation(); abrirCuarto(b.dataset.c); }; }); }
+const MINIS = {
+  salon: () => `<span class="zz" style="left:58%;top:30%">z</span><span class="zz" style="left:62%;top:28%;animation-delay:.8s">z</span><span class="zz" style="left:66%;top:26%;animation-delay:1.6s">Z</span>${[0, 1, 2, 3].map((i) => `<span class="pop" style="left:${30 + i * 9}%;top:55%;--dx:${(i - 1.5) * 30}px;animation-delay:${i * .4}s">🍿</span>`).join("")}`,
+  cocina: () => `<span class="vap" style="left:46%;top:30%">💨</span><span class="vap" style="left:52%;top:30%;animation-delay:1s">💨</span>${[0, 1, 2].map((i) => `<span class="pop" style="left:${28 + i * 20}%;top:60%;--dx:${(i - 1) * 40}px;animation-delay:${i * .5}s">🤍</span>`).join("")}`,
+  jardin: () => `${[0, 1, 2, 3, 4].map((i) => `<span class="semilla" data-f="${["🌷", "🌻", "🌸", "🌹", "🌼"][i]}" style="left:${8 + i * 18}%;bottom:4%">🌱</span>`).join("")}`,
+  dormitorio: () => `<span class="sol" style="right:12%;top:8%;font-size:46px">☀️</span><span class="pin" style="left:50%;bottom:10%;transform:translateX(-50%)">Buenos días, mi amor ☀️</span>`,
+  viajes: () => `<span class="pin" style="left:6%;top:62%">📍 España</span><span class="pin" style="left:38%;top:18%">📍 Portugal</span><span class="pin" style="right:6%;top:42%">📍 Madeira</span><span class="avion">✈️</span>`,
+};
+async function abrirCuarto(c) {
+  const C = CUARTOS[c]; const m = $("#mini"); m.className = `mini m-${c}`;
+  m.innerHTML = `<img src="${C.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0">${MINIS[c]()}</div>`;
+  m.querySelectorAll(".semilla").forEach((s) => s.onclick = () => { if (s.classList.contains("flor")) return; s.textContent = s.dataset.f; s.classList.add("flor"); tono(880 + Math.random() * 400, .2, .03); });
+  if (c === "jardin") setTimeout(() => m.querySelectorAll(".semilla").forEach((s, i) => setTimeout(() => s.click(), 600 + i * 450)), 300);
+  $("#fT").textContent = C.t; $("#fP").textContent = C.p; $("#ficha").classList.add("ver"); papel(); magia();
+  if (!E.vistas.includes(c)) { E.vistas.push(c); guardar(); }
+  decir(C.alma, { c: "feliz", a: "salta" }); pintarEtq();
+}
+$("#fSeguir").onclick = async () => { $("#ficha").classList.remove("ver"); tono(600, .08, .03);
+  if (E.vistas.length >= 5 && !E.paso2) { E.paso2 = true; guardar(); await espera(500); await oscuridad(); }
+  else if (E.vistas.length < 5) decir(`Quedan ${5 - E.vistas.length} habitación${5 - E.vistas.length > 1 ? "es" : ""} por descubrir 🏡`, { c: "normal" }); };
+
+/* ---- 3 · la carta del futuro ---- */
+async function oscuridad() {
+  await decir("¿Te gusta nuestra casa? 🏡", { c: "sonrojada", esperar: true });
+  globo.classList.remove("ver"); $("#oscuro").classList.add("ver"); tono(220, 1.2, .05, "sine"); await espera(2400);
+  E.paso = 2; guardar(); futuro();
+}
+async function futuro() {
+  $("#oscuro").classList.add("ver"); const s = $("#sobreF"); s.classList.add("ver"); magia(); await toque(s); papel(); s.classList.remove("ver");
+  const h = $("#cartaF"); h.innerHTML = `<div class="cab2">31 · 12 · 2036</div><div class="tit">Una carta de nosotros, dentro de 10 años</div>${esc(CARTA_FUTURO)}<div class="firma">${esc(FIRMA_FUTURO).replace(/\n/g, "<br>")}</div><div style="text-align:center;margin-top:14px"><button class="boton" id="cerrarF">Seguir ✨</button></div>`;
+  await espera(500); h.classList.add("ver"); h.scrollTop = 0; await toque($("#cerrarF")); h.classList.remove("ver"); papel();
+  E.paso = 3; guardar(); ultima();
+}
+/* ---- 4 · tu carta ---- */
+async function ultima() {
+  await espera(700); moverAlma("#almaN"); $("#almaN").classList.add("ver"); await espera(900);
+  await decir("Hay una última cosa que Francis quería que supieras…", { c: "sonrojada", esperar: true });
+  globo.classList.remove("ver"); $("#almaN").classList.remove("ver");
+  const s = $("#sobreP"); await espera(500); s.classList.add("ver"); magia(); await toque(s); papel(); s.classList.remove("ver");
+  const h = $("#cartaP"); h.innerHTML = `<div class="cab2">PARA AMANDA · 31 · 12 · 2026</div>${esc(CARTA)}<div class="firma">${esc(FIRMA)}</div><div style="text-align:center;margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="boton suave" id="guardarC">💌 Guardar mi carta</button><button class="boton oro" id="cerrarP">Seguir ❤️</button></div>`;
+  await espera(500); h.classList.add("ver"); h.scrollTop = 0; $("#guardarC").onclick = imprimir; await toque($("#cerrarP")); h.classList.remove("ver");
+  E.paso = 4; guardar(); final();
+}
+function imprimir() { $("#imprimir").innerHTML = `<h1>Para Amanda ❤️</h1>${esc(CARTA)}<div class="firma">${esc(FIRMA)}</div><hr>${esc(FINAL.join("\n\n"))}<div class="pie">Calendario de Adviento · 31 de diciembre de 2026</div>`; setTimeout(() => print(), 50); }
+/* ---- 5 · final ---- */
+async function final(rapido) {
+  E.fin = true; guardar(); const F = $("#final"); F.classList.add("ver");
+  const T = $("#finalTxt"); T.innerHTML = FINAL.map((l, i) => `<div class="l${i >= 3 ? " grande" : ""}">${esc(l)}</div>`).join("") + `<div class="botones"><button class="boton suave" id="guardarF">💌 Guardar mi carta</button><button class="boton suave" id="releer">✉️ Releer las cartas</button><a class="boton oro" href="index.html" style="text-decoration:none">🏰 Volver al castillo</a></div>`;
+  $("#guardarF").onclick = imprimir; $("#releer").onclick = () => { const h = $("#cartaP"); h.innerHTML = `<div class="cab2">PARA AMANDA · 31 · 12 · 2026</div>${esc(CARTA)}<div class="firma">${esc(FIRMA)}</div><div class="cab2" style="margin-top:22px">31 · 12 · 2036</div><div class="tit">Una carta de nosotros, dentro de 10 años</div>${esc(CARTA_FUTURO)}<div class="firma">${esc(FIRMA_FUTURO).replace(/\n/g, "<br>")}</div><div style="text-align:center;margin-top:14px"><button class="boton oro" id="cerrarR">Cerrar</button></div>`; h.style.zIndex = 80; h.classList.add("ver"); h.scrollTop = 0; $("#cerrarR").onclick = () => h.classList.remove("ver"); };
+  fuegos(rapido ? 15000 : 40000);
+  const ls = T.querySelectorAll(".l"); for (const l of ls) { await espera(rapido ? 250 : 2600); l.classList.add("on"); }
+  await espera(rapido ? 200 : 1500); T.querySelector(".botones").classList.add("on"); $("#otraVez").style.display = "block";
+}
+function pum() { const a = audio(); if (!a) return; try { const n = a.sampleRate * .5, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0);
+  for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4); const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  src.buffer = b; f.type = "lowpass"; f.frequency.value = 600 + Math.random() * 900; g.gain.value = .2; src.connect(f).connect(g).connect(a.destination); src.start(); } catch (e) {} }
+function fuegos(ms) {
+  const cv = $("#fuegosC"), cx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2); let W, H;
+  const tam = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }; tam(); addEventListener("resize", tam);
+  const C = ["#ff4d6d", "#ffd166", "#06d6a0", "#4cc9f0", "#f72585", "#ffffff", "#ff9e00", "#e0bb6c"]; const cohetes = [], chispas = []; const t0 = performance.now(); let ultimo = 0;
+  const lanzar = () => cohetes.push({ x: W * (.08 + Math.random() * .84), y: H + 10, vx: (Math.random() - .5) * 1.5, vy: -(H * .011 + Math.random() * H * .006), c: C[(Math.random() * C.length) | 0], meta: H * (.08 + Math.random() * .4) });
+  function explotar(k) { const n = 70 + (Math.random() * 60 | 0), corazon = Math.random() < .3; pum();
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, s = H / 800 + .4; let vx, vy;
+      if (corazon) { vx = 16 * Math.pow(Math.sin(a), 3) * .22 * s; vy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * .22 * s; } else { const v = (1.2 + Math.random() * 3.4) * s; vx = Math.cos(a) * v; vy = Math.sin(a) * v; }
+      chispas.push({ x: k.x, y: k.y, vx, vy, vida: 1, c: Math.random() < .2 ? "#fff" : k.c, r: 1.4 + Math.random() * 1.6 }); } }
+  (function f(t) { const dt = t - t0; cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0,.22)"; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = "lighter";
+    if (dt < ms && t - ultimo > (dt < 2000 ? 200 : 420)) { ultimo = t; lanzar(); if (Math.random() < .35) lanzar(); }
+    for (let i = cohetes.length - 1; i >= 0; i--) { const k = cohetes[i]; k.x += k.vx; k.y += k.vy; k.vy += .05; cx.fillStyle = k.c; cx.beginPath(); cx.arc(k.x, k.y, 2.2, 0, 7); cx.fill(); if (k.y <= k.meta || k.vy >= 0) { explotar(k); cohetes.splice(i, 1); } }
+    for (let i = chispas.length - 1; i >= 0; i--) { const p = chispas[i]; p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.vy *= .985; p.vida -= .011; if (p.vida <= 0) { chispas.splice(i, 1); continue; } cx.globalAlpha = Math.min(1, p.vida * 1.4); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+    cx.globalAlpha = 1; if (dt < ms || cohetes.length || chispas.length) requestAnimationFrame(f); })(t0); }
+$("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + (previa ? "?vista=todo" : ""); };
+
+/* arranque */
+Object.values(CUARTOS).forEach((c) => { const im = new Image(); im.src = c.img; });
+(() => { const p = E.paso || 0;
+  if (E.fin) { dentro(true); final(true); return; }
+  if (p === 0) return fuera();
+  dentro(true);
+  if (p === 1 && E.vistas.length >= 5) { E.paso2 = true; return oscuridad(); }
+  if (p === 1) return decir(E.vistas.length ? `¡Seguimos en casa! Quedan ${5 - E.vistas.length} habitaciones por descubrir 🏡` : "Cada habitación guarda algo que Francis sueña con vivir contigo. Tócalas ✨", { c: "feliz" });
+  if (p === 2) return futuro();
+  if (p === 3) { $("#oscuro").classList.add("ver"); return ultima(); }
+  if (p >= 4) return final();
+})();
+})();
+</script>
+</body></html>
