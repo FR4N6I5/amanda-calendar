@@ -136,12 +136,48 @@ html,body{height:100%}body{background:#120c22;overflow:hidden}
 /* imprimir: solo la carta */
 #imprimir{display:none}
 @media print{@page{size:A4;margin:16mm}body{background:#fff!important;overflow:visible}body>*:not(#imprimir){display:none!important}#imprimir{display:block!important;font:700 15pt/1.5 Caveat,cursive;color:#3a2a24;white-space:pre-line}#imprimir h1{font:600 20pt Fraunces,serif;color:#8e0d22;text-align:center;margin:0 0 8mm}#imprimir .pie{font:600 10pt Nunito,sans-serif;color:#9c7a5a;text-align:center;margin-top:10mm;white-space:normal}#imprimir .firma{text-align:right;color:#8e0d22;font-size:17pt}#imprimir hr{border:none;border-top:1px solid #e3d3bd;margin:10mm 0}}
+
+/* recorrido en primera persona */
+#viaje{position:fixed;inset:0;z-index:20;background:#000;display:none;overflow:hidden}
+#viaje.ver{display:block}
+.vista{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.vista .fondo{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(26px) brightness(.55)}
+.cuadro{position:absolute;left:50%;top:50%;height:100%;aspect-ratio:1530/2720;transform:translate(-50%,-50%)}
+.cuadro>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vista.activa{opacity:1;transition:opacity 1.6s ease;animation:respiraV 16s ease-in-out forwards}
+@keyframes respiraV{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.14) translateY(-1.5%)}}
+.vista.sale{opacity:0;transform:scale(1.5)!important;filter:blur(3px);transition:opacity 1.8s ease,transform 1.9s cubic-bezier(.5,0,.6,1),filter 1.9s;animation:none}
+.vista.entra{opacity:0;transform:scale(.94);animation:none}
+#rotulo{position:absolute;left:0;right:0;bottom:0;padding:70px 22px calc(env(safe-area-inset-bottom) + 26px);background:linear-gradient(#0000,#000a 45%,#000c);text-align:center;color:#fff;z-index:5;transition:opacity .8s}
+#rotulo.fuera{opacity:0}
+#rotulo .n{font:800 11px var(--sans);letter-spacing:.3em;color:#f3d58f;opacity:.9}
+#rotulo h2{font:600 clamp(26px,4vh,36px)/1.15 var(--fr);margin:6px 0 8px;text-shadow:0 2px 12px #000}
+#rotulo p{font:600 16px/1.45 var(--redonda);max-width:520px;margin:0 auto 16px;color:#fdf3e4;text-shadow:0 1px 8px #000}
+#rotulo .boton{opacity:0;transition:opacity .8s;pointer-events:none}
+#rotulo .boton.ver{opacity:1;pointer-events:auto}
+.marca{position:absolute;z-index:4;transform:translate(-50%,-50%);font:800 11px var(--sans);letter-spacing:.14em;color:#fff;background:#0007;border:1px solid #fff5;border-radius:999px;padding:6px 11px;backdrop-filter:blur(4px);opacity:0;transition:opacity 1s 1.2s;white-space:nowrap}
+.vista.activa .marca{opacity:1}
+.inscr{position:absolute;z-index:4;left:31%;top:56%;transform:translate(-50%,-50%);font:600 clamp(13px,2vh,17px)/1.3 var(--fr);font-style:italic;color:#6b4a2e;text-align:center;opacity:0;transition:opacity 2s 1.5s;text-shadow:0 1px 0 #fff8}
+.vista.activa .inscr{opacity:.9}
+#pasos{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff0 40%,#0008);opacity:0;transition:opacity .6s}
+#pasos.ver{opacity:1}
+#blanco{position:absolute;inset:0;z-index:7;background:radial-gradient(circle,#fffbe8,#ffe9b8);opacity:0;pointer-events:none;transition:opacity 1.4s}
+#blanco.ver{opacity:1}
+.petalo{position:absolute;z-index:3;top:-30px;font-size:18px;animation:petalo linear infinite;pointer-events:none}
+@keyframes petalo{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+#mensaje{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:60px 24px 40px;text-align:center;background:linear-gradient(#0000,#000a 30%,#000c);opacity:0;pointer-events:none;transition:opacity 2s;overflow:auto}
+#mensaje.ver{opacity:1;pointer-events:auto}
+#mensaje .l{font:700 clamp(19px,2.8vh,25px)/1.35 var(--mano);color:#fff6e0;text-shadow:0 2px 10px #000;max-width:560px;opacity:0;transform:translateY(10px);transition:1.6s}
+#mensaje .l.on{opacity:1;transform:none}
+#mensaje .l.g{font:600 clamp(22px,3.3vh,30px)/1.25 var(--fr);color:#fff}
+#mensaje .firma{font:700 26px var(--mano);color:#ffd1dc}
+#mensaje .botones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;transition:1s;margin-top:8px}
+#mensaje .botones.on{opacity:1}
 </style>
 </head><body>
 <header><a class="volver" href="index.html"><span class="mp"></span>Volver al castillo</a></header>
 <button id="otraVez">↺ desde el principio</button>
 <div class="escena" id="e1"><div id="esc1"><img src="assets/dia31-casa.jpg" alt=""><div id="luzP"></div><div id="alma1"></div></div></div>
-<div class="escena fuera" id="e2"><div id="esc2"><img class="capa" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074509_2bedbb18-66b8-47a3-bc70-17decb234218.42717aa85e98380c6c231027657a32f9ea7da74442df8c5eb9e70458300c43ec.png" alt=""><button class="etq" data-c="viajes" style="left:52%;top:30%">🧳 Sala de viajes</button>
 <button class="etq" data-c="dormitorio" style="left:34%;top:54%">🛏️ El dormitorio</button>
 <button class="etq" data-c="salon" style="left:28%;top:77%">🛋️ El salón</button>
 <button class="etq" data-c="cocina" style="left:70%;top:74%">🍳 La cocina</button>
@@ -151,13 +187,9 @@ html,body{height:100%}body{background:#120c22;overflow:hidden}
 <div id="llave"><svg viewBox="0 0 120 50"><circle cx="24" cy="25" r="20" fill="none" stroke="#e0bb6c" stroke-width="9"/><circle cx="24" cy="25" r="20" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".6"/>
 <path d="M24 18 l-6 -5.5 a4 4 0 0 1 6 -4.5 a4 4 0 0 1 6 4.5Z" transform="translate(0 10)" fill="#e0566f"/>
 <rect x="42" y="20" width="72" height="10" rx="4" fill="#e0bb6c"/><rect x="92" y="28" width="8" height="14" rx="2" fill="#e0bb6c"/><rect x="104" y="28" width="7" height="10" rx="2" fill="#e0bb6c"/></svg></div>
-<div id="ficha"><div class="mini" id="mini"></div><h2 id="fT"></h2><p id="fP"></p><button class="boton oro" id="fSeguir">Seguir explorando 🏡</button></div>
-<div id="oscuro"></div>
-<div id="sobreF"><div class="sobreT">Una carta de nosotros,<br>dentro de 10 años<small>31 · 12 · 2036</small></div><div class="lacre">✨</div></div>
-<div class="hojaC futuro" id="cartaF"></div>
-<div id="almaN"></div>
-<div id="sobreP"><div class="sobreT">Para Amanda<small>DE FRANCIS</small></div><div class="lacre">❤</div></div>
-<div class="hojaC" id="cartaP"></div>
+<div id="viaje"><div class="vista" data-i="0"><img class="fondo" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075922_ce5d7409-b0f2-4b94-b802-786cd24c69d3.824c72bed852fd9d1d2451812b4970b5b3d3ded2086f1795981579a106814b13.png" alt=""><div class="cuadro"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075922_ce5d7409-b0f2-4b94-b802-786cd24c69d3.824c72bed852fd9d1d2451812b4970b5b3d3ded2086f1795981579a106814b13.png" alt=""></div></div><div class="vista" data-i="1"><img class="fondo" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_080022_3504a9a5-1d80-4788-aeb7-4358c4d9e400.0fb1e47aa14a03a917c56e9c5405fe51c9affd0c84ef71f45ec4d2dd5ca7cf6e.png" alt=""><div class="cuadro"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_080022_3504a9a5-1d80-4788-aeb7-4358c4d9e400.0fb1e47aa14a03a917c56e9c5405fe51c9affd0c84ef71f45ec4d2dd5ca7cf6e.png" alt=""></div></div><div class="vista" data-i="2"><img class="fondo" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075923_9d43cfef-3db9-46e3-acce-f5708ea9f5f3.7b7cd011acaede03ca14920ba944a5c654a0bfab7467d4d0eae9db487e73c458.png" alt=""><div class="cuadro"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075923_9d43cfef-3db9-46e3-acce-f5708ea9f5f3.7b7cd011acaede03ca14920ba944a5c654a0bfab7467d4d0eae9db487e73c458.png" alt=""></div></div><div class="vista" data-i="3"><img class="fondo" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075923_072007b5-61ff-411e-95b0-1db384405154.046c0324bc3d8fd10197fe191f6cc043d0aa9a8e18cf238a7418c49dc9389c57.png" alt=""><div class="cuadro"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075923_072007b5-61ff-411e-95b0-1db384405154.046c0324bc3d8fd10197fe191f6cc043d0aa9a8e18cf238a7418c49dc9389c57.png" alt=""></div></div><div class="vista" data-i="4"><img class="fondo" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075919_d9a9b537-4202-4b43-ac08-585520dd1966.0236d7b247bc69e4c0a6b8c7c85d9b0019e7d4dc0dc457295ead559235ea29b1.png" alt=""><div class="cuadro"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075919_d9a9b537-4202-4b43-ac08-585520dd1966.0236d7b247bc69e4c0a6b8c7c85d9b0019e7d4dc0dc457295ead559235ea29b1.png" alt=""><span class="marca" style="left:24%;top:46%">📈 FINANZAS · FRANCIS</span><span class="marca" style="left:76%;top:42%">🎨 INTERIORISMO · AMANDA</span></div></div><div class="vista" data-i="5"><img class="fondo" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075924_514fa69e-f1a7-430e-b84d-8e2ef3f7bf2a.c66231925992cec3b103b4a39b325e2d1c5d46c9d526b991955a57d436d1aed1.png" alt=""><div class="cuadro"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075924_514fa69e-f1a7-430e-b84d-8e2ef3f7bf2a.c66231925992cec3b103b4a39b325e2d1c5d46c9d526b991955a57d436d1aed1.png" alt=""><span class="inscr">Nuestra pequeña familia.<br>Nuestro para siempre.</span></div></div><div class="vista" data-i="6"><img class="fondo" src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075922_caac75a7-cd84-4437-beb7-4f77a641b097.2dd4e587b49567af49b528aec687ad4452b1e4e660924e8a96fb578f08f1cce5.png" alt=""><div class="cuadro"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_075922_caac75a7-cd84-4437-beb7-4f77a641b097.2dd4e587b49567af49b528aec687ad4452b1e4e660924e8a96fb578f08f1cce5.png" alt=""></div></div><div id="pasos"></div><div id="blanco"></div>
+  <div id="rotulo" class="fuera"><div class="n" id="rN"></div><h2 id="rT"></h2><p id="rP"></p><button class="boton oro" id="rSig">Seguir caminando →</button></div>
+  <div id="mensaje"></div></div>
 <div id="final"><canvas id="fuegosC"></canvas><div class="txt" id="finalTxt"></div></div>
 <div id="imprimir"></div>
 <div id="almaSrc" hidden><div id="capi" data-cara="feliz"><svg viewBox="-10 -6 100 112">
@@ -215,76 +247,52 @@ html,body{height:100%}body{background:#120c22;overflow:hidden}
 <script>
 (() => {
 /* ======== ✏️ EDITAR AQUÍ ======== */
-const CUARTOS = {
-  salon:      { t: "El salón 🛋️", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074508_f30cfaef-52b4-446e-8955-b2f7247bf59f.211f025d3b8f15454b33d6b5cef39722079433b2aa86996ab27e551204e6acab.png", p: "Domingos de no hacer nada. Pelis, mantas, palomitas… y quedarnos dormidos a mitad de la película, abrazados en el sofá.", alma: "Yo me apunto a la parte de las palomitas 🍿" },
-  cocina:     { t: "La cocina 🍳", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074507_a2a014fe-969a-4ede-92ea-ea52fb3d02b9.07a7cc50889b664e33ba72667d1979586f2ad42fe6ef59a97264238e90c58206.png", p: "Cocinar juntos: tú de chef (la mejor del mundo mundial) y yo de ayudante. Hacer un desastre, llenarlo todo de harina y reírnos hasta que se nos queme algo.", alma: "Esa última parte seguro que pasa 😂" },
-  jardin:     { t: "El jardín 🌷", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074505_15893755-feea-42ec-bad3-7a55cd013df8.1c2fbc826c081f6914ef3ac6015b9e4ee5e7ffca53aa5a37a9338613ac9b84b8.png", p: "Plantar flores, verlas crecer… y crecer nosotros también. Hacernos viejitos aquí, en dos sillas, mirando cómo florece todo.", alma: "Ay… qué bonito 🥹" },
-  dormitorio: { t: "El dormitorio 🛏️", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074506_5caf1ec3-61fb-4dd8-9209-687e1330a143.10b6af92635dbfdfa23c68394bf6cbc233b262ba30650a6eb50e7803f9b418cb.png", p: "Despertarme a tu lado. Todas las mañanas. Sin alarmas de videollamada ni diferencias horarias: solo tú, el café y los buenos días en persona.", alma: "Buenos días de verdad ☀️" },
-  viajes:     { t: "La sala de viajes 🧳", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3N2cKkdE3k5lLRsG9NmV3KLWtl8/hf_20261231_074506_7a476514-91ed-4a73-a49d-3c0752a1a6ee.ac0f270f1700648f8dd40cae5f23a4b409919e78c3e2a48d5fbab96cbe17be8b.png", p: "España, Portugal, Madeira… y todos los sitios que todavía nos están esperando. Que la maleta nunca esté guardada mucho tiempo.", alma: "¡Y que me lleven a mí también! 🧳" },
-};
-const CARTA_FUTURO = `Querida Amanda de 2026 (y querido Francis también):
-
-Te escribimos desde un 31 de diciembre de 2036. Ya no hay videollamadas de madrugada ni cuentas atrás: hay una casa, una cocina con harina en el suelo y un sofá donde, como siempre, nos dormimos a mitad de la película.
-
-Esperamos que todavía te acuerdes de cómo empezó todo: de los mensajes a deshoras, de los kilómetros y de los días contados en un calendario lleno de puertitas.
-
-Esperamos seguir riéndonos de las mismas tonterías, seguir encontrando excusas para viajar, seguir bailando en la cocina… y que todavía nos miremos como al principio.
-
-Hubo días difíciles, no te vamos a mentir. Pero cada uno de ellos valió la pena.
-
-No tengas miedo del camino. Lo mejor todavía estaba por llegar… y llegó.`;
-const FIRMA_FUTURO = "Con todo nuestro amor,\nAmanda y Francis, 2036 ❤️";
-const CARTA = `Mi amor:
-
-Antes de ti, mi vida tenía planes, rutinas y horarios… pero le faltaba color. Tú cambiaste eso. Me enseñaste lo que es que alguien te cuide de verdad, me hiciste más paciente, más tierno y muchísimo más feliz.
-
-Cuando pienso en el futuro no pienso en sitios ni en cosas: pienso en ti. En una cocina desordenada, en los niños riéndose, en despertarme a tu lado y en contarte mi día sin una pantalla de por medio.
-
-Te prometo que voy a seguir eligiéndote, también los días difíciles. Que voy a escucharte, a pedirte perdón cuando me equivoque y a seguir buscando maneras de sorprenderte, aunque ya no haga falta un calendario.
-
-De todos los futuros posibles, quiero el que tiene tu nombre. Porque contigo hasta lo difícil se vuelve fácil, y porque no conozco ningún lugar en el mundo donde quiera estar más que a tu lado.
-
-Te amo re-mal, Amanda.`;
-const FIRMA = "Francis ❤️";
-const FINAL = [
-  "No sé exactamente cómo será el mañana.",
-  "No sé dónde vamos a vivir, cuántos sitios vamos a visitar ni cuántas cosas van a cambiar.",
-  "Pero hay una cosa que espero que nunca cambie…",
-  "Quiero que seas parte de todas las versiones de mi futuro.",
-  "Feliz Año Nuevo, mi amor. Por todos los mañanas que todavía no hemos vivido. ❤️",
+const ESCENAS = [["1 · EL SALÓN", "Nuestro salón", "El corazón de nuestra casa. Tardes enteras juntos, frente a la chimenea, sin mirar el reloj."], ["2 · LA COCINA", "Nuestra cocina", "El café de por la mañana, los desayunos juntos y la felicidad sencilla de cocinar el uno para el otro."], ["3 · NUESTRO DORMITORIO", "Nuestro refugio", "Un lugar solo nuestro, donde desconectar de todo… y despertarnos juntos cada mañana."], ["4 · LA HABITACIÓN DE EMMA", "La habitación de Emma 👑", "Para nuestra princesa: un cuento de hadas hecho habitación."], ["5 · NUESTRO DESPACHO", "Nuestro despacho", "Dos carreras, dos pasiones… y dos personas construyendo su futuro lado a lado."], ["6 · EL PASILLO", "Nuestra pequeña familia", "Todos los que hacen de esta casa un hogar, juntos en una misma pared."], ["7 · EL JARDÍN", "", ""]];
+const MENSAJE = [
+  "Quizás hoy esta casa sea solo un sueño.",
+  "Pero cuando imagino mi futuro, no imagino solo una casa bonita.",
+  "Imagino a las personas que viven dentro.",
+  "Imagino mañanas contigo, la risa de Emma llenando las habitaciones, nuestro perrito corriendo por el jardín, flores que vuelven a nacer cada primavera… y mil momentos normales que se convierten en nuestros recuerdos favoritos.",
+  "Porque un hogar no es realmente un lugar.",
+  "Es donde estemos juntos.",
+  "Y esta es la vida que me encantaría construir contigo.",
 ];
+const FIRMA = "— Francis ❤️";
+const FINAL = ["Feliz Año Nuevo, mi amor ❤️", "Por todos los mañanas que todavía no hemos vivido."];
 /* ================================ */
 const $ = (s) => document.querySelector(s);
 const CLAVE = "amanda-dia31", ABRE = Date.UTC(2026, 11, 31, 6, 0, 0);
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
 if (!previa && Date.now() < ABRE) { $("#bloqueo").style.display = "grid"; return; }
 let E = {}; try { E = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) {} if (q.has("repetir")) E = {};
-E.vistas = E.vistas || [];
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const globo = $("#globo"), texto = $("#texto"), sigue = $("#sigue"), capi = $("#capi");
-const moverAlma = (d) => $(d).appendChild(capi); moverAlma("#alma1");
+$("#alma1").appendChild(capi);
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
 let ac; const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== "running") ac.resume(); } catch (e) {} return ac; };
 addEventListener("pointerdown", audio, { capture: true });
 function tono(f = 660, d = .08, v = .03, tipo = "sine", t0 = 0) { const a = audio(); if (!a) return; try { const o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.value = f; const t = a.currentTime + t0;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); } catch (e) {} }
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05); } catch (e) {} }
+function ruido(d = .2, fr = 300, v = .2, t0 = 0, tipo = "lowpass") { const a = audio(); if (!a) return; try { const n = a.sampleRate * d, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = tipo; f.frequency.value = fr; g.gain.value = v; s.connect(f).connect(g).connect(a.destination); s.start(a.currentTime + t0); } catch (e) {} }
 const magia = () => [784, 988, 1175, 1568].forEach((f, i) => tono(f, .5, .03, "sine", i * .09));
-const papel = () => { const a = audio(); if (!a) return; try { const n = a.sampleRate * .3, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
-  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "bandpass"; f.frequency.value = 2400; g.gain.value = .3; s.connect(f).connect(g).connect(a.destination); s.start(); } catch (e) {} };
-
+const pasos = (n = 4) => { for (let i = 0; i < n; i++) ruido(.12, 260 + Math.random() * 60, .5, i * .42); };
+// ambiente suave: un pad cálido que acompaña todo el paseo
+let amb = null; function ambiente() { const a = audio(); if (!a || amb) return; const g = a.createGain(); g.gain.value = 0; g.gain.linearRampToValueAtTime(.035, a.currentTime + 4); const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900; g.connect(lp).connect(a.destination);
+  const AC = [[196, 246.9, 293.7, 392], [174.6, 220, 261.6, 349.2], [220, 261.6, 329.6, 440], [164.8, 207.7, 246.9, 329.6]]; let k = 0, tm;
+  const tocar = () => { const ch = AC[k % 4], t = a.currentTime; ch.forEach((f, j) => { const o = a.createOscillator(), e = a.createGain(); o.type = j ? "sine" : "triangle"; o.frequency.value = f; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.2, t + 1.5); e.gain.linearRampToValueAtTime(0, t + 5.6); o.connect(e).connect(g); o.start(t); o.stop(t + 5.7); });
+    [0, 1, 2].forEach((s) => { const o = a.createOscillator(), e = a.createGain(), ts = t + .4 + s * 1.6; o.frequency.value = ch[(s + k) % 4] * 2; e.gain.setValueAtTime(0, ts); e.gain.linearRampToValueAtTime(.08, ts + .03); e.gain.exponentialRampToValueAtTime(.001, ts + 1.4); o.connect(e).connect(g); o.start(ts); o.stop(ts + 1.5); });
+    k++; tm = setTimeout(tocar, 5200); }; tocar(); amb = { g, a }; }
 function animar(n) { capi.classList.remove(n); void capi.offsetWidth; capi.classList.add(n); setTimeout(() => capi.classList.remove(n), 2200); }
 let tok = 0;
 async function decir(t, { c = "feliz", esperar = false, a } = {}) { const yo = ++tok; capi.dataset.cara = c; if (a) animar(a); globo.classList.add("ver"); sigue.classList.remove("ver");
   texto.innerHTML = [...t].map((ch) => `<span class="ch">${ch === "<" ? "&lt;" : ch}</span>`).join(""); const chs = texto.querySelectorAll(".ch");
   for (let i = 0; i < chs.length; i++) { if (yo !== tok) return; chs[i].classList.add("on"); if (i % 3 === 0) tono(560 + Math.random() * 120, .03, .01); await espera(18); }
   if (esperar) { sigue.classList.add("ver"); await new Promise((r) => { const f = () => { document.removeEventListener("pointerdown", f); r(); }; setTimeout(() => document.addEventListener("pointerdown", f), 60); }); sigue.classList.remove("ver"); } }
-function botones(ops) { const ab = $("#abajo"); return new Promise((r) => { ab.innerHTML = ops.map((o, i) => `<button class="boton ${i ? "" : "oro"}" data-i="${i}">${o}</button>`).join(""); ab.classList.add("ver");
-  ab.querySelectorAll("button").forEach((b) => b.onclick = (e) => { e.stopPropagation(); ab.classList.remove("ver"); tono(700, .08, .03); r(+b.dataset.i); }); }); }
 const toque = (el) => new Promise((r) => { const f = (e) => { e.stopPropagation(); el.removeEventListener("click", f); r(); }; el.addEventListener("click", f); });
 
-/* ---- 1 · fuera de la casa ---- */
+/* ---- fuera: Alma y la llave ---- */
 async function fuera() {
   await espera(600);
   await decir("Amanda… 🥹", { c: "sonrojada", esperar: true });
@@ -292,75 +300,49 @@ async function fuera() {
   await decir("Pero hoy… hoy tengo algo diferente para ti.", { c: "normal", esperar: true });
   await decir("Esta es la llave de una casa que todavía no existe 🔑", { c: "sorpresa", a: "salta", esperar: true });
   const k = $("#llave"); k.style.display = "block"; magia();
-  await decir("Francis me pidió que te la diera. Dice que esta casa es vuestra… Toca la llave para abrir la puerta ✨", { c: "sonrojada" });
-  await toque(k);
+  await decir("Francis me pidió que te la diera. Dice que esta casa es vuestra… Esta vez entras tú sola: yo te espero aquí fuera 🥹 Toca la llave ✨", { c: "sonrojada" });
+  await toque(k); audio(); ambiente();
   const r = $("#luzP").getBoundingClientRect(); k.classList.add("vuela");
   k.style.left = (r.left + r.width * .85) + "px"; k.style.bottom = (innerHeight - r.top - r.height * .62) + "px"; k.style.width = "46px"; k.style.transform = "translateX(-50%) rotate(0deg)";
   await espera(1100); k.style.transform = "translateX(-50%) rotate(90deg)"; tono(260, .1, .08, "square"); tono(180, .12, .08, "square", .12); await espera(600);
   k.style.display = "none"; $("#e1").classList.add("abierta"); magia(); globo.classList.remove("ver");
-  await espera(900); $("#esc1").classList.add("zoom"); await espera(1800);
-  E.paso = 1; guardar(); dentro();
+  await espera(900); pasos(3); $("#esc1").classList.add("zoom"); await espera(1500);
+  $("#viaje").classList.add("ver"); $("#blanco").classList.add("ver"); await espera(600);
+  E.paso = 1; E.i = 0; guardar(); mostrar(0, true);
 }
-/* ---- 2 · dentro ---- */
-async function dentro(rapido) {
-  $("#e1").classList.add("fuera"); $("#e2").classList.remove("fuera"); moverAlma("#alma2"); pintarEtq();
-  if (rapido) return;
-  await espera(900);
-  await decir("¡Bienvenida a casa! 🏡", { c: "feliz", a: "baila", esperar: true });
-  await decir("Cada habitación guarda algo que Francis sueña con vivir contigo. Tócalas para descubrirlas ✨", { c: "sonrojada" });
+/* ---- dentro: caminar por la casa ---- */
+const V = [...document.querySelectorAll(".vista")], rot = $("#rotulo");
+async function mostrar(i, desdeBlanco) {
+  const v = V[i]; v.classList.remove("sale"); v.classList.add("entra"); void v.offsetWidth; v.classList.remove("entra"); v.classList.add("activa");
+  if (desdeBlanco) { await espera(300); $("#blanco").classList.remove("ver"); }
+  if (i === 6) return jardin();
+  const [n, t, p] = ESCENAS[i]; await espera(1400);
+  $("#rN").textContent = n; $("#rT").textContent = t; $("#rP").textContent = p; $("#rSig").textContent = i === 5 ? "Abrir la puerta del jardín 🌷" : "Seguir caminando →"; $("#rSig").classList.remove("ver");
+  rot.classList.remove("fuera"); tono(660, .3, .02); setTimeout(() => $("#rSig").classList.add("ver"), 3500);
 }
-function pintarEtq() { document.querySelectorAll(".etq").forEach((b) => { b.classList.toggle("visto", E.vistas.includes(b.dataset.c)); b.onclick = (e) => { e.stopPropagation(); abrirCuarto(b.dataset.c); }; }); }
-const MINIS = {
-  salon: () => `<span class="zz" style="left:58%;top:30%">z</span><span class="zz" style="left:62%;top:28%;animation-delay:.8s">z</span><span class="zz" style="left:66%;top:26%;animation-delay:1.6s">Z</span>${[0, 1, 2, 3].map((i) => `<span class="pop" style="left:${30 + i * 9}%;top:55%;--dx:${(i - 1.5) * 30}px;animation-delay:${i * .4}s">🍿</span>`).join("")}`,
-  cocina: () => `<span class="vap" style="left:46%;top:30%">💨</span><span class="vap" style="left:52%;top:30%;animation-delay:1s">💨</span>${[0, 1, 2].map((i) => `<span class="pop" style="left:${28 + i * 20}%;top:60%;--dx:${(i - 1) * 40}px;animation-delay:${i * .5}s">🤍</span>`).join("")}`,
-  jardin: () => `${[0, 1, 2, 3, 4].map((i) => `<span class="semilla" data-f="${["🌷", "🌻", "🌸", "🌹", "🌼"][i]}" style="left:${8 + i * 18}%;bottom:4%">🌱</span>`).join("")}`,
-  dormitorio: () => `<span class="sol" style="right:12%;top:8%;font-size:46px">☀️</span><span class="pin" style="left:50%;bottom:10%;transform:translateX(-50%)">Buenos días, mi amor ☀️</span>`,
-  viajes: () => `<span class="pin" style="left:6%;top:62%">📍 España</span><span class="pin" style="left:38%;top:18%">📍 Portugal</span><span class="pin" style="right:6%;top:42%">📍 Madeira</span><span class="avion">✈️</span>`,
-};
-async function abrirCuarto(c) {
-  const C = CUARTOS[c]; const m = $("#mini"); m.className = `mini m-${c}`;
-  m.innerHTML = `<img src="${C.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0">${MINIS[c]()}</div>`;
-  m.querySelectorAll(".semilla").forEach((s) => s.onclick = () => { if (s.classList.contains("flor")) return; s.textContent = s.dataset.f; s.classList.add("flor"); tono(880 + Math.random() * 400, .2, .03); });
-  if (c === "jardin") setTimeout(() => m.querySelectorAll(".semilla").forEach((s, i) => setTimeout(() => s.click(), 600 + i * 450)), 300);
-  $("#fT").textContent = C.t; $("#fP").textContent = C.p; $("#ficha").classList.add("ver"); papel(); magia();
-  if (!E.vistas.includes(c)) { E.vistas.push(c); guardar(); }
-  decir(C.alma, { c: "feliz", a: "salta" }); pintarEtq();
+$("#rSig").onclick = async () => { const i = E.i || 0; $("#rSig").classList.remove("ver"); rot.classList.add("fuera"); tono(520, .08, .03);
+  const v = V[i];
+  if (i === 5) { pasos(3); await espera(900); $("#blanco").classList.add("ver"); ruido(1.6, 1800, .12, 0, "bandpass"); await espera(1500); v.classList.remove("activa"); E.i = 6; guardar(); mostrar(6, true); return; }
+  $("#pasos").classList.add("ver"); pasos(4); v.classList.add("sale"); v.classList.remove("activa");
+  await espera(700); E.i = i + 1; guardar(); mostrar(i + 1); await espera(1100); $("#pasos").classList.remove("ver"); setTimeout(() => v.classList.remove("sale"), 1500); };
+/* ---- el jardín ---- */
+async function jardin(rapido) {
+  magia(); const vj = V[6];
+  const flores = ["🌷", "🌸", "🌹", "🤍", "🌺"]; for (let k = 0; k < 18; k++) { const p = document.createElement("span"); p.className = "petalo"; p.textContent = flores[k % 5]; p.style.left = Math.random() * 100 + "%"; p.style.setProperty("--dx", (Math.random() * 120 - 40) + "px"); p.style.animationDuration = (9 + Math.random() * 8) + "s"; p.style.animationDelay = -(Math.random() * 12) + "s"; p.style.fontSize = (14 + Math.random() * 12) + "px"; vj.appendChild(p); }
+  await espera(rapido ? 300 : 7000);   // un momento para mirar las flores y el mar
+  const M = $("#mensaje"); M.innerHTML = MENSAJE.map((l, k) => `<div class="l${k >= 4 ? " g" : ""}">${esc(l)}</div>`).join("") + `<div class="l firma">${esc(FIRMA)}</div><div class="botones"><button class="boton oro" id="aNuevo">🎆 Seguir</button><button class="boton suave" id="guardarM">💌 Guardar la carta</button></div>`;
+  M.classList.add("ver"); $("#guardarM").onclick = imprimir; $("#aNuevo").onclick = () => final();
+  const ls = M.querySelectorAll(".l"); for (const l of ls) { await espera(rapido ? 150 : 2800); l.classList.add("on"); }
+  await espera(rapido ? 100 : 1200); M.querySelector(".botones").classList.add("on"); E.fin = true; E.paso = 2; guardar(); $("#otraVez").style.display = "block";
 }
-$("#fSeguir").onclick = async () => { $("#ficha").classList.remove("ver"); tono(600, .08, .03);
-  if (E.vistas.length >= 5 && !E.paso2) { E.paso2 = true; guardar(); await espera(500); await oscuridad(); }
-  else if (E.vistas.length < 5) decir(`Quedan ${5 - E.vistas.length} habitación${5 - E.vistas.length > 1 ? "es" : ""} por descubrir 🏡`, { c: "normal" }); };
-
-/* ---- 3 · la carta del futuro ---- */
-async function oscuridad() {
-  await decir("¿Te gusta nuestra casa? 🏡", { c: "sonrojada", esperar: true });
-  globo.classList.remove("ver"); $("#oscuro").classList.add("ver"); tono(220, 1.2, .05, "sine"); await espera(2400);
-  E.paso = 2; guardar(); futuro();
-}
-async function futuro() {
-  $("#oscuro").classList.add("ver"); const s = $("#sobreF"); s.classList.add("ver"); magia(); await toque(s); papel(); s.classList.remove("ver");
-  const h = $("#cartaF"); h.innerHTML = `<div class="cab2">31 · 12 · 2036</div><div class="tit">Una carta de nosotros, dentro de 10 años</div>${esc(CARTA_FUTURO)}<div class="firma">${esc(FIRMA_FUTURO).replace(/\n/g, "<br>")}</div><div style="text-align:center;margin-top:14px"><button class="boton" id="cerrarF">Seguir ✨</button></div>`;
-  await espera(500); h.classList.add("ver"); h.scrollTop = 0; await toque($("#cerrarF")); h.classList.remove("ver"); papel();
-  E.paso = 3; guardar(); ultima();
-}
-/* ---- 4 · tu carta ---- */
-async function ultima() {
-  await espera(700); moverAlma("#almaN"); $("#almaN").classList.add("ver"); await espera(900);
-  await decir("Hay una última cosa que Francis quería que supieras…", { c: "sonrojada", esperar: true });
-  globo.classList.remove("ver"); $("#almaN").classList.remove("ver");
-  const s = $("#sobreP"); await espera(500); s.classList.add("ver"); magia(); await toque(s); papel(); s.classList.remove("ver");
-  const h = $("#cartaP"); h.innerHTML = `<div class="cab2">PARA AMANDA · 31 · 12 · 2026</div>${esc(CARTA)}<div class="firma">${esc(FIRMA)}</div><div style="text-align:center;margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="boton suave" id="guardarC">💌 Guardar mi carta</button><button class="boton oro" id="cerrarP">Seguir ❤️</button></div>`;
-  await espera(500); h.classList.add("ver"); h.scrollTop = 0; $("#guardarC").onclick = imprimir; await toque($("#cerrarP")); h.classList.remove("ver");
-  E.paso = 4; guardar(); final();
-}
-function imprimir() { $("#imprimir").innerHTML = `<h1>Para Amanda ❤️</h1>${esc(CARTA)}<div class="firma">${esc(FIRMA)}</div><hr>${esc(FINAL.join("\n\n"))}<div class="pie">Calendario de Adviento · 31 de diciembre de 2026</div>`; setTimeout(() => print(), 50); }
-/* ---- 5 · final ---- */
-async function final(rapido) {
-  E.fin = true; guardar(); const F = $("#final"); F.classList.add("ver");
-  const T = $("#finalTxt"); T.innerHTML = FINAL.map((l, i) => `<div class="l${i >= 3 ? " grande" : ""}">${esc(l)}</div>`).join("") + `<div class="botones"><button class="boton suave" id="guardarF">💌 Guardar mi carta</button><button class="boton suave" id="releer">✉️ Releer las cartas</button><a class="boton oro" href="index.html" style="text-decoration:none">🏰 Volver al castillo</a></div>`;
-  $("#guardarF").onclick = imprimir; $("#releer").onclick = () => { const h = $("#cartaP"); h.innerHTML = `<div class="cab2">PARA AMANDA · 31 · 12 · 2026</div>${esc(CARTA)}<div class="firma">${esc(FIRMA)}</div><div class="cab2" style="margin-top:22px">31 · 12 · 2036</div><div class="tit">Una carta de nosotros, dentro de 10 años</div>${esc(CARTA_FUTURO)}<div class="firma">${esc(FIRMA_FUTURO).replace(/\n/g, "<br>")}</div><div style="text-align:center;margin-top:14px"><button class="boton oro" id="cerrarR">Cerrar</button></div>`; h.style.zIndex = 80; h.classList.add("ver"); h.scrollTop = 0; $("#cerrarR").onclick = () => h.classList.remove("ver"); };
-  fuegos(rapido ? 15000 : 40000);
-  const ls = T.querySelectorAll(".l"); for (const l of ls) { await espera(rapido ? 250 : 2600); l.classList.add("on"); }
-  await espera(rapido ? 200 : 1500); T.querySelector(".botones").classList.add("on"); $("#otraVez").style.display = "block";
+function imprimir() { $("#imprimir").innerHTML = `<h1>Nuestro hogar para siempre 🏡</h1>${esc(MENSAJE.join("\n\n"))}<div class="firma">${esc(FIRMA)}</div><div class="pie">Para Amanda · 31 de diciembre de 2026</div>`; setTimeout(() => print(), 50); }
+/* ---- final: Año Nuevo ---- */
+async function final() {
+  const F = $("#final"); F.classList.add("ver"); const T = $("#finalTxt");
+  T.innerHTML = FINAL.map((l, i) => `<div class="l${i === 0 ? " grande" : ""}">${esc(l)}</div>`).join("") + `<div class="botones"><button class="boton suave" id="guardarF">💌 Guardar la carta</button><button class="boton suave" id="volverJ">🌷 Volver al jardín</button><a class="boton oro" href="index.html" style="text-decoration:none">🏰 Volver al castillo</a></div>`;
+  $("#guardarF").onclick = imprimir; $("#volverJ").onclick = () => F.classList.remove("ver");
+  fuegos(35000); const ls = T.querySelectorAll(".l"); for (const l of ls) { await espera(2200); l.classList.add("on"); }
+  await espera(1200); T.querySelector(".botones").classList.add("on");
 }
 function pum() { const a = audio(); if (!a) return; try { const n = a.sampleRate * .5, b = a.createBuffer(1, n, a.sampleRate), x = b.getChannelData(0);
   for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4); const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
@@ -380,18 +362,13 @@ function fuegos(ms) {
     for (let i = chispas.length - 1; i >= 0; i--) { const p = chispas[i]; p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.vy *= .985; p.vida -= .011; if (p.vida <= 0) { chispas.splice(i, 1); continue; } cx.globalAlpha = Math.min(1, p.vida * 1.4); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
     cx.globalAlpha = 1; if (dt < ms || cohetes.length || chispas.length) requestAnimationFrame(f); })(t0); }
 $("#otraVez").onclick = () => { try { localStorage.removeItem(CLAVE); } catch (e) {} location.href = location.pathname + (previa ? "?vista=todo" : ""); };
-
-/* arranque */
-Object.values(CUARTOS).forEach((c) => { const im = new Image(); im.src = c.img; });
+/* precarga y arranque */
+document.querySelectorAll(".vista img").forEach((im) => { const x = new Image(); x.src = im.src; });
 (() => { const p = E.paso || 0;
-  if (E.fin) { dentro(true); final(true); return; }
   if (p === 0) return fuera();
-  dentro(true);
-  if (p === 1 && E.vistas.length >= 5) { E.paso2 = true; return oscuridad(); }
-  if (p === 1) return decir(E.vistas.length ? `¡Seguimos en casa! Quedan ${5 - E.vistas.length} habitaciones por descubrir 🏡` : "Cada habitación guarda algo que Francis sueña con vivir contigo. Tócalas ✨", { c: "feliz" });
-  if (p === 2) return futuro();
-  if (p === 3) { $("#oscuro").classList.add("ver"); return ultima(); }
-  if (p >= 4) return final();
+  $("#e1").classList.add("fuera"); $("#viaje").classList.add("ver");
+  if (E.fin) { V[6].classList.add("activa"); return jardin(true); }
+  mostrar(E.i || 0);
 })();
 })();
 </script>
