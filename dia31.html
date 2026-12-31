@@ -346,8 +346,8 @@ async function jardin(rapido) {
   const flores = ["🌷", "🌸", "🌹", "🤍", "🌺"]; for (let k = 0; k < 18; k++) { const p = document.createElement("span"); p.className = "petalo"; p.textContent = flores[k % 5]; p.style.left = Math.random() * 100 + "%"; p.style.setProperty("--dx", (Math.random() * 120 - 40) + "px"); p.style.animationDuration = (9 + Math.random() * 8) + "s"; p.style.animationDelay = -(Math.random() * 12) + "s"; p.style.fontSize = (14 + Math.random() * 12) + "px"; vj.appendChild(p); }
   if (!rapido) { await espera(1500); $("#almaV").classList.remove("fuera"); for (const [t2, c] of ALMA[6]) await decir(t2, { c, esperar: true }); globo.classList.remove("ver"); $("#almaV").classList.add("fuera"); }
   await espera(rapido ? 300 : 6000);   // un momento a solas para mirar las flores y el mar
-  const M = $("#mensaje"); M.innerHTML = MENSAJE.map((l, k) => `<div class="l${k >= 4 ? " g" : ""}">${esc(l)}</div>`).join("") + `<div class="l firma">${esc(FIRMA)}</div><div class="botones"><button class="boton oro" id="aNuevo">🎆 Seguir</button><button class="boton suave" id="guardarM">💌 Guardar la carta</button></div>`;
-  M.classList.add("ver"); $("#guardarM").onclick = imprimir; $("#aNuevo").onclick = () => final();
+  const M = $("#mensaje"); M.innerHTML = MENSAJE.map((l, k) => `<div class="l${k >= 4 ? " g" : ""}">${esc(l)}</div>`).join("") + `<div class="l firma">${esc(FIRMA)}</div><div class="botones"><button class="boton oro" id="aNuevo">🎆 Seguir</button></div>`;
+  M.classList.add("ver"); $("#aNuevo").onclick = () => final();
   const ls = M.querySelectorAll(".l"); for (const l of ls) { await espera(rapido ? 150 : 2800); l.classList.add("on"); }
   await espera(rapido ? 100 : 1200); M.querySelector(".botones").classList.add("on"); E.fin = true; E.paso = 2; guardar(); $("#otraVez").style.display = "block";
 }
