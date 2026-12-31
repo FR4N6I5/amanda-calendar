@@ -355,8 +355,8 @@ function imprimir() { $("#imprimir").innerHTML = `<h1>Nuestro hogar para siempre
 /* ---- final: Año Nuevo ---- */
 async function final() {
   const F = $("#final"); F.classList.add("ver"); const T = $("#finalTxt");
-  T.innerHTML = FINAL.map((l, i) => `<div class="l${i === 0 ? " grande" : ""}">${esc(l)}</div>`).join("") + `<div class="botones"><button class="boton suave" id="guardarF">💌 Guardar la carta</button><button class="boton suave" id="volverJ">🌷 Volver al jardín</button><a class="boton oro" href="index.html" style="text-decoration:none">🏰 Volver al castillo</a></div>`;
-  $("#guardarF").onclick = imprimir; $("#volverJ").onclick = () => F.classList.remove("ver");
+  T.innerHTML = FINAL.map((l, i) => `<div class="l${i === 0 ? " grande" : ""}">${esc(l)}</div>`).join("") + `<div class="botones"><button class="boton suave" id="guardarF">💌 Guardar la carta</button><a class="boton oro" href="index.html" style="text-decoration:none">🏰 Volver al castillo</a></div>`;
+  $("#guardarF").onclick = imprimir;
   fuegos(35000); const ls = T.querySelectorAll(".l"); for (const l of ls) { await espera(2200); l.classList.add("on"); }
   await espera(1200); T.querySelector(".botones").classList.add("on");
 }
