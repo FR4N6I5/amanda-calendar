@@ -1,4 +1,0 @@
-Entrada original del día 31 en data/dias.js (para volver a subirla, sustituye la línea del día 31 por esto):
-
-    { dia: 31, tipo: "experiencia", titulo: "Día 31 🏡", texto: "La última puertita… y una llave para una casa que todavía no existe 🔑", archivo: "dia31.html", boton: "Abrir la puerta 🔑",
-      carta: { titulo: "Nuestro hogar para siempre 🏡", texto: "Quizás hoy esta casa sea solo un sueño.\n\nPero cuando imagino mi futuro, no imagino solo una casa bonita.\n\nImagino a las personas que viven dentro.\n\nImagino mañanas contigo, la risa de Emma llenando las habitaciones, nuestro perrito corriendo por el jardín, un jardín lleno de las flores que te mereces… y mil momentos normales que se convierten en nuestros recuerdos favoritos.\n\nPorque un hogar no es realmente un lugar.\n\nEs donde estemos juntos.\n\nY esta es la vida que me encantaría construir contigo.\n\n— Francis ❤️", requiere: "amanda-dia31", campo: "fin" } }

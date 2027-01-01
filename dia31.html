@@ -279,7 +279,7 @@ const ALMA = [
 const FINAL = ["Feliz Año Nuevo, mi amor ❤️", "Que no nos falte el amor en nuestro segundo año juntos ❤️"];
 /* ================================ */
 const $ = (s) => document.querySelector(s);
-const CLAVE = "amanda-dia31", ABRE = Date.UTC(2099, 0, 1);   // OCULTO de momento (fecha real: Date.UTC(2026, 11, 31, 6, 0, 0))
+const CLAVE = "amanda-dia31", ABRE = Date.UTC(2026, 11, 31, 6, 0, 0);
 const q = new URLSearchParams(location.search), previa = q.get("vista") === "todo";
 if (!previa && Date.now() < ABRE) {   // de momento: Alma dice que aquí no hay nada
   const b = $("#bloqueo"); b.innerHTML = `<div class="nada"><div class="burb">Ups… aquí no hay nada 🙈</div><div class="almaN"></div><a href="index.html">← Volver al castillo</a></div>`;
